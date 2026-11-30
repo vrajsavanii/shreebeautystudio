@@ -61,6 +61,36 @@ export function mergeSalonData(cloud: SalonData, local: SalonData): SalonData {
     return Array.from(map.values());
   };
 
+  const sanitizeServices = (services: any[]): any[] => {
+    if (!Array.isArray(services)) return [];
+    return services.filter((s: any) => {
+      if (!s || typeof s !== 'object') return false;
+      const n = (s.name || '').toLowerCase();
+      const id = (s.id || '').toLowerCase();
+      if (
+        id.startsWith('svc_bridal-') ||
+        id.startsWith('svc_sider-') ||
+        n.includes('(bridal package)') ||
+        n.includes('(siders package)') ||
+        n.includes('(luxury package)') ||
+        n.includes('airbrush couture bridal') ||
+        n.includes('royal bridal hd makeover') ||
+        n.includes('siders & bridesmaids makeup') ||
+        n.includes('pre-bridal luxury skin') ||
+        (n.includes('package') && (n.includes('bridal') || n.includes('sider') || n.includes('siders'))) ||
+        n.startsWith('mac | forever') ||
+        n.startsWith('huda | bobbi') ||
+        n.startsWith('armani | dior') ||
+        n.startsWith('hourglass') ||
+        n.startsWith('charlotte tilbury') ||
+        n.startsWith('very valentino')
+      ) {
+        return false;
+      }
+      return true;
+    });
+  };
+
   return {
     ...cloud,
     ...local,
@@ -90,7 +120,7 @@ export function mergeSalonData(cloud: SalonData, local: SalonData): SalonData {
     bankAccounts: mergeById(cloud.bankAccounts, local.bankAccounts),
     accountTransfers: mergeById(cloud.accountTransfers, local.accountTransfers),
     staff: (local.staff || []).length > 0 ? local.staff : cloud.staff || [],
-    services: (local.services || []).length > 0 ? local.services : cloud.services || [],
+    services: sanitizeServices((local.services || []).length > 0 ? local.services : cloud.services || []),
     bridalPackages: (local.bridalPackages || []).length > 0 ? local.bridalPackages : cloud.bridalPackages || [],
     memberships: (local.memberships || []).length > 0 ? local.memberships : cloud.memberships || [],
     users: (local.users || []).length > 0 ? local.users : cloud.users || [],

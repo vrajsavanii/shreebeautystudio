@@ -11,6 +11,36 @@ const SERVICE_KEY =
   process.env.SUPABASE_SERVICE_ROLE_KEY ||
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVxd2ZiY291eG96d2Z3a3pxYW5vIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4Nzk4NDYxNiwiZXhwIjoyMTAzNTYwNjE2fQ.fEjqEpPf6PsbkvVoRMZ6zeqxKq1dOdnSTp3UR18DIwg';
 
+function sanitizeCloudServices(services: any[]): any[] {
+  if (!Array.isArray(services)) return [];
+  return services.filter((s: any) => {
+    if (!s || typeof s !== 'object') return false;
+    const n = (s.name || '').toLowerCase();
+    const id = (s.id || '').toLowerCase();
+    if (
+      id.startsWith('svc_bridal-') ||
+      id.startsWith('svc_sider-') ||
+      n.includes('(bridal package)') ||
+      n.includes('(siders package)') ||
+      n.includes('(luxury package)') ||
+      n.includes('airbrush couture bridal') ||
+      n.includes('royal bridal hd makeover') ||
+      n.includes('siders & bridesmaids makeup') ||
+      n.includes('pre-bridal luxury skin') ||
+      (n.includes('package') && (n.includes('bridal') || n.includes('sider') || n.includes('siders'))) ||
+      n.startsWith('mac | forever') ||
+      n.startsWith('huda | bobbi') ||
+      n.startsWith('armani | dior') ||
+      n.startsWith('hourglass') ||
+      n.startsWith('charlotte tilbury') ||
+      n.startsWith('very valentino')
+    ) {
+      return false;
+    }
+    return true;
+  });
+}
+
 function sanitizeCloudInvoices(invoices: any[], bridalList: any[] = []) {
   if (!Array.isArray(invoices)) return [];
   const mapped = invoices
@@ -103,6 +133,9 @@ export async function GET() {
     const rows = await res.json();
     if (Array.isArray(rows) && rows.length > 0) {
       const rawData = rows[0].data || {};
+      if (Array.isArray(rawData.services)) {
+        rawData.services = sanitizeCloudServices(rawData.services);
+      }
       if (Array.isArray(rawData.invoices)) {
         rawData.invoices = sanitizeCloudInvoices(rawData.invoices, rawData.bridal || []);
       }
@@ -141,6 +174,9 @@ export async function POST(req: NextRequest) {
     }
     if (Array.isArray(data.bridal)) {
       data.bridal = data.bridal.filter((b: any) => b.id !== 'mtvk1se1xiypt');
+    }
+    if (Array.isArray(data.services)) {
+      data.services = sanitizeCloudServices(data.services);
     }
     if (Array.isArray(data.invoices)) {
       data.invoices = sanitizeCloudInvoices(data.invoices, data.bridal || []);
