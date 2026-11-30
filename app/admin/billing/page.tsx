@@ -744,6 +744,7 @@ function BillingContent() {
 
   // Editing and Deleting Invoice State
   const [editingInvoiceId, setEditingInvoiceId] = useState<string | null>(null);
+  const [editingBridalBookingId, setEditingBridalBookingId] = useState<string | null>(null);
   const [deleteInvoiceId, setDeleteInvoiceId] = useState<string | null>(null);
 
   // Sync active billing payment selectors when Studio Settings payment options change
@@ -807,6 +808,17 @@ function BillingContent() {
     setIsEditingFinalPayable(false);
     handleSwitchTab('builder', 'right');
     toast(`Loaded invoice ${inv.no} for editing`);
+  };
+
+  const handleEditBill = (inv: Invoice) => {
+    const bridalInfo = getBridalDetailsForInvoice(inv, data?.bridal, data?.bridalPackages, data?.services);
+    if (bridalInfo.isBridal && bridalInfo.booking) {
+      setEditingBridalBookingId(bridalInfo.booking.id);
+      handleSwitchTab('bridal', 'left');
+      toast(`✏️ Loaded Bridal Booking "${bridalInfo.brideName}" for editing`);
+    } else {
+      openEditInvoice(inv);
+    }
   };
 
   const cancelEditInvoice = () => {
@@ -3151,7 +3163,11 @@ function BillingContent() {
             transition={{ duration: 0.18, ease: 'easeOut' }}
             style={{ marginTop: 2 }}
           >
-            <BridalPanel sharedCustomer={sharedCustomerBridge} />
+            <BridalPanel
+              sharedCustomer={sharedCustomerBridge}
+              editingBookingId={editingBridalBookingId}
+              onClearEdit={() => setEditingBridalBookingId(null)}
+            />
           </motion.div>
         )}
 
@@ -5366,27 +5382,29 @@ function BillingContent() {
                                     <FileText size={12} /> View PDF
                                   </button>
 
-                                  {/* POS Load Button */}
+                                  {/* Edit Bill Button */}
                                   <button
                                     type="button"
                                     className="btn btn-sm"
                                     style={{
-                                      fontSize: 10.5,
-                                      padding: '3px 7px',
-                                      color: '#7c3aed',
+                                      fontSize: 11,
+                                      padding: '3px 8px',
+                                      color: '#6d28d9',
                                       borderColor: '#ddd6fe',
                                       background: '#f5f3ff',
                                       fontWeight: 700,
                                       display: 'inline-flex',
                                       alignItems: 'center',
+                                      gap: 4,
                                       borderRadius: 6,
                                       height: 26,
+                                      boxShadow: '0 1px 2px rgba(109,40,217,0.06)',
                                       cursor: 'pointer',
                                     }}
-                                    title="Open & Edit in POS Billing Builder"
-                                    onClick={() => openEditInvoice(inv)}
+                                    title="✏️ Edit Bill / Booking Details"
+                                    onClick={() => handleEditBill(inv)}
                                   >
-                                    POS
+                                    <Pencil size={11} /> Edit Bill
                                   </button>
 
                                   {/* Thermal Print */}
@@ -5595,10 +5613,11 @@ function BillingContent() {
                           <button
                             type="button"
                             className="btn btn-xs"
-                            onClick={() => openEditInvoice(inv)}
+                            onClick={() => handleEditBill(inv)}
                             style={{ height: 26, fontSize: 10.5, borderRadius: 5, background: '#f5f3ff', color: '#7c3aed', border: '1px solid #ddd6fe', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 3, padding: '0 8px' }}
+                            title="Edit Bill"
                           >
-                            POS
+                            <Pencil size={11} /> Edit Bill
                           </button>
                           <button
                             type="button"
@@ -5990,6 +6009,7 @@ function BillingContent() {
         onClose={() => setReceiptModalInv(null)}
         invoice={receiptModalInv}
         salonData={data}
+        onEdit={(inv) => handleEditBill(inv)}
       />
 
       {/* Reception Desk QR Code Modal for 24h Free Window Activation */}

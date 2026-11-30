@@ -20,6 +20,7 @@ import {
   Copy,
   ExternalLink,
   QrCode,
+  Pencil,
 } from 'lucide-react';
 import { Invoice, SalonData } from '@/types/salon';
 import { SHREE_ONLY_LOGO_BASE64 } from '@/lib/logo-base64';
@@ -53,6 +54,7 @@ interface InvoiceReceiptModalProps {
   onClose: () => void;
   invoice: Invoice | null;
   salonData?: SalonData;
+  onEdit?: (invoice: Invoice) => void;
 }
 
 export default function InvoiceReceiptModal({
@@ -60,6 +62,7 @@ export default function InvoiceReceiptModal({
   onClose,
   invoice,
   salonData,
+  onEdit,
 }: InvoiceReceiptModalProps) {
   const { toast } = useToast();
   const [downloading, setDownloading] = useState(false);
@@ -507,24 +510,52 @@ Have a wonderful day! 🙏✨`;
               </div>
             </div>
           </div>
-          <button
-            type="button"
-            onClick={onClose}
-            style={{
-              background: 'rgba(255,255,255,0.15)',
-              border: 'none',
-              borderRadius: '50%',
-              width: 30,
-              height: 30,
-              color: '#fff',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              cursor: 'pointer',
-            }}
-          >
-            <X size={16} />
-          </button>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            {onEdit && (
+              <button
+                type="button"
+                onClick={() => {
+                  onClose();
+                  onEdit(invoice);
+                }}
+                style={{
+                  background: 'rgba(255,255,255,0.2)',
+                  border: '1px solid rgba(255,255,255,0.3)',
+                  borderRadius: 6,
+                  padding: '4px 10px',
+                  color: '#ffffff',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 5,
+                  fontSize: 12,
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                  transition: 'background 0.15s ease',
+                }}
+                title="✏️ Edit this Bill / Invoice"
+              >
+                <Pencil size={12} /> Edit Bill
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={onClose}
+              style={{
+                background: 'rgba(255,255,255,0.15)',
+                border: 'none',
+                borderRadius: '50%',
+                width: 30,
+                height: 30,
+                color: '#fff',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                cursor: 'pointer',
+              }}
+            >
+              <X size={16} />
+            </button>
+          </div>
         </div>
 
         {/* Scrollable Receipt Body with EXACT User Sample Layout */}
@@ -645,22 +676,26 @@ Have a wonderful day! 🙏✨`;
                     {invoice.mobile || ''}
                   </td>
                 </tr>
-                <tr>
-                  <td style={{ width: 90, padding: '3.5px 0', fontWeight: 700, color: '#111111' }}>
-                    Event :
-                  </td>
-                  <td style={{ padding: '3.5px 0', fontWeight: 500, color: '#111111' }}>
-                    {eventDate}
-                  </td>
-                </tr>
-                <tr>
-                  <td style={{ width: 90, padding: '3.5px 0', fontWeight: 700, color: '#111111' }}>
-                    Venue :
-                  </td>
-                  <td style={{ padding: '3.5px 0', fontWeight: 500, color: '#111111' }}>
-                    {invoice.venue || ''}
-                  </td>
-                </tr>
+                {eventDate && eventDate !== invDate && (
+                  <tr>
+                    <td style={{ width: 90, padding: '3.5px 0', fontWeight: 700, color: '#111111' }}>
+                      Event :
+                    </td>
+                    <td style={{ padding: '3.5px 0', fontWeight: 500, color: '#111111' }}>
+                      {eventDate}
+                    </td>
+                  </tr>
+                )}
+                {invoice.venue && (
+                  <tr>
+                    <td style={{ width: 90, padding: '3.5px 0', fontWeight: 700, color: '#111111' }}>
+                      Venue :
+                    </td>
+                    <td style={{ padding: '3.5px 0', fontWeight: 500, color: '#111111' }}>
+                      {invoice.venue}
+                    </td>
+                  </tr>
+                )}
               </tbody>
             </table>
 
@@ -1543,6 +1578,33 @@ Have a wonderful day! 🙏✨`;
               >
                 <Printer size={14} /> Print Bill
               </button>
+
+              {onEdit && (
+                <button
+                  type="button"
+                  className="btn btn-sm"
+                  onClick={() => {
+                    onClose();
+                    onEdit(invoice);
+                  }}
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 6,
+                    padding: '8px 16px',
+                    fontWeight: 700,
+                    fontSize: 12.5,
+                    border: '1.5px solid #ddd6fe',
+                    borderRadius: 8,
+                    background: '#f5f3ff',
+                    color: '#7c3aed',
+                    cursor: 'pointer',
+                  }}
+                  title="✏️ Edit this Bill / Invoice"
+                >
+                  <Pencil size={14} /> Edit Bill
+                </button>
+              )}
             </div>
 
             <button

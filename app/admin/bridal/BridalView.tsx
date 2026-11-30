@@ -25,7 +25,15 @@ import { staggerContainer, fadeSlideUp } from '@/variants';
 import { subDays, format, parseISO } from 'date-fns';
 import { getPaymentOptions, getDefaultPaymentOption, getPaymentOptionIcon } from '@/lib/payments';
 
-export function BridalPanel({ sharedCustomer }: { sharedCustomer?: SharedCustomerBridge } = {}) {
+export function BridalPanel({
+  sharedCustomer,
+  editingBookingId,
+  onClearEdit,
+}: {
+  sharedCustomer?: SharedCustomerBridge;
+  editingBookingId?: string | null;
+  onClearEdit?: () => void;
+} = {}) {
   const router = useRouter();
   const { data, updateData } = useSalonStore();
   const { toast } = useToast();
@@ -416,6 +424,9 @@ const OTHER_EVENT_OPTIONS = [
   const openNew = (clearShared: boolean = true) => {
     setEditId(null);
     setPrevBridal(null);
+    if (onClearEdit) {
+      onClearEdit();
+    }
     setCatalogCategory('Bridal Package');
     const defaultPkg = bridalPackages.find((p) => p.type === 'Bridal Package') || bridalPackages[0];
     const today = todayISO();
@@ -590,6 +601,17 @@ const OTHER_EVENT_OPTIONS = [
     });
     setModalOpen(false);
   };
+
+  // Auto-load booking for editing if editingBookingId is passed from Billing page
+  useEffect(() => {
+    if (editingBookingId) {
+      const target = (data?.bridal || []).find((b) => b.id === editingBookingId);
+      if (target) {
+        openEdit(target);
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [editingBookingId, data?.bridal]);
 
   const togglePackage = (pkg: BridalPackage) => {
     setForm((prev) => {
@@ -3013,6 +3035,16 @@ const OTHER_EVENT_OPTIONS = [
         onClose={() => setReceiptModalInv(null)}
         invoice={receiptModalInv}
         salonData={data}
+        onEdit={(inv) => {
+          const target = (data?.bridal || []).find(
+            (b) =>
+              (inv.bridalBookingId && b.id === inv.bridalBookingId) ||
+              (inv.customer === b.name && inv.mobile === b.mobile)
+          );
+          if (target) {
+            openEdit(target);
+          }
+        }}
       />
 
       {/* Bridal Calendar Sync & 1-Click Add Modal */}

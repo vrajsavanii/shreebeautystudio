@@ -117,40 +117,40 @@ function buildInvoiceReceiptHtml(inv: Invoice, salonData?: SalonData): HTMLEleme
       </div>
     </div>
 
-    <!-- Key-Value Info Grid with subtle dividers -->
+    <!-- Key-Value Info Grid (Clean rows without divider lines) -->
     <table style="width: 100%; border-collapse: collapse; margin-top: 10px; margin-bottom: 12px; font-size: 13px;">
       <tbody>
-        <tr style="border-bottom: 1px solid #eef2f6;">
-          <td style="width: 85px; padding: 4.5px 0; font-weight: 700; color: #000000;">Inv. No :</td>
-          <td style="padding: 4.5px 0; font-weight: 600; color: #000000;">${invNo}</td>
+        <tr>
+          <td style="width: 85px; padding: 3.5px 0; font-weight: 700; color: #000000;">Inv. No :</td>
+          <td style="padding: 3.5px 0; font-weight: 600; color: #000000;">${invNo}</td>
         </tr>
-        <tr style="border-bottom: 1px solid #eef2f6;">
-          <td style="padding: 4.5px 0; font-weight: 700; color: #000000;">Date :</td>
-          <td style="padding: 4.5px 0; font-weight: 600; color: #000000;">${invDate}</td>
+        <tr>
+          <td style="padding: 3.5px 0; font-weight: 700; color: #000000;">Date :</td>
+          <td style="padding: 3.5px 0; font-weight: 600; color: #000000;">${invDate}</td>
         </tr>
-        <tr style="border-bottom: 1px solid #eef2f6;">
-          <td style="padding: 4.5px 0; font-weight: 700; color: #000000;">Name :</td>
-          <td style="padding: 4.5px 0; font-weight: 700; color: #000000; text-transform: uppercase;">${inv.customer || 'Customer'}</td>
+        <tr>
+          <td style="padding: 3.5px 0; font-weight: 700; color: #000000;">Name :</td>
+          <td style="padding: 3.5px 0; font-weight: 700; color: #000000; text-transform: uppercase;">${inv.customer || 'Customer'}</td>
         </tr>
-        <tr style="border-bottom: 1px solid #eef2f6;">
-          <td style="padding: 4.5px 0; font-weight: 700; color: #000000;">Phone :</td>
-          <td style="padding: 4.5px 0; font-weight: 600; color: #000000;">${inv.mobile || '—'}</td>
+        <tr>
+          <td style="padding: 3.5px 0; font-weight: 700; color: #000000;">Phone :</td>
+          <td style="padding: 3.5px 0; font-weight: 600; color: #000000;">${inv.mobile || '—'}</td>
         </tr>
-        ${inv.eventDate ? `
-        <tr style="border-bottom: 1px solid #eef2f6;">
-          <td style="padding: 4.5px 0; font-weight: 700; color: #000000;">Event :</td>
-          <td style="padding: 4.5px 0; font-weight: 600; color: #000000;">${formatIndianDate(inv.eventDate)}</td>
+        ${inv.eventDate && formatIndianDate(inv.eventDate) !== invDate ? `
+        <tr>
+          <td style="padding: 3.5px 0; font-weight: 700; color: #000000;">Event :</td>
+          <td style="padding: 3.5px 0; font-weight: 600; color: #000000;">${formatIndianDate(inv.eventDate)}</td>
         </tr>
         ` : ''}
         ${inv.venue ? `
-        <tr style="border-bottom: 1px solid #eef2f6;">
-          <td style="padding: 4.5px 0; font-weight: 700; color: #000000;">Venue :</td>
-          <td style="padding: 4.5px 0; font-weight: 600; color: #000000;">${inv.venue}</td>
+        <tr>
+          <td style="padding: 3.5px 0; font-weight: 700; color: #000000;">Venue :</td>
+          <td style="padding: 3.5px 0; font-weight: 600; color: #000000;">${inv.venue}</td>
         </tr>
         ` : ''}
         <tr>
-          <td style="padding: 4.5px 0; font-weight: 700; color: #000000;">Payment :</td>
-          <td style="padding: 4.5px 0; font-weight: 600; color: #000000;">${inv.mode || 'Cash'}</td>
+          <td style="padding: 3.5px 0; font-weight: 700; color: #000000;">Payment :</td>
+          <td style="padding: 3.5px 0; font-weight: 600; color: #000000;">${inv.mode || 'Cash'}</td>
         </tr>
       </tbody>
     </table>

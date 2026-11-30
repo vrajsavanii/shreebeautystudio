@@ -355,14 +355,18 @@ export function buildReceiptHtml(inv: Invoice, salonData?: SalonData): string {
         <td class="label">Phone :</td>
         <td class="value">${customerPhone}</td>
       </tr>
+      ${eventDate && eventDate !== invDate ? `
       <tr>
         <td class="label">Event :</td>
         <td class="value">${eventDate}</td>
       </tr>
+      ` : ''}
+      ${venue ? `
       <tr>
         <td class="label">Venue :</td>
         <td class="value">${venue}</td>
       </tr>
+      ` : ''}
     </table>
 
     <!-- 6. Services table -->
