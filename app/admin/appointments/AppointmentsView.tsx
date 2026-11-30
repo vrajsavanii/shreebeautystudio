@@ -4,7 +4,7 @@ import { useState, useMemo, useEffect, useRef, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { Plus, Pencil, Trash2, MessageCircle, Search, Calendar, Play, CheckCircle2, ReceiptText, Eye, FileText, Download, Printer, CalendarOff, AlertTriangle, ExternalLink, Copy, RefreshCw, Mail, Zap, Volume2, VolumeX, Bell, ChevronUp, RotateCcw, Sparkles, Smartphone } from 'lucide-react';
-import { useSalonStore } from '@/lib/store';
+import { useSalonStore, DEFAULT_BRIDAL_PACKAGES } from '@/lib/store';
 import { scheduleSave } from '@/lib/sync';
 import { uid, todayISO, fmtDate, money, formatCustomerContactName, autoCapitalizeName, isPastTimeForDate, getCurrentRoundedTimeHHMM, FIFTEEN_MIN_TIME_SLOTS, getServicePricingBasis } from '@/lib/utils';
 import { Appointment, AppointmentStatus, WorkStatus, Invoice, StudioHoliday, HolidayType, SharedCustomerBridge } from '@/types/salon';
@@ -1463,6 +1463,22 @@ export function AppointmentsPanel({
             return (
               <option key={s.id} value={s.name}>
                 {s.name} — {priceLabel}
+              </option>
+            );
+          })}
+          {((data?.bridalPackages && data.bridalPackages.length > 0) ? data.bridalPackages : DEFAULT_BRIDAL_PACKAGES).map((bp) => {
+            const isBridal = bp.type === 'Bridal Package';
+            const isSider = bp.type === 'Siders Package';
+            const typeTag = isBridal ? 'Bridal' : isSider ? 'Siders' : 'Makeup';
+            let displayName = bp.name;
+            if (isBridal && !displayName.toLowerCase().includes('bridal')) {
+              displayName = `${bp.name} (Bridal Package)`;
+            } else if (isSider && !displayName.toLowerCase().includes('sider')) {
+              displayName = `${bp.name} (Siders Package)`;
+            }
+            return (
+              <option key={bp.id} value={displayName}>
+                [{typeTag}] {displayName} — Fixed {money(bp.price)}
               </option>
             );
           })}

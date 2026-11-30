@@ -613,6 +613,59 @@ const OTHER_EVENT_OPTIONS = [
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [editingBookingId, data?.bridal]);
 
+  // Identify duplicate bridal bookings (same name + mobile)
+  const duplicateBookings = useMemo(() => {
+    const list = data?.bridal || [];
+    const seen = new Set<string>();
+    const dupes: BridalBooking[] = [];
+    for (const b of list) {
+      const key = `${(b.name || '').trim().toLowerCase()}_${(b.mobile || '').replace(/\D/g, '').slice(-10)}`;
+      if (!key || key === '_') continue;
+      if (seen.has(key)) {
+        dupes.push(b);
+      } else {
+        seen.add(key);
+      }
+    }
+    return dupes;
+  }, [data?.bridal]);
+
+  // One-click remove duplicate bridal entries, keeping the one with invoice / latest
+  const handleAutoCleanupDuplicates = () => {
+    updateData((d) => {
+      const list = [...(d.bridal || [])];
+      const seen = new Set<string>();
+      const toKeep: BridalBooking[] = [];
+
+      for (const b of list) {
+        const key = `${(b.name || '').trim().toLowerCase()}_${(b.mobile || '').replace(/\D/g, '').slice(-10)}`;
+        if (!key || key === '_') {
+          toKeep.push(b);
+          continue;
+        }
+        if (!seen.has(key)) {
+          seen.add(key);
+          toKeep.push(b);
+        } else {
+          // If this one has an invoice and previously kept didn't, prefer this one
+          const keptIdx = toKeep.findIndex(
+            (k) => `${(k.name || '').trim().toLowerCase()}_${(k.mobile || '').replace(/\D/g, '').slice(-10)}` === key
+          );
+          if (b.invoiceId && keptIdx >= 0 && !toKeep[keptIdx].invoiceId) {
+            toKeep[keptIdx] = b;
+          }
+        }
+      }
+
+      return {
+        ...d,
+        bridal: toKeep,
+      };
+    });
+    scheduleSave();
+    toast('✅ Duplicate bridal booking removed successfully!');
+  };
+
   const togglePackage = (pkg: BridalPackage) => {
     setForm((prev) => {
       let currentList: any[] = (prev.selectedPackages as any[]) || [];
@@ -1073,13 +1126,16 @@ const OTHER_EVENT_OPTIONS = [
         ...d,
         bridal: (d.bridal || []).filter((b) => b.id !== id),
         invoices: (d.invoices || []).filter(
-          (inv) => inv.bridalBookingId !== id && !(targetLocal && inv.mobile === targetLocal.mobile && inv.customer === targetLocal.name)
+          (inv) =>
+            inv.bridalBookingId !== id &&
+            (!targetLocal?.invoiceId || (inv.id !== targetLocal.invoiceId && inv.no !== targetLocal.invoiceId))
         ),
       };
     });
     scheduleSave();
     toast('Bridal booking deleted & removed from Google Calendar', 'info');
     setDeleteId(null);
+    openNew(true);
   };
 
   const handleSyncSingleBridal = async (b: BridalBooking) => {
@@ -1442,6 +1498,101 @@ const OTHER_EVENT_OPTIONS = [
             flexDirection: 'column',
           }}
         >
+          {/* Duplicate Booking Alert Banner */}
+          {duplicateBookings.length > 0 && (
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                padding: '7px 12px',
+                background: '#fef2f2',
+                border: '1px solid #fecaca',
+                borderRadius: 8,
+                marginBottom: 8,
+                fontSize: 12,
+                color: '#991b1b',
+              }}
+            >
+              <span>
+                ⚠️ <b>Double Entry Detected:</b> {duplicateBookings.length} duplicate bridal booking{duplicateBookings.length > 1 ? 's' : ''} found ({duplicateBookings.map((b) => b.name).join(', ')}).
+              </span>
+              <button
+                type="button"
+                className="btn btn-xs"
+                onClick={handleAutoCleanupDuplicates}
+                style={{
+                  background: '#dc2626',
+                  color: '#ffffff',
+                  border: 'none',
+                  borderRadius: 5,
+                  padding: '3px 10px',
+                  fontWeight: 700,
+                  fontSize: 11,
+                  cursor: 'pointer',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 4,
+                }}
+                title="Automatically clean up older duplicate entries"
+              >
+                <Trash2 size={11} /> Delete Duplicate Entry
+              </button>
+            </div>
+          )}
+
+          {/* Quick Select Existing Bridal Booking to View, Edit or Delete */}
+          {data?.bridal && data.bridal.length > 0 && !editId && (
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: 8,
+                marginBottom: 10,
+                padding: '6px 10px',
+                background: '#fff1f2',
+                border: '1px solid #fbcfe8',
+                borderRadius: 8,
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: 5, fontSize: 11.5, fontWeight: 700, color: '#9d174d', whiteSpace: 'nowrap' }}>
+                👑 <span>Existing Bookings ({data.bridal.length}):</span>
+              </div>
+              <select
+                style={{
+                  flex: 1,
+                  maxWidth: 380,
+                  height: 28,
+                  fontSize: 11.5,
+                  fontWeight: 600,
+                  borderRadius: 6,
+                  border: '1px solid #f472b6',
+                  background: '#ffffff',
+                  color: '#831843',
+                  padding: '0 6px',
+                  cursor: 'pointer',
+                }}
+                defaultValue=""
+                onChange={(e) => {
+                  if (!e.target.value) return;
+                  const b = (data.bridal || []).find((x) => x.id === e.target.value);
+                  if (b) {
+                    openEdit(b);
+                    e.target.value = '';
+                  }
+                }}
+              >
+                <option value="" disabled>Select a booking to view, edit or delete…</option>
+                {data.bridal.map((b) => (
+                  <option key={b.id} value={b.id}>
+                    {b.name} ({b.mobile || 'No mob'}) — {b.packageName || 'Bridal'} ({money(resolveBridalBookingPrice(b, data?.bridalPackages, data?.services))})
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
+
           {/* Editing Banner */}
           {editId && (
             <div
@@ -1459,14 +1610,38 @@ const OTHER_EVENT_OPTIONS = [
               <span style={{ fontSize: 12, fontWeight: 700, color: '#1d4ed8' }}>
                 ✎ Editing Bridal Booking: {form.name || ''}
               </span>
-              <button
-                type="button"
-                className="btn btn-ghost btn-sm"
-                onClick={() => openNew(true)}
-                style={{ fontSize: 11, padding: '2px 8px', height: 24, borderRadius: 6, color: '#dc2626' }}
-              >
-                Cancel Edit
-              </button>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                <button
+                  type="button"
+                  className="btn btn-sm"
+                  onClick={() => setDeleteId(editId)}
+                  style={{
+                    fontSize: 11,
+                    padding: '2px 8px',
+                    height: 24,
+                    borderRadius: 6,
+                    background: '#fee2e2',
+                    color: '#dc2626',
+                    border: '1px solid #fca5a5',
+                    fontWeight: 700,
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 3,
+                    cursor: 'pointer',
+                  }}
+                  title="Delete this bridal booking"
+                >
+                  <Trash2 size={11} /> Delete Booking
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-ghost btn-sm"
+                  onClick={() => openNew(true)}
+                  style={{ fontSize: 11, padding: '2px 8px', height: 24, borderRadius: 6, color: '#475569' }}
+                >
+                  Cancel Edit
+                </button>
+              </div>
             </div>
           )}
 
@@ -2817,6 +2992,33 @@ const OTHER_EVENT_OPTIONS = [
                 <span>{editId ? 'Cancel Edit' : 'All Clear'}</span>
               </button>
 
+              {editId && (
+                <button
+                  type="button"
+                  className="btn btn-danger"
+                  onClick={() => setDeleteId(editId)}
+                  style={{
+                    height: 46,
+                    padding: '0 14px',
+                    fontSize: 15,
+                    fontWeight: 700,
+                    borderRadius: 8,
+                    color: '#ffffff',
+                    background: '#dc2626',
+                    border: 'none',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 6,
+                    cursor: 'pointer',
+                    whiteSpace: 'nowrap',
+                  }}
+                  title="Permanently delete this bridal booking"
+                >
+                  <Trash2 size={16} />
+                  <span>Delete Booking</span>
+                </button>
+              )}
+
               <motion.button
                 type="button"
                 className="btn"
@@ -3017,15 +3219,23 @@ const OTHER_EVENT_OPTIONS = [
         <Modal
           isOpen={!!deleteId}
           onClose={() => setDeleteId(null)}
-          title="Delete Bridal Booking?"
+          title="🗑️ Delete Bridal Booking?"
           footer={
             <>
               <button className="btn btn-ghost" onClick={() => setDeleteId(null)}>Cancel</button>
-              <button className="btn btn-danger" onClick={() => handleDelete(deleteId)}>Delete</button>
+              <button className="btn btn-danger" onClick={() => handleDelete(deleteId)}>Confirm Delete</button>
             </>
           }
         >
-          <p>Are you sure you want to delete this bridal booking? This action cannot be undone.</p>
+          <p style={{ margin: 0, fontSize: 13.5, color: '#334155' }}>
+            Are you sure you want to delete the bridal booking for{' '}
+            <b>{(data?.bridal || []).find((b) => b.id === deleteId)?.name || 'this customer'}</b> (
+            {money(Number((data?.bridal || []).find((b) => b.id === deleteId)?.package || 0))}
+            )?
+          </p>
+          <p style={{ margin: '8px 0 0', fontSize: 12, color: '#dc2626' }}>
+            ⚠️ This will permanently remove this bridal booking from records and Google Calendar.
+          </p>
         </Modal>
       )}
 

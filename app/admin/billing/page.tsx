@@ -45,7 +45,7 @@ import {
 } from 'lucide-react';
 import { AppointmentsPanel } from '@/app/admin/appointments/AppointmentsView';
 import { BridalPanel } from '@/app/admin/bridal/BridalView';
-import { useSalonStore, resolveBridalBookingPrice } from '@/lib/store';
+import { useSalonStore, resolveBridalBookingPrice, DEFAULT_BRIDAL_PACKAGES } from '@/lib/store';
 import { scheduleSave, cloudSave } from '@/lib/sync';
 import { uid, todayISO, money, fmtDate, formatCustomerContactName, autoCapitalizeName, getServicePricingBasis, fmtExpiry } from '@/lib/utils';
 import { Invoice, InvoiceLine, PaymentVoucher, LoyaltyTransaction, WalletTransaction, BridalBooking, SharedCustomerBridge } from '@/types/salon';
@@ -900,9 +900,20 @@ function BillingContent() {
       if (inv.bridalBookingId) {
         bridal = bridal.filter((b) => b.id !== inv.bridalBookingId);
       } else {
-        bridal = bridal.filter(
-          (b) => !(b.name === inv.customer && b.mobile === inv.mobile)
-        );
+        const matching = bridal.filter((b) => b.name === inv.customer && b.mobile === inv.mobile);
+        if (matching.length === 1) {
+          bridal = bridal.filter((b) => b.id !== matching[0].id);
+        } else if (matching.length > 1) {
+          const exact = matching.find(
+            (b) =>
+              b.invoiceId === inv.id ||
+              b.invoiceId === inv.no ||
+              Math.abs(Number(b.package || 0) - Number(inv.total || 0)) < 1
+          );
+          if (exact) {
+            bridal = bridal.filter((b) => b.id !== exact.id);
+          }
+        }
       }
 
       // 3. Remove invoice from invoices list
@@ -1220,6 +1231,40 @@ function BillingContent() {
     });
   }, [data?.inventory]);
 
+  const bridalItems = useMemo(() => {
+    const list = (data?.bridalPackages && data.bridalPackages.length > 0)
+      ? data.bridalPackages
+      : DEFAULT_BRIDAL_PACKAGES;
+
+    return list.map((bp) => {
+      const isBridal = bp.type === 'Bridal Package';
+      const isSider = bp.type === 'Siders Package';
+      const typeTag = isBridal ? 'Bridal' : isSider ? 'Siders' : 'Makeup';
+
+      let displayName = bp.name;
+      if (isBridal && !displayName.toLowerCase().includes('bridal')) {
+        displayName = `${bp.name} (Bridal Package)`;
+      } else if (isSider && !displayName.toLowerCase().includes('sider')) {
+        displayName = `${bp.name} (Siders Package)`;
+      }
+
+      return {
+        id: `bp_${bp.id}`,
+        label: `👑 [${typeTag}] ${displayName} (Fixed ${money(bp.price)})`,
+        name: displayName,
+        rawName: bp.name,
+        price: bp.price,
+        type: 'S' as const,
+        barcode: '',
+        brand: '',
+        stock: undefined as number | undefined,
+        expiry: undefined as string | undefined,
+        batch: undefined as string | undefined,
+        isBridalPackage: true,
+      };
+    });
+  }, [data?.bridalPackages]);
+
   const allItems = useMemo(
     () => [
       ...allServices.map((s) => {
@@ -1239,6 +1284,7 @@ function BillingContent() {
           batch: undefined as string | undefined,
         };
       }),
+      ...bridalItems,
       ...allProducts.flatMap((p) => {
         // Sort batches by earliest expiry first (FEFO)
         const sortedBatches = (p.batches || [])
@@ -1291,7 +1337,7 @@ function BillingContent() {
         return [mainEntry];
       }),
     ],
-    [allServices, allProducts]
+    [allServices, bridalItems, allProducts]
   );
 
   // Helper to extract purchase buy price and detect if selling price is below cost (Loss)
@@ -1554,6 +1600,7 @@ function BillingContent() {
     const item =
       allItems.find((x) => x.name.toLowerCase() === trimmed.toLowerCase()) ||
       allItems.find((x) => x.label.toLowerCase() === trimmed.toLowerCase()) ||
+      allItems.find((x) => (x as any).rawName && (x as any).rawName.toLowerCase() === trimmed.toLowerCase()) ||
       allItems.find((x) => x.barcode && x.barcode === trimmed);
 
     setLines((prev) => {
@@ -3541,7 +3588,7 @@ function BillingContent() {
                           maxWidth: 155,
                         }}
                         onChange={(e) => {
-                          if (e.target.value === '__new__') {
+                          if (e.target.value === '__new__' || e.target.value === '__manage__') {
                             handleSwitchTab('bridal', 'left');
                             e.target.value = '';
                             return;
@@ -3560,6 +3607,9 @@ function BillingContent() {
                         </option>
                         <option value="__new__" style={{ fontWeight: 800, color: '#be185d', background: '#fdf2f8' }}>
                           ✨ + New Bridal Booking
+                        </option>
+                        <option value="__manage__" style={{ fontWeight: 700, color: '#4338ca', background: '#eef2ff' }}>
+                          ✎ View / Edit / Delete Bookings
                         </option>
                         {data.bridal.map((b) => {
                           const pPrice = resolveBridalBookingPrice(b, data?.bridalPackages, data?.services);
