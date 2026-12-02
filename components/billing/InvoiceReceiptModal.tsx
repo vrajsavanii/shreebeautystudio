@@ -571,7 +571,7 @@ Have a wonderful day! 🙏✨`;
               borderRadius: 8,
               padding: '14px 16px 14px 16px',
               boxShadow: '0 4px 20px rgba(0,0,0,0.06)',
-              border: '1px solid #111111',
+              border: 'none',
               fontFamily:
                 "'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif",
               color: '#111111',

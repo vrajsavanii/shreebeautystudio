@@ -45,7 +45,7 @@ function buildInvoiceReceiptHtml(inv: Invoice, salonData?: SalonData): HTMLEleme
   container.style.padding = '18px 14px';
   container.style.boxSizing = 'border-box';
   container.style.borderRadius = '0';
-  container.style.border = '1px solid #333333';
+  container.style.border = 'none';
   container.style.letterSpacing = '-0.01em';
 
   const salonAddress =
