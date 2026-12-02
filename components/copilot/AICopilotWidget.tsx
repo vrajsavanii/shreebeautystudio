@@ -217,7 +217,7 @@ export default function AICopilotWidget() {
 Location: Katargam, Surat
 Today's Date: ${todayStr}
 Today's Appointments: ${todayAppts} (Total: ${appts})
-Today's Total Revenue: ₹${todayRev} (Total Invoices: ${invs})
+Today's Total Revenue: ₹${todayRev} (Total Estimates: ${invs})
 Total Products in Stock: ${prods} (Low Stock Alerts: ${lowStock})
 Total Registered Customers: ${custs}`;
   };

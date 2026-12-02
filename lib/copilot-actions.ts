@@ -108,7 +108,7 @@ export async function executeCopilotAction(
       const balance = Math.max(0, total - paidAmt);
 
       const seq = data.invoiceSeq || 1001;
-      const invNo = `INV-${seq}`;
+      const invNo = `EST-${seq}`;
 
       const newInv: Invoice = {
         id: uid(),

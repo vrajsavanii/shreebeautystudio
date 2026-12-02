@@ -720,18 +720,19 @@ export interface InvoiceReceiptEmailProps {
 
 export function renderInvoiceReceiptHtml(props: InvoiceReceiptEmailProps): string {
   const { customerName, invoiceNo, date, total, mode, lines = [], salonName = 'Shree Beauty Studio' } = props;
+  const estNo = (invoiceNo || '').replace(/^INV-/i, 'EST-');
 
   const content = `
     <div style="text-align: center; margin-bottom: 24px;">
-      <span class="pill pill-gold">📄 OFFICIAL RECEIPT</span>
+      <span class="pill pill-gold">📄 OFFICIAL ESTIMATE</span>
       <h2 style="color: ${BRAND_COLORS.primary}; font-size: 22px; margin: 14px 0 6px;">Thank You, ${customerName}!</h2>
-      <p style="color: ${BRAND_COLORS.muted}; font-size: 14px; margin: 0;">Here is your digital invoice for your visit at ${salonName}.</p>
+      <p style="color: ${BRAND_COLORS.muted}; font-size: 14px; margin: 0;">Here is your digital estimate for your visit at ${salonName}.</p>
     </div>
 
     <div style="background-color: #F8FAFC; border-radius: 12px; padding: 16px; margin-bottom: 20px;">
       <div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px;">
-        <span style="color: ${BRAND_COLORS.muted};">Invoice No:</span>
-        <strong style="color: ${BRAND_COLORS.primary}; font-family: monospace;">#${invoiceNo}</strong>
+        <span style="color: ${BRAND_COLORS.muted};">Estimate No:</span>
+        <strong style="color: ${BRAND_COLORS.primary}; font-family: monospace;">#${estNo}</strong>
       </div>
       <div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px;">
         <span style="color: ${BRAND_COLORS.muted};">Date:</span>
@@ -775,7 +776,7 @@ export function renderInvoiceReceiptHtml(props: InvoiceReceiptEmailProps): strin
     </p>
   `;
 
-  return baseLayout(content, `Official digital invoice #${invoiceNo} from Shree Beauty Studio (₹${total})`);
+  return baseLayout(content, `Official digital estimate #${estNo} from Shree Beauty Studio (₹${total})`);
 }
 
 // ─────────────────────────────────────────────────────────────────────────────

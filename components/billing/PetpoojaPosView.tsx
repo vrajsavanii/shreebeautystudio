@@ -713,7 +713,7 @@ export default function PetpoojaPosView({
             <div style={{ fontSize: 13, fontWeight: 900, color: '#05424A', display: 'flex', alignItems: 'center', gap: 5 }}>
               <span>Order Ticket</span>
               <span style={{ fontSize: 11, fontWeight: 700, color: '#64748b' }}>
-                {editingInvoiceId ? `(Edit: ${editingInvoiceId})` : `INV-${data?.invoiceSeq || 1001}`}
+                {editingInvoiceId ? `(Edit: ${editingInvoiceId})` : `EST-${data?.invoiceSeq || 1001}`}
               </span>
             </div>
             {appointmentRef && (

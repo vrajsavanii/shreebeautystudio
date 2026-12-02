@@ -111,6 +111,19 @@ export const formatSalonPhones = (
   return formatted.length > 0 ? formatted.join(', ') : '+91 98241 83769, +91 98253 39924';
 };
 
+/** Format an invoice/estimate number with the EST- display prefix while preserving custom prefixes. */
+export const formatEstimateNo = (no?: string | null): string => {
+  const s = (no || '').trim();
+  if (!s) return 'EST-1001';
+  return s.replace(/^INV-/i, 'EST-');
+};
+
+/** Strip INV- or EST- prefix for compact printed receipt rows (Est. No : 1013). */
+export const stripEstimatePrefix = (no?: string | null, fallback = '1001'): string => {
+  const s = (no || '').trim();
+  return s ? s.replace(/^(INV|EST)-/i, '') : fallback;
+};
+
 /**
  * Format customer name (stripping any legacy Z26 running year prefixes)
  */

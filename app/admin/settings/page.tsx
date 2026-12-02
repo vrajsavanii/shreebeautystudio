@@ -684,7 +684,7 @@ export default function SettingsPage() {
             </div>
 
             <div className="form-group" style={{ marginTop: 12 }}>
-              <label className="label">Salon Full Address (Prints on Invoices, Maps & Customer Passes)</label>
+              <label className="label">Salon Full Address (Prints on Estimates, Maps & Customer Passes)</label>
               <textarea
                 className="input" rows={2} value={s.address}
                 onChange={(e) => update('address', e.target.value)}
@@ -849,7 +849,7 @@ export default function SettingsPage() {
                       )}
                     </div>
                     <span style={{ fontSize: 11.5, color: 'var(--muted)', marginTop: 4, display: 'block' }}>
-                      Logo updates instantly across Website Navbar, Footer, Sidebar, Invoices and Booking Passes.
+                      Logo updates instantly across Website Navbar, Footer, Sidebar, Estimates and Booking Passes.
                     </span>
                   </div>
                 </div>
@@ -1770,7 +1770,7 @@ export default function SettingsPage() {
             <div className="card" style={{ padding: 24 }}>
               <div className="card-head" style={{ padding: '0 0 16px', marginBottom: 18, display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
                 <div>
-                  <h2>💳 Invoice Printing &amp; Payment Accounts</h2>
+                  <h2>💳 Estimate Printing &amp; Payment Accounts</h2>
                   <span style={{ fontSize: 12, color: 'var(--muted)' }}>
                     Add or remove payment options here — synced automatically across Billing, Appointments, Bridal, Customers, Purchases, Suppliers, Expenses &amp; Finance.
                   </span>
@@ -2529,13 +2529,13 @@ export default function SettingsPage() {
 
                 <div style={{ background: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: 10, padding: 14 }}>
                   <div style={{ fontSize: 11, fontWeight: 700, color: '#D4AF37', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-                    Billing &amp; Invoices
+                    Billing &amp; Estimates
                   </div>
                   <div style={{ fontSize: 13.5, fontWeight: 700, color: '#05424A', marginTop: 4 }}>
                     billing@shreebeauty.studio
                   </div>
                   <div style={{ fontSize: 11.5, color: '#64748B', marginTop: 4 }}>
-                    Official digital receipts, invoice copies &amp; payment notifications.
+                    Official digital receipts, estimate copies &amp; payment notifications.
                   </div>
                 </div>
 
@@ -2590,7 +2590,7 @@ export default function SettingsPage() {
                     onChange={(e) => update('emailNotificationsEnabled', e.target.checked)}
                   />
                   <span>
-                    🧾 <strong>One-Click Digital Invoicing:</strong> Enable emailing official invoices directly from the Admin Checkout modal.
+                    🧾 <strong>One-Click Digital Estimates:</strong> Enable emailing official estimates directly from the Admin Checkout modal.
                   </span>
                 </label>
 
@@ -3550,7 +3550,7 @@ export default function SettingsPage() {
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: 10 }}>
                 <div style={{ background: '#fff1f2', border: '1px solid #fecdd3', borderRadius: 10, padding: '12px 14px' }}>
-                  <div style={{ fontSize: 11, fontWeight: 600, color: '#9f1239' }}>🧾 Invoices (બિલો)</div>
+                  <div style={{ fontSize: 11, fontWeight: 600, color: '#9f1239' }}>🧾 Estimates (બિલો)</div>
                   <div style={{ fontSize: 20, fontWeight: 800, color: '#e11d48' }}>{data?.invoices?.length || 0}</div>
                 </div>
                 <div style={{ background: '#fff1f2', border: '1px solid #fecdd3', borderRadius: 10, padding: '12px 14px' }}>
@@ -3919,10 +3919,10 @@ export default function SettingsPage() {
               <div style={{ fontWeight: 800, color: '#991b1b', fontSize: 14 }}>
                 {resetMode === 'factory_reset'
                   ? 'ચેતવણી: આનાથી તમામ કસ્ટમ સેટિંગ્સ અને ડેટા ફેક્ટરી ડીફોલ્ટ પર રીસેટ થશે!'
-                  : 'ચેતવણી: તમામ ટેસ્ટિંગ ઇન્વોઇસ, કસ્ટમર્સ અને રોજમેળ કાયમ માટે સાફ થઈ જશે!'}
+                  : 'ચેતવણી: તમામ ટેસ્ટિંગ એસ્ટિમેટ્સ, કસ્ટમર્સ અને રોજમેળ કાયમ માટે સાફ થઈ જશે!'}
               </div>
               <div style={{ fontSize: 12.5, color: '#7f1d1d', marginTop: 4, lineHeight: 1.5 }}>
-                આ પ્રક્રિયા પછી તમે નવેસરથી તમારા રિયલ ગ્રાહકો અને બિલો (Invoice #1001 થી) બનાવી શકશો.
+                આ પ્રક્રિયા પછી તમે નવેસરથી તમારા રિયલ ગ્રાહકો અને બિલો (Estimate #1001 થી) બનાવી શકશો.
               </div>
             </div>
           </div>

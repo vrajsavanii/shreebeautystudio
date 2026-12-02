@@ -42,13 +42,13 @@ export async function GET(req: NextRequest) {
     const invoices = salonData.invoices || [];
     const inv = invoices.find(
       (i: any) =>
-        (no && (i.no === no || i.no === `INV-${no}`)) ||
+        (no && (i.no === no || i.no === `INV-${no}` || i.no === `EST-${no}` || (i.no || '').replace(/^(INV|EST)-/i, '') === no.replace(/^(INV|EST)-/i, ''))) ||
         (id && i.id === id)
     );
 
     if (!inv) {
       return NextResponse.json(
-        { success: false, error: 'Invoice not found' },
+        { success: false, error: 'Estimate not found' },
         { status: 404 }
       );
     }

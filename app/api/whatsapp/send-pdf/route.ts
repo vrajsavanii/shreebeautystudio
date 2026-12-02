@@ -154,7 +154,7 @@ export async function POST(req: NextRequest) {
         const blob = new Blob([buffer], { type: 'application/pdf' });
 
         const fd = new FormData();
-        fd.append('file', blob, filename || `Invoice_${recipient}.pdf`);
+        fd.append('file', blob, filename || `Estimate_${recipient}.pdf`);
         fd.append('type', 'application/pdf');
         fd.append('messaging_product', 'whatsapp');
 
@@ -203,8 +203,8 @@ export async function POST(req: NextRequest) {
 
     // ── 4. Build document payload ─────────────────────────────────────────────
     const documentPayload: Record<string, string> = {
-      caption: caption || '✨ Shree Beauty Studio — Official PDF Invoice Receipt',
-      filename: filename || `Invoice_${recipient}.pdf`,
+      caption: caption || '✨ Shree Beauty Studio — Official PDF Estimate Receipt',
+      filename: filename || `Estimate_${recipient}.pdf`,
     };
 
     if (mediaId) {
@@ -223,7 +223,7 @@ export async function POST(req: NextRequest) {
     if (templateName) {
       try {
         const docHeader: Record<string, string> = {
-          filename: filename || `Invoice_${recipient}.pdf`,
+          filename: filename || `Estimate_${recipient}.pdf`,
         };
         if (mediaId) docHeader.id = mediaId;
         else if (pdfUrl) docHeader.link = pdfUrl;
@@ -276,7 +276,7 @@ export async function POST(req: NextRequest) {
             method: 'meta_template_pdf',
             messageId,
             recipient,
-            message: '✅ PDF Invoice sent directly to customer WhatsApp!',
+            message: '✅ PDF Estimate sent directly to customer WhatsApp!',
           });
         }
         console.warn('[WhatsApp] Template PDF dispatch returned notice:', JSON.stringify(tmplJson));
@@ -342,7 +342,7 @@ export async function POST(req: NextRequest) {
       method: 'meta_cloud_api',
       messageId,
       recipient,
-      message: '✅ PDF Invoice sent successfully via WhatsApp!',
+      message: '✅ PDF Estimate sent successfully via WhatsApp!',
     });
 
   } catch (error: any) {

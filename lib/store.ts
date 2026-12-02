@@ -1443,7 +1443,7 @@ export function mergeWithDefaults(incoming?: Partial<SalonData> | null): SalonDa
                 inv.balance !== undefined ? inv.balance : Math.max(0, (inv.total || 0) - (inv.advance || 0))
               ),
               status: 'Confirmed',
-              notes: `Created from Invoice #${inv.no || 'bill'} · Advance Booking`,
+              notes: `Created from Estimate #${(inv.no || 'bill').replace(/^INV-/i, 'EST-')} · Advance Booking`,
               invoiceId: inv.id,
               isCompleted: false,
             };

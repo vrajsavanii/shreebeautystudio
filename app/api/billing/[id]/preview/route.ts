@@ -63,7 +63,8 @@ export async function GET(req: NextRequest, { params }: { params: { id: string }
               inv.id?.toLowerCase() === cleanTargetId ||
               inv.no?.toLowerCase() === cleanTargetId ||
               inv.no?.toLowerCase() === `inv-${cleanTargetId}` ||
-              inv.no?.toLowerCase()?.replace(/^inv-/, '') === cleanTargetId
+              inv.no?.toLowerCase() === `est-${cleanTargetId}` ||
+              inv.no?.toLowerCase()?.replace(/^(inv|est)-/i, '') === cleanTargetId
           );
           if (match) {
             invoice = match;
@@ -79,7 +80,7 @@ export async function GET(req: NextRequest, { params }: { params: { id: string }
               invoice = {
                 id: `booking-${bMatch.id}`,
                 no: `BK-${bMatch.id.slice(-4).toUpperCase()}`,
-                date: bMatch.date || new Date().toISOString().split('T')[0],
+                date: new Date().toISOString().split('T')[0],
                 customer: bMatch.name,
                 mobile: bMatch.mobile || '',
                 bridalBookingId: bMatch.id,

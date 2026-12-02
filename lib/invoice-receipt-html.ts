@@ -6,7 +6,7 @@ import fs from 'fs';
 import path from 'path';
 import { Invoice, SalonData } from '@/types/salon';
 import { format, parseISO } from 'date-fns';
-import { formatSalonPhones } from './utils';
+import { formatSalonPhones, stripEstimatePrefix } from './utils';
 
 export function formatIndianDate(dateStr?: string): string {
   if (!dateStr) return '';
@@ -67,12 +67,29 @@ export function buildReceiptHtml(inv: Invoice, salonData?: SalonData): string {
   const salonEmail = salonData?.settings?.email || 'shreebeauty.studio22@gmail.com';
   const salonPhone = formatSalonPhones(salonData?.settings);
 
-  const invNo = (inv.no || '').replace(/^INV-/, '');
+  const invNo = stripEstimatePrefix(inv.no, '');
   const invDate = formatIndianDate(inv.date);
   const customerName = inv.customer || '';
   const customerPhone = inv.mobile || '';
-  const eventDate = inv.eventDate ? formatIndianDate(inv.eventDate) : (inv.appointmentDate ? formatIndianDate(inv.appointmentDate) : '');
-  const venue = inv.venue || '';
+  const linkedBridal = (salonData?.bridal || []).find(
+    (b) =>
+      (inv.bridalBookingId && b.id === inv.bridalBookingId) ||
+      (b.invoiceId && b.invoiceId === inv.id)
+  );
+  const rawEventDate =
+    inv.eventDate ||
+    inv.appointmentDate ||
+    linkedBridal?.weddingDate ||
+    linkedBridal?.date ||
+    '';
+  const eventDate = rawEventDate ? formatIndianDate(rawEventDate) : '';
+  const venue = (inv.venue || linkedBridal?.venue || '').trim();
+  const isEventOrBridal = Boolean(
+    inv.bridalBookingId ||
+    linkedBridal ||
+    inv.id?.startsWith('booking-') ||
+    inv.no?.startsWith('BK-')
+  );
 
   // Lines
   const lines = inv.lines || [];
@@ -310,7 +327,7 @@ export function buildReceiptHtml(inv: Invoice, salonData?: SalonData): string {
     <!-- 5. Info rows -->
     <table class="info-table">
       <tr>
-        <td class="label">Inv. No :</td>
+        <td class="label">Est. No :</td>
         <td class="value">${invNo}</td>
       </tr>
       <tr>
@@ -325,16 +342,16 @@ export function buildReceiptHtml(inv: Invoice, salonData?: SalonData): string {
         <td class="label">Phone :</td>
         <td class="value">${customerPhone}</td>
       </tr>
-      ${eventDate && eventDate !== invDate ? `
+      ${(eventDate || isEventOrBridal) ? `
       <tr>
-        <td class="label">Event :</td>
-        <td class="value">${eventDate}</td>
+        <td class="label">Event Date :</td>
+        <td class="value">${eventDate || '—'}</td>
       </tr>
       ` : ''}
-      ${venue ? `
+      ${(venue || isEventOrBridal) ? `
       <tr>
         <td class="label">Venue :</td>
-        <td class="value">${venue}</td>
+        <td class="value">${venue || '—'}</td>
       </tr>
       ` : ''}
     </table>

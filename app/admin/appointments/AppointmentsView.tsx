@@ -915,7 +915,7 @@ export function AppointmentsPanel({
     const apptAdvance = Number(appt.advance) || 0;
 
     const tempInv: Invoice = {
-      id: `INV-${appt.id}`,
+      id: `EST-${appt.id}`,
       no: appt.invoiceId || `APP-${appt.id.slice(-6).toUpperCase()}`,
       date: appt.date,
       customer: appt.customer,
@@ -2520,7 +2520,7 @@ export function AppointmentsPanel({
                                       className="btn btn-sm btn-ghost"
                                       style={{ color: 'var(--teal)', fontSize: 10.5, padding: '3px 6px', fontWeight: 600 }}
                                       onClick={() => handleOpenReceipt(a)}
-                                      title="View / Print / Download PDF Invoice Receipt"
+                                      title="View / Print / Download PDF Estimate Receipt"
                                     >
                                       <FileText size={11} /> Bill PDF
                                     </button>

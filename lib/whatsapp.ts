@@ -548,12 +548,13 @@ If you need to reschedule, reply to this message. See you soon! 💖`;
 }
 
 export function invoiceMessage(inv: Invoice, salon: string): string {
-  return `🧾 *INVOICE RECEIPT — ${salon}* 🧾
+  const estNo = (inv.no || '').replace(/^INV-/i, 'EST-');
+  return `🧾 *ESTIMATE RECEIPT — ${salon}* 🧾
 ────────────────────────────
 Dear ${inv.customer},
 Thank you for visiting ${salon}!
 
-📄 Invoice No: ${inv.no}
+📄 Estimate No: ${estNo}
 📅 Date: ${fmtDate(inv.date)}
 💵 Total Amount: ${money(inv.total)}
 💳 Payment Mode: ${inv.mode}

@@ -359,7 +359,7 @@ export default function WhatsAppQRScannerTab({
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                 <span style={{ color: '#16a34a', fontWeight: 800 }}>✓</span>
-                <span>Send PDF invoices &amp; party statements in 1-click</span>
+                <span>Send PDF estimates &amp; party statements in 1-click</span>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                 <span style={{ color: '#16a34a', fontWeight: 800 }}>✓</span>

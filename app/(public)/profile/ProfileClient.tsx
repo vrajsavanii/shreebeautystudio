@@ -622,7 +622,7 @@ export default function ProfileClient() {
               }}
             >
               <div style={{ fontSize: 11.5, color: 'rgba(255,255,255,0.7)', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 4 }}>
-                <FileText size={12} /> INVOICES
+                <FileText size={12} /> ESTIMATES
               </div>
               <div style={{ fontSize: 22, fontWeight: 800, marginTop: 2 }}>
                 {invoices?.length || 0}
@@ -728,7 +728,7 @@ export default function ProfileClient() {
           >
             <span style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
               <FileText size={16} color={activeTab === 'invoices' ? '#EABA38' : '#64748b'} />
-              Billing & Invoices ({invoices?.length || 0})
+              Billing & Estimates ({invoices?.length || 0})
             </span>
             <ChevronRight size={14} opacity={activeTab === 'invoices' ? 1 : 0.4} />
           </button>
@@ -1424,7 +1424,7 @@ export default function ProfileClient() {
                     Billing History & Receipts
                   </h2>
                   <p style={{ fontSize: 13, color: '#64748b', margin: '4px 0 0' }}>
-                    View and print official GST-compliant tax invoices for your salon services.
+                    View and print official estimates and receipts for your salon services.
                   </p>
                 </div>
               </div>
@@ -1466,7 +1466,7 @@ export default function ProfileClient() {
                         <div>
                           <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
                             <span style={{ fontWeight: 800, fontSize: 15, color: '#0f172a' }}>
-                              Invoice #{inv.invoiceNumber || inv.id}
+                              Estimate #{(inv.invoiceNumber || inv.id || '').replace(/^INV-/i, 'EST-')}
                             </span>
                             <span style={{ fontSize: 12.5, color: '#64748b' }}>· {inv.date}</span>
                             <span
@@ -1509,7 +1509,7 @@ export default function ProfileClient() {
                           }}
                         >
                           <ExternalLink size={13} color="#EABA38" />
-                          <span>View Invoice</span>
+                          <span>View Estimate</span>
                         </Link>
                       </div>
                     </div>
@@ -1526,7 +1526,7 @@ export default function ProfileClient() {
                   }}
                 >
                   <FileText size={36} color="#94a3b8" style={{ margin: '0 auto 12px' }} />
-                  <div style={{ fontWeight: 700, fontSize: 16, color: '#334155' }}>No invoices on file</div>
+                  <div style={{ fontWeight: 700, fontSize: 16, color: '#334155' }}>No estimates on file</div>
                   <p style={{ color: '#64748b', fontSize: 13, maxWidth: 360, margin: '6px auto 0' }}>
                     Receipts will appear here automatically when billing is completed at Shree Beauty Studio.
                   </p>

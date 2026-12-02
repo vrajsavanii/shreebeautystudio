@@ -47,7 +47,7 @@ import {
 } from 'lucide-react';
 import { useSalonStore } from '@/lib/store';
 import { scheduleSave } from '@/lib/sync';
-import { uid, todayISO, money, fmtDate, fmtExpiry } from '@/lib/utils';
+import { uid, todayISO, money, fmtDate, fmtExpiry, formatEstimateNo } from '@/lib/utils';
 import {
   Invoice,
   InvoiceLine,
@@ -1116,7 +1116,7 @@ export default function FinanceAccountingPage() {
     const totalAmt = Number(saleForm.total);
     const paidAmt = saleForm.paid === '' ? totalAmt : Number(saleForm.paid);
     const balanceAmt = Math.max(0, totalAmt - paidAmt);
-    const invNo = `INV-${format(new Date(), 'yyyyMM')}-${String((data.invoices || []).length + 1).padStart(3, '0')}`;
+    const invNo = `EST-${format(new Date(), 'yyyyMM')}-${String((data.invoices || []).length + 1).padStart(3, '0')}`;
 
     const newInvoice: Invoice = {
       id: uid(),
@@ -1149,7 +1149,7 @@ export default function FinanceAccountingPage() {
     }));
     scheduleSave();
 
-    toast(`✅ Sale recorded successfully! Invoice #${invNo}`);
+    toast(`✅ Sale recorded successfully! Estimate #${invNo}`);
     setSaleModalOpen(false);
     setSaleForm({
       customer: '',
@@ -2374,7 +2374,7 @@ export default function FinanceAccountingPage() {
             transition: 'all 0.15s ease',
           }}
         >
-          <FileText size={14} /> <span>Invoices ({(data.invoices || []).length})</span>
+          <FileText size={14} /> <span>Estimates ({(data.invoices || []).length})</span>
         </button>
 
         <button
@@ -3414,7 +3414,7 @@ export default function FinanceAccountingPage() {
         <div style={{ background: '#ffffff', borderRadius: 16, border: '1px solid #e2e8f0', padding: 20 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
             <h3 style={{ margin: 0, fontSize: 16, fontWeight: 800, color: '#0f172a' }}>
-              Sales Invoices ({(data.invoices || []).length})
+              Sales Estimates ({(data.invoices || []).length})
             </h3>
             <button
               onClick={() => setSaleModalOpen(true)}
@@ -3429,7 +3429,7 @@ export default function FinanceAccountingPage() {
                 cursor: 'pointer',
               }}
             >
-              + New Sale Invoice
+              + New Sale Estimate
             </button>
           </div>
 
@@ -3437,7 +3437,7 @@ export default function FinanceAccountingPage() {
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
               <thead>
                 <tr style={{ background: '#f8fafc', color: '#475569', textAlign: 'left', fontWeight: 700 }}>
-                  <th style={{ padding: '10px 14px' }}>Invoice No</th>
+                  <th style={{ padding: '10px 14px' }}>Estimate No</th>
                   <th style={{ padding: '10px 14px' }}>Date</th>
                   <th style={{ padding: '10px 14px' }}>Customer</th>
                   <th style={{ padding: '10px 14px', textAlign: 'right' }}>Total</th>
@@ -3449,7 +3449,7 @@ export default function FinanceAccountingPage() {
               <tbody>
                 {(data.invoices || []).map((inv) => (
                   <tr key={inv.id} style={{ borderBottom: '1px solid #f1f5f9' }}>
-                    <td style={{ padding: '10px 14px', fontWeight: 700, color: '#0f172a' }}>{inv.no}</td>
+                    <td style={{ padding: '10px 14px', fontWeight: 700, color: '#0f172a' }}>{formatEstimateNo(inv.no)}</td>
                     <td style={{ padding: '10px 14px', color: '#64748b' }}>{fmtDate(inv.date)}</td>
                     <td style={{ padding: '10px 14px', fontWeight: 600 }}>{inv.customer}</td>
                     <td style={{ padding: '10px 14px', textAlign: 'right', fontWeight: 800 }}>{money(inv.total)}</td>
@@ -4175,7 +4175,7 @@ export default function FinanceAccountingPage() {
               marginTop: 6,
             }}
           >
-            Save Sale Invoice
+            Save Sale Estimate
           </button>
         </form>
       </Modal>
@@ -4926,7 +4926,7 @@ export default function FinanceAccountingPage() {
                 </div>
                 {metrics.activeAdvances > 0 && (
                   <div style={{ display: 'flex', justifyContent: 'space-between', padding: '4px 0', borderBottom: '1px dashed #cbd5e1', fontSize: 11.5, background: '#fffbeb', borderRadius: 6, margin: '2px 0' }}>
-                    <span style={{ color: '#b45309', fontWeight: 700 }}>[ℹ] Booking Advances (Added to Cash upon Invoice generation):</span>
+                    <span style={{ color: '#b45309', fontWeight: 700 }}>[ℹ] Booking Advances (Added to Cash upon Estimate generation):</span>
                     <span style={{ fontWeight: 800, color: '#b45309' }}>{money(metrics.activeAdvances)} ({metrics.activeAdvanceCount} Bookings)</span>
                   </div>
                 )}

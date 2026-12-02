@@ -6,7 +6,7 @@ import { useSearchParams } from 'next/navigation';
 import { Download, Printer, MessageCircle, CheckCircle2, ShieldCheck, Sparkles, AlertCircle } from 'lucide-react';
 import { Invoice, SalonData } from '@/types/salon';
 import { downloadInvoicePDF, formatIndianDate, cleanServiceNameForBill } from '@/lib/invoice-pdf';
-import { money } from '@/lib/utils';
+import { money, formatSalonPhones, formatEstimateNo, stripEstimatePrefix } from '@/lib/utils';
 import { SHREE_INVOICE_BILL_LOGO_BASE64 } from '@/lib/logo-base64';
 
 function InvoiceViewerContent() {
@@ -22,7 +22,7 @@ function InvoiceViewerContent() {
 
   useEffect(() => {
     if (!no && !id) {
-      setError('No invoice reference provided.');
+      setError('No estimate reference provided.');
       setLoading(false);
       return;
     }
@@ -37,10 +37,10 @@ function InvoiceViewerContent() {
           setInvoice(data.invoice);
           setSettings(data.settings);
         } else {
-          setError(data.error || 'Invoice not found.');
+          setError(data.error || 'Estimate not found.');
         }
       } catch (err: any) {
-        setError('Error loading invoice. Please try again.');
+        setError('Error loading estimate. Please try again.');
       } finally {
         setLoading(false);
       }
@@ -72,7 +72,7 @@ function InvoiceViewerContent() {
     return (
       <div style={{ minHeight: '80vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 12 }}>
         <div style={{ width: 40, height: 40, border: '3px solid #047857', borderTopColor: 'transparent', borderRadius: '50%', animation: 'spin 1s linear infinite' }} />
-        <p style={{ fontSize: 14, color: '#4b5563', fontWeight: 600 }}>Loading official invoice…</p>
+        <p style={{ fontSize: 14, color: '#4b5563', fontWeight: 600 }}>Loading official estimate…</p>
         <style>{`@keyframes spin { 100% { transform: rotate(360deg); } }`}</style>
       </div>
     );
@@ -83,9 +83,9 @@ function InvoiceViewerContent() {
       <div style={{ minHeight: '80vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: 20 }}>
         <div style={{ background: '#fef2f2', border: '1px solid #fecaca', borderRadius: 12, padding: 24, maxWidth: 440, textAlign: 'center' }}>
           <AlertCircle size={40} color="#dc2626" style={{ margin: '0 auto 12px' }} />
-          <h2 style={{ fontSize: 18, fontWeight: 800, color: '#991b1b', marginBottom: 6 }}>Invoice Not Found</h2>
+          <h2 style={{ fontSize: 18, fontWeight: 800, color: '#991b1b', marginBottom: 6 }}>Estimate Not Found</h2>
           <p style={{ fontSize: 13, color: '#7f1d1d', lineHeight: 1.5, marginBottom: 16 }}>
-            {error || 'The requested invoice reference could not be verified in our records.'}
+            {error || 'The requested estimate reference could not be verified in our records.'}
           </p>
           <a
             href="https://wa.me/919824183769"
@@ -114,6 +114,10 @@ function InvoiceViewerContent() {
 
   const salon = settings?.salon || 'Shree Beauty Studio';
   const salonAddress = settings?.address || '22, Radhika Society, Opp. Cancer Hospital, Katargam, Surat, Gujarat 395004';
+  const salonEmail = settings?.email || 'shreebeauty.studio22@gmail.com';
+  const salonPhone = formatSalonPhones(settings);
+  const estDisplayNo = formatEstimateNo(invoice.no);
+  const estCompactNo = stripEstimatePrefix(invoice.no, '1001');
   const totalAmt = Number(invoice.total || 0);
   const advanceAmt = Number(invoice.advance || 0);
   const paymentPaid = Number(invoice.paid || 0);
@@ -142,10 +146,10 @@ function InvoiceViewerContent() {
         >
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', color: '#a7f3d0' }}>
-              <ShieldCheck size={14} /> Official Digital Tax Receipt
+              <ShieldCheck size={14} /> Official Digital Estimate
             </div>
             <div style={{ fontSize: 16, fontWeight: 800, marginTop: 2 }}>
-              Invoice #{invoice.no}
+              Estimate #{estDisplayNo}
             </div>
           </div>
           <div style={{ display: 'flex', gap: 8 }}>
@@ -192,15 +196,15 @@ function InvoiceViewerContent() {
           </div>
         </div>
 
-        {/* The Authentic Invoice Sheet */}
+        {/* The Clean Minimal Estimate Sheet */}
         <div
           style={{
             background: '#ffffff',
             borderRadius: 12,
             padding: '24px 22px',
-            border: '1.5px solid #000000',
+            border: 'none',
             boxShadow: '0 6px 24px rgba(0,0,0,0.06)',
-            color: '#000000',
+            color: '#111827',
           }}
         >
           {/* Header & Logo */}
@@ -209,54 +213,70 @@ function InvoiceViewerContent() {
               <img
                 src={SHREE_INVOICE_BILL_LOGO_BASE64}
                 alt="Shree Beauty Studio"
-                style={{ maxWidth: 215, width: '62%', height: 'auto', objectFit: 'contain', margin: '0 auto 6px', display: 'block' }}
+                style={{ maxWidth: 205, width: '60%', height: 'auto', objectFit: 'contain', margin: '0 auto 8px', display: 'block' }}
               />
             ) : null}
-            <div style={{ fontSize: 12.5, color: '#000000', lineHeight: 1.4, maxWidth: 360, margin: '0 auto 2px', fontWeight: 500 }}>
+            <div style={{ fontSize: 11.5, color: '#52525b', lineHeight: 1.45, maxWidth: 340, margin: '0 auto 2px', fontWeight: 400 }}>
               {salonAddress}
             </div>
-            <div style={{ fontSize: 12, color: '#000000', lineHeight: 1.4, fontWeight: 500 }}>
-              Email: <b>shreebeauty.studio22@gmail.com</b>
+            <div style={{ fontSize: 11.5, color: '#52525b', lineHeight: 1.45, fontWeight: 400 }}>
+              Email: <span style={{ color: '#3f3f46', fontWeight: 500 }}>{salonEmail}</span>
             </div>
-            <div style={{ fontSize: 12.5, color: '#000000', lineHeight: 1.4, fontWeight: 700, marginTop: 2 }}>
-              Phone / WhatsApp: +91 98241 83769
+            <div style={{ fontSize: 11.5, color: '#3f3f46', lineHeight: 1.45, fontWeight: 500, marginTop: 1 }}>
+              Phone / WhatsApp: {salonPhone}
             </div>
           </div>
 
-          {/* Customer & Invoice Meta Details with subtle dividers */}
-          <table style={{ width: '100%', borderCollapse: 'collapse', marginTop: 10, marginBottom: 12, fontSize: 13 }}>
+          <div style={{ borderTop: '1px dashed #cbd5e1', margin: '12px 0' }} />
+
+          {/* Customer & Estimate Meta Details */}
+          <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 12, fontSize: 12.5, lineHeight: 1.45 }}>
             <tbody>
-              <tr style={{ borderBottom: '1px solid #eef2f6' }}>
-                <td style={{ width: '85px', padding: '4.5px 0', fontWeight: 700, color: '#000000' }}>Inv. No :</td>
-                <td style={{ padding: '4.5px 0', fontWeight: 600, color: '#000000' }}>{invoice.no.replace(/^INV-/, '')}</td>
-              </tr>
-              <tr style={{ borderBottom: '1px solid #eef2f6' }}>
-                <td style={{ padding: '4.5px 0', fontWeight: 700, color: '#000000' }}>Date :</td>
-                <td style={{ padding: '4.5px 0', fontWeight: 600, color: '#000000' }}>{formatIndianDate(invoice.date)}</td>
-              </tr>
-              <tr style={{ borderBottom: '1px solid #eef2f6' }}>
-                <td style={{ padding: '4.5px 0', fontWeight: 700, color: '#000000' }}>Name :</td>
-                <td style={{ padding: '4.5px 0', fontWeight: 700, color: '#000000', textTransform: 'uppercase' }}>{invoice.customer || 'Customer'}</td>
-              </tr>
-              <tr style={{ borderBottom: '1px solid #eef2f6' }}>
-                <td style={{ padding: '4.5px 0', fontWeight: 700, color: '#000000' }}>Phone :</td>
-                <td style={{ padding: '4.5px 0', fontWeight: 600, color: '#000000' }}>{invoice.mobile || '—'}</td>
+              <tr>
+                <td style={{ width: '82px', padding: '2.5px 0', fontWeight: 600, color: '#475569' }}>Est. No :</td>
+                <td style={{ padding: '2.5px 0', fontWeight: 500, color: '#111827' }}>{estCompactNo}</td>
               </tr>
               <tr>
-                <td style={{ padding: '4.5px 0', fontWeight: 700, color: '#000000' }}>Payment :</td>
-                <td style={{ padding: '4.5px 0', fontWeight: 600, color: '#000000' }}>{invoice.mode || 'Cash'}</td>
+                <td style={{ padding: '2.5px 0', fontWeight: 600, color: '#475569' }}>Date :</td>
+                <td style={{ padding: '2.5px 0', fontWeight: 500, color: '#111827' }}>{formatIndianDate(invoice.date)}</td>
               </tr>
+              <tr>
+                <td style={{ padding: '2.5px 0', fontWeight: 600, color: '#475569' }}>Name :</td>
+                <td style={{ padding: '2.5px 0', fontWeight: 600, color: '#111827' }}>{invoice.customer || 'Customer'}</td>
+              </tr>
+              <tr>
+                <td style={{ padding: '2.5px 0', fontWeight: 600, color: '#475569' }}>Phone :</td>
+                <td style={{ padding: '2.5px 0', fontWeight: 500, color: '#111827' }}>{invoice.mobile || '—'}</td>
+              </tr>
+              {(invoice.eventDate || invoice.appointmentDate || invoice.bridalBookingId) && (
+                <tr>
+                  <td style={{ padding: '2.5px 0', fontWeight: 600, color: '#475569' }}>Event Date :</td>
+                  <td style={{ padding: '2.5px 0', fontWeight: 500, color: '#111827' }}>
+                    {invoice.eventDate
+                      ? formatIndianDate(invoice.eventDate)
+                      : invoice.appointmentDate
+                      ? formatIndianDate(invoice.appointmentDate)
+                      : '—'}
+                  </td>
+                </tr>
+              )}
+              {(invoice.venue || invoice.bridalBookingId) && (
+                <tr>
+                  <td style={{ padding: '2.5px 0', fontWeight: 600, color: '#475569' }}>Venue :</td>
+                  <td style={{ padding: '2.5px 0', fontWeight: 500, color: '#111827' }}>{invoice.venue || '—'}</td>
+                </tr>
+              )}
             </tbody>
           </table>
 
-          {/* Table of Line Items */}
-          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12, marginBottom: 14 }}>
+          {/* Clean Borderless Table of Line Items */}
+          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12.5, marginBottom: 6 }}>
             <thead>
-              <tr style={{ background: '#f1f5f9' }}>
-                <th style={{ border: '1.5px solid #000000', padding: '6px 8px', textAlign: 'left', verticalAlign: 'middle', fontWeight: 800 }}>SERVICE</th>
-                <th style={{ border: '1.5px solid #000000', padding: '6px 4px', textAlign: 'center', verticalAlign: 'middle', width: 40, fontWeight: 800 }}>QTY</th>
-                <th style={{ border: '1.5px solid #000000', padding: '6px 8px', textAlign: 'right', verticalAlign: 'middle', width: 70, fontWeight: 800 }}>PRICE</th>
-                <th style={{ border: '1.5px solid #000000', padding: '6px 8px', textAlign: 'right', verticalAlign: 'middle', width: 80, fontWeight: 800 }}>TOTAL</th>
+              <tr>
+                <th style={{ borderTop: '1px solid #334155', borderBottom: '1px solid #334155', padding: '6px 4px', textAlign: 'left', fontSize: 11, fontWeight: 600, color: '#334155', letterSpacing: '0.04em' }}>SERVICE</th>
+                <th style={{ borderTop: '1px solid #334155', borderBottom: '1px solid #334155', padding: '6px 4px', textAlign: 'center', width: 42, fontSize: 11, fontWeight: 600, color: '#334155', letterSpacing: '0.04em' }}>QTY</th>
+                <th style={{ borderTop: '1px solid #334155', borderBottom: '1px solid #334155', padding: '6px 4px', textAlign: 'right', width: 70, fontSize: 11, fontWeight: 600, color: '#334155', letterSpacing: '0.04em' }}>PRICE</th>
+                <th style={{ borderTop: '1px solid #334155', borderBottom: '1px solid #334155', padding: '6px 4px', textAlign: 'right', width: 78, fontSize: 11, fontWeight: 600, color: '#334155', letterSpacing: '0.04em' }}>TOTAL</th>
               </tr>
             </thead>
             <tbody>
@@ -266,65 +286,52 @@ function InvoiceViewerContent() {
                 const sub = p * q;
                 return (
                   <tr key={idx}>
-                    <td style={{ border: '1.5px solid #000000', padding: '6px 8px', fontWeight: 600, verticalAlign: 'middle' }}>
+                    <td style={{ padding: '5px 4px', fontWeight: 500, color: '#111827' }}>
                       {cleanServiceNameForBill(line.name)}
                     </td>
-                    <td style={{ border: '1.5px solid #000000', padding: '6px 4px', textAlign: 'center', verticalAlign: 'middle', fontWeight: 700 }}>
+                    <td style={{ padding: '5px 4px', textAlign: 'center', color: '#334155' }}>
                       {q}
                     </td>
-                    <td style={{ border: '1.5px solid #000000', padding: '6px 8px', textAlign: 'right', verticalAlign: 'middle' }}>
-                      ₹{p.toLocaleString('en-IN')}
+                    <td style={{ padding: '5px 4px', textAlign: 'right', color: '#334155' }}>
+                      {p.toLocaleString('en-IN')}
                     </td>
-                    <td style={{ border: '1.5px solid #000000', padding: '6px 8px', textAlign: 'right', verticalAlign: 'middle', fontWeight: 700 }}>
-                      ₹{sub.toLocaleString('en-IN')}
+                    <td style={{ padding: '5px 4px', textAlign: 'right', fontWeight: 600, color: '#111827' }}>
+                      {sub.toLocaleString('en-IN')}
                     </td>
                   </tr>
                 );
               })}
-              {/* Grand Total */}
+            </tbody>
+          </table>
+
+          {/* Clean Borderless Summary */}
+          <table style={{ width: '100%', borderCollapse: 'collapse', borderTop: '1px solid #334155', fontSize: 12.5, marginTop: 2, marginBottom: 14 }}>
+            <tbody>
               <tr>
-                <td colSpan={3} style={{ border: '1.5px solid #000000', padding: '7px 8px', fontWeight: 800, textAlign: 'left', verticalAlign: 'middle' }}>
-                  Grand Total
-                </td>
-                <td style={{ border: '1.5px solid #000000', padding: '7px 8px', fontWeight: 900, textAlign: 'right', verticalAlign: 'middle', fontSize: 13 }}>
+                <td style={{ padding: '6px 4px 3px 4px', fontWeight: 700, color: '#111827' }}>Grand Total</td>
+                <td style={{ padding: '6px 4px 3px 4px', fontWeight: 700, textAlign: 'right', fontSize: 13.5, color: '#111827' }}>
                   ₹{totalAmt.toLocaleString('en-IN')}
                 </td>
               </tr>
               {advanceAmt > 0 && (
                 <tr>
-                  <td colSpan={3} style={{ border: '1.5px solid #000000', padding: '5px 8px', fontWeight: 700, textAlign: 'left', verticalAlign: 'middle' }}>
-                    Advance Received
-                  </td>
-                  <td style={{ border: '1.5px solid #000000', padding: '5px 8px', fontWeight: 700, textAlign: 'right', verticalAlign: 'middle' }}>
+                  <td style={{ padding: '3.5px 4px', color: '#475569' }}>Advance Received</td>
+                  <td style={{ padding: '3.5px 4px', fontWeight: 500, textAlign: 'right', color: '#111827' }}>
                     ₹{advanceAmt.toLocaleString('en-IN')}
                   </td>
                 </tr>
               )}
               {paymentPaid > 0 && (
                 <tr>
-                  <td colSpan={3} style={{ border: '1.5px solid #000000', padding: '5px 8px', fontWeight: 700, textAlign: 'left', verticalAlign: 'middle' }}>
-                    Amount Paid
-                  </td>
-                  <td style={{ border: '1.5px solid #000000', padding: '5px 8px', fontWeight: 700, textAlign: 'right', verticalAlign: 'middle' }}>
+                  <td style={{ padding: '3.5px 4px', color: '#475569' }}>Amount Paid</td>
+                  <td style={{ padding: '3.5px 4px', fontWeight: 500, textAlign: 'right', color: '#111827' }}>
                     ₹{paymentPaid.toLocaleString('en-IN')}
                   </td>
                 </tr>
               )}
-              <tr style={{ background: balanceDue > 0 ? '#fff1f2' : '#f0fdf4' }}>
-                <td colSpan={3} style={{ border: '1.5px solid #000000', padding: '7px 8px', fontWeight: 800, textAlign: 'left', verticalAlign: 'middle' }}>
-                  Balance Due
-                </td>
-                <td
-                  style={{
-                    border: '1.5px solid #000000',
-                    padding: '7px 8px',
-                    fontWeight: 900,
-                    textAlign: 'right',
-                    verticalAlign: 'middle',
-                    fontSize: 13,
-                    color: balanceDue > 0 ? '#b91c1c' : '#15803d',
-                  }}
-                >
+              <tr>
+                <td style={{ padding: '5px 4px 2px 4px', fontWeight: 700, fontSize: 13.5, color: '#111827' }}>Balance Due</td>
+                <td style={{ padding: '5px 4px 2px 4px', fontWeight: 700, textAlign: 'right', fontSize: 13.5, color: '#111827' }}>
                   ₹{balanceDue.toLocaleString('en-IN')}
                 </td>
               </tr>
@@ -373,7 +380,7 @@ function InvoiceViewerContent() {
 
 export default function InvoiceViewerPage() {
   return (
-    <Suspense fallback={<div style={{ padding: 40, textAlign: 'center' }}>Loading invoice…</div>}>
+    <Suspense fallback={<div style={{ padding: 40, textAlign: 'center' }}>Loading estimate…</div>}>
       <InvoiceViewerContent />
     </Suspense>
   );

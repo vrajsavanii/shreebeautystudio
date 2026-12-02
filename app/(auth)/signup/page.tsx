@@ -589,7 +589,7 @@ function SignupPageContent() {
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 12, color: '#032B30', fontWeight: 600 }}>
             <Receipt size={13} color="#05424A" style={{ flexShrink: 0 }} />
-            <span>Download your official PDF invoices anytime</span>
+            <span>Download your official PDF estimates anytime</span>
           </div>
         </div>
 

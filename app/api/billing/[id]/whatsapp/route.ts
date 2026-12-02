@@ -67,7 +67,8 @@ async function fetchInvoiceAndSalonData(id: string): Promise<{ invoice: Invoice 
             inv.id?.toLowerCase() === cleanTargetId ||
             inv.no?.toLowerCase() === cleanTargetId ||
             inv.no?.toLowerCase() === `inv-${cleanTargetId}` ||
-            inv.no?.toLowerCase()?.replace(/^inv-/, '') === cleanTargetId
+            inv.no?.toLowerCase() === `est-${cleanTargetId}` ||
+            inv.no?.toLowerCase()?.replace(/^(inv|est)-/i, '') === cleanTargetId
         );
 
         if (match) {
@@ -124,17 +125,18 @@ export async function POST(req: NextRequest, { params }: { params: { id: string 
     }
 
     const rawCustomerName = (invoice.customer || 'customer').trim();
-    const invNo = (invoice.no || '').replace(/^INV-/, '');
+    const invNo = (invoice.no || '').replace(/^(INV|EST)-/i, '');
+    const estDisplayNo = (invoice.no || '').replace(/^INV-/i, 'EST-');
     const cleanCustomerName = rawCustomerName
       .replace(/[^a-zA-Z0-9_\-]/g, '_')
       .replace(/_+/g, '_')
       .toLowerCase();
-    const filename = `${cleanCustomerName || 'invoice'}_${invNo || 'receipt'}.pdf`;
+    const filename = `${cleanCustomerName || 'estimate'}_${invNo || 'receipt'}.pdf`;
     const targetPhone = `+91${cleanDigits}`;
     const directWaUrl = `https://wa.me/91${cleanDigits}?text=${encodeURIComponent(
-      `✨ *SHREE BEAUTY STUDIO — OFFICIAL BILL #${invoice.no}* ✨\n` +
+      `✨ *SHREE BEAUTY STUDIO — OFFICIAL ESTIMATE #${estDisplayNo}* ✨\n` +
       `Dear ${rawCustomerName}, thank you for visiting Shree Beauty Studio! 💖\n\n` +
-      `📄 Invoice: ${invoice.no}\n` +
+      `📄 Estimate: ${estDisplayNo}\n` +
       `📅 Date: ${invoice.date}\n` +
       `💰 Total Amount: ₹${Number(invoice.total || 0).toLocaleString('en-IN')}\n` +
       (Number(invoice.balance || 0) > 0 ? `💳 Balance Due: ₹${Number(invoice.balance).toLocaleString('en-IN')}\n` : '✅ Paid in Full\n') +

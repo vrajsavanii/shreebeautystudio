@@ -174,7 +174,7 @@ export default function ReceptionDeskQRModal({
           <div class="standee-frame">
             <img src="${SHREE_LOGO_BASE64}" class="logo" alt="${studioName}" />
             <div class="title">WhatsApp Counter Desk</div>
-            <div class="subtitle">Scan to receive your digital bills, invoices & appointment updates</div>
+            <div class="subtitle">Scan to receive your digital estimates & appointment updates</div>
             <div class="qr-box">
               <img src="${qrUrl}" alt="WhatsApp QR Code" />
             </div>
@@ -364,7 +364,7 @@ export default function ReceptionDeskQRModal({
                 }}
               />
               <div style={{ fontSize: 14, fontWeight: 800, color: '#05424A', marginBottom: 2 }}>
-                SCAN FOR DIGITAL INVOICE &amp; REMINDERS
+                SCAN FOR DIGITAL ESTIMATE &amp; REMINDERS
               </div>
               <div style={{ fontSize: 11, color: '#64748b', marginBottom: 14 }}>
                 Ask customer to scan with their phone camera and tap <strong>Send</strong>

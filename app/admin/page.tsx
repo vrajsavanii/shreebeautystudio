@@ -8,7 +8,7 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import { useSalonStore } from '@/lib/store';
-import { todayISO, money, fmtDate, fmtExpiry } from '@/lib/utils';
+import { todayISO, money, fmtDate, fmtExpiry, formatEstimateNo } from '@/lib/utils';
 import { getAllUpcomingReminders } from '@/lib/reminders';
 import StatCard from '@/components/ui/StatCard';
 import Badge from '@/components/ui/Badge';
@@ -145,7 +145,7 @@ export default function DashboardPage() {
       <motion.div className="stats-grid" variants={staggerContainer} initial="hidden" animate="visible">
         <StatCard label="Today's Appointments" value={stats.todayAppts} icon={<Calendar size={20} />} iconBg="rgba(5,66,74,.1)" iconColor="#05424A" sub="non-cancelled" />
         <StatCard label="Today's Collection" value={stats.todayCollection} isMoney icon={<TrendingUp size={20} />} iconBg="rgba(35,163,109,.12)" iconColor="#23a36d" sub="paid + advance" />
-        <StatCard label="Pending Amount" value={stats.pendingAmount} isMoney icon={<Clock size={20} />} iconBg="rgba(230,154,34,.12)" iconColor="#e69a22" sub="all invoices + bridal" />
+        <StatCard label="Pending Amount" value={stats.pendingAmount} isMoney icon={<Clock size={20} />} iconBg="rgba(230,154,34,.12)" iconColor="#e69a22" sub="all estimates + bridal" />
         <StatCard label="Low Stock Items" value={stats.lowStock} icon={<Package size={20} />} iconBg="rgba(255,74,61,.1)" iconColor="#ff4a3d" alert sub="needs restocking" />
       </motion.div>
 
@@ -335,7 +335,7 @@ export default function DashboardPage() {
         {/* Recent Invoices */}
         <motion.div className="card" variants={fadeSlideUp} initial="hidden" animate="visible">
           <div className="section-header" style={{ padding: '16px 20px' }}>
-            <h2>Recent Invoices</h2>
+            <h2>Recent Estimates</h2>
             <Link href="/admin/billing" style={{ fontSize: 13, color: 'var(--teal)', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 3, textDecoration: 'none' }}>
               View all <ChevronRight size={14} />
             </Link>
@@ -343,18 +343,18 @@ export default function DashboardPage() {
           {recentInvoices.length === 0 ? (
             <div className="empty-state" style={{ padding: '32px 20px' }}>
               <TrendingUp size={36} />
-              <h3>No invoices yet</h3>
+              <h3>No estimates yet</h3>
             </div>
           ) : (
             <div className="table-wrap">
               <table>
                 <thead>
-                  <tr><th>Invoice</th><th>Customer</th><th>Total</th><th>Paid</th><th>Balance</th></tr>
+                  <tr><th>Estimate</th><th>Customer</th><th>Total</th><th>Paid</th><th>Balance</th></tr>
                 </thead>
                 <motion.tbody variants={staggerContainer} initial="hidden" animate="visible">
                   {recentInvoices.map((inv) => (
                     <motion.tr key={inv.id} variants={fadeSlideUp}>
-                      <td style={{ fontWeight: 600, color: 'var(--teal)' }}>{inv.no}</td>
+                      <td style={{ fontWeight: 600, color: 'var(--teal)' }}>{formatEstimateNo(inv.no)}</td>
                       <td>{inv.customer}</td>
                       <td>{money(inv.total)}</td>
                       <td style={{ color: 'var(--green)' }}>{money(Number(inv.paid) + Number(inv.advance))}</td>

@@ -33,7 +33,7 @@ import {
   buildPublicInvoiceMessage,
 } from '@/lib/invoice-pdf';
 import { getQuickBillGoogleCalendarUrl } from '@/lib/calendar';
-import { money, fmtExpiry, formatSalonPhones } from '@/lib/utils';
+import { money, fmtExpiry, formatSalonPhones, formatEstimateNo, stripEstimatePrefix } from '@/lib/utils';
 import { useToast } from '@/components/ui/Toast';
 
 
@@ -86,9 +86,28 @@ export default function InvoiceReceiptModal({
   const salonPhone = formatSalonPhones(salonData?.settings);
   const salonEmail = salonData?.settings?.email || 'shreebeauty.studio22@gmail.com';
 
-  const invNo = (invoice.no || '').replace(/^INV-/, '') || '1001';
+  const invNo = stripEstimatePrefix(invoice.no, '1001');
+  const displayEstNo = formatEstimateNo(invoice.no);
   const invDate = formatIndianDate(invoice.date);
-  const eventDate = invoice.eventDate ? formatIndianDate(invoice.eventDate) : (invoice.appointmentDate ? formatIndianDate(invoice.appointmentDate) : '');
+  const linkedBridal = (salonData?.bridal || []).find(
+    (b) =>
+      (invoice.bridalBookingId && b.id === invoice.bridalBookingId) ||
+      (b.invoiceId && b.invoiceId === invoice.id)
+  );
+  const rawEventDate =
+    invoice.eventDate ||
+    invoice.appointmentDate ||
+    linkedBridal?.weddingDate ||
+    linkedBridal?.date ||
+    '';
+  const eventDate = rawEventDate ? formatIndianDate(rawEventDate) : '';
+  const venueText = (invoice.venue || linkedBridal?.venue || '').trim();
+  const isEventOrBridal = Boolean(
+    invoice.bridalBookingId ||
+    linkedBridal ||
+    invoice.id?.startsWith('booking-') ||
+    invoice.no?.startsWith('BK-')
+  );
 
   const totalAmt = Number(invoice.total || 0);
   const advanceAmt = Number(invoice.advance || 0);
@@ -103,13 +122,13 @@ export default function InvoiceReceiptModal({
   const handleDownloadPDF = async () => {
     try {
       setDownloading(true);
-      const rawCustomerName = (invoice.customer || 'invoice').trim();
+      const rawCustomerName = (invoice.customer || 'estimate').trim();
       const cleanCustomerName = rawCustomerName.replace(/[^a-zA-Z0-9_\-]/g, '_').toLowerCase();
-      const filename = `${cleanCustomerName || 'invoice'}_${invoice.no || 'bill'}.pdf`;
+      const filename = `${cleanCustomerName || 'estimate'}_${displayEstNo || 'bill'}.pdf`;
 
       // Generate razor-sharp Mobile-Fit PDF directly in browser via jsPDF (100% reliable, zero server dependency)
       await downloadInvoicePDF(invoice, salonData, filename, downloadingFormat || 'thermal');
-      toast(`✅ Bill PDF (${filename}) downloaded successfully!`);
+      toast(`✅ Estimate PDF (${filename}) downloaded successfully!`);
     } catch (e: any) {
       // Fallback to server route if client-side rendering fails
       try {
@@ -119,7 +138,7 @@ export default function InvoiceReceiptModal({
           const blobUrl = URL.createObjectURL(blob);
           const a = document.createElement('a');
           a.href = blobUrl;
-          a.download = `${invoice.customer || 'invoice'}.pdf`;
+          a.download = `${invoice.customer || 'estimate'}.pdf`;
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);
@@ -140,12 +159,12 @@ export default function InvoiceReceiptModal({
     const linesList = (invoice.lines || [])
       .map((l: any) => `• ${cleanServiceNameForBill(l.name)} (${l.qty || 1}x) : ${money(l.price * (l.qty || 1))}`)
       .join('\n');
-    return `✨ *${salon.toUpperCase()} — INVOICE #${invoice.no}* ✨
+    return `✨ *${salon.toUpperCase()} — ESTIMATE #${displayEstNo}* ✨
 ────────────────────────────
 Dear ${invoice.customer || 'Valued Customer'},
 Thank you for visiting ${salon}! 💖
 
-📄 *Invoice No:* ${invoice.no}
+📄 *Estimate No:* ${displayEstNo}
 📅 *Date:* ${invDate}
 💳 *Payment Mode:* ${invoice.mode || 'GPay UPI'}
 
@@ -299,8 +318,8 @@ Have a wonderful day! 🙏✨`;
       targetEmail = inputEmail.trim();
     }
 
-    setEmailResult({ status: 'sending', message: `Sending invoice email to ${targetEmail}…` });
-    const invoiceEmailSubject = `📄 Official Invoice #${invoice.no} from ${salon}`;
+    setEmailResult({ status: 'sending', message: `Sending estimate email to ${targetEmail}…` });
+    const invoiceEmailSubject = `📄 Official Estimate #${displayEstNo} from ${salon}`;
     const invoiceSummaryText = buildRichInvoiceMessage();
     const defaultGmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(targetEmail)}&su=${encodeURIComponent(invoiceEmailSubject)}&body=${encodeURIComponent(invoiceSummaryText)}`;
     const defaultMailtoUrl = `mailto:${encodeURIComponent(targetEmail)}?subject=${encodeURIComponent(invoiceEmailSubject)}&body=${encodeURIComponent(invoiceSummaryText)}`;
@@ -315,7 +334,7 @@ Have a wonderful day! 🙏✨`;
           subject: invoiceEmailSubject,
           data: {
             customerName: invoice.customer,
-            invoiceNo: invoice.no,
+            invoiceNo: displayEstNo,
             date: invoice.date,
             total: invoice.total,
             mode: invoice.mode,
@@ -330,8 +349,8 @@ Have a wonderful day! 🙏✨`;
 
       const data = await res.json();
       if (res.ok && data.success) {
-        setEmailResult({ status: 'sent', message: `✅ Invoice successfully emailed to ${targetEmail}!` });
-        toast(`✅ Invoice successfully emailed to ${targetEmail}!`);
+        setEmailResult({ status: 'sent', message: `✅ Estimate successfully emailed to ${targetEmail}!` });
+        toast(`✅ Estimate successfully emailed to ${targetEmail}!`);
         setEmailFallback(null);
         setTimeout(() => setEmailResult({ status: 'idle', message: '' }), 5000);
       } else {
@@ -348,7 +367,7 @@ Have a wonderful day! 🙏✨`;
         });
 
         setEmailResult({ status: 'idle', message: '' });
-        toast('Click below to dispatch invoice via Gmail or Mail app.', 'info');
+        toast('Click below to dispatch estimate via Gmail or Mail app.', 'info');
       }
     } catch {
       setEmailFallback({
@@ -412,7 +431,7 @@ Have a wonderful day! 🙏✨`;
         <!DOCTYPE html>
         <html>
           <head>
-            <title>Receipt - ${invoice.no} - ${invoice.customer}</title>
+            <title>Estimate Receipt - ${displayEstNo} - ${invoice.customer}</title>
             <style>
               @page { size: auto; margin: 0mm !important; }
               * { box-sizing: border-box !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
@@ -496,10 +515,10 @@ Have a wonderful day! 🙏✨`;
             </div>
             <div>
               <div style={{ fontWeight: 700, fontSize: 13.5, lineHeight: 1.2 }}>
-                Official Invoice Receipt
+                Official Estimate Receipt
               </div>
               <div style={{ fontSize: 10.5, opacity: 0.85 }}>
-                Invoice #{invoice.no} • {invoice.customer}
+                Estimate #{displayEstNo} • {invoice.customer}
               </div>
             </div>
           </div>
@@ -525,7 +544,7 @@ Have a wonderful day! 🙏✨`;
                   cursor: 'pointer',
                   transition: 'background 0.15s ease',
                 }}
-                title="✏️ Edit this Bill / Invoice"
+                title="✏️ Edit this Estimate"
               >
                 <Pencil size={12} /> Edit Bill
               </button>
@@ -629,7 +648,7 @@ Have a wonderful day! 🙏✨`;
               <tbody>
                 <tr>
                   <td style={{ width: 82, padding: '2px 0', fontWeight: 600, color: '#475569', border: 'none', borderBottom: 'none' }}>
-                    Inv. No :
+                    Est. No :
                   </td>
                   <td style={{ padding: '2px 0', fontWeight: 500, color: '#111827', border: 'none', borderBottom: 'none' }}>
                     {invNo}
@@ -659,23 +678,23 @@ Have a wonderful day! 🙏✨`;
                     {invoice.mobile || ''}
                   </td>
                 </tr>
-                {eventDate && eventDate !== invDate && (
+                {(eventDate || isEventOrBridal) && (
                   <tr>
                     <td style={{ width: 82, padding: '2px 0', fontWeight: 600, color: '#475569', border: 'none', borderBottom: 'none' }}>
-                      Event :
+                      Event Date :
                     </td>
                     <td style={{ padding: '2px 0', fontWeight: 500, color: '#111827', border: 'none', borderBottom: 'none' }}>
-                      {eventDate}
+                      {eventDate || '—'}
                     </td>
                   </tr>
                 )}
-                {invoice.venue && (
+                {(venueText || isEventOrBridal) && (
                   <tr>
                     <td style={{ width: 82, padding: '2px 0', fontWeight: 600, color: '#475569', border: 'none', borderBottom: 'none' }}>
                       Venue :
                     </td>
                     <td style={{ padding: '2px 0', fontWeight: 500, color: '#111827', border: 'none', borderBottom: 'none' }}>
-                      {invoice.venue}
+                      {venueText || '—'}
                     </td>
                   </tr>
                 )}
@@ -1032,7 +1051,7 @@ Have a wonderful day! 🙏✨`;
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12.5, fontWeight: 700, color: '#991B1B' }}>
                   <AlertCircle size={15} color="#DC2626" />
-                  <span>Dispatch Invoice via Email</span>
+                  <span>Dispatch Estimate via Email</span>
                 </div>
                 <button
                   type="button"
@@ -1052,7 +1071,7 @@ Have a wonderful day! 🙏✨`;
               </div>
 
               <div style={{ fontSize: 11.5, color: '#7F1D1D', lineHeight: 1.45 }}>
-                Send official pre-formatted invoice receipt directly to <b>{emailFallback.targetEmail}</b>:
+                Send official pre-formatted estimate receipt directly to <b>{emailFallback.targetEmail}</b>:
               </div>
 
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 2 }}>
@@ -1100,7 +1119,7 @@ Have a wonderful day! 🙏✨`;
                   type="button"
                   onClick={() => {
                     navigator.clipboard.writeText(emailFallback.body);
-                    toast('📋 Invoice email body copied to clipboard!');
+                    toast('📋 Estimate email body copied to clipboard!');
                   }}
                   className="btn btn-sm"
                   style={{
@@ -1277,7 +1296,7 @@ Have a wonderful day! 🙏✨`;
                   whiteSpace: 'nowrap',
                   opacity: downloading ? 0.75 : 1,
                 }}
-                title="Download Official Invoice PDF file"
+                title="Download Official Estimate PDF file"
               >
                 {downloading ? <Loader2 size={13} className="spin" /> : <Download size={13} />}
                 <span>{downloading ? 'Downloading…' : 'Download PDF'}</span>
@@ -1351,7 +1370,7 @@ Have a wonderful day! 🙏✨`;
                     cursor: 'pointer',
                     whiteSpace: 'nowrap',
                   }}
-                  title="✏️ Edit this Bill / Invoice"
+                  title="✏️ Edit this Estimate"
                 >
                   <Pencil size={13} /> Edit Bill
                 </button>

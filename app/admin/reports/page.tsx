@@ -365,9 +365,9 @@ export default function ReportsPage() {
             {/* KPI Cards */}
             <div className="stats-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', marginBottom: 16 }}>
               {[
-                { label: 'Avg Ticket Size', value: money(stats.avgTicketSize), color: '#05424A', bg: '#edf7f9', icon: '🎫', sub: `${stats.appointments > 0 ? stats.appointments : (data?.invoices?.length || 0)} invoices` },
+                { label: 'Avg Ticket Size', value: money(stats.avgTicketSize), color: '#05424A', bg: '#edf7f9', icon: '🎫', sub: `${stats.appointments > 0 ? stats.appointments : (data?.invoices?.length || 0)} estimates` },
                 { label: 'Client Retention Rate', value: `${stats.clientRetentionRate.toFixed(1)}%`, color: '#9333ea', bg: '#faf5ff', icon: '🔄', sub: '90-day return rate' },
-                { label: 'Retail Attach Rate', value: `${stats.retailAttachRate.toFixed(1)}%`, color: '#2563eb', bg: '#eff6ff', icon: '📦', sub: 'Invoices with products' },
+                { label: 'Retail Attach Rate', value: `${stats.retailAttachRate.toFixed(1)}%`, color: '#2563eb', bg: '#eff6ff', icon: '📦', sub: 'Estimates with products' },
                 { label: 'Service Revenue', value: money(stats.serviceRevenue), color: 'var(--teal)', bg: 'var(--teal-subtle)', icon: '💄', sub: 'This period' },
                 { label: 'Product Revenue', value: money(stats.productRevenue), color: '#3b6ff5', bg: '#eff6ff', icon: '📦', sub: 'This period' },
                 { label: 'New Clients', value: String(stats.newCustomers), color: '#16a34a', bg: '#f0fdf4', icon: '👤', sub: 'First-time visitors' },
@@ -621,7 +621,7 @@ export default function ReportsPage() {
                 <div className="empty-state" style={{ padding: '40px 0' }}>
                   <BarChart3 size={40} />
                   <h3>No revenue data in selected date range</h3>
-                  <p>Invoices created within this date interval will populate this bar chart.</p>
+                  <p>Estimates created within this date interval will populate this bar chart.</p>
                 </div>
               ) : (
                 <ResponsiveContainer width="100%" height={320}>
@@ -651,7 +651,7 @@ export default function ReportsPage() {
                 <div className="empty-state" style={{ padding: '40px 0' }}>
                   <PieIcon size={40} />
                   <h3>No service booking data in selected range</h3>
-                  <p>Completed service invoices will populate this breakdown.</p>
+                  <p>Completed service estimates will populate this breakdown.</p>
                 </div>
               ) : (
                 <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: 24, alignItems: 'center' }}>

@@ -66,7 +66,8 @@ async function fetchInvoiceAndSalonData(id: string): Promise<{ invoice: Invoice 
             inv.id?.toLowerCase() === cleanTargetId ||
             inv.no?.toLowerCase() === cleanTargetId ||
             inv.no?.toLowerCase() === `inv-${cleanTargetId}` ||
-            inv.no?.toLowerCase()?.replace(/^inv-/, '') === cleanTargetId
+            inv.no?.toLowerCase() === `est-${cleanTargetId}` ||
+            inv.no?.toLowerCase()?.replace(/^(inv|est)-/i, '') === cleanTargetId
         );
 
         if (match) {
@@ -96,7 +97,7 @@ async function fetchInvoiceAndSalonData(id: string): Promise<{ invoice: Invoice 
             invoice: {
               id: `booking-${bMatch.id}`,
               no: `BK-${bMatch.id.slice(-4).toUpperCase()}`,
-              date: bMatch.date || new Date().toISOString().split('T')[0],
+              date: new Date().toISOString().split('T')[0],
               customer: bMatch.name,
               mobile: bMatch.mobile || '',
               bridalBookingId: bMatch.id,
@@ -148,12 +149,12 @@ export async function GET(req: NextRequest, { params }: { params: { id: string }
       const pdfBuffer = await generateInvoiceReceiptPdf(invoice, salonData);
 
       // Format filename: "{customerName}.pdf", e.g. "niti.pdf"
-      const rawCustomerName = (invoice.customer || 'invoice').trim();
+      const rawCustomerName = (invoice.customer || 'estimate').trim();
       const cleanCustomerName = rawCustomerName
         .replace(/[^a-zA-Z0-9_\-]/g, '_')
         .replace(/_+/g, '_')
         .toLowerCase();
-      const filename = `${cleanCustomerName || 'invoice'}.pdf`;
+      const filename = `${cleanCustomerName || 'estimate'}.pdf`;
 
       const disposition = isPreview
         ? `inline; filename="${filename}"`

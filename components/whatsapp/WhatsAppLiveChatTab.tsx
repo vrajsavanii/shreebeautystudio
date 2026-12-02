@@ -2378,10 +2378,10 @@ export default function WhatsAppLiveChatTab({
                       },\nYour salon appointment is confirmed for today!\n📍 Katargam, Surat\nSee you soon! 💖`,
                     },
                     {
-                      title: '🧾 Digital Bill & Receipt',
-                      msg: `🧾 *DIGITAL INVOICE — ${salonName.toUpperCase()}* 🧾\n\nDear ${
+                      title: '🧾 Digital Estimate & Receipt',
+                      msg: `🧾 *DIGITAL ESTIMATE — ${salonName.toUpperCase()}* 🧾\n\nDear ${
                         activeChat?.name || 'Client'
-                      },\nThank you for visiting us! Your latest salon bill has been recorded.\nHave a wonderful glowing day! ✨`,
+                      },\nThank you for visiting us! Your latest salon estimate has been recorded.\nHave a wonderful glowing day! ✨`,
                     },
                     {
                       title: '🎂 Birthday Treat (20% OFF)',
@@ -2521,7 +2521,7 @@ export default function WhatsAppLiveChatTab({
                       cursor: 'pointer',
                     }}
                   >
-                    🧾 Send Latest Invoice PDF
+                    🧾 Send Latest Estimate PDF
                   </button>
                 </div>
               )}
@@ -2832,7 +2832,7 @@ export default function WhatsAppLiveChatTab({
                           gap: 6,
                         }}
                       >
-                        <Receipt size={14} color="#16a34a" /> <span>Invoice Bill</span>
+                        <Receipt size={14} color="#16a34a" /> <span>Estimate Bill</span>
                       </button>
                       <button
                         type="button"

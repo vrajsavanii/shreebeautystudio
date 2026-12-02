@@ -36,7 +36,7 @@ export const DEFAULT_NAV_ITEMS: NavItem[] = [
     icon: Receipt,
     iconName: 'Receipt',
     role: 'all',
-    description: 'Appointments, Bridal Bookings, Billing POS & Invoice History',
+    description: 'Appointments, Bridal Bookings, Billing POS & Estimate History',
   },
   {
     id: 'customers',
@@ -56,7 +56,7 @@ export const DEFAULT_NAV_ITEMS: NavItem[] = [
     icon: MessageCircle,
     iconName: 'MessageCircle',
     role: 'all',
-    description: '1-Click invoice PDFs, appointment reminders & festive promos',
+    description: '1-Click estimate PDFs, appointment reminders & festive promos',
   },
   {
     id: 'instagram',

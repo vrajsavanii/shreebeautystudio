@@ -48,7 +48,7 @@ import { AppointmentsPanel } from '@/app/admin/appointments/AppointmentsView';
 import { BridalPanel } from '@/app/admin/bridal/BridalView';
 import { useSalonStore, resolveBridalBookingPrice, DEFAULT_BRIDAL_PACKAGES } from '@/lib/store';
 import { scheduleSave, cloudSave } from '@/lib/sync';
-import { uid, todayISO, money, fmtDate, formatCustomerContactName, autoCapitalizeName, getServicePricingBasis, fmtExpiry } from '@/lib/utils';
+import { uid, todayISO, money, fmtDate, formatCustomerContactName, autoCapitalizeName, getServicePricingBasis, fmtExpiry, formatSalonPhones, formatEstimateNo, stripEstimatePrefix } from '@/lib/utils';
 import { Invoice, InvoiceLine, PaymentVoucher, LoyaltyTransaction, WalletTransaction, BridalBooking, SharedCustomerBridge } from '@/types/salon';
 import Badge from '@/components/ui/Badge';
 import Modal from '@/components/ui/Modal';
@@ -645,9 +645,9 @@ function BillingContent() {
 
   const handleDownloadInvoicePDF = async (inv: Invoice) => {
     try {
-      const rawName = (inv.customer || 'invoice').trim();
+      const rawName = (inv.customer || 'estimate').trim();
       const cleanName = rawName.replace(/[^a-zA-Z0-9_\-]/g, '_').toLowerCase();
-      const filename = `${cleanName || 'invoice'}_${inv.no || 'bill'}.pdf`;
+      const filename = `${cleanName || 'estimate'}_${formatEstimateNo(inv.no)}.pdf`;
       toast(`Generating ${filename}…`);
       await downloadInvoicePDF(inv, data, filename, 'thermal');
       toast(`✅ Downloaded ${filename}!`);
@@ -660,7 +660,7 @@ function BillingContent() {
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
           a.href = url;
-          a.download = `${inv.customer || 'invoice'}.pdf`;
+          a.download = `${inv.customer || 'estimate'}.pdf`;
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);
@@ -675,7 +675,7 @@ function BillingContent() {
 
   const handleSendInvoicePDF = async (inv: Invoice) => {
     if (!inv.mobile) {
-      toast('No mobile number on this invoice', 'error');
+      toast('No mobile number on this estimate', 'error');
       return;
     }
     const cleanDigits = inv.mobile.replace(/\D/g, '').slice(-10);
@@ -717,7 +717,7 @@ function BillingContent() {
 
   const handleSendInvoiceText = async (inv: Invoice) => {
     if (!inv.mobile) {
-      toast('No mobile number on this invoice', 'error');
+      toast('No mobile number on this estimate', 'error');
       return;
     }
     setWaTextStatus((s) => ({ ...s, [inv.id]: 'sending' }));
@@ -869,15 +869,15 @@ function BillingContent() {
       }
     }
     cancelEditInvoice();
-    toast('Invoice cleared successfully');
+    toast('Estimate cleared successfully');
   };
 
   const handleClearAllLines = () => {
     const hasItems = lines.some((l) => (l.name && l.name.trim() !== '') || Number(l.price || 0) > 0);
     if (!hasItems) return;
-    if (window.confirm('Clear all invoice items?')) {
+    if (window.confirm('Clear all estimate items?')) {
       setLines([EMPTY_LINE()]);
-      toast('Invoice items cleared');
+      toast('Estimate items cleared');
     }
   };
 
@@ -938,7 +938,7 @@ function BillingContent() {
 
     scheduleSave();
     cloudSave().catch(() => {});
-    toast(`Invoice ${inv.no} & linked Bridal Booking deleted and stock restored!`, 'info');
+    toast(`Estimate ${formatEstimateNo(inv.no)} & linked Bridal Booking deleted and stock restored!`, 'info');
     setDeleteInvoiceId(null);
   };
 
@@ -1030,8 +1030,8 @@ function BillingContent() {
       setAdvance(Number(existingInv.advance || b.advance || 0));
       setAdvanceMode(existingInv.advanceMode || b.advanceMode || 'Cash');
       setMode(existingInv.mode || 'Cash');
-      setAppointmentRef(`Bridal Booking (${existingInv.no}): ${b.packageName || 'Luxury Package'}`);
-      toast(`🛡️ Duplicate Protection Active: Loaded existing Invoice ${existingInv.no}. Saving will update this invoice without creating a duplicate!`, 'info');
+      setAppointmentRef(`Bridal Booking (${formatEstimateNo(existingInv.no)}): ${b.packageName || 'Luxury Package'}`);
+      toast(`🛡️ Duplicate Protection Active: Loaded existing Estimate ${formatEstimateNo(existingInv.no)}. Saving will update this estimate without creating a duplicate!`, 'info');
       return;
     }
 
@@ -2170,7 +2170,7 @@ function BillingContent() {
       });
 
       scheduleSave();
-      toast(`Invoice ${existingInv.no} updated successfully!`);
+      toast(`Estimate ${formatEstimateNo(existingInv.no)} updated successfully!`);
       cancelEditInvoice();
       if (updatedInv.mobile) {
         sendInvoiceTextViaWhatsApp(updatedInv, data).then((res) => {
@@ -2234,12 +2234,12 @@ function BillingContent() {
       }));
 
       scheduleSave();
-      toast(`🛡️ Duplicate Protection Active: Updated existing invoice ${existingDuplicateInv.no} without duplicates!`, 'success');
+      toast(`🛡️ Duplicate Protection Active: Updated existing estimate ${formatEstimateNo(existingDuplicateInv.no)} without duplicates!`, 'success');
       setReceiptModalInv(updatedInv);
       return;
     }
 
-    const no = `INV-${data?.invoiceSeq || 1001}`;
+    const no = `EST-${data?.invoiceSeq || 1001}`;
     const invId = uid();
     const inv: Invoice = {
       id: invId,
@@ -2457,7 +2457,7 @@ function BillingContent() {
     });
 
     scheduleSave();
-    toast(`Invoice ${no} saved & sent!`);
+    toast(`Estimate ${no} saved & sent!`);
 
     // Auto-sync to Google Calendar if linked to bridal or advance booking
     if (matchedBridal) {
@@ -2488,7 +2488,7 @@ function BillingContent() {
         advance: Number(advance || 0),
         balance,
         status: 'Confirmed',
-        notes: `POS Invoice #${no} · Advance Booking`,
+        notes: `POS Estimate #${no} · Advance Booking`,
         invoiceId: invId,
       };
       fetch('/api/calendar/auto-sync', {
@@ -2733,8 +2733,8 @@ function BillingContent() {
     },
     {
       id: 'history',
-      label: 'Invoice History',
-      shortLabel: 'History',
+      label: 'Estimate History',
+      shortLabel: 'Estimates',
       icon: History,
       count: recentInvoices.length,
     },
@@ -2924,55 +2924,57 @@ function BillingContent() {
               alt="Shree Beauty Studio"
               style={{ maxWidth: 210, width: '60%', height: 'auto', margin: '0 auto 6px', display: 'block' }}
             />
-            <div style={{ fontSize: 11, color: '#4b5563', lineHeight: 1.45, maxWidth: 320, margin: '0 auto 3px' }}>
+            <div style={{ fontSize: 11, color: '#52525b', lineHeight: 1.45, maxWidth: 320, margin: '0 auto 2px' }}>
               {data?.settings?.address || '22, Radhika Society, Near Cancer Hospital, Katargam, Surat - 395004'}
             </div>
-            <div style={{ fontSize: 11, color: '#4b5563', lineHeight: 1.4 }}>
-              Email: shreebeauty.studio22@gmail.com
+            <div style={{ fontSize: 11, color: '#52525b', lineHeight: 1.4 }}>
+              Email: {data?.settings?.email || 'shreebeauty.studio22@gmail.com'}
             </div>
-            <div style={{ fontSize: 11, color: '#4b5563', lineHeight: 1.4 }}>
-              Phone / WhatsApp: {data?.settings?.whatsapp ? `${data.settings.whatsapp}, ${data.settings?.phone2 || '9824183769'}` : '98241 83769'}
+            <div style={{ fontSize: 11, color: '#3f3f46', lineHeight: 1.4, fontWeight: 500 }}>
+              Phone / WhatsApp: {formatSalonPhones(data?.settings)}
             </div>
           </div>
 
+          <div style={{ borderTop: '1px dashed #cbd5e1', margin: '10px 0 12px 0' }} />
+
           {/* Key-Value Info */}
-          <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 14, fontSize: 13 }}>
+          <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 12, fontSize: 12.5 }}>
             <tbody>
               <tr>
-                <td style={{ width: 85, padding: '3px 0', fontWeight: 800, color: '#111' }}>Inv. No :</td>
-                <td style={{ padding: '3px 0', fontWeight: 600, color: '#111' }}>{printInv.no.replace(/^INV-/, '')}</td>
+                <td style={{ width: 82, padding: '2.5px 0', fontWeight: 600, color: '#475569' }}>Est. No :</td>
+                <td style={{ padding: '2.5px 0', fontWeight: 500, color: '#111827' }}>{stripEstimatePrefix(printInv.no, '1001')}</td>
               </tr>
               <tr>
-                <td style={{ padding: '3px 0', fontWeight: 800, color: '#111' }}>Date :</td>
-                <td style={{ padding: '3px 0', fontWeight: 600, color: '#111' }}>{formatIndianDate(printInv.date)}</td>
+                <td style={{ padding: '2.5px 0', fontWeight: 600, color: '#475569' }}>Date :</td>
+                <td style={{ padding: '2.5px 0', fontWeight: 500, color: '#111827' }}>{formatIndianDate(printInv.date)}</td>
               </tr>
               <tr>
-                <td style={{ padding: '3px 0', fontWeight: 800, color: '#111' }}>Name :</td>
-                <td style={{ padding: '3px 0', fontWeight: 600, color: '#111', textTransform: 'capitalize' }}>{printInv.customer}</td>
+                <td style={{ padding: '2.5px 0', fontWeight: 600, color: '#475569' }}>Name :</td>
+                <td style={{ padding: '2.5px 0', fontWeight: 600, color: '#111827', textTransform: 'capitalize' }}>{printInv.customer}</td>
               </tr>
               <tr>
-                <td style={{ padding: '3px 0', fontWeight: 800, color: '#111' }}>Phone :</td>
-                <td style={{ padding: '3px 0', fontWeight: 600, color: '#111' }}>{printInv.mobile || '—'}</td>
+                <td style={{ padding: '2.5px 0', fontWeight: 600, color: '#475569' }}>Phone :</td>
+                <td style={{ padding: '2.5px 0', fontWeight: 500, color: '#111827' }}>{printInv.mobile || '—'}</td>
               </tr>
               <tr>
-                <td style={{ padding: '3px 0', fontWeight: 800, color: '#111' }}>Event :</td>
-                <td style={{ padding: '3px 0', fontWeight: 600, color: '#111' }}>{formatIndianDate(printInv.date)}</td>
+                <td style={{ padding: '2.5px 0', fontWeight: 600, color: '#475569' }}>Event :</td>
+                <td style={{ padding: '2.5px 0', fontWeight: 500, color: '#111827' }}>{formatIndianDate(printInv.date)}</td>
               </tr>
               <tr>
-                <td style={{ padding: '3px 0', fontWeight: 800, color: '#111' }}>Venue :</td>
-                <td style={{ padding: '3px 0', fontWeight: 600, color: '#111' }}>Katargam Studio</td>
+                <td style={{ padding: '2.5px 0', fontWeight: 600, color: '#475569' }}>Venue :</td>
+                <td style={{ padding: '2.5px 0', fontWeight: 500, color: '#111827' }}>Katargam Studio</td>
               </tr>
             </tbody>
           </table>
 
-          {/* Service Table */}
-          <table style={{ width: '100%', borderCollapse: 'collapse', border: '1.5px solid #222' }}>
+          {/* Service Table (Clean Sadu & Simple horizontal rules) */}
+          <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 6 }}>
             <thead>
-              <tr style={{ background: '#fdfefe' }}>
-                <th style={{ border: '1.5px solid #222', padding: '6px 8px', fontSize: 11.5, fontWeight: 800, textAlign: 'center', verticalAlign: 'middle' }}>SERVICE</th>
-                <th style={{ border: '1.5px solid #222', padding: '6px 4px', fontSize: 11.5, fontWeight: 800, textAlign: 'center', verticalAlign: 'middle', width: 45 }}>QTY</th>
-                <th style={{ border: '1.5px solid #222', padding: '6px 6px', fontSize: 11.5, fontWeight: 800, textAlign: 'center', verticalAlign: 'middle', width: 65 }}>PRICE</th>
-                <th style={{ border: '1.5px solid #222', padding: '6px 8px', fontSize: 11.5, fontWeight: 800, textAlign: 'center', verticalAlign: 'middle', width: 75 }}>TOTAL</th>
+              <tr>
+                <th style={{ borderTop: '1px solid #334155', borderBottom: '1px solid #334155', padding: '6px 4px', fontSize: 11, fontWeight: 600, textAlign: 'left', verticalAlign: 'middle', color: '#334155', letterSpacing: '0.04em' }}>SERVICE</th>
+                <th style={{ borderTop: '1px solid #334155', borderBottom: '1px solid #334155', padding: '6px 4px', fontSize: 11, fontWeight: 600, textAlign: 'center', verticalAlign: 'middle', width: 42, color: '#334155', letterSpacing: '0.04em' }}>QTY</th>
+                <th style={{ borderTop: '1px solid #334155', borderBottom: '1px solid #334155', padding: '6px 4px', fontSize: 11, fontWeight: 600, textAlign: 'right', verticalAlign: 'middle', width: 65, color: '#334155', letterSpacing: '0.04em' }}>PRICE</th>
+                <th style={{ borderTop: '1px solid #334155', borderBottom: '1px solid #334155', padding: '6px 4px', fontSize: 11, fontWeight: 600, textAlign: 'right', verticalAlign: 'middle', width: 75, color: '#334155', letterSpacing: '0.04em' }}>TOTAL</th>
               </tr>
             </thead>
             <tbody>
@@ -2981,18 +2983,18 @@ function BillingContent() {
                 const netAmt = calcLineTotal(l);
                 return (
                   <tr key={i}>
-                    <td style={{ border: '1.5px solid #222', padding: '6px 8px', fontSize: 12, fontWeight: 600, verticalAlign: 'middle' }}>
+                    <td style={{ padding: '5px 4px', fontSize: 12, fontWeight: 500, verticalAlign: 'middle', color: '#111827' }}>
                       <div>{cleanServiceNameForBill(l.name)}</div>
                       {l.expiry && l.type === 'P' && (
-                        <div style={{ fontSize: 9.5, color: '#475569', fontWeight: 600 }}>
+                        <div style={{ fontSize: 9.5, color: '#64748b', fontWeight: 400 }}>
                           Exp: {fmtExpiry(l.expiry)}{l.batch ? ` · Batch: ${l.batch}` : ''}
                         </div>
                       )}
-                      {discAmt > 0 && <div style={{ fontSize: 9.5, color: '#16a34a' }}>(Disc: −₹{discAmt})</div>}
+                      {discAmt > 0 && <div style={{ fontSize: 9.5, color: '#15803d' }}>(Disc: −₹{discAmt})</div>}
                     </td>
-                    <td style={{ border: '1.5px solid #222', textAlign: 'center', verticalAlign: 'middle', padding: '6px 4px', fontSize: 12, fontWeight: 600 }}>{l.qty}</td>
-                    <td style={{ border: '1.5px solid #222', textAlign: 'right', verticalAlign: 'middle', padding: '6px 6px', fontSize: 12, fontWeight: 600 }}>{Number(l.price).toLocaleString('en-IN')}</td>
-                    <td style={{ border: '1.5px solid #222', textAlign: 'right', verticalAlign: 'middle', padding: '6px 8px', fontSize: 12.5, fontWeight: 800 }}>{netAmt.toLocaleString('en-IN')}</td>
+                    <td style={{ textAlign: 'center', verticalAlign: 'middle', padding: '5px 4px', fontSize: 12, color: '#334155' }}>{l.qty}</td>
+                    <td style={{ textAlign: 'right', verticalAlign: 'middle', padding: '5px 4px', fontSize: 12, color: '#334155' }}>{Number(l.price).toLocaleString('en-IN')}</td>
+                    <td style={{ textAlign: 'right', verticalAlign: 'middle', padding: '5px 4px', fontSize: 12.5, fontWeight: 600, color: '#111827' }}>{netAmt.toLocaleString('en-IN')}</td>
                   </tr>
                 );
               })}
@@ -3000,26 +3002,26 @@ function BillingContent() {
           </table>
 
           {/* Totals Summary */}
-          <table style={{ width: '100%', borderCollapse: 'collapse', border: '1.5px solid #222', borderTop: 'none', marginBottom: 18 }}>
+          <table style={{ width: '100%', borderCollapse: 'collapse', borderTop: '1px solid #334155', marginBottom: 16 }}>
             <tbody>
               <tr>
-                <td style={{ border: '1.5px solid #222', borderTop: 'none', padding: '6px 10px', fontSize: 12.5, fontWeight: 800, verticalAlign: 'middle' }}>Total</td>
-                <td style={{ border: '1.5px solid #222', borderTop: 'none', padding: '6px 10px', fontSize: 13.5, fontWeight: 800, textAlign: 'right', verticalAlign: 'middle' }}>₹{Number(printInv.total || 0).toLocaleString('en-IN')}</td>
+                <td style={{ padding: '6px 4px 3px 4px', fontSize: 13, fontWeight: 700, verticalAlign: 'middle', color: '#111827' }}>Grand Total</td>
+                <td style={{ padding: '6px 4px 3px 4px', fontSize: 13.5, fontWeight: 700, textAlign: 'right', verticalAlign: 'middle', color: '#111827' }}>₹{Number(printInv.total || 0).toLocaleString('en-IN')}</td>
               </tr>
               {Number(printInv.advance || 0) > 0 && (
                 <tr>
-                  <td style={{ border: '1.5px solid #222', padding: '6px 10px', fontSize: 12.5, fontWeight: 800, verticalAlign: 'middle' }}>Advance</td>
-                  <td style={{ border: '1.5px solid #222', padding: '6px 10px', fontSize: 13.5, fontWeight: 800, textAlign: 'right', verticalAlign: 'middle' }}>₹{Number(printInv.advance).toLocaleString('en-IN')}</td>
+                  <td style={{ padding: '3.5px 4px', fontSize: 12.5, color: '#475569', verticalAlign: 'middle' }}>Advance Received</td>
+                  <td style={{ padding: '3.5px 4px', fontSize: 12.5, fontWeight: 500, textAlign: 'right', verticalAlign: 'middle', color: '#111827' }}>₹{Number(printInv.advance).toLocaleString('en-IN')}</td>
                 </tr>
               )}
               <tr>
-                <td style={{ border: '1.5px solid #222', padding: '6px 10px', fontSize: 12.5, fontWeight: 800, verticalAlign: 'middle' }}>{Number(printInv.balance || 0) > 0 ? 'Received / Paid' : 'Payment'}</td>
-                <td style={{ border: '1.5px solid #222', padding: '6px 10px', fontSize: 13.5, fontWeight: 800, textAlign: 'right', verticalAlign: 'middle' }}>₹{(Number(printInv.paid || 0) > 0 ? Number(printInv.paid) : Number(printInv.total || 0) - Number(printInv.advance || 0)).toLocaleString('en-IN')}</td>
+                <td style={{ padding: '3.5px 4px', fontSize: 12.5, color: '#475569', verticalAlign: 'middle' }}>{Number(printInv.balance || 0) > 0 ? 'Received / Paid' : 'Payment'}</td>
+                <td style={{ padding: '3.5px 4px', fontSize: 12.5, fontWeight: 500, textAlign: 'right', verticalAlign: 'middle', color: '#111827' }}>₹{(Number(printInv.paid || 0) > 0 ? Number(printInv.paid) : Number(printInv.total || 0) - Number(printInv.advance || 0)).toLocaleString('en-IN')}</td>
               </tr>
               {Number(printInv.balance || 0) > 0 && (
-                <tr style={{ background: '#fff1f2' }}>
-                  <td style={{ border: '1.5px solid #222', padding: '6px 10px', fontSize: 12.5, fontWeight: 800, color: '#dc2626', verticalAlign: 'middle' }}>Balance Due</td>
-                  <td style={{ border: '1.5px solid #222', padding: '6px 10px', fontSize: 13.5, fontWeight: 800, textAlign: 'right', color: '#dc2626', verticalAlign: 'middle' }}>₹{Number(printInv.balance).toLocaleString('en-IN')}</td>
+                <tr>
+                  <td style={{ padding: '5px 4px 2px 4px', fontSize: 13, fontWeight: 700, color: '#111827', verticalAlign: 'middle' }}>Balance Due</td>
+                  <td style={{ padding: '5px 4px 2px 4px', fontSize: 13, fontWeight: 700, textAlign: 'right', color: '#111827', verticalAlign: 'middle' }}>₹{Number(printInv.balance).toLocaleString('en-IN')}</td>
                 </tr>
               )}
             </tbody>
@@ -3553,7 +3555,7 @@ function BillingContent() {
                 >
                   <span style={{ fontSize: 12, fontWeight: 700, color: editingInvoiceId ? '#1d4ed8' : '#15803d' }}>
                     {editingInvoiceId
-                      ? `✎ Editing Invoice: ${data?.invoices?.find((i) => i.id === editingInvoiceId)?.no || ''}`
+                      ? `✎ Editing Estimate: ${formatEstimateNo(data?.invoices?.find((i) => i.id === editingInvoiceId)?.no)}`
                       : `Appt: ${appointmentRef}`}
                   </span>
                   {editingInvoiceId && (
@@ -3716,7 +3718,7 @@ function BillingContent() {
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                     <label className="label" style={{ margin: 0, fontWeight: 800, fontSize: 12.5 }}>
-                      Invoice Line Items
+                      Estimate Line Items
                     </label>
                     <span
                       style={{
@@ -5156,7 +5158,7 @@ function BillingContent() {
                     {hasBelowBuyLines
                       ? '⛔ Below Buy Price — Cannot Sell'
                       : editingInvoiceId
-                      ? 'Update Invoice & Print'
+                      ? 'Update Estimate & Print'
                       : 'Generate & Save Bill (Ctrl+Enter)'}
                   </span>
                 </button>
@@ -5177,7 +5179,7 @@ function BillingContent() {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12, gap: 10, flexWrap: 'wrap' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                 <h2 style={{ fontWeight: 700, fontSize: 15.5, margin: 0, color: 'var(--text)' }}>
-                  Recent Invoices
+                  Recent Estimates
                 </h2>
                 <span
                   style={{
@@ -5198,7 +5200,7 @@ function BillingContent() {
                 <input
                   type="search"
                   className="input"
-                  placeholder="Search invoice…"
+                  placeholder="Search estimate…"
                   value={historySearch}
                   onChange={(e) => setHistorySearch(e.target.value)}
                   style={{ padding: '5px 10px 5px 28px', fontSize: 11.5, height: 30 }}
@@ -5225,7 +5227,7 @@ function BillingContent() {
                 }}
               >
                 <div style={{ fontSize: 10, color: '#64748b', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-                  Invoices
+                  Estimates
                 </div>
                 <div style={{ fontSize: 15, fontWeight: 800, color: '#0f172a', marginTop: 2, lineHeight: 1.2 }}>
                   {invoiceStats.count}
@@ -5268,7 +5270,7 @@ function BillingContent() {
             {filteredInvoices.length === 0 ? (
               <div className="empty-state" style={{ padding: '24px 16px' }}>
                 <History size={32} />
-                <h3 style={{ fontSize: 13.5, marginTop: 6 }}>No invoices found</h3>
+                <h3 style={{ fontSize: 13.5, marginTop: 6 }}>No estimates found</h3>
                 <p style={{ fontSize: 11.5 }}>Generated bills and receipts will appear here.</p>
               </div>
             ) : (
@@ -5279,7 +5281,7 @@ function BillingContent() {
                     <table style={{ width: '100%', borderCollapse: 'collapse', tableLayout: 'auto' }}>
                       <thead style={{ background: '#f8fafc', borderBottom: '1px solid #e2e8f0' }}>
                         <tr>
-                          <th style={{ padding: '9px 10px', fontSize: 10, textAlign: 'left', fontWeight: 700, color: '#475569', textTransform: 'uppercase', letterSpacing: '0.04em', whiteSpace: 'nowrap' }}>Invoice &amp; Date</th>
+                          <th style={{ padding: '9px 10px', fontSize: 10, textAlign: 'left', fontWeight: 700, color: '#475569', textTransform: 'uppercase', letterSpacing: '0.04em', whiteSpace: 'nowrap' }}>Estimate &amp; Date</th>
                           <th style={{ padding: '9px 10px', fontSize: 10, textAlign: 'left', fontWeight: 700, color: '#475569', textTransform: 'uppercase', letterSpacing: '0.04em', whiteSpace: 'nowrap' }}>Bride &amp; Mobile</th>
                           <th style={{ padding: '9px 10px', fontSize: 10, textAlign: 'left', fontWeight: 700, color: '#475569', textTransform: 'uppercase', letterSpacing: '0.04em' }}>Events &amp; Schedule</th>
                           <th style={{ padding: '9px 10px', fontSize: 10, textAlign: 'left', fontWeight: 700, color: '#475569', textTransform: 'uppercase', letterSpacing: '0.04em', whiteSpace: 'nowrap' }}>Package Tier</th>
@@ -5317,7 +5319,7 @@ function BillingContent() {
                                     }}
                                     title="Click to view official receipt"
                                   >
-                                    {inv.no}
+                                    {formatEstimateNo(inv.no)}
                                   </button>
                                   {bridalInfo.isBridal ? (
                                     <span style={{ fontSize: 9.5, fontWeight: 800, color: '#be185d', background: '#fdf2f8', border: '1px solid #fbcfe8', padding: '1px 5px', borderRadius: 4 }}>
@@ -5563,7 +5565,7 @@ function BillingContent() {
                                         ? '✅ PDF Sent!'
                                         : waPdfStatus[inv.id] === 'failed'
                                         ? '❌ PDF Failed'
-                                        : 'Send PDF Invoice via WhatsApp'
+                                        : 'Send PDF Estimate via WhatsApp'
                                     }
                                     style={{
                                       background: waPdfStatus[inv.id] === 'sent' ? '#dcfce7' : waPdfStatus[inv.id] === 'failed' ? '#fee2e2' : '#ecfdf5',
@@ -5583,11 +5585,11 @@ function BillingContent() {
                                     )}
                                   </button>
 
-                                  {/* Delete Invoice */}
+                                  {/* Delete Estimate */}
                                   <button
                                     type="button"
                                     className="pos-action-btn"
-                                    title="Delete Invoice & Return Stock"
+                                    title="Delete Estimate & Return Stock"
                                     style={{
                                       background: '#fef2f2',
                                       color: '#dc2626',
@@ -5646,7 +5648,7 @@ function BillingContent() {
                                 fontFamily: 'monospace, sans-serif',
                               }}
                             >
-                              {inv.no}
+                              {formatEstimateNo(inv.no)}
                             </button>
                             {bridalInfo.isBridal ? (
                               <span style={{ fontSize: 9.5, fontWeight: 800, color: '#be185d', background: '#fdf2f8', border: '1px solid #fbcfe8', padding: '1px 5px', borderRadius: 4 }}>
@@ -5776,7 +5778,7 @@ function BillingContent() {
                           <button
                             type="button"
                             className="pos-action-btn"
-                            title="Delete Invoice"
+                            title="Delete Estimate"
                             onClick={() => setDeleteInvoiceId(inv.id)}
                             style={{ width: 26, height: 26, borderRadius: 5, background: '#fef2f2', color: '#dc2626', border: '1px solid #fecaca', marginLeft: 'auto' }}
                           >
@@ -6081,7 +6083,7 @@ function BillingContent() {
           <div className="form-grid">
             <div className="form-group" style={{ gridColumn: '1 / -1' }}>
               <div style={{ background: '#f8fafc', padding: 12, borderRadius: 8, fontSize: 13, display: 'flex', justifyContent: 'space-between' }}>
-                <span>Invoice: <b>{settleInvoice.no}</b></span>
+                <span>Estimate: <b>{formatEstimateNo(settleInvoice.no)}</b></span>
                 <span>Outstanding Balance: <b style={{ color: 'var(--red)' }}>{money(settleInvoice.balance)}</b></span>
               </div>
             </div>
@@ -6122,26 +6124,26 @@ function BillingContent() {
         </Modal>
       )}
 
-      {/* Delete Invoice Confirmation Modal */}
+      {/* Delete Estimate Confirmation Modal */}
       {deleteInvoiceId && (
         <Modal
           isOpen={!!deleteInvoiceId}
           onClose={() => setDeleteInvoiceId(null)}
-          title="🗑️ Delete Invoice & Restore Stock"
+          title="🗑️ Delete Estimate & Restore Stock"
           footer={
             <>
               <button className="btn btn-ghost" onClick={() => setDeleteInvoiceId(null)}>
                 Cancel
               </button>
               <button className="btn btn-danger" onClick={() => handleDeleteInvoice(deleteInvoiceId)}>
-                Delete Invoice
+                Delete Estimate
               </button>
             </>
           }
         >
           <p style={{ fontSize: 13.5, color: 'var(--text)', margin: '0 0 8px' }}>
-            Are you sure you want to delete invoice{' '}
-            <b>{data?.invoices?.find((i) => i.id === deleteInvoiceId)?.no}</b> for{' '}
+            Are you sure you want to delete estimate{' '}
+            <b>{formatEstimateNo(data?.invoices?.find((i) => i.id === deleteInvoiceId)?.no)}</b> for{' '}
             <b>{data?.invoices?.find((i) => i.id === deleteInvoiceId)?.customer}</b>?
           </p>
           <p style={{ fontSize: 12, color: 'var(--muted)', margin: 0 }}>
@@ -6309,7 +6311,7 @@ function BillingContent() {
           <span style={{ fontWeight: 800, padding: '3px 8px', background: '#f1f5f9', border: '1px solid #cbd5e1', borderRadius: 5, textAlign: 'center', color: '#0f172a' }}>
             Ctrl + Enter
           </span>
-          <span style={{ color: '#334155' }}>Save Invoice &amp; Open Print Receipt</span>
+          <span style={{ color: '#334155' }}>Save Estimate &amp; Open Print Receipt</span>
 
           <span style={{ fontWeight: 800, padding: '3px 8px', background: '#f1f5f9', border: '1px solid #cbd5e1', borderRadius: 5, textAlign: 'center', color: '#0f172a' }}>
             Esc

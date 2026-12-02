@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 import { useSalonStore, resolveBridalBookingPrice, DEFAULT_BRIDAL_PACKAGES } from '@/lib/store';
 import { scheduleSave } from '@/lib/sync';
-import { uid, todayISO, money, fmtDate, formatCustomerContactName, autoCapitalizeName, FIFTEEN_MIN_TIME_SLOTS } from '@/lib/utils';
+import { uid, todayISO, money, fmtDate, formatCustomerContactName, autoCapitalizeName, FIFTEEN_MIN_TIME_SLOTS, formatEstimateNo } from '@/lib/utils';
 import { BridalBooking, BridalPackage, Invoice, InvoiceLine, SharedCustomerBridge } from '@/types/salon';
 import Modal from '@/components/ui/Modal';
 import { useToast } from '@/components/ui/Toast';
@@ -1390,7 +1390,7 @@ export function BridalPanel({
     );
 
     const invId = existingInv ? existingInv.id : uid();
-    const invNo = existingInv ? existingInv.no : `INV-${data?.invoiceSeq || 1001}`;
+    const invNo = existingInv ? existingInv.no : `EST-${data?.invoiceSeq || 1001}`;
     const invSeq = existingInv ? (data?.invoiceSeq || 1001) : (data?.invoiceSeq || 1001) + 1;
     const advPaid = Number(b.advance || 0);
     const bal = Math.max(0, totalPkg - advPaid);
@@ -1503,13 +1503,13 @@ export function BridalPanel({
         }));
         scheduleSave();
       }
-      toast(`✅ ${b.name}'s invoice ${existingInv.no} is already in Invoice History! (No duplicate created)`, 'success');
+      toast(`✅ ${b.name}'s estimate ${formatEstimateNo(existingInv.no)} is already in Estimate History! (No duplicate created)`, 'success');
       router.push(`/admin/billing?tab=history&search=${encodeURIComponent(existingInv.no)}`);
       return;
     }
 
     handleGenerateInvoice(b);
-    toast(`✅ Moved ${b.name} to Invoice History! (No duplicate created)`, 'success');
+    toast(`✅ Moved ${b.name} to Estimate History! (No duplicate created)`, 'success');
     router.push(`/admin/billing?tab=history&search=${encodeURIComponent(b.name)}`);
   };
 

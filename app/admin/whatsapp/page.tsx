@@ -212,10 +212,10 @@ export default function WhatsAppHubPage() {
 
   const carouselSlidesData = useMemo(() => [
     {
-      incoming: 'Hi, Can you send me my last invoice?',
-      outgoing: 'Sure, sending your digital PDF Invoice here 🧾',
-      badge: 'Invoice Sent',
-      title: 'Send Invoice in One Click',
+      incoming: 'Hi, Can you send me my last estimate?',
+      outgoing: 'Sure, sending your digital PDF Estimate here 🧾',
+      badge: 'Estimate Sent',
+      title: 'Send Estimate in One Click',
       desc: 'Bills, party statements, reminders and all transactions are shared instantly from a smart panel.',
     },
     {
@@ -530,7 +530,7 @@ export default function WhatsAppHubPage() {
     };
     const inv = invoices.find((i) => i.id === selectedInvoiceId) ||
       invoices[0] || {
-        no: 'INV-1001',
+        no: 'EST-1001',
         date: todayISO(),
         customer: clientName,
         subtotal: 2500,
@@ -621,7 +621,7 @@ export default function WhatsAppHubPage() {
     if (selectedTemplate === 'invoice') {
       const inv = invoices.find((i) => i.id === selectedInvoiceId) ||
         invoices[0] || {
-          no: 'INV-1001',
+          no: 'EST-1001',
           date: todayISO(),
           customer: clientName,
           subtotal: 2500,
@@ -1968,7 +1968,7 @@ export default function WhatsAppHubPage() {
               >
                 {[
                   { id: 'appointment', label: '📅 Booking Confirm', color: 'var(--teal)' },
-                  { id: 'invoice', label: '🧾 Invoice Receipt', color: '#16a34a' },
+                  { id: 'invoice', label: '🧾 Estimate Receipt', color: '#16a34a' },
                   { id: 'birthday', label: '🎂 Birthday Wish', color: '#e69a22' },
                   { id: 'anniversary', label: '💍 Anniversary Wish', color: '#9333ea' },
                   { id: 'review', label: '⭐ Google Review', color: '#3b6ff5' },

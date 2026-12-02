@@ -5,7 +5,7 @@ import { Invoice, SalonData } from '@/types/salon';
 import { SHREE_INVOICE_BILL_LOGO_BASE64 } from './logo-base64';
 import { format, parseISO } from 'date-fns';
 import { sendWhatsAppTemplateMessage } from './whatsapp';
-import { fmtExpiry, formatSalonPhones } from './utils';
+import { fmtExpiry, formatSalonPhones, formatEstimateNo, stripEstimatePrefix } from './utils';
 
 export function formatIndianDate(dateStr: string): string {
   try {
@@ -54,8 +54,27 @@ function buildInvoiceReceiptHtml(inv: Invoice, salonData?: SalonData): HTMLEleme
   const salonEmail = salonData?.settings?.email || 'shreebeauty.studio22@gmail.com';
   const salonPhone = formatSalonPhones(salonData?.settings);
 
-  const invNo = (inv.no || inv.id || 'INV-001').replace(/^INV-/, '');
+  const invNo = stripEstimatePrefix(inv.no || inv.id, '001');
   const invDate = inv.date ? formatIndianDate(inv.date) : formatIndianDate(new Date().toISOString());
+  const linkedBridal = (salonData?.bridal || []).find(
+    (b) =>
+      (inv.bridalBookingId && b.id === inv.bridalBookingId) ||
+      (b.invoiceId && b.invoiceId === inv.id)
+  );
+  const rawEventDate =
+    inv.eventDate ||
+    inv.appointmentDate ||
+    linkedBridal?.weddingDate ||
+    linkedBridal?.date ||
+    '';
+  const eventDate = rawEventDate ? formatIndianDate(rawEventDate) : '';
+  const venueText = (inv.venue || linkedBridal?.venue || '').trim();
+  const isEventOrBridal = Boolean(
+    inv.bridalBookingId ||
+    linkedBridal ||
+    inv.id?.startsWith('booking-') ||
+    inv.no?.startsWith('BK-')
+  );
 
   const linesHtml = (inv.lines || [])
     .map((l) => {
@@ -122,7 +141,7 @@ function buildInvoiceReceiptHtml(inv: Invoice, salonData?: SalonData): HTMLEleme
     <table class="receipt-info-table" style="width: 100%; border-collapse: collapse; border: none; margin-bottom: 12px; font-size: 12.5px; line-height: 1.45;">
       <tbody>
         <tr style="border: none;">
-          <td style="width: 82px; padding: 2.5px 0; font-weight: 600; color: #475569; border: none; border-bottom: none;">Inv. No :</td>
+          <td style="width: 82px; padding: 2.5px 0; font-weight: 600; color: #475569; border: none; border-bottom: none;">Est. No :</td>
           <td style="padding: 2.5px 0; font-weight: 500; color: #111827; border: none; border-bottom: none;">${invNo}</td>
         </tr>
         <tr style="border: none;">
@@ -137,22 +156,18 @@ function buildInvoiceReceiptHtml(inv: Invoice, salonData?: SalonData): HTMLEleme
           <td style="padding: 2.5px 0; font-weight: 600; color: #475569; border: none; border-bottom: none;">Phone :</td>
           <td style="padding: 2.5px 0; font-weight: 500; color: #111827; border: none; border-bottom: none;">${inv.mobile || '—'}</td>
         </tr>
-        ${inv.eventDate && formatIndianDate(inv.eventDate) !== invDate ? `
+        ${(eventDate || isEventOrBridal) ? `
         <tr style="border: none;">
-          <td style="padding: 2.5px 0; font-weight: 600; color: #475569; border: none; border-bottom: none;">Event :</td>
-          <td style="padding: 2.5px 0; font-weight: 500; color: #111827; border: none; border-bottom: none;">${formatIndianDate(inv.eventDate)}</td>
+          <td style="padding: 2.5px 0; font-weight: 600; color: #475569; border: none; border-bottom: none;">Event Date :</td>
+          <td style="padding: 2.5px 0; font-weight: 500; color: #111827; border: none; border-bottom: none;">${eventDate || '—'}</td>
         </tr>
         ` : ''}
-        ${inv.venue ? `
+        ${(venueText || isEventOrBridal) ? `
         <tr style="border: none;">
           <td style="padding: 2.5px 0; font-weight: 600; color: #475569; border: none; border-bottom: none;">Venue :</td>
-          <td style="padding: 2.5px 0; font-weight: 500; color: #111827; border: none; border-bottom: none;">${inv.venue}</td>
+          <td style="padding: 2.5px 0; font-weight: 500; color: #111827; border: none; border-bottom: none;">${venueText || '—'}</td>
         </tr>
         ` : ''}
-        <tr style="border: none;">
-          <td style="padding: 2.5px 0; font-weight: 600; color: #475569; border: none; border-bottom: none;">Payment :</td>
-          <td style="padding: 2.5px 0; font-weight: 500; color: #111827; border: none; border-bottom: none;">${inv.mode || 'Cash'}</td>
-        </tr>
       </tbody>
     </table>
 
@@ -347,8 +362,8 @@ export async function generateInvoicePDFBlob(
     }
 
     const safeCustomer = (inv.customer || 'Client').replace(/[^a-zA-Z0-9]/g, '_');
-    const safeNo = (inv.no || inv.id || 'INV').replace(/[^a-zA-Z0-9_-]/g, '');
-    const filename = `Invoice_${safeNo}_${safeCustomer}.pdf`;
+    const safeNo = formatEstimateNo(inv.no || inv.id || 'EST').replace(/[^a-zA-Z0-9_-]/g, '');
+    const filename = `Estimate_${safeNo}_${safeCustomer}.pdf`;
 
     return { pdf, filename };
   } finally {
@@ -403,7 +418,7 @@ export async function sendInvoiceTextViaWhatsApp(
     return {
       success: false,
       method: 'none',
-      message: 'This invoice has no valid mobile number for the customer.',
+      message: 'This estimate has no valid mobile number for the customer.',
     };
   }
 
@@ -419,7 +434,7 @@ export async function sendInvoiceTextViaWhatsApp(
       languageCode: 'en_US',
       bodyParameters: [
         (inv.customer || 'Customer').trim(),
-        inv.no || 'INV-1001',
+        formatEstimateNo(inv.no),
         Number(inv.total || 0).toLocaleString('en-IN'),
         paymentStatus,
       ],
@@ -429,7 +444,7 @@ export async function sendInvoiceTextViaWhatsApp(
     if (res.success) {
       return {
         ...res,
-        message: `✅ WhatsApp text receipt for #${inv.no} sent successfully!`,
+        message: `✅ WhatsApp text receipt for #${formatEstimateNo(inv.no)} sent successfully!`,
       };
     }
     return res;
@@ -478,7 +493,8 @@ export async function sendInvoicePDFViaWhatsApp(
   try {
     const { pdf, filename } = await generateInvoicePDFBlob(inv, salonData, formatType);
     const pdfBase64 = pdf.output('datauristring');
-    const caption = `✨ *${salon.toUpperCase()} — Official Invoice #${inv.no}* ✨\nDear ${inv.customer || 'Customer'}, thank you for visiting ${salon}! 💖\nYour official tax receipt is attached below.`;
+    const estNo = formatEstimateNo(inv.no);
+    const caption = `✨ *${salon.toUpperCase()} — Official Estimate #${estNo}* ✨\nDear ${inv.customer || 'Customer'}, thank you for visiting ${salon}! 💖\nYour official estimate receipt is attached below.`;
 
     const res = await fetch('/api/whatsapp/send-pdf', {
       method: 'POST',
@@ -492,7 +508,7 @@ export async function sendInvoicePDFViaWhatsApp(
         templateName: 'shree_invoice_pdf',
         templateParameters: [
           (inv.customer || 'Customer').trim(),
-          inv.no || 'INV-1001',
+          estNo,
           Number(inv.total || 0).toLocaleString('en-IN'),
           paymentStatus,
         ],
@@ -507,14 +523,14 @@ export async function sendInvoicePDFViaWhatsApp(
         return {
           success: true,
           method: 'meta_template_pdf',
-          message: '✅ Official Invoice PDF sent directly to customer WhatsApp!',
+          message: '✅ Official Estimate PDF sent directly to customer WhatsApp!',
         };
       }
       return {
         success: true,
         method: json.method || 'pdf',
         isPendingTemplate: json.isPendingTemplate,
-        message: json.message || '✅ PDF Invoice dispatched to customer WhatsApp!',
+        message: json.message || '✅ PDF Estimate dispatched to customer WhatsApp!',
       };
     }
 
@@ -525,7 +541,7 @@ export async function sendInvoicePDFViaWhatsApp(
       is24HourWindow: json.is24HourWindow,
       isPaymentRequired: json.isPaymentRequired,
       paymentUrl: json.paymentUrl,
-      message: json.error || json.message || 'Failed to send PDF invoice via WhatsApp.',
+      message: json.error || json.message || 'Failed to send PDF estimate via WhatsApp.',
     };
   } catch (pdfErr: any) {
     console.error('[Invoice PDF] PDF send error:', pdfErr);
@@ -552,13 +568,15 @@ export function buildInvoicePDFShareCaption(inv: Invoice, salonData?: SalonData)
     inv.balance !== undefined ? inv.balance : Math.max(0, totalAmt - Number(inv.advance || 0) - Number(inv.paid || 0))
   );
 
+  const estNo = formatEstimateNo(inv.no);
+
   return `✨ *${salon.toUpperCase()}* ✨
-🧾 *Official Invoice Receipt #${inv.no || 'INV'}*
+🧾 *Official Estimate Receipt #${estNo}*
 
 Dear *${inv.customer || 'Valued Customer'}*,
 Thank you for visiting ${salon}! 💖
 
-📄 Your official tax invoice document is attached below.
+📄 Your official estimate document is attached below.
 💰 *Total Amount:* ₹${totalAmt.toLocaleString('en-IN')}
 ${balanceDue > 0 ? `⚠️ *Balance Due:* ₹${balanceDue.toLocaleString('en-IN')}\n` : '✅ *Payment Status:* Paid in Full\n'}
 📍 *Studio:* ${salonAddress}
@@ -595,10 +613,11 @@ export function buildPublicInvoiceMessage(inv: Invoice, salonData?: SalonData): 
     typeof window !== 'undefined' && window.location?.origin
       ? window.location.origin
       : 'https://shreebeauty.studio';
-  const publicPdfUrl = `${origin}/invoice/view?no=${encodeURIComponent(inv.no || 'INV-1001')}`;
+  const publicPdfUrl = `${origin}/invoice/view?no=${encodeURIComponent(inv.no || 'EST-1001')}`;
+  const estNo = formatEstimateNo(inv.no);
 
   return `✨ *${salon.toUpperCase()}* ✨
-🧾 *OFFICIAL INVOICE #${inv.no || 'INV'}*
+🧾 *OFFICIAL ESTIMATE #${estNo}*
 ────────────────────────────
 Dear *${inv.customer || 'Valued Customer'}*,
 Thank you for visiting ${salon}! 💖
@@ -658,13 +677,13 @@ export async function shareInvoicePDFViaDirectWhatsApp(
         if (navigator.canShare({ files: [pdfFile] })) {
           await navigator.share({
             files: [pdfFile],
-            title: `${salon} Invoice #${inv.no || 'INV'}`,
+            title: `${salon} Estimate #${formatEstimateNo(inv.no)}`,
             text: pdfCaption,
           });
           return {
             success: true,
             method: 'native_share',
-            message: '✅ Invoice PDF shared directly via WhatsApp!',
+            message: '✅ Estimate PDF shared directly via WhatsApp!',
           };
         }
       } catch (shareErr: any) {
