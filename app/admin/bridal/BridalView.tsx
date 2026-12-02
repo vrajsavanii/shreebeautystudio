@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   Plus, Pencil, Trash2, Heart, Calendar, MessageCircle,
   Sparkles, Check, Crown, User, CalendarDays, ShoppingBag, FileText, CheckCircle,
-  Receipt, Download, Eye, Loader2, ExternalLink, RefreshCw, Mail, Zap, History,
+  Receipt, Download, Eye, Loader2, ExternalLink, RefreshCw, Mail, Zap,
   Smartphone, RotateCcw, ChevronDown, ChevronUp, Search
 } from 'lucide-react';
 import { useSalonStore, resolveBridalBookingPrice, DEFAULT_BRIDAL_PACKAGES } from '@/lib/store';
@@ -965,6 +965,8 @@ export function BridalPanel({
             ...inv,
             customer: booking.name,
             mobile: booking.mobile,
+            eventDate: booking.weddingDate || booking.date,
+            venue: booking.venue || '',
             lines: invLines,
             subtotal: booking.package,
             total: booking.package,
@@ -1470,7 +1472,7 @@ export function BridalPanel({
     const previewInv: Invoice = {
       id: `booking-${b.id}`,
       no: existingInv?.no || `BK-${b.id.slice(-4).toUpperCase()}`,
-      date: b.date || todayISO(),
+      date: existingInv?.date || todayISO(),
       customer: b.name,
       mobile: b.mobile || '',
       bridalBookingId: b.id,
@@ -1633,93 +1635,6 @@ export function BridalPanel({
               >
                 <Trash2 size={11} /> Delete Duplicate Entry
               </button>
-            </div>
-          )}
-
-          {/* Quick Select Existing Bridal Booking to View, Edit or Delete */}
-          {data?.bridal && data.bridal.length > 0 && !editId && (
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: 8,
-                marginBottom: 10,
-                padding: '6px 10px',
-                background: '#fff1f2',
-                border: '1px solid #fbcfe8',
-                borderRadius: 8,
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', gap: 5, fontSize: 11.5, fontWeight: 700, color: '#9d174d', whiteSpace: 'nowrap' }}>
-                👑 <span>Existing Bookings ({data.bridal.length}):</span>
-              </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 6, flex: 1, justifyContent: 'flex-end', flexWrap: 'wrap' }}>
-                <select
-                  style={{
-                    flex: 1,
-                    minWidth: 160,
-                    maxWidth: 340,
-                    height: 28,
-                    fontSize: 11.5,
-                    fontWeight: 600,
-                    borderRadius: 6,
-                    border: '1px solid #f472b6',
-                    background: '#ffffff',
-                    color: '#831843',
-                    padding: '0 6px',
-                    cursor: 'pointer',
-                  }}
-                  defaultValue=""
-                  onChange={(e) => {
-                    if (!e.target.value) return;
-                    const b = (data.bridal || []).find((x) => x.id === e.target.value);
-                    if (b) {
-                      openEdit(b);
-                      e.target.value = '';
-                    }
-                  }}
-                >
-                  <option value="" disabled>Select a booking to view, edit or delete…</option>
-                  {data.bridal.map((b) => (
-                    <option key={b.id} value={b.id}>
-                      {b.name} ({b.mobile || 'No mob'}) — {b.packageName || 'Bridal'} ({money(resolveBridalBookingPrice(b, data?.bridalPackages, data?.services))})
-                    </option>
-                  ))}
-                </select>
-                {(showHistory || onViewHistory) && (
-                  <button
-                    type="button"
-                    className="btn btn-xs"
-                    onClick={() => {
-                      if (onViewHistory) {
-                        onViewHistory();
-                        return;
-                      }
-                      const el = document.getElementById('bridal-booking-history-section');
-                      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                    }}
-                    style={{
-                      height: 28,
-                      padding: '0 9px',
-                      fontSize: 11,
-                      fontWeight: 700,
-                      borderRadius: 6,
-                      border: '1px solid #f472b6',
-                      background: '#ffffff',
-                      color: '#9d174d',
-                      cursor: 'pointer',
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: 4,
-                      whiteSpace: 'nowrap',
-                    }}
-                    title="Open Bridal Booking History"
-                  >
-                    <History size={12} /> {onViewHistory ? 'History →' : 'History ↓'}
-                  </button>
-                )}
-              </div>
             </div>
           )}
 
@@ -3100,33 +3015,6 @@ export function BridalPanel({
                 title="Save bridal booking and open WhatsApp Web/App to send confirmation"
               >
                 🌐 Web Send &amp; Save
-              </motion.button>
-
-              <motion.button
-                type="button"
-                className="btn"
-                onClick={() => handleSave('api')}
-                whileTap={{ scale: 0.98 }}
-                style={{
-                  height: 46,
-                  padding: '0 14px',
-                  borderRadius: 8,
-                  background: 'linear-gradient(135deg, #0284c7 0%, #0369a1 100%)',
-                  color: '#ffffff',
-                  borderColor: '#0369a1',
-                  fontWeight: 800,
-                  fontSize: 15,
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: 6,
-                  boxShadow: '0 2px 6px rgba(2, 132, 199, 0.25)',
-                  cursor: 'pointer',
-                  whiteSpace: 'nowrap',
-                }}
-                title="Save bridal booking and send WhatsApp confirmation automatically via Cloud API"
-              >
-                ⚡ API Send &amp; Save
               </motion.button>
 
               <motion.button

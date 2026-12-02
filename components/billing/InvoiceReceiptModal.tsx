@@ -11,7 +11,6 @@ import {
   MessageSquare,
   CheckCircle2,
   Share2,
-  FileText,
   Sparkles,
   Loader2,
   AlertCircle,
@@ -1249,30 +1248,6 @@ Have a wonderful day! 🙏✨`;
                 {downloading ? <Loader2 size={13} className="spin" /> : <Download size={13} />}
                 <span>{downloading ? 'Downloading…' : 'Download PDF'}</span>
               </button>
-
-              <a
-                href={`/api/billing/${invoice.id || invoice.no}/pdf?inline=1`}
-                target="_blank"
-                rel="noreferrer"
-                className="btn btn-ghost btn-sm"
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: 5,
-                  padding: '6px 9px',
-                  fontWeight: 700,
-                  fontSize: 11.5,
-                  border: '1.5px solid #a7f3d0',
-                  borderRadius: 7,
-                  background: '#ecfdf5',
-                  color: '#047857',
-                  textDecoration: 'none',
-                  whiteSpace: 'nowrap',
-                }}
-                title="Open high-definition PDF in new browser tab"
-              >
-                <FileText size={13} /> Open Full PDF
-              </a>
 
               <button
                 type="button"

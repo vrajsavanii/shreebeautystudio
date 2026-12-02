@@ -1856,33 +1856,6 @@ export function AppointmentsPanel({
 
         <motion.button
           type="button"
-          className="btn"
-          onClick={handleSubmit((formData) => onSubmit(formData, 'api'))}
-          whileTap={{ scale: 0.98 }}
-          style={{
-            height: 46,
-            padding: '0 14px',
-            borderRadius: 8,
-            background: 'linear-gradient(135deg, #0284c7 0%, #0369a1 100%)',
-            color: '#ffffff',
-            borderColor: '#0369a1',
-            fontWeight: 800,
-            fontSize: 15,
-            display: 'inline-flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            gap: 6,
-            boxShadow: '0 2px 6px rgba(2, 132, 199, 0.25)',
-            cursor: 'pointer',
-            whiteSpace: 'nowrap',
-          }}
-          title="Save appointment and send WhatsApp confirmation automatically via Cloud API"
-        >
-          ⚡ API Send &amp; Save
-        </motion.button>
-
-        <motion.button
-          type="button"
           className="btn btn-primary"
           onClick={handleSubmit((formData) => onSubmit(formData, 'none'))}
           whileTap={{ scale: 0.98 }}

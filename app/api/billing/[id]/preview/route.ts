@@ -40,6 +40,8 @@ const SAMPLE_INVOICE_105: Invoice = {
 
 export async function GET(req: NextRequest, { params }: { params: { id: string } }) {
   const id = params.id;
+  const { searchParams } = new URL(req.url);
+  const isThermal = searchParams.get('thermal') === '1' || searchParams.get('print') === '1';
   let invoice: Invoice = SAMPLE_INVOICE_105;
   let salonData: SalonData | undefined;
 
@@ -112,7 +114,7 @@ export async function GET(req: NextRequest, { params }: { params: { id: string }
     } catch {}
   }
 
-  const html = buildReceiptHtml(invoice, salonData);
+  const html = buildReceiptHtml(invoice, salonData, { thermalPrint: isThermal });
   return new NextResponse(html, {
     status: 200,
     headers: {

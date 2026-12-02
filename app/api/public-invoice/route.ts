@@ -42,7 +42,11 @@ export async function GET(req: NextRequest) {
     const invoices = salonData.invoices || [];
     const inv = invoices.find(
       (i: any) =>
-        (no && (i.no === no || i.no === `INV-${no}` || i.no === `EST-${no}` || (i.no || '').replace(/^(INV|EST)-/i, '') === no.replace(/^(INV|EST)-/i, ''))) ||
+        (no &&
+          (i.no === no ||
+            i.no === `INV-${no}` ||
+            i.no === `EST-${no}` ||
+            (i.no || '').replace(/^(INV|EST)-/i, '') === no.replace(/^(INV|EST)-/i, ''))) ||
         (id && i.id === id)
     );
 
@@ -65,9 +69,23 @@ export async function GET(req: NextRequest) {
       printer: salonData.settings?.printer || 'both',
     };
 
+    const linkedBridal = (salonData.bridal || []).find(
+      (b: any) =>
+        (inv.bridalBookingId && b.id === inv.bridalBookingId) ||
+        (b.invoiceId && b.invoiceId === inv.id)
+    );
+    const enrichedInv = linkedBridal
+      ? {
+          ...inv,
+          bridalBookingId: inv.bridalBookingId || linkedBridal.id,
+          eventDate: inv.eventDate || linkedBridal.weddingDate || linkedBridal.date || '',
+          venue: inv.venue || linkedBridal.venue || '',
+        }
+      : inv;
+
     return NextResponse.json({
       success: true,
-      invoice: inv,
+      invoice: enrichedInv,
       settings,
     });
   } catch (err: any) {

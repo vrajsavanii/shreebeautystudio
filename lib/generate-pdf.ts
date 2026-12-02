@@ -49,6 +49,7 @@ export async function generateInvoiceReceiptPdf(inv: Invoice, salonData?: SalonD
   try {
     const page = await browser.newPage();
     await page.setViewport({ width: 400, height: 800, deviceScaleFactor: 2 });
+    await page.emulateMediaType('screen');
 
     const html = buildReceiptHtml(inv, salonData);
     await page.setContent(html, { waitUntil: 'load' });
