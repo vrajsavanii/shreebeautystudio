@@ -778,8 +778,7 @@ Have a wonderful day! 🙏✨`;
                       <td
                         style={{
                           border: 'none',
-                          borderBottom: '1px solid #e2e8f0',
-                          padding: '6px 4px',
+                          padding: '4.5px 4px',
                           textAlign: 'left',
                           fontWeight: 500,
                           color: '#111827',
@@ -790,8 +789,7 @@ Have a wonderful day! 🙏✨`;
                       <td
                         style={{
                           border: 'none',
-                          borderBottom: '1px solid #e2e8f0',
-                          padding: '6px 4px',
+                          padding: '4.5px 4px',
                           textAlign: 'center',
                           color: '#334155',
                         }}
@@ -801,8 +799,7 @@ Have a wonderful day! 🙏✨`;
                       <td
                         style={{
                           border: 'none',
-                          borderBottom: '1px solid #e2e8f0',
-                          padding: '6px 4px',
+                          padding: '4.5px 4px',
                           textAlign: 'right',
                           color: '#334155',
                         }}
@@ -812,8 +809,7 @@ Have a wonderful day! 🙏✨`;
                       <td
                         style={{
                           border: 'none',
-                          borderBottom: '1px solid #e2e8f0',
-                          padding: '6px 4px',
+                          padding: '4.5px 4px',
                           textAlign: 'right',
                           fontWeight: 600,
                           color: '#111827',
@@ -921,8 +917,7 @@ Have a wonderful day! 🙏✨`;
                   <td
                     style={{
                       border: 'none',
-                      borderTop: '1px dashed #cbd5e1',
-                      padding: '5px 4px 2px 4px',
+                      padding: '4.5px 4px 2px 4px',
                       fontWeight: 700,
                       fontSize: 13,
                       width: '55%',
@@ -934,8 +929,7 @@ Have a wonderful day! 🙏✨`;
                   <td
                     style={{
                       border: 'none',
-                      borderTop: '1px dashed #cbd5e1',
-                      padding: '5px 4px 2px 4px',
+                      padding: '4.5px 4px 2px 4px',
                       textAlign: 'right',
                       fontWeight: 700,
                       fontSize: 13,
@@ -948,8 +942,6 @@ Have a wonderful day! 🙏✨`;
                 </tr>
               </tbody>
             </table>
-
-            <div style={{ borderTop: '1px dashed #cbd5e1', margin: '8px 0 8px 0', width: '100%' }} />
 
             {/* 8. Footer */}
             <div style={{ textAlign: 'center', paddingTop: 2 }}>

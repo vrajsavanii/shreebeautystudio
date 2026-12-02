@@ -213,8 +213,7 @@ export function buildReceiptHtml(inv: Invoice, salonData?: SalonData): string {
 
   .items-table td {
     border: none;
-    border-bottom: 1px solid #e2e8f0;
-    padding: 7px 4px;
+    padding: 5px 4px;
     color: #111827;
     vertical-align: middle;
   }
@@ -255,8 +254,8 @@ export function buildReceiptHtml(inv: Invoice, salonData?: SalonData): string {
   }
 
   .summary-table tr.sum-due td {
-    border-top: 1px dashed #cbd5e1;
-    padding-top: 6px;
+    border: none;
+    padding-top: 5px;
     font-size: 13.5px;
     font-weight: 700;
     color: #111827;
@@ -385,8 +384,6 @@ export function buildReceiptHtml(inv: Invoice, salonData?: SalonData): string {
         <td class="sum-value">₹${balanceDue.toLocaleString('en-IN')}</td>
       </tr>
     </table>
-
-    <div class="divider-dashed"></div>
 
     <!-- 8. Footer -->
     <div class="footer-block">

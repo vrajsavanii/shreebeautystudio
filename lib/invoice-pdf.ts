@@ -69,19 +69,19 @@ function buildInvoiceReceiptHtml(inv: Invoice, salonData?: SalonData): HTMLEleme
 
       return `
         <tr>
-          <td style="border: none; border-bottom: 1px solid #e2e8f0; padding: 7px 4px; font-size: 12.5px; font-weight: 500; text-align: left; vertical-align: middle; color: #111827; line-height: 1.35;">
+          <td style="border: none; padding: 5px 4px; font-size: 12.5px; font-weight: 500; text-align: left; vertical-align: middle; color: #111827; line-height: 1.35;">
             <div>${displayName}</div>
             ${l.expiry && l.type === 'P' ? `<div style="font-size: 10.5px; color: #64748b; font-weight: 400; margin-top: 1px;">${l.batch ? `Lot: ${l.batch} · ` : ''}Exp: ${fmtExpiry(l.expiry)}</div>` : ''}
             ${l.staff ? `<div style="font-size: 10.5px; color: #64748b; font-weight: 400; margin-top: 2px;">Beautician: ${l.staff}</div>` : ''}
             ${discAmt > 0 ? `<div style="font-size: 10.5px; color: #475569; font-weight: 500; margin-top: 2px;">Disc: -₹${discAmt.toLocaleString('en-IN')}</div>` : ''}
           </td>
-          <td style="border: none; border-bottom: 1px solid #e2e8f0; padding: 7px 4px; font-size: 12.5px; font-weight: 400; text-align: center; vertical-align: middle; color: #334155;">
+          <td style="border: none; padding: 5px 4px; font-size: 12.5px; font-weight: 400; text-align: center; vertical-align: middle; color: #334155;">
             ${qty}
           </td>
-          <td style="border: none; border-bottom: 1px solid #e2e8f0; padding: 7px 4px; font-size: 12.5px; font-weight: 400; text-align: right; vertical-align: middle; color: #334155;">
+          <td style="border: none; padding: 5px 4px; font-size: 12.5px; font-weight: 400; text-align: right; vertical-align: middle; color: #334155;">
             ${price.toLocaleString('en-IN')}
           </td>
-          <td style="border: none; border-bottom: 1px solid #e2e8f0; padding: 7px 4px; font-size: 12.5px; font-weight: 600; text-align: right; vertical-align: middle; color: #111827;">
+          <td style="border: none; padding: 5px 4px; font-size: 12.5px; font-weight: 600; text-align: right; vertical-align: middle; color: #111827;">
             ${lineTotal.toLocaleString('en-IN')}
           </td>
         </tr>
@@ -205,10 +205,10 @@ function buildInvoiceReceiptHtml(inv: Invoice, salonData?: SalonData): HTMLEleme
             : ''
         }
         <tr>
-          <td style="border: none; ${hasDiscount ? 'border-top: 1px solid #e2e8f0; ' : ''}padding: 6px 4px 4px 4px; font-size: 13.5px; font-weight: 700; text-align: left; color: #111827;">
+          <td style="border: none; padding: 6px 4px 4px 4px; font-size: 13.5px; font-weight: 700; text-align: left; color: #111827;">
             Grand Total
           </td>
-          <td style="border: none; ${hasDiscount ? 'border-top: 1px solid #e2e8f0; ' : ''}padding: 6px 4px 4px 4px; font-size: 13.5px; font-weight: 700; text-align: right; color: #111827;">
+          <td style="border: none; padding: 6px 4px 4px 4px; font-size: 13.5px; font-weight: 700; text-align: right; color: #111827;">
             ₹${totalAmt.toLocaleString('en-IN')}
           </td>
         </tr>
@@ -258,10 +258,10 @@ function buildInvoiceReceiptHtml(inv: Invoice, salonData?: SalonData): HTMLEleme
           balanceDue > 0
             ? `
         <tr>
-          <td style="border: none; border-top: 1px dashed #cbd5e1; padding: 6px 4px 2px 4px; font-size: 13.5px; font-weight: 700; text-align: left; color: #111827;">
+          <td style="border: none; padding: 5px 4px 2px 4px; font-size: 13.5px; font-weight: 700; text-align: left; color: #111827;">
             Balance Due
           </td>
-          <td style="border: none; border-top: 1px dashed #cbd5e1; padding: 6px 4px 2px 4px; font-size: 13.5px; font-weight: 700; text-align: right; color: #111827;">
+          <td style="border: none; padding: 5px 4px 2px 4px; font-size: 13.5px; font-weight: 700; text-align: right; color: #111827;">
             ₹${balanceDue.toLocaleString('en-IN')}
           </td>
         </tr>
@@ -270,8 +270,6 @@ function buildInvoiceReceiptHtml(inv: Invoice, salonData?: SalonData): HTMLEleme
         }
       </tbody>
     </table>
-
-    <div style="border-top: 1px dashed #cbd5e1; margin: 12px 0 10px 0;"></div>
 
     <!-- Clean Minimal Footer -->
     <div style="text-align: center; padding-top: 2px;">
