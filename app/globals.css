@@ -120,6 +120,11 @@ body {
   height: 0;
 }
 
+.logo-print-only,
+.emoji-print-only {
+  display: none !important;
+}
+
 /* ─── Layout Shell ───────────────────────────────────────────────── */
 .app-shell {
   display: flex;
@@ -844,6 +849,19 @@ tbody tr.today-row {
 }
 
 .receipt-info-table tbody tr:hover {
+  background: transparent !important;
+}
+
+.receipt-items-table thead th {
+  background: #ffffff !important;
+  color: #334155;
+  vertical-align: middle !important;
+  text-align: center !important;
+  line-height: 1 !important;
+  padding: 3px 4px !important;
+}
+
+.receipt-items-table tbody tr:hover {
   background: transparent !important;
 }
 
@@ -1751,8 +1769,26 @@ a, button, input, select, textarea {
   .toast-container,
   .modal-backdrop,
   .tabs,
-  .toolbar {
+  .toolbar,
+  .logo-screen-only,
+  .emoji-screen-only {
     display: none !important;
+  }
+
+  .logo-print-only {
+    display: block !important;
+  }
+
+  .emoji-print-only {
+    display: inline-block !important;
+  }
+
+  #printable-receipt *,
+  #shree-invoice-sample-template *,
+  .thermal-receipt-58mm *,
+  .invoice-print * {
+    color: #000000 !important;
+    border-color: #000000 !important;
   }
 
   .main-area,

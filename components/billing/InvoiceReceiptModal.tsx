@@ -682,8 +682,9 @@ Have a wonderful day! 🙏✨`;
               </tbody>
             </table>
 
-            {/* 6. Services Table (Sadu & Simple horizontal rules) */}
+            {/* 6. Services Table (Sadu & Simple horizontal rules, column-wise centered headers) */}
             <table
+              className="receipt-items-table"
               style={{
                 width: '100%',
                 borderCollapse: 'collapse',
@@ -695,30 +696,32 @@ Have a wonderful day! 🙏✨`;
               <thead>
                 <tr style={{ background: '#ffffff' }}>
                   {[
-                    { title: 'SERVICE' },
-                    { title: 'QTY', width: 42 },
-                    { title: 'PRICE', width: 66 },
-                    { title: 'TOTAL', width: 74 },
-                  ].map((col) => (
+                    { label: 'SERVICE' },
+                    { label: 'QTY', width: 42 },
+                    { label: 'PRICE', width: 66 },
+                    { label: 'TOTAL', width: 72 },
+                  ].map((h) => (
                     <th
-                      key={col.title}
+                      key={h.label}
                       style={{
-                        background: '#ffffff',
                         border: 'none',
                         borderTop: '1px solid #334155',
                         borderBottom: '1px solid #334155',
-                        padding: '6px 4px',
+                        background: '#ffffff',
+                        padding: '3px 4px',
                         fontSize: 11,
                         fontWeight: 600,
-                        lineHeight: 1.15,
                         textAlign: 'center',
                         verticalAlign: 'middle',
-                        width: col.width,
+                        lineHeight: 1,
+                        width: h.width,
                         color: '#334155',
                         letterSpacing: '0.04em',
                       }}
                     >
-                      {col.title}
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: 20 }}>
+                        {h.label}
+                      </div>
                     </th>
                   ))}
                 </tr>
@@ -764,7 +767,7 @@ Have a wonderful day! 🙏✨`;
                         style={{
                           border: 'none',
                           padding: '4.5px 4px',
-                          textAlign: 'right',
+                          textAlign: 'center',
                           color: '#334155',
                         }}
                       >
@@ -774,7 +777,7 @@ Have a wonderful day! 🙏✨`;
                         style={{
                           border: 'none',
                           padding: '4.5px 4px',
-                          textAlign: 'right',
+                          textAlign: 'center',
                           fontWeight: 600,
                           color: '#111827',
                         }}

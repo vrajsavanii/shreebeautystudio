@@ -275,33 +275,35 @@ function InvoiceViewerContent() {
           </table>
 
           {/* Clean Borderless Table of Line Items */}
-          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12.5, marginBottom: 6 }}>
+          <table className="receipt-items-table" style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12.5, marginBottom: 6 }}>
             <thead>
               <tr style={{ background: '#ffffff' }}>
                 {[
-                  { title: 'SERVICE' },
-                  { title: 'QTY', width: 42 },
-                  { title: 'PRICE', width: 70 },
-                  { title: 'TOTAL', width: 78 },
-                ].map((col) => (
+                  { label: 'SERVICE' },
+                  { label: 'QTY', width: 44 },
+                  { label: 'PRICE', width: 70 },
+                  { label: 'TOTAL', width: 76 },
+                ].map((h) => (
                   <th
-                    key={col.title}
+                    key={h.label}
                     style={{
-                      background: '#ffffff',
                       borderTop: '1px solid #334155',
                       borderBottom: '1px solid #334155',
-                      padding: '6px 4px',
+                      background: '#ffffff',
+                      padding: '3px 4px',
                       textAlign: 'center',
                       verticalAlign: 'middle',
-                      lineHeight: 1.15,
-                      width: col.width,
+                      width: h.width,
                       fontSize: 11,
                       fontWeight: 600,
+                      lineHeight: 1,
                       color: '#334155',
                       letterSpacing: '0.04em',
                     }}
                   >
-                    {col.title}
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: 22 }}>
+                      {h.label}
+                    </div>
                   </th>
                 ))}
               </tr>
@@ -313,16 +315,16 @@ function InvoiceViewerContent() {
                 const sub = p * q;
                 return (
                   <tr key={idx}>
-                    <td style={{ padding: '5px 4px', fontWeight: 500, color: '#111827' }}>
+                    <td style={{ padding: '5px 4px', textAlign: 'left', fontWeight: 500, color: '#111827' }}>
                       {cleanServiceNameForBill(line.name)}
                     </td>
                     <td style={{ padding: '5px 4px', textAlign: 'center', color: '#334155' }}>
                       {q}
                     </td>
-                    <td style={{ padding: '5px 4px', textAlign: 'right', color: '#334155' }}>
+                    <td style={{ padding: '5px 4px', textAlign: 'center', color: '#334155' }}>
                       {p.toLocaleString('en-IN')}
                     </td>
-                    <td style={{ padding: '5px 4px', textAlign: 'right', fontWeight: 600, color: '#111827' }}>
+                    <td style={{ padding: '5px 4px', textAlign: 'center', fontWeight: 600, color: '#111827' }}>
                       {sub.toLocaleString('en-IN')}
                     </td>
                   </tr>

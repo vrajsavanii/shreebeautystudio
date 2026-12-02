@@ -96,10 +96,10 @@ function buildInvoiceReceiptHtml(inv: Invoice, salonData?: SalonData): HTMLEleme
           <td style="border: none; padding: 5px 4px; font-size: 12.5px; font-weight: 400; text-align: center; vertical-align: middle; color: #334155;">
             ${qty}
           </td>
-          <td style="border: none; padding: 5px 4px; font-size: 12.5px; font-weight: 400; text-align: right; vertical-align: middle; color: #334155;">
+          <td style="border: none; padding: 5px 4px; font-size: 12.5px; font-weight: 400; text-align: center; vertical-align: middle; color: #334155;">
             ${price.toLocaleString('en-IN')}
           </td>
-          <td style="border: none; padding: 5px 4px; font-size: 12.5px; font-weight: 600; text-align: right; vertical-align: middle; color: #111827;">
+          <td style="border: none; padding: 5px 4px; font-size: 12.5px; font-weight: 600; text-align: center; vertical-align: middle; color: #111827;">
             ${lineTotal.toLocaleString('en-IN')}
           </td>
         </tr>
@@ -138,6 +138,18 @@ function buildInvoiceReceiptHtml(inv: Invoice, salonData?: SalonData): HTMLEleme
     )
     .join('');
 
+  const itemHeadersHtml = [
+    { label: 'SERVICE', width: '' },
+    { label: 'QTY', width: 'width: 44px;' },
+    { label: 'PRICE', width: 'width: 70px;' },
+    { label: 'TOTAL', width: 'width: 76px;' },
+  ]
+    .map(
+      (h) =>
+        `<th style="border: none; border-top: 1px solid #334155; border-bottom: 1px solid #334155; background: #ffffff; padding: 3px 4px; text-align: center; vertical-align: middle; ${h.width}"><div style="display: flex; align-items: center; justify-content: center; height: 22px; line-height: 1; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: #334155;">${h.label}</div></th>`
+    )
+    .join('');
+
   container.innerHTML = `
     <!-- Official High-Res Studio Logo -->
     <div style="width: 100%; text-align: center; margin-bottom: 10px;">
@@ -164,21 +176,11 @@ function buildInvoiceReceiptHtml(inv: Invoice, salonData?: SalonData): HTMLEleme
       </tbody>
     </table>
 
-    <!-- Minimal Services Table (Top/bottom horizontal rules only, zero side/grid boxes) -->
-    <table style="width: 100%; border-collapse: collapse; margin-bottom: 6px; border: none; font-size: 12.5px;">
+    <!-- Minimal Services Table (Top/bottom horizontal rules only, column-wise centered headers) -->
+    <table class="receipt-items-table" style="width: 100%; border-collapse: collapse; margin-bottom: 6px; border: none; font-size: 12.5px;">
       <thead>
         <tr style="background: #ffffff;">
-          ${[
-            { title: 'SERVICE', width: '' },
-            { title: 'QTY', width: 'width: 44px;' },
-            { title: 'PRICE', width: 'width: 72px;' },
-            { title: 'TOTAL', width: 'width: 80px;' },
-          ]
-            .map(
-              (col) =>
-                `<th style="background: #ffffff; border: none; border-top: 1px solid #334155; border-bottom: 1px solid #334155; padding: 5px 4px 9px 4px; font-size: 11px; font-weight: 600; line-height: 1; text-align: center; vertical-align: middle; text-transform: uppercase; letter-spacing: 0.04em; color: #334155; ${col.width}">${col.title}</th>`
-            )
-            .join('')}
+          ${itemHeadersHtml}
         </tr>
       </thead>
       <tbody>

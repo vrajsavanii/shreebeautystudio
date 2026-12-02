@@ -234,11 +234,11 @@ export function buildReceiptHtml(
     border: none;
     border-top: 1px solid #334155;
     border-bottom: 1px solid #334155;
-    padding: 6px 4px 7px 4px;
+    padding: 7px 4px;
     font-weight: 600;
     color: #334155;
     font-size: 11px;
-    line-height: 1.15;
+    line-height: 1;
     text-align: center;
     vertical-align: middle;
     letter-spacing: 0.04em;
@@ -253,9 +253,9 @@ export function buildReceiptHtml(
   }
 
   .col-service { text-align: left; font-weight: 500; }
-  .col-qty { text-align: center; width: 42px; color: #334155; }
-  .col-price { text-align: right; width: 70px; color: #334155; }
-  .col-total { text-align: right; width: 78px; font-weight: 600; }
+  .col-qty { text-align: center; width: 44px; color: #334155; }
+  .col-price { text-align: center; width: 70px; color: #334155; }
+  .col-total { text-align: center; width: 76px; font-weight: 600; }
 
   /* Summary table: clean borderless 2-column ledger */
   .summary-table {

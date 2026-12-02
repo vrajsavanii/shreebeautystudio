@@ -2956,34 +2956,36 @@ function BillingContent() {
             </tbody>
           </table>
 
-          {/* Service Table (Clean Sadu & Simple horizontal rules) */}
-          <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 6 }}>
+          {/* Service Table (Clean Sadu & Simple horizontal rules, column-wise centered headers) */}
+          <table className="receipt-items-table" style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 6 }}>
             <thead>
               <tr style={{ background: '#ffffff' }}>
                 {[
-                  { title: 'SERVICE' },
-                  { title: 'QTY', width: 42 },
-                  { title: 'PRICE', width: 65 },
-                  { title: 'TOTAL', width: 75 },
-                ].map((col) => (
+                  { label: 'SERVICE' },
+                  { label: 'QTY', width: 42 },
+                  { label: 'PRICE', width: 65 },
+                  { label: 'TOTAL', width: 75 },
+                ].map((h) => (
                   <th
-                    key={col.title}
+                    key={h.label}
                     style={{
-                      background: '#ffffff',
                       borderTop: '1px solid #334155',
                       borderBottom: '1px solid #334155',
-                      padding: '6px 4px',
+                      background: '#ffffff',
+                      padding: '3px 4px',
                       fontSize: 11,
                       fontWeight: 600,
-                      lineHeight: 1.15,
                       textAlign: 'center',
                       verticalAlign: 'middle',
-                      width: col.width,
+                      lineHeight: 1,
+                      width: h.width,
                       color: '#334155',
                       letterSpacing: '0.04em',
                     }}
                   >
-                    {col.title}
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: 22 }}>
+                      {h.label}
+                    </div>
                   </th>
                 ))}
               </tr>
@@ -3004,8 +3006,8 @@ function BillingContent() {
                       {discAmt > 0 && <div style={{ fontSize: 9.5, color: '#15803d' }}>(Disc: −₹{discAmt})</div>}
                     </td>
                     <td style={{ textAlign: 'center', verticalAlign: 'middle', padding: '5px 4px', fontSize: 12, color: '#334155' }}>{l.qty}</td>
-                    <td style={{ textAlign: 'right', verticalAlign: 'middle', padding: '5px 4px', fontSize: 12, color: '#334155' }}>{Number(l.price).toLocaleString('en-IN')}</td>
-                    <td style={{ textAlign: 'right', verticalAlign: 'middle', padding: '5px 4px', fontSize: 12.5, fontWeight: 600, color: '#111827' }}>{netAmt.toLocaleString('en-IN')}</td>
+                    <td style={{ textAlign: 'center', verticalAlign: 'middle', padding: '5px 4px', fontSize: 12, color: '#334155' }}>{Number(l.price).toLocaleString('en-IN')}</td>
+                    <td style={{ textAlign: 'center', verticalAlign: 'middle', padding: '5px 4px', fontSize: 12.5, fontWeight: 600, color: '#111827' }}>{netAmt.toLocaleString('en-IN')}</td>
                   </tr>
                 );
               })}
