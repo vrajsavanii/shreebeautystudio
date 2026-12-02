@@ -1084,7 +1084,7 @@ export function AppointmentsPanel({
           <datalist id="appt-cust-mob-list">
             {(data?.customers || []).map((c) => (
               <option key={c.id} value={`${c.mobile} (${formatCustomerContactName(c.name)})`}>
-                {c.mobile} — 👤 {formatCustomerContactName(c.name)}
+                {c.mobile} — {formatCustomerContactName(c.name)}
               </option>
             ))}
           </datalist>

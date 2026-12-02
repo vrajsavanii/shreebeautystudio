@@ -6,7 +6,8 @@ import fs from 'fs';
 import path from 'path';
 import { Invoice, SalonData } from '@/types/salon';
 import { format, parseISO } from 'date-fns';
-import { formatSalonPhones, stripEstimatePrefix } from './utils';
+import { formatSalonPhones, stripEstimatePrefix, cleanServiceNameForBill } from './utils';
+export { cleanServiceNameForBill };
 import { SHREE_INVOICE_THERMAL_LOGO_BASE64 } from './logo-base64';
 
 export function formatIndianDate(dateStr?: string): string {
@@ -21,17 +22,6 @@ export function formatIndianDate(dateStr?: string): string {
   } catch {
     return dateStr;
   }
-}
-
-export function cleanServiceNameForBill(name: string): string {
-  if (!name) return '';
-  return name
-    .replace(/^\[.*?\]\s*/g, '')
-    .replace(/\s*\(\d{1,2}\s+[A-Za-z]{3}\s+\d{4}\s*@\s*\d{1,2}:\d{2}\)/gi, '')
-    .replace(/\s*\(\d{1,2}\s+[A-Za-z]{3}\s+\d{4}\)/gi, '')
-    .replace(/\s*\(\d{2}[-/\.]\d{2}[-/\.]\d{4}.*?\)/g, '')
-    .replace(/\s*\(\d{1,2}:\d{2}\s*(AM|PM)?\)/gi, '')
-    .trim();
 }
 
 let cachedLogoBase64: string | null = null;

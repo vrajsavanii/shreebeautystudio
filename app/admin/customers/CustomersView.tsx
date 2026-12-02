@@ -568,7 +568,7 @@ export default function CustomersView() {
             <datalist id="add-cust-mob-list">
               {(data?.customers || []).map((c) => (
                 <option key={c.id} value={`${c.mobile} (${formatCustomerContactName(c.name)})`}>
-                  {c.mobile} — 👤 {formatCustomerContactName(c.name)}
+                  {c.mobile} — {formatCustomerContactName(c.name)}
                 </option>
               ))}
             </datalist>

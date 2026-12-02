@@ -1047,7 +1047,7 @@ function BillingContent() {
     if (b.selectedPackages && b.selectedPackages.length > 0) {
       const newLines: InvoiceLine[] = b.selectedPackages.map((p) => {
         const itemPrice = Number(p.price || 0) || resolveBridalBookingPrice({ packageName: p.name }, data?.bridalPackages, data?.services);
-        const displayName = p.customerName?.trim() ? `${p.name} — 👤 ${p.customerName.trim()}` : p.name;
+        const displayName = p.customerName?.trim() ? `${p.name} — ${p.customerName.trim()}` : p.name;
         return {
           type: 'S',
           name: displayName,
@@ -1822,7 +1822,7 @@ function BillingContent() {
       setCustomer(autoCapitalizeName(formatCustomerContactName(best.name)));
       setMobile(cleanMob);
       setSelectedCustomerObj(best);
-      toast(`👤 Auto-matched: ${formatCustomerContactName(best.name)} (📞 ${cleanMob})`);
+      toast(`Auto-matched: ${formatCustomerContactName(best.name)} (📞 ${cleanMob})`);
       return best;
     }
 
@@ -1916,7 +1916,7 @@ function BillingContent() {
       if (c) {
         setSelectedCustomerObj(c);
         setCustomer(autoCapitalizeName(formatCustomerContactName(c.name)));
-        toast(`👤 Auto-imported: ${formatCustomerContactName(c.name)} (${cleanNum})`);
+        toast(`Auto-imported: ${formatCustomerContactName(c.name)} (${cleanNum})`);
       } else {
         setSelectedCustomerObj(null);
       }
@@ -3226,7 +3226,7 @@ function BillingContent() {
               <datalist id="shared-cust-mob-list">
                 {(data?.customers || []).map((c) => (
                   <option key={c.id} value={`${c.mobile} (${formatCustomerContactName(c.name)})`}>
-                    {c.mobile} — 👤 {formatCustomerContactName(c.name)}
+                    {c.mobile} — {formatCustomerContactName(c.name)}
                   </option>
                 ))}
               </datalist>
@@ -5405,7 +5405,7 @@ function BillingContent() {
                                       📦 {(inv.lines || []).length} {(inv.lines || []).length === 1 ? 'item' : 'items'}
                                     </div>
                                     <div style={{ height: 18, display: 'flex', alignItems: 'center', marginTop: 2, fontSize: 11.5, color: '#64748b', maxWidth: 160, overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                                      {(inv.lines || []).map((l) => l.name).slice(0, 2).join(', ') || money(inv.total)}
+                                      {(inv.lines || []).map((l) => cleanServiceNameForBill(l.name)).slice(0, 2).join(', ') || money(inv.total)}
                                     </div>
                                   </>
                                 )}
@@ -6246,7 +6246,7 @@ function BillingContent() {
                     <div style={{ fontSize: 11, color: '#64748b', marginTop: 3 }}>
                       <span>{itemCount} item{itemCount !== 1 ? 's' : ''}</span>
                       {bill.lines[0]?.name && <span>: {bill.lines[0].name}{itemCount > 1 ? ` +${itemCount - 1} more` : ''}</span>}
-                      {bill.staff && <span> • 👤 {bill.staff}</span>}
+                      {bill.staff && <span> • {bill.staff}</span>}
                     </div>
                   </div>
 

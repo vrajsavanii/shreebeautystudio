@@ -5,7 +5,8 @@ import { Invoice, SalonData } from '@/types/salon';
 import { SHREE_INVOICE_BILL_LOGO_BASE64 } from './logo-base64';
 import { format, parseISO } from 'date-fns';
 import { sendWhatsAppTemplateMessage } from './whatsapp';
-import { fmtExpiry, formatSalonPhones, formatEstimateNo, stripEstimatePrefix } from './utils';
+import { fmtExpiry, formatSalonPhones, formatEstimateNo, stripEstimatePrefix, cleanServiceNameForBill } from './utils';
+export { cleanServiceNameForBill };
 
 export function formatIndianDate(dateStr: string): string {
   try {
@@ -14,17 +15,6 @@ export function formatIndianDate(dateStr: string): string {
   } catch {
     return dateStr;
   }
-}
-
-export function cleanServiceNameForBill(name: string): string {
-  if (!name) return '';
-  return name
-    .replace(/^\[.*?\]\s*/g, '')
-    .replace(/\s*\(\d{1,2}\s+[A-Za-z]{3}\s+\d{4}\s*@\s*\d{1,2}:\d{2}\)/gi, '')
-    .replace(/\s*\(\d{1,2}\s+[A-Za-z]{3}\s+\d{4}\)/gi, '')
-    .replace(/\s*\(\d{2}[-/\.]\d{2}[-/\.]\d{4}.*?\)/g, '')
-    .replace(/\s*\(\d{1,2}:\d{2}\s*(AM|PM)?\)/gi, '')
-    .trim();
 }
 
 /**

@@ -943,7 +943,7 @@ export function BridalPanel({
           const invLines: InvoiceLine[] = (booking.selectedPackages && booking.selectedPackages.length > 0)
             ? booking.selectedPackages.map((p) => ({
                 type: 'S',
-                name: (booking.includeClientNamesInBill !== false && p.customerName?.trim()) ? `${p.name} — 👤 ${p.customerName.trim()}` : p.name,
+                name: (booking.includeClientNamesInBill !== false && p.customerName?.trim()) ? `${p.name} — ${p.customerName.trim()}` : p.name,
                 qty: 1,
                 price: Number(p.price || 0),
                 discount: 0,
@@ -1300,7 +1300,7 @@ export function BridalPanel({
     if (b.selectedPackages && b.selectedPackages.length > 0) {
       return b.selectedPackages.map((p) => ({
         type: 'S',
-        name: (b.includeClientNamesInBill !== false && p.customerName?.trim()) ? `${p.name} — 👤 ${p.customerName.trim()}` : p.name,
+        name: (b.includeClientNamesInBill !== false && p.customerName?.trim()) ? `${p.name} — ${p.customerName.trim()}` : p.name,
         qty: 1,
         price: Number(p.price || 0) || resolveBridalBookingPrice({ packageName: p.name }, bridalPackages, data?.services),
         discount: 0,
@@ -1915,7 +1915,7 @@ export function BridalPanel({
               <datalist id="bridal-cust-mob-list">
                 {(data?.customers || []).map((c) => (
                   <option key={c.id} value={`${c.mobile} (${formatCustomerContactName(c.name)})`}>
-                    {c.mobile} — 👤 {formatCustomerContactName(c.name)}
+                    {c.mobile} — {formatCustomerContactName(c.name)}
                   </option>
                 ))}
               </datalist>

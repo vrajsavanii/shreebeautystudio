@@ -124,6 +124,20 @@ export const stripEstimatePrefix = (no?: string | null, fallback = '1001'): stri
   return s ? s.replace(/^(INV|EST)-/i, '') : fallback;
 };
 
+/** Strip internal tags, schedule timestamps, and inline person emojis from printed bill items. */
+export const cleanServiceNameForBill = (name: string): string => {
+  if (!name) return '';
+  return name
+    .replace(/^\[.*?\]\s*/g, '')
+    .replace(/\s*\(\d{1,2}\s+[A-Za-z]{3}\s+\d{4}\s*@\s*\d{1,2}:\d{2}\)/gi, '')
+    .replace(/\s*\(\d{1,2}\s+[A-Za-z]{3}\s+\d{4}\)/gi, '')
+    .replace(/\s*\(\d{2}[-/\.]\d{2}[-/\.]\d{4}.*?\)/g, '')
+    .replace(/\s*\(\d{1,2}:\d{2}\s*(AM|PM)?\)/gi, '')
+    .replace(/\s*👤\s*/g, ' ')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+};
+
 /**
  * Format customer name (stripping any legacy Z26 running year prefixes)
  */
