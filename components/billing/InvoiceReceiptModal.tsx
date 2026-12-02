@@ -22,7 +22,7 @@ import {
   Pencil,
 } from 'lucide-react';
 import { Invoice, SalonData } from '@/types/salon';
-import { SHREE_ONLY_LOGO_BASE64 } from '@/lib/logo-base64';
+import { SHREE_INVOICE_BILL_LOGO_BASE64 } from '@/lib/logo-base64';
 import {
   downloadInvoicePDF,
   formatIndianDate,
@@ -581,36 +581,19 @@ Have a wonderful day! 🙏✨`;
               margin: '0 auto',
             }}
           >
-            {/* 1. Top Centered Logo (Clean icon without text) */}
+            {/* 1. Original Shree Beauty Studio Logo (With Official Studio Name) */}
             <img
-              src={SHREE_ONLY_LOGO_BASE64}
+              src={SHREE_INVOICE_BILL_LOGO_BASE64}
               alt="Shree Beauty Studio Logo"
               style={{
-                width: 145,
-                maxWidth: '45%',
+                width: '62%',
+                maxWidth: 215,
                 height: 'auto',
+                objectFit: 'contain',
                 display: 'block',
-                margin: '0 auto 2px auto',
+                margin: '0 auto 6px auto',
               }}
             />
-
-            {/* 2. Studio Name in script font */}
-            <div
-              style={{
-                fontFamily: "'Great Vibes', 'Allura', cursive",
-                fontSize: 'clamp(30px, 7.5vw, 38px)',
-                fontWeight: 'bold',
-                color: '#012a2a',
-                WebkitTextStroke: '0.6px #012a2a',
-                textAlign: 'center',
-                lineHeight: 1.05,
-                marginTop: 0,
-                marginBottom: 4,
-                letterSpacing: 0.5,
-              }}
-            >
-              Shree Beauty Studio
-            </div>
 
             {/* 3. Address block */}
             <div

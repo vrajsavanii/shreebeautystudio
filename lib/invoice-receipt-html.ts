@@ -33,16 +33,15 @@ export function cleanServiceNameForBill(name: string): string {
 }
 
 let cachedLogoBase64: string | null = null;
-let cachedFontBase64: string | null = null;
 
 function getAssetsBase64() {
   if (!cachedLogoBase64) {
     try {
-      const logoPath = path.join(process.cwd(), 'public', 'shree-logo-icon-transparent.png');
+      const logoPath = path.join(process.cwd(), 'public', 'shree-logo-transparent.png');
       if (fs.existsSync(logoPath)) {
         cachedLogoBase64 = fs.readFileSync(logoPath).toString('base64');
       } else {
-        const altLogoPath = path.join(process.cwd(), 'public', 'shree-logo-icon-dark-hd.png');
+        const altLogoPath = path.join(process.cwd(), 'public', 'logo-with-name.png');
         if (fs.existsSync(altLogoPath)) {
           cachedLogoBase64 = fs.readFileSync(altLogoPath).toString('base64');
         }
@@ -52,30 +51,13 @@ function getAssetsBase64() {
     }
   }
 
-  if (!cachedFontBase64) {
-    try {
-      const fontPath = path.join(process.cwd(), 'public', 'fonts', 'GreatVibes.ttf');
-      if (fs.existsSync(fontPath)) {
-        cachedFontBase64 = fs.readFileSync(fontPath).toString('base64');
-      } else {
-        const altFontPath = path.join(process.cwd(), 'public', 'fonts', 'Allura.ttf');
-        if (fs.existsSync(altFontPath)) {
-          cachedFontBase64 = fs.readFileSync(altFontPath).toString('base64');
-        }
-      }
-    } catch (e) {
-      console.error('Error loading font base64:', e);
-    }
-  }
-
   return {
     logoBase64: cachedLogoBase64 || '',
-    fontBase64: cachedFontBase64 || '',
   };
 }
 
 export function buildReceiptHtml(inv: Invoice, salonData?: SalonData): string {
-  const { logoBase64, fontBase64 } = getAssetsBase64();
+  const { logoBase64 } = getAssetsBase64();
 
   // Salon defaults matching reference exactly
   const salonAddress =
@@ -131,13 +113,6 @@ export function buildReceiptHtml(inv: Invoice, salonData?: SalonData): string {
 <head>
 <meta charset="utf-8">
 <style>
-  @font-face {
-    font-family: 'Great Vibes';
-    font-style: normal;
-    font-weight: 400;
-    src: url(data:font/truetype;charset=utf-8;base64,${fontBase64}) format('truetype');
-  }
-
   * {
     box-sizing: border-box;
     margin: 0;
@@ -161,27 +136,14 @@ export function buildReceiptHtml(inv: Invoice, salonData?: SalonData): string {
     margin: 0 auto;
   }
 
-  /* Logo: Eyelash + floating hearts, clean icon without text */
+  /* Original Shree Beauty Studio Logo (Eyelash + Calligraphic Name) */
   .logo-img {
-    width: 200px;
-    max-width: 200px;
+    width: 235px;
+    max-width: 72%;
     height: auto;
+    object-fit: contain;
     display: block;
-    margin: 0 auto 4px auto;
-  }
-
-  /* Studio Name: Script font ~46px, dark teal #012a2a, bold, with text stroke */
-  .studio-name {
-    font-family: 'Great Vibes', 'Allura', cursive;
-    font-size: 46px;
-    font-weight: bold;
-    color: #012a2a;
-    -webkit-text-stroke: 0.8px #012a2a;
-    text-align: center;
-    line-height: 1.05;
-    margin-top: 2px;
-    margin-bottom: 8px;
-    letter-spacing: 0.5px;
+    margin: 0 auto 8px auto;
   }
 
   /* Address: Centered, small grey text */
@@ -321,11 +283,8 @@ export function buildReceiptHtml(inv: Invoice, salonData?: SalonData): string {
 </head>
 <body>
   <div id="receipt-container">
-    <!-- 1. Centered Logo -->
+    <!-- 1. Original Shree Beauty Studio Logo (With Studio Name) -->
     <img class="logo-img" src="data:image/png;base64,${logoBase64}" alt="Shree Beauty Studio" />
-
-    <!-- 2. Studio name in elegant script font -->
-    <div class="studio-name">Shree Beauty Studio</div>
 
     <!-- 3. Address block -->
     <div class="address-block">
