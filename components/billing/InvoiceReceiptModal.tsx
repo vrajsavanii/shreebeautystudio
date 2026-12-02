@@ -1245,7 +1245,33 @@ Have a wonderful day! 🙏✨`;
               gap: 6,
             }}
           >
-            <div style={{ display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', gap: 5, alignItems: 'center', flexWrap: 'wrap' }}>
+              <button
+                type="button"
+                className="btn btn-sm"
+                disabled={downloading}
+                onClick={handleDownloadPDF}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 5,
+                  padding: '6px 10px',
+                  fontWeight: 700,
+                  fontSize: 11.5,
+                  border: '1.5px solid #059669',
+                  borderRadius: 7,
+                  background: '#059669',
+                  color: '#ffffff',
+                  cursor: downloading ? 'wait' : 'pointer',
+                  whiteSpace: 'nowrap',
+                  opacity: downloading ? 0.75 : 1,
+                }}
+                title="Download Official Invoice PDF file"
+              >
+                {downloading ? <Loader2 size={13} className="spin" /> : <Download size={13} />}
+                <span>{downloading ? 'Downloading…' : 'Download PDF'}</span>
+              </button>
+
               <a
                 href={`/api/billing/${invoice.id || invoice.no}/pdf?inline=1`}
                 target="_blank"
@@ -1255,7 +1281,7 @@ Have a wonderful day! 🙏✨`;
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: 5,
-                  padding: '6px 10px',
+                  padding: '6px 9px',
                   fontWeight: 700,
                   fontSize: 11.5,
                   border: '1.5px solid #a7f3d0',
