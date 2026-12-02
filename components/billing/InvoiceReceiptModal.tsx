@@ -693,70 +693,34 @@ Have a wonderful day! 🙏✨`;
               }}
             >
               <thead>
-                <tr>
-                  <th
-                    style={{
-                      border: 'none',
-                      borderTop: '1px solid #334155',
-                      borderBottom: '1px solid #334155',
-                      padding: '5px 4px',
-                      fontSize: 11,
-                      fontWeight: 600,
-                      textAlign: 'left',
-                      color: '#334155',
-                      letterSpacing: '0.04em',
-                    }}
-                  >
-                    SERVICE
-                  </th>
-                  <th
-                    style={{
-                      border: 'none',
-                      borderTop: '1px solid #334155',
-                      borderBottom: '1px solid #334155',
-                      padding: '5px 4px',
-                      fontSize: 11,
-                      fontWeight: 600,
-                      textAlign: 'center',
-                      width: 40,
-                      color: '#334155',
-                      letterSpacing: '0.04em',
-                    }}
-                  >
-                    QTY
-                  </th>
-                  <th
-                    style={{
-                      border: 'none',
-                      borderTop: '1px solid #334155',
-                      borderBottom: '1px solid #334155',
-                      padding: '5px 4px',
-                      fontSize: 11,
-                      fontWeight: 600,
-                      textAlign: 'right',
-                      width: 64,
-                      color: '#334155',
-                      letterSpacing: '0.04em',
-                    }}
-                  >
-                    PRICE
-                  </th>
-                  <th
-                    style={{
-                      border: 'none',
-                      borderTop: '1px solid #334155',
-                      borderBottom: '1px solid #334155',
-                      padding: '5px 4px',
-                      fontSize: 11,
-                      fontWeight: 600,
-                      textAlign: 'right',
-                      width: 72,
-                      color: '#334155',
-                      letterSpacing: '0.04em',
-                    }}
-                  >
-                    TOTAL
-                  </th>
+                <tr style={{ background: '#ffffff' }}>
+                  {[
+                    { title: 'SERVICE' },
+                    { title: 'QTY', width: 42 },
+                    { title: 'PRICE', width: 66 },
+                    { title: 'TOTAL', width: 74 },
+                  ].map((col) => (
+                    <th
+                      key={col.title}
+                      style={{
+                        background: '#ffffff',
+                        border: 'none',
+                        borderTop: '1px solid #334155',
+                        borderBottom: '1px solid #334155',
+                        padding: '6px 4px',
+                        fontSize: 11,
+                        fontWeight: 600,
+                        lineHeight: 1.15,
+                        textAlign: 'center',
+                        verticalAlign: 'middle',
+                        width: col.width,
+                        color: '#334155',
+                        letterSpacing: '0.04em',
+                      }}
+                    >
+                      {col.title}
+                    </th>
+                  ))}
                 </tr>
               </thead>
               <tbody>
@@ -957,7 +921,7 @@ Have a wonderful day! 🙏✨`;
                   gap: 5,
                 }}
               >
-                Thank you for choosing us!
+                Thank you for choosing us! <span>🙏</span>
               </div>
               <div
                 style={{

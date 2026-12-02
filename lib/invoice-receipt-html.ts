@@ -234,10 +234,13 @@ export function buildReceiptHtml(
     border: none;
     border-top: 1px solid #334155;
     border-bottom: 1px solid #334155;
-    padding: 6px 4px;
+    padding: 6px 4px 7px 4px;
     font-weight: 600;
     color: #334155;
     font-size: 11px;
+    line-height: 1.15;
+    text-align: center;
+    vertical-align: middle;
     letter-spacing: 0.04em;
     text-transform: uppercase;
   }
@@ -432,7 +435,7 @@ export function buildReceiptHtml(
     <!-- 8. Footer -->
     <div class="footer-block">
       <div class="footer-title">
-        Thank you for choosing us!
+        Thank you for choosing us! <span class="emoji">🙏</span>
       </div>
       <div class="footer-subtitle">
         We truly value your trust and hope your experience was everything you imagined !!

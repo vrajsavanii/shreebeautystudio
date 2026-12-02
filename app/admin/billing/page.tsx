@@ -2959,11 +2959,33 @@ function BillingContent() {
           {/* Service Table (Clean Sadu & Simple horizontal rules) */}
           <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 6 }}>
             <thead>
-              <tr>
-                <th style={{ borderTop: '1px solid #334155', borderBottom: '1px solid #334155', padding: '6px 4px', fontSize: 11, fontWeight: 600, textAlign: 'left', verticalAlign: 'middle', color: '#334155', letterSpacing: '0.04em' }}>SERVICE</th>
-                <th style={{ borderTop: '1px solid #334155', borderBottom: '1px solid #334155', padding: '6px 4px', fontSize: 11, fontWeight: 600, textAlign: 'center', verticalAlign: 'middle', width: 42, color: '#334155', letterSpacing: '0.04em' }}>QTY</th>
-                <th style={{ borderTop: '1px solid #334155', borderBottom: '1px solid #334155', padding: '6px 4px', fontSize: 11, fontWeight: 600, textAlign: 'right', verticalAlign: 'middle', width: 65, color: '#334155', letterSpacing: '0.04em' }}>PRICE</th>
-                <th style={{ borderTop: '1px solid #334155', borderBottom: '1px solid #334155', padding: '6px 4px', fontSize: 11, fontWeight: 600, textAlign: 'right', verticalAlign: 'middle', width: 75, color: '#334155', letterSpacing: '0.04em' }}>TOTAL</th>
+              <tr style={{ background: '#ffffff' }}>
+                {[
+                  { title: 'SERVICE' },
+                  { title: 'QTY', width: 42 },
+                  { title: 'PRICE', width: 65 },
+                  { title: 'TOTAL', width: 75 },
+                ].map((col) => (
+                  <th
+                    key={col.title}
+                    style={{
+                      background: '#ffffff',
+                      borderTop: '1px solid #334155',
+                      borderBottom: '1px solid #334155',
+                      padding: '6px 4px',
+                      fontSize: 11,
+                      fontWeight: 600,
+                      lineHeight: 1.15,
+                      textAlign: 'center',
+                      verticalAlign: 'middle',
+                      width: col.width,
+                      color: '#334155',
+                      letterSpacing: '0.04em',
+                    }}
+                  >
+                    {col.title}
+                  </th>
+                ))}
               </tr>
             </thead>
             <tbody>
@@ -3018,7 +3040,7 @@ function BillingContent() {
 
           {/* Heartfelt Footer with 1-row space */}
           <div style={{ textAlign: 'center', marginTop: 22 }}>
-            <div style={{ fontSize: 12.5, fontWeight: 700, color: '#111', marginBottom: 5 }}>Thank you for choosing us!</div>
+            <div style={{ fontSize: 12.5, fontWeight: 700, color: '#111', marginBottom: 5 }}>Thank you for choosing us! 🙏</div>
             <div style={{ fontSize: 10.5, color: '#4b5563', lineHeight: 1.5, maxWidth: 300, margin: '0 auto' }}>
               We truly value your trust and hope your experience was wonderful !!
             </div>

@@ -167,19 +167,18 @@ function buildInvoiceReceiptHtml(inv: Invoice, salonData?: SalonData): HTMLEleme
     <!-- Minimal Services Table (Top/bottom horizontal rules only, zero side/grid boxes) -->
     <table style="width: 100%; border-collapse: collapse; margin-bottom: 6px; border: none; font-size: 12.5px;">
       <thead>
-        <tr>
-          <th style="border: none; border-top: 1px solid #334155; border-bottom: 1px solid #334155; padding: 6px 4px; font-size: 11px; font-weight: 600; text-align: left; vertical-align: middle; text-transform: uppercase; letter-spacing: 0.04em; color: #334155;">
-            SERVICE
-          </th>
-          <th style="border: none; border-top: 1px solid #334155; border-bottom: 1px solid #334155; padding: 6px 4px; font-size: 11px; font-weight: 600; text-align: center; vertical-align: middle; text-transform: uppercase; letter-spacing: 0.04em; width: 42px; color: #334155;">
-            QTY
-          </th>
-          <th style="border: none; border-top: 1px solid #334155; border-bottom: 1px solid #334155; padding: 6px 4px; font-size: 11px; font-weight: 600; text-align: right; vertical-align: middle; text-transform: uppercase; letter-spacing: 0.04em; width: 70px; color: #334155;">
-            PRICE
-          </th>
-          <th style="border: none; border-top: 1px solid #334155; border-bottom: 1px solid #334155; padding: 6px 4px; font-size: 11px; font-weight: 600; text-align: right; vertical-align: middle; text-transform: uppercase; letter-spacing: 0.04em; width: 78px; color: #334155;">
-            TOTAL
-          </th>
+        <tr style="background: #ffffff;">
+          ${[
+            { title: 'SERVICE', width: '' },
+            { title: 'QTY', width: 'width: 44px;' },
+            { title: 'PRICE', width: 'width: 72px;' },
+            { title: 'TOTAL', width: 'width: 80px;' },
+          ]
+            .map(
+              (col) =>
+                `<th style="background: #ffffff; border: none; border-top: 1px solid #334155; border-bottom: 1px solid #334155; padding: 5px 4px 9px 4px; font-size: 11px; font-weight: 600; line-height: 1; text-align: center; vertical-align: middle; text-transform: uppercase; letter-spacing: 0.04em; color: #334155; ${col.width}">${col.title}</th>`
+            )
+            .join('')}
         </tr>
       </thead>
       <tbody>
@@ -282,7 +281,7 @@ function buildInvoiceReceiptHtml(inv: Invoice, salonData?: SalonData): HTMLEleme
     <!-- Clean Minimal Footer -->
     <div style="text-align: center; padding-top: 2px;">
       <div style="font-size: 13px; font-weight: 600; color: #111827; margin-bottom: 4px; text-align: center;">
-        Thank you for choosing us!
+        Thank you for choosing us! 🙏
       </div>
       <div style="font-size: 11px; color: #64748b; line-height: 1.45; max-width: 310px; margin: 0 auto; font-weight: 400;">
         We truly value your trust and hope your experience was wonderful !!

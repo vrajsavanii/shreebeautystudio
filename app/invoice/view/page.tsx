@@ -277,11 +277,33 @@ function InvoiceViewerContent() {
           {/* Clean Borderless Table of Line Items */}
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12.5, marginBottom: 6 }}>
             <thead>
-              <tr>
-                <th style={{ borderTop: '1px solid #334155', borderBottom: '1px solid #334155', padding: '6px 4px', textAlign: 'left', fontSize: 11, fontWeight: 600, color: '#334155', letterSpacing: '0.04em' }}>SERVICE</th>
-                <th style={{ borderTop: '1px solid #334155', borderBottom: '1px solid #334155', padding: '6px 4px', textAlign: 'center', width: 42, fontSize: 11, fontWeight: 600, color: '#334155', letterSpacing: '0.04em' }}>QTY</th>
-                <th style={{ borderTop: '1px solid #334155', borderBottom: '1px solid #334155', padding: '6px 4px', textAlign: 'right', width: 70, fontSize: 11, fontWeight: 600, color: '#334155', letterSpacing: '0.04em' }}>PRICE</th>
-                <th style={{ borderTop: '1px solid #334155', borderBottom: '1px solid #334155', padding: '6px 4px', textAlign: 'right', width: 78, fontSize: 11, fontWeight: 600, color: '#334155', letterSpacing: '0.04em' }}>TOTAL</th>
+              <tr style={{ background: '#ffffff' }}>
+                {[
+                  { title: 'SERVICE' },
+                  { title: 'QTY', width: 42 },
+                  { title: 'PRICE', width: 70 },
+                  { title: 'TOTAL', width: 78 },
+                ].map((col) => (
+                  <th
+                    key={col.title}
+                    style={{
+                      background: '#ffffff',
+                      borderTop: '1px solid #334155',
+                      borderBottom: '1px solid #334155',
+                      padding: '6px 4px',
+                      textAlign: 'center',
+                      verticalAlign: 'middle',
+                      lineHeight: 1.15,
+                      width: col.width,
+                      fontSize: 11,
+                      fontWeight: 600,
+                      color: '#334155',
+                      letterSpacing: '0.04em',
+                    }}
+                  >
+                    {col.title}
+                  </th>
+                ))}
               </tr>
             </thead>
             <tbody>
@@ -346,7 +368,7 @@ function InvoiceViewerContent() {
           {/* Footer Note with 1-row space */}
           <div style={{ textAlign: 'center', marginTop: 22, paddingTop: 4 }}>
             <div style={{ fontWeight: 800, fontSize: 13, marginBottom: 5 }}>
-              Thank you for choosing us!
+              Thank you for choosing us! 🙏
             </div>
             <div style={{ fontSize: 11.5, color: '#333', lineHeight: 1.5 }}>
               We truly value your trust and hope your experience was wonderful !!
