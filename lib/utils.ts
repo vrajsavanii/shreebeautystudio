@@ -92,6 +92,25 @@ export const formatPhone = (mobile: string): string => {
   return mobile;
 };
 
+/** Format unique studio contact phone numbers cleanly as +91 XXXXX XXXXX. */
+export const formatSalonPhones = (
+  settings?: { whatsapp?: string; phone?: string; phone2?: string } | null
+): string => {
+  const candidates = [settings?.whatsapp, settings?.phone, settings?.phone2].filter(
+    (v): v is string => Boolean(v && v.trim())
+  );
+  const seen = new Set<string>();
+  const formatted: string[] = [];
+  for (const raw of candidates) {
+    const digits = indianPhone(raw);
+    if (digits.length === 10 && !seen.has(digits)) {
+      seen.add(digits);
+      formatted.push(`+91 ${digits.slice(0, 5)} ${digits.slice(5)}`);
+    }
+  }
+  return formatted.length > 0 ? formatted.join(', ') : '+91 98241 83769, +91 98253 39924';
+};
+
 /**
  * Format customer name (stripping any legacy Z26 running year prefixes)
  */

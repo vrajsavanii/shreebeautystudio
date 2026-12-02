@@ -6,6 +6,7 @@ import fs from 'fs';
 import path from 'path';
 import { Invoice, SalonData } from '@/types/salon';
 import { format, parseISO } from 'date-fns';
+import { formatSalonPhones } from './utils';
 
 export function formatIndianDate(dateStr?: string): string {
   if (!dateStr) return '';
@@ -64,10 +65,7 @@ export function buildReceiptHtml(inv: Invoice, salonData?: SalonData): string {
     salonData?.settings?.address ||
     '22, Radhika Society, Near Cancer Hospital, Katargam, Surat - 395004';
   const salonEmail = salonData?.settings?.email || 'shreebeauty.studio22@gmail.com';
-  const salonPhone =
-    salonData?.settings?.phone && salonData?.settings?.whatsapp
-      ? `${salonData.settings.whatsapp}, ${salonData.settings.phone}`
-      : '9824183769, 9825339924';
+  const salonPhone = formatSalonPhones(salonData?.settings);
 
   const invNo = (inv.no || '').replace(/^INV-/, '');
   const invDate = formatIndianDate(inv.date);
@@ -146,13 +144,13 @@ export function buildReceiptHtml(inv: Invoice, salonData?: SalonData): string {
     margin: 0 auto 8px auto;
   }
 
-  /* Address: Centered, small grey text */
+  /* Address: Centered, soft neutral grey text */
   .address-block {
     text-align: center;
     font-size: 11.5px;
     line-height: 1.45;
-    color: #666666;
-    margin-bottom: 14px;
+    color: #52525b;
+    margin-bottom: 12px;
   }
 
   .address-block p {
@@ -161,122 +159,136 @@ export function buildReceiptHtml(inv: Invoice, salonData?: SalonData): string {
 
   /* Dashed horizontal line */
   .divider-dashed {
-    border-top: 1px dashed #777777;
-    margin: 14px 0 16px 0;
+    border-top: 1px dashed #cbd5e1;
+    margin: 12px 0;
     width: 100%;
   }
 
-  /* Info rows: 2-column, label bold ~90px, values right */
+  /* Info rows: 2-column, calm slate label, crisp value */
   .info-table {
     width: 100%;
     border-collapse: collapse;
-    margin-bottom: 16px;
-    font-size: 13px;
-    line-height: 1.4;
+    margin-bottom: 12px;
+    font-size: 12.5px;
+    line-height: 1.45;
   }
 
   .info-table td {
-    padding: 3.5px 0;
+    padding: 2.5px 0;
     vertical-align: top;
   }
 
   .info-table .label {
-    width: 90px;
-    font-weight: bold;
-    color: #111111;
+    width: 82px;
+    font-weight: 600;
+    color: #475569;
   }
 
   .info-table .value {
-    color: #111111;
+    color: #111827;
     font-weight: 500;
   }
 
-  /* Services table: 1px dark borders, header light grey (#eee), bold, centered */
+  /* Services table: clean horizontal rules only, zero cell walls */
   .items-table {
     width: 100%;
     border-collapse: collapse;
-    border: 1px solid #111111;
-    margin-bottom: 12px;
+    border: none;
+    margin-bottom: 6px;
     font-size: 12.5px;
   }
 
   .items-table th {
-    background: #eeeeee;
-    border: 1px solid #111111;
+    background: #ffffff;
+    border: none;
+    border-top: 1px solid #334155;
+    border-bottom: 1px solid #334155;
     padding: 6px 4px;
-    font-weight: bold;
-    text-align: center;
-    color: #111111;
-    font-size: 11.5px;
-    letter-spacing: 0.5px;
+    font-weight: 600;
+    color: #334155;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
   }
 
   .items-table td {
-    border: 1px solid #111111;
-    padding: 6.5px 6px;
-    color: #111111;
+    border: none;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 7px 4px;
+    color: #111827;
     vertical-align: middle;
   }
 
-  .col-service { text-align: left; }
-  .col-qty { text-align: center; width: 44px; }
-  .col-price { text-align: center; width: 68px; }
-  .col-total { text-align: center; width: 78px; font-weight: bold; }
+  .col-service { text-align: left; font-weight: 500; }
+  .col-qty { text-align: center; width: 42px; color: #334155; }
+  .col-price { text-align: right; width: 70px; color: #334155; }
+  .col-total { text-align: right; width: 78px; font-weight: 600; }
 
-  /* Summary table: full width, 2 columns, dark borders */
+  /* Summary table: clean borderless 2-column ledger */
   .summary-table {
     width: 100%;
     border-collapse: collapse;
-    border: 1px solid #111111;
-    margin-bottom: 22px;
-    font-size: 13px;
+    border: none;
+    border-top: 1px solid #334155;
+    margin-top: 2px;
+    margin-bottom: 16px;
+    font-size: 12.5px;
   }
 
   .summary-table td {
-    border: 1px solid #111111;
-    padding: 6.5px 10px;
-    color: #111111;
+    border: none;
+    padding: 4.5px 4px;
+    color: #111827;
   }
 
   .summary-table .sum-label {
-    background: #fafafa;
+    background: transparent;
     text-align: left;
-    width: 50%;
+    color: #475569;
+    width: 55%;
   }
 
   .summary-table .sum-value {
     text-align: right;
-    font-weight: bold;
-    width: 50%;
+    font-weight: 500;
+    width: 45%;
+  }
+
+  .summary-table tr.sum-due td {
+    border-top: 1px dashed #cbd5e1;
+    padding-top: 6px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #111827;
   }
 
   /* Footer centered */
   .footer-block {
     text-align: center;
-    padding-top: 4px;
+    padding-top: 2px;
   }
 
   .footer-title {
-    font-size: 18px;
-    font-weight: bold;
-    color: #111111;
-    margin-bottom: 6px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 4px;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
+    gap: 5px;
   }
 
   .emoji {
     font-family: 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
-    font-size: 18px;
+    font-size: 14px;
   }
 
   .footer-subtitle {
-    font-size: 10.5px;
-    color: #666666;
-    line-height: 1.4;
-    max-width: 320px;
+    font-size: 11px;
+    color: #64748b;
+    line-height: 1.45;
+    max-width: 310px;
     margin: 0 auto;
   }
 </style>
@@ -350,29 +362,31 @@ export function buildReceiptHtml(inv: Invoice, salonData?: SalonData): string {
       </tbody>
     </table>
 
-    <!-- 7. Summary table -->
+    <!-- 7. Summary table (Clean Sadu & Simple rows) -->
     <table class="summary-table">
       <tr>
-        <td class="sum-label" style="font-weight: bold;">Total</td>
-        <td class="sum-value">₹${totalAmt.toLocaleString('en-IN')}</td>
+        <td class="sum-label" style="font-weight: 700; color: #111827;">Grand Total</td>
+        <td class="sum-value" style="font-weight: 700; color: #111827;">₹${totalAmt.toLocaleString('en-IN')}</td>
       </tr>
       ${discountAmt > 0 ? `
       <tr>
         <td class="sum-label">Discount</td>
-        <td class="sum-value">-₹${discountAmt.toLocaleString('en-IN')}</td>
+        <td class="sum-value" style="color: #15803d;">-₹${discountAmt.toLocaleString('en-IN')}</td>
       </tr>
       ` : ''}
       ${advanceAmt > 0 ? `
       <tr>
-        <td class="sum-label">Advance</td>
+        <td class="sum-label">Advance Received</td>
         <td class="sum-value">₹${advanceAmt.toLocaleString('en-IN')}</td>
       </tr>
       ` : ''}
-      <tr>
-        <td class="sum-label" style="font-weight: bold;">Payment</td>
+      <tr class="sum-due">
+        <td class="sum-label" style="font-weight: 700; color: #111827;">Balance Due</td>
         <td class="sum-value">₹${balanceDue.toLocaleString('en-IN')}</td>
       </tr>
     </table>
+
+    <div class="divider-dashed"></div>
 
     <!-- 8. Footer -->
     <div class="footer-block">

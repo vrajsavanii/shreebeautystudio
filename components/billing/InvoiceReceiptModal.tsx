@@ -33,7 +33,7 @@ import {
   buildPublicInvoiceMessage,
 } from '@/lib/invoice-pdf';
 import { getQuickBillGoogleCalendarUrl } from '@/lib/calendar';
-import { money, fmtExpiry } from '@/lib/utils';
+import { money, fmtExpiry, formatSalonPhones } from '@/lib/utils';
 import { useToast } from '@/components/ui/Toast';
 
 
@@ -83,10 +83,7 @@ export default function InvoiceReceiptModal({
   const salonAddress =
     salonData?.settings?.address ||
     '22, Radhika Society, Near Cancer Hospital, Katargam, Surat - 395004';
-  const salonPhone =
-    salonData?.settings?.phone && salonData?.settings?.whatsapp
-      ? `${salonData.settings.whatsapp}, ${salonData.settings.phone}`
-      : '9824183769, 9825339924';
+  const salonPhone = formatSalonPhones(salonData?.settings);
   const salonEmail = salonData?.settings?.email || 'shreebeauty.studio22@gmail.com';
 
   const invNo = (invoice.no || '').replace(/^INV-/, '') || '1001';
@@ -600,18 +597,22 @@ Have a wonderful day! 🙏✨`;
               style={{
                 textAlign: 'center',
                 fontSize: 11,
-                lineHeight: 1.35,
-                color: '#666666',
+                lineHeight: 1.4,
+                color: '#52525b',
                 marginBottom: 8,
               }}
             >
               <p style={{ margin: '1px 0' }}>{salonAddress}</p>
-              <p style={{ margin: '1px 0' }}>Email: {salonEmail}</p>
-              <p style={{ margin: '1px 0' }}>Phone / WhatsApp: {salonPhone}</p>
+              <p style={{ margin: '1px 0' }}>
+                Email: <span style={{ color: '#3f3f46', fontWeight: 500 }}>{salonEmail}</span>
+              </p>
+              <p style={{ margin: '1px 0', color: '#3f3f46', fontWeight: 500 }}>
+                Phone / WhatsApp: {salonPhone}
+              </p>
             </div>
 
             {/* 4. Dashed line */}
-            <div style={{ borderTop: '1px dashed #777777', margin: '8px 0 10px 0', width: '100%' }} />
+            <div style={{ borderTop: '1px dashed #cbd5e1', margin: '8px 0 10px 0', width: '100%' }} />
 
             {/* 5. Info rows */}
             <table
@@ -622,58 +623,58 @@ Have a wonderful day! 🙏✨`;
                 border: 'none',
                 marginBottom: 10,
                 fontSize: 12.5,
-                lineHeight: 1.35,
+                lineHeight: 1.4,
               }}
             >
               <tbody>
                 <tr>
-                  <td style={{ width: 85, padding: '2.5px 0', fontWeight: 700, color: '#111111', border: 'none', borderBottom: 'none' }}>
+                  <td style={{ width: 82, padding: '2px 0', fontWeight: 600, color: '#475569', border: 'none', borderBottom: 'none' }}>
                     Inv. No :
                   </td>
-                  <td style={{ padding: '2.5px 0', fontWeight: 500, color: '#111111', border: 'none', borderBottom: 'none' }}>
+                  <td style={{ padding: '2px 0', fontWeight: 500, color: '#111827', border: 'none', borderBottom: 'none' }}>
                     {invNo}
                   </td>
                 </tr>
                 <tr>
-                  <td style={{ width: 85, padding: '2.5px 0', fontWeight: 700, color: '#111111', border: 'none', borderBottom: 'none' }}>
+                  <td style={{ width: 82, padding: '2px 0', fontWeight: 600, color: '#475569', border: 'none', borderBottom: 'none' }}>
                     Date :
                   </td>
-                  <td style={{ padding: '2.5px 0', fontWeight: 500, color: '#111111', border: 'none', borderBottom: 'none' }}>
+                  <td style={{ padding: '2px 0', fontWeight: 500, color: '#111827', border: 'none', borderBottom: 'none' }}>
                     {invDate}
                   </td>
                 </tr>
                 <tr>
-                  <td style={{ width: 85, padding: '2.5px 0', fontWeight: 700, color: '#111111', border: 'none', borderBottom: 'none' }}>
+                  <td style={{ width: 82, padding: '2px 0', fontWeight: 600, color: '#475569', border: 'none', borderBottom: 'none' }}>
                     Name :
                   </td>
-                  <td style={{ padding: '2.5px 0', fontWeight: 500, color: '#111111', border: 'none', borderBottom: 'none' }}>
+                  <td style={{ padding: '2px 0', fontWeight: 600, color: '#111827', border: 'none', borderBottom: 'none' }}>
                     {invoice.customer || ''}
                   </td>
                 </tr>
                 <tr>
-                  <td style={{ width: 85, padding: '2.5px 0', fontWeight: 700, color: '#111111', border: 'none', borderBottom: 'none' }}>
+                  <td style={{ width: 82, padding: '2px 0', fontWeight: 600, color: '#475569', border: 'none', borderBottom: 'none' }}>
                     Phone :
                   </td>
-                  <td style={{ padding: '2.5px 0', fontWeight: 500, color: '#111111', border: 'none', borderBottom: 'none' }}>
+                  <td style={{ padding: '2px 0', fontWeight: 500, color: '#111827', border: 'none', borderBottom: 'none' }}>
                     {invoice.mobile || ''}
                   </td>
                 </tr>
                 {eventDate && eventDate !== invDate && (
                   <tr>
-                    <td style={{ width: 85, padding: '2.5px 0', fontWeight: 700, color: '#111111', border: 'none', borderBottom: 'none' }}>
+                    <td style={{ width: 82, padding: '2px 0', fontWeight: 600, color: '#475569', border: 'none', borderBottom: 'none' }}>
                       Event :
                     </td>
-                    <td style={{ padding: '2.5px 0', fontWeight: 500, color: '#111111', border: 'none', borderBottom: 'none' }}>
+                    <td style={{ padding: '2px 0', fontWeight: 500, color: '#111827', border: 'none', borderBottom: 'none' }}>
                       {eventDate}
                     </td>
                   </tr>
                 )}
                 {invoice.venue && (
                   <tr>
-                    <td style={{ width: 85, padding: '2.5px 0', fontWeight: 700, color: '#111111', border: 'none', borderBottom: 'none' }}>
+                    <td style={{ width: 82, padding: '2px 0', fontWeight: 600, color: '#475569', border: 'none', borderBottom: 'none' }}>
                       Venue :
                     </td>
-                    <td style={{ padding: '2.5px 0', fontWeight: 500, color: '#111111', border: 'none', borderBottom: 'none' }}>
+                    <td style={{ padding: '2px 0', fontWeight: 500, color: '#111827', border: 'none', borderBottom: 'none' }}>
                       {invoice.venue}
                     </td>
                   </tr>
@@ -681,69 +682,77 @@ Have a wonderful day! 🙏✨`;
               </tbody>
             </table>
 
-            {/* 6. Services Table */}
+            {/* 6. Services Table (Sadu & Simple horizontal rules) */}
             <table
               style={{
                 width: '100%',
                 borderCollapse: 'collapse',
-                border: '1px solid #111111',
-                marginBottom: 8,
+                border: 'none',
+                marginBottom: 4,
                 fontSize: 12.5,
               }}
             >
               <thead>
-                <tr style={{ background: '#eeeeee' }}>
+                <tr>
                   <th
                     style={{
-                      border: '1px solid #111111',
+                      border: 'none',
+                      borderTop: '1px solid #334155',
+                      borderBottom: '1px solid #334155',
                       padding: '5px 4px',
                       fontSize: 11,
-                      fontWeight: 700,
-                      textAlign: 'center',
-                      color: '#111111',
-                      letterSpacing: 0.5,
+                      fontWeight: 600,
+                      textAlign: 'left',
+                      color: '#334155',
+                      letterSpacing: '0.04em',
                     }}
                   >
                     SERVICE
                   </th>
                   <th
                     style={{
-                      border: '1px solid #111111',
+                      border: 'none',
+                      borderTop: '1px solid #334155',
+                      borderBottom: '1px solid #334155',
                       padding: '5px 4px',
                       fontSize: 11,
-                      fontWeight: 700,
+                      fontWeight: 600,
                       textAlign: 'center',
                       width: 40,
-                      color: '#111111',
-                      letterSpacing: 0.5,
+                      color: '#334155',
+                      letterSpacing: '0.04em',
                     }}
                   >
                     QTY
                   </th>
                   <th
                     style={{
-                      border: '1px solid #111111',
+                      border: 'none',
+                      borderTop: '1px solid #334155',
+                      borderBottom: '1px solid #334155',
                       padding: '5px 4px',
                       fontSize: 11,
-                      fontWeight: 700,
-                      textAlign: 'center',
+                      fontWeight: 600,
+                      textAlign: 'right',
                       width: 64,
-                      color: '#111111',
-                      letterSpacing: 0.5,
+                      color: '#334155',
+                      letterSpacing: '0.04em',
                     }}
                   >
                     PRICE
                   </th>
                   <th
                     style={{
-                      border: '1px solid #111111',
+                      border: 'none',
+                      borderTop: '1px solid #334155',
+                      borderBottom: '1px solid #334155',
                       padding: '5px 4px',
                       fontSize: 11,
-                      fontWeight: 700,
-                      textAlign: 'center',
+                      fontWeight: 600,
+                      textAlign: 'right',
                       width: 72,
-                      color: '#111111',
-                      letterSpacing: 0.5,
+                      color: '#334155',
+                      letterSpacing: '0.04em',
                     }}
                   >
                     TOTAL
@@ -768,41 +777,46 @@ Have a wonderful day! 🙏✨`;
                     <tr key={idx}>
                       <td
                         style={{
-                          border: '1px solid #111111',
-                          padding: '5px 6px',
+                          border: 'none',
+                          borderBottom: '1px solid #e2e8f0',
+                          padding: '6px 4px',
                           textAlign: 'left',
-                          color: '#111111',
+                          fontWeight: 500,
+                          color: '#111827',
                         }}
                       >
                         {cleanServiceNameForBill(l.name)}
                       </td>
                       <td
                         style={{
-                          border: '1px solid #111111',
-                          padding: '5px 6px',
+                          border: 'none',
+                          borderBottom: '1px solid #e2e8f0',
+                          padding: '6px 4px',
                           textAlign: 'center',
-                          color: '#111111',
+                          color: '#334155',
                         }}
                       >
                         {qty}
                       </td>
                       <td
                         style={{
-                          border: '1px solid #111111',
-                          padding: '5px 6px',
-                          textAlign: 'center',
-                          color: '#111111',
+                          border: 'none',
+                          borderBottom: '1px solid #e2e8f0',
+                          padding: '6px 4px',
+                          textAlign: 'right',
+                          color: '#334155',
                         }}
                       >
                         {price.toLocaleString('en-IN')}
                       </td>
                       <td
                         style={{
-                          border: '1px solid #111111',
-                          padding: '5px 6px',
-                          textAlign: 'center',
-                          fontWeight: 700,
-                          color: '#111111',
+                          border: 'none',
+                          borderBottom: '1px solid #e2e8f0',
+                          padding: '6px 4px',
+                          textAlign: 'right',
+                          fontWeight: 600,
+                          color: '#111827',
                         }}
                       >
                         {lineTotal.toLocaleString('en-IN')}
@@ -813,13 +827,15 @@ Have a wonderful day! 🙏✨`;
               </tbody>
             </table>
 
-            {/* 7. Summary Table */}
+            {/* 7. Summary Table (Borderless Sadu & Simple ledger) */}
             <table
               style={{
                 width: '100%',
                 borderCollapse: 'collapse',
-                border: '1px solid #111111',
-                marginBottom: 12,
+                border: 'none',
+                borderTop: '1px solid #334155',
+                marginTop: 2,
+                marginBottom: 10,
                 fontSize: 12.5,
               }}
             >
@@ -827,24 +843,23 @@ Have a wonderful day! 🙏✨`;
                 <tr>
                   <td
                     style={{
-                      border: '1px solid #111111',
-                      padding: '5px 10px',
-                      background: '#fafafa',
+                      border: 'none',
+                      padding: '5px 4px 3px 4px',
                       fontWeight: 700,
-                      width: '50%',
-                      color: '#111111',
+                      width: '55%',
+                      color: '#111827',
                     }}
                   >
-                    Total
+                    Grand Total
                   </td>
                   <td
                     style={{
-                      border: '1px solid #111111',
-                      padding: '5px 10px',
+                      border: 'none',
+                      padding: '5px 4px 3px 4px',
                       textAlign: 'right',
                       fontWeight: 700,
-                      width: '50%',
-                      color: '#111111',
+                      width: '45%',
+                      color: '#111827',
                     }}
                   >
                     ₹{totalAmt.toLocaleString('en-IN')}
@@ -854,23 +869,22 @@ Have a wonderful day! 🙏✨`;
                   <tr>
                     <td
                       style={{
-                        border: '1px solid #111111',
-                        padding: '5px 10px',
-                        background: '#fafafa',
-                        width: '50%',
-                        color: '#111111',
+                        border: 'none',
+                        padding: '3.5px 4px',
+                        width: '55%',
+                        color: '#475569',
                       }}
                     >
                       Discount
                     </td>
                     <td
                       style={{
-                        border: '1px solid #111111',
-                        padding: '5px 10px',
+                        border: 'none',
+                        padding: '3.5px 4px',
                         textAlign: 'right',
-                        fontWeight: 700,
-                        width: '50%',
-                        color: '#111111',
+                        fontWeight: 500,
+                        width: '45%',
+                        color: '#15803d',
                       }}
                     >
                       -₹{discountAmt.toLocaleString('en-IN')}
@@ -881,22 +895,22 @@ Have a wonderful day! 🙏✨`;
                   <tr>
                     <td
                       style={{
-                        border: '1px solid #111111',
-                        padding: '5px 10px',
-                        background: '#fafafa',
-                        width: '50%',
-                        color: '#111111',
+                        border: 'none',
+                        padding: '3.5px 4px',
+                        width: '55%',
+                        color: '#475569',
                       }}
                     >
-                      Advance
+                      Advance Received
                     </td>
                     <td
                       style={{
-                        border: '1px solid #111111',
-                        padding: '5px 10px',
+                        border: 'none',
+                        padding: '3.5px 4px',
                         textAlign: 'right',
-                        width: '50%',
-                        color: '#111111',
+                        fontWeight: 500,
+                        width: '45%',
+                        color: '#111827',
                       }}
                     >
                       ₹{advanceAmt.toLocaleString('en-IN')}
@@ -906,24 +920,27 @@ Have a wonderful day! 🙏✨`;
                 <tr>
                   <td
                     style={{
-                      border: '1px solid #111111',
-                      padding: '5px 10px',
-                      background: '#fafafa',
+                      border: 'none',
+                      borderTop: '1px dashed #cbd5e1',
+                      padding: '5px 4px 2px 4px',
                       fontWeight: 700,
-                      width: '50%',
-                      color: '#111111',
+                      fontSize: 13,
+                      width: '55%',
+                      color: '#111827',
                     }}
                   >
-                    Payment
+                    Balance Due
                   </td>
                   <td
                     style={{
-                      border: '1px solid #111111',
-                      padding: '5px 10px',
+                      border: 'none',
+                      borderTop: '1px dashed #cbd5e1',
+                      padding: '5px 4px 2px 4px',
                       textAlign: 'right',
                       fontWeight: 700,
-                      width: '50%',
-                      color: '#111111',
+                      fontSize: 13,
+                      width: '45%',
+                      color: '#111827',
                     }}
                   >
                     ₹{balanceDue.toLocaleString('en-IN')}
@@ -932,18 +949,20 @@ Have a wonderful day! 🙏✨`;
               </tbody>
             </table>
 
+            <div style={{ borderTop: '1px dashed #cbd5e1', margin: '8px 0 8px 0', width: '100%' }} />
+
             {/* 8. Footer */}
             <div style={{ textAlign: 'center', paddingTop: 2 }}>
               <div
                 style={{
-                  fontSize: 15.5,
-                  fontWeight: 700,
-                  color: '#111111',
+                  fontSize: 13.5,
+                  fontWeight: 600,
+                  color: '#111827',
                   marginBottom: 3,
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  gap: 6,
+                  gap: 5,
                 }}
               >
                 Thank you for choosing us! <span>🙏</span>
@@ -951,9 +970,9 @@ Have a wonderful day! 🙏✨`;
               <div
                 style={{
                   fontSize: 10.5,
-                  color: '#666666',
-                  lineHeight: 1.35,
-                  maxWidth: 320,
+                  color: '#64748b',
+                  lineHeight: 1.4,
+                  maxWidth: 310,
                   margin: '0 auto',
                 }}
               >

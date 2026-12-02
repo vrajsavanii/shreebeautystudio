@@ -5,7 +5,7 @@ import { Invoice, SalonData } from '@/types/salon';
 import { SHREE_INVOICE_BILL_LOGO_BASE64 } from './logo-base64';
 import { format, parseISO } from 'date-fns';
 import { sendWhatsAppTemplateMessage } from './whatsapp';
-import { fmtExpiry } from './utils';
+import { fmtExpiry, formatSalonPhones } from './utils';
 
 export function formatIndianDate(dateStr: string): string {
   try {
@@ -41,20 +41,18 @@ function buildInvoiceReceiptHtml(inv: Invoice, salonData?: SalonData): HTMLEleme
   container.style.background = '#ffffff';
   container.style.fontFamily =
     "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
-  container.style.color = '#000000';
-  container.style.padding = '18px 14px';
+  container.style.color = '#111827';
+  container.style.padding = '20px 18px';
   container.style.boxSizing = 'border-box';
   container.style.borderRadius = '0';
   container.style.border = 'none';
-  container.style.letterSpacing = '-0.01em';
+  container.style.letterSpacing = '-0.005em';
 
   const salonAddress =
     salonData?.settings?.address ||
     '22, Radhika Society, Opp. Cancer Hospital, Katargam, Surat, Gujarat 395004';
-  const salonEmail = 'shreebeauty.studio22@gmail.com';
-  const salonPhone = salonData?.settings?.whatsapp
-    ? `${salonData.settings.whatsapp}, ${salonData.settings?.phone2 || '9824183769'}`
-    : '9198241 83769';
+  const salonEmail = salonData?.settings?.email || 'shreebeauty.studio22@gmail.com';
+  const salonPhone = formatSalonPhones(salonData?.settings);
 
   const invNo = (inv.no || inv.id || 'INV-001').replace(/^INV-/, '');
   const invDate = inv.date ? formatIndianDate(inv.date) : formatIndianDate(new Date().toISOString());
@@ -71,19 +69,19 @@ function buildInvoiceReceiptHtml(inv: Invoice, salonData?: SalonData): HTMLEleme
 
       return `
         <tr>
-          <td style="border: 1.5px solid #000000; padding: 7px 8px; font-size: 13px; font-weight: 600; text-align: left; vertical-align: middle; color: #000000; line-height: 1.35;">
+          <td style="border: none; border-bottom: 1px solid #e2e8f0; padding: 7px 4px; font-size: 12.5px; font-weight: 500; text-align: left; vertical-align: middle; color: #111827; line-height: 1.35;">
             <div>${displayName}</div>
-            ${l.expiry && l.type === 'P' ? `<div style="font-size: 10.5px; color: #444444; font-weight: 600; margin-top: 1px;">${l.batch ? `Lot: ${l.batch} · ` : ''}Exp: ${fmtExpiry(l.expiry)}</div>` : ''}
-            ${l.staff ? `<div style="font-size: 11px; color: #444444; font-weight: 500; margin-top: 2px;">Beautician: ${l.staff}</div>` : ''}
-            ${discAmt > 0 ? `<div style="font-size: 11px; color: #000000; font-weight: 600; margin-top: 2px;">(Disc: -₹${discAmt.toLocaleString('en-IN')})</div>` : ''}
+            ${l.expiry && l.type === 'P' ? `<div style="font-size: 10.5px; color: #64748b; font-weight: 400; margin-top: 1px;">${l.batch ? `Lot: ${l.batch} · ` : ''}Exp: ${fmtExpiry(l.expiry)}</div>` : ''}
+            ${l.staff ? `<div style="font-size: 10.5px; color: #64748b; font-weight: 400; margin-top: 2px;">Beautician: ${l.staff}</div>` : ''}
+            ${discAmt > 0 ? `<div style="font-size: 10.5px; color: #475569; font-weight: 500; margin-top: 2px;">Disc: -₹${discAmt.toLocaleString('en-IN')}</div>` : ''}
           </td>
-          <td style="border: 1.5px solid #000000; padding: 7px 4px; font-size: 13px; font-weight: 600; text-align: center; vertical-align: middle; color: #000000;">
+          <td style="border: none; border-bottom: 1px solid #e2e8f0; padding: 7px 4px; font-size: 12.5px; font-weight: 400; text-align: center; vertical-align: middle; color: #334155;">
             ${qty}
           </td>
-          <td style="border: 1.5px solid #000000; padding: 7px 6px; font-size: 13px; font-weight: 600; text-align: right; vertical-align: middle; color: #000000;">
+          <td style="border: none; border-bottom: 1px solid #e2e8f0; padding: 7px 4px; font-size: 12.5px; font-weight: 400; text-align: right; vertical-align: middle; color: #334155;">
             ${price.toLocaleString('en-IN')}
           </td>
-          <td style="border: 1.5px solid #000000; padding: 7px 8px; font-size: 13.5px; font-weight: 700; text-align: right; vertical-align: middle; color: #000000;">
+          <td style="border: none; border-bottom: 1px solid #e2e8f0; padding: 7px 4px; font-size: 12.5px; font-weight: 600; text-align: right; vertical-align: middle; color: #111827;">
             ${lineTotal.toLocaleString('en-IN')}
           </td>
         </tr>
@@ -94,6 +92,7 @@ function buildInvoiceReceiptHtml(inv: Invoice, salonData?: SalonData): HTMLEleme
   const totalAmt = Number(inv.total || 0);
   const advanceAmt = Number(inv.advance || 0);
   const paymentPaid = Number(inv.paid || 0);
+  const hasDiscount = Number(inv.discount || 0) > 0;
   const balanceDue = Number(
     inv.balance !== undefined
       ? inv.balance
@@ -103,96 +102,102 @@ function buildInvoiceReceiptHtml(inv: Invoice, salonData?: SalonData): HTMLEleme
   container.innerHTML = `
     <!-- Official High-Res Studio Logo -->
     <div style="width: 100%; text-align: center; margin-bottom: 10px;">
-      <img src="${SHREE_INVOICE_BILL_LOGO_BASE64}" alt="Shree Beauty Studio" style="max-width: 215px; width: 62%; height: auto; object-fit: contain; margin: 0 auto 6px; display: block;" />
-      
-      <!-- Studio Header Details -->
-      <div style="font-size: 12.5px; color: #000000; line-height: 1.4; margin-bottom: 2px; max-width: 360px; margin-left: auto; margin-right: auto; font-weight: 500;">
+      <img src="${SHREE_INVOICE_BILL_LOGO_BASE64}" alt="Shree Beauty Studio" style="max-width: 205px; width: 60%; height: auto; object-fit: contain; margin: 0 auto 8px; display: block;" />
+
+      <!-- Studio Header Details (Sadu & Simple neutral typography) -->
+      <div style="font-size: 11.5px; color: #52525b; line-height: 1.45; margin-bottom: 2px; max-width: 330px; margin-left: auto; margin-right: auto; font-weight: 400;">
         ${salonAddress}
       </div>
-      <div style="font-size: 12px; color: #000000; line-height: 1.4; font-weight: 500;">
-        Email: <b>${salonEmail}</b>
+      <div style="font-size: 11.5px; color: #52525b; line-height: 1.45; font-weight: 400;">
+        Email: <span style="color: #3f3f46; font-weight: 500;">${salonEmail}</span>
       </div>
-      <div style="font-size: 12.5px; color: #000000; line-height: 1.4; font-weight: 700; margin-top: 2px;">
-        Phone / WhatsApp: +91 ${salonPhone}
+      <div style="font-size: 11.5px; color: #3f3f46; line-height: 1.45; font-weight: 500; margin-top: 1px;">
+        Phone / WhatsApp: ${salonPhone}
       </div>
     </div>
 
-    <!-- Key-Value Info Grid (Clean rows without divider lines) -->
-    <table class="receipt-info-table" style="width: 100%; border-collapse: collapse; border: none; margin-top: 10px; margin-bottom: 12px; font-size: 13px;">
+    <div style="border-top: 1px dashed #cbd5e1; margin: 12px 0;"></div>
+
+    <!-- Key-Value Info Grid (Borderless, natural casing) -->
+    <table class="receipt-info-table" style="width: 100%; border-collapse: collapse; border: none; margin-bottom: 12px; font-size: 12.5px; line-height: 1.45;">
       <tbody>
         <tr style="border: none;">
-          <td style="width: 85px; padding: 3.5px 0; font-weight: 700; color: #000000; border: none; border-bottom: none;">Inv. No :</td>
-          <td style="padding: 3.5px 0; font-weight: 600; color: #000000; border: none; border-bottom: none;">${invNo}</td>
+          <td style="width: 82px; padding: 2.5px 0; font-weight: 600; color: #475569; border: none; border-bottom: none;">Inv. No :</td>
+          <td style="padding: 2.5px 0; font-weight: 500; color: #111827; border: none; border-bottom: none;">${invNo}</td>
         </tr>
         <tr style="border: none;">
-          <td style="padding: 3.5px 0; font-weight: 700; color: #000000; border: none; border-bottom: none;">Date :</td>
-          <td style="padding: 3.5px 0; font-weight: 600; color: #000000; border: none; border-bottom: none;">${invDate}</td>
+          <td style="padding: 2.5px 0; font-weight: 600; color: #475569; border: none; border-bottom: none;">Date :</td>
+          <td style="padding: 2.5px 0; font-weight: 500; color: #111827; border: none; border-bottom: none;">${invDate}</td>
         </tr>
         <tr style="border: none;">
-          <td style="padding: 3.5px 0; font-weight: 700; color: #000000; border: none; border-bottom: none;">Name :</td>
-          <td style="padding: 3.5px 0; font-weight: 700; color: #000000; text-transform: uppercase; border: none; border-bottom: none;">${inv.customer || 'Customer'}</td>
+          <td style="padding: 2.5px 0; font-weight: 600; color: #475569; border: none; border-bottom: none;">Name :</td>
+          <td style="padding: 2.5px 0; font-weight: 600; color: #111827; border: none; border-bottom: none;">${inv.customer || 'Customer'}</td>
         </tr>
         <tr style="border: none;">
-          <td style="padding: 3.5px 0; font-weight: 700; color: #000000; border: none; border-bottom: none;">Phone :</td>
-          <td style="padding: 3.5px 0; font-weight: 600; color: #000000; border: none; border-bottom: none;">${inv.mobile || '—'}</td>
+          <td style="padding: 2.5px 0; font-weight: 600; color: #475569; border: none; border-bottom: none;">Phone :</td>
+          <td style="padding: 2.5px 0; font-weight: 500; color: #111827; border: none; border-bottom: none;">${inv.mobile || '—'}</td>
         </tr>
         ${inv.eventDate && formatIndianDate(inv.eventDate) !== invDate ? `
         <tr style="border: none;">
-          <td style="padding: 3.5px 0; font-weight: 700; color: #000000; border: none; border-bottom: none;">Event :</td>
-          <td style="padding: 3.5px 0; font-weight: 600; color: #000000; border: none; border-bottom: none;">${formatIndianDate(inv.eventDate)}</td>
+          <td style="padding: 2.5px 0; font-weight: 600; color: #475569; border: none; border-bottom: none;">Event :</td>
+          <td style="padding: 2.5px 0; font-weight: 500; color: #111827; border: none; border-bottom: none;">${formatIndianDate(inv.eventDate)}</td>
         </tr>
         ` : ''}
         ${inv.venue ? `
         <tr style="border: none;">
-          <td style="padding: 3.5px 0; font-weight: 700; color: #000000; border: none; border-bottom: none;">Venue :</td>
-          <td style="padding: 3.5px 0; font-weight: 600; color: #000000; border: none; border-bottom: none;">${inv.venue}</td>
+          <td style="padding: 2.5px 0; font-weight: 600; color: #475569; border: none; border-bottom: none;">Venue :</td>
+          <td style="padding: 2.5px 0; font-weight: 500; color: #111827; border: none; border-bottom: none;">${inv.venue}</td>
         </tr>
         ` : ''}
         <tr style="border: none;">
-          <td style="padding: 3.5px 0; font-weight: 700; color: #000000; border: none; border-bottom: none;">Payment :</td>
-          <td style="padding: 3.5px 0; font-weight: 600; color: #000000; border: none; border-bottom: none;">${inv.mode || 'Cash'}</td>
+          <td style="padding: 2.5px 0; font-weight: 600; color: #475569; border: none; border-bottom: none;">Payment :</td>
+          <td style="padding: 2.5px 0; font-weight: 500; color: #111827; border: none; border-bottom: none;">${inv.mode || 'Cash'}</td>
         </tr>
       </tbody>
     </table>
 
-    <!-- Services & Totals Table -->
-    <table style="width: 100%; border-collapse: collapse; margin-bottom: 14px; border: 1.5px solid #000000; font-size: 13px;">
+    <!-- Minimal Services Table (Top/bottom horizontal rules only, zero side/grid boxes) -->
+    <table style="width: 100%; border-collapse: collapse; margin-bottom: 6px; border: none; font-size: 12.5px;">
       <thead>
-        <tr style="background: #ffffff;">
-          <th style="border: 1.5px solid #000000; padding: 7px 6px; font-size: 12.5px; font-weight: 800; text-align: center; vertical-align: middle; text-transform: uppercase; letter-spacing: 0.02em; color: #000000;">
+        <tr>
+          <th style="border: none; border-top: 1px solid #334155; border-bottom: 1px solid #334155; padding: 6px 4px; font-size: 11px; font-weight: 600; text-align: left; vertical-align: middle; text-transform: uppercase; letter-spacing: 0.04em; color: #334155;">
             SERVICE
           </th>
-          <th style="border: 1.5px solid #000000; padding: 7px 4px; font-size: 12.5px; font-weight: 800; text-align: center; vertical-align: middle; text-transform: uppercase; width: 44px; color: #000000;">
+          <th style="border: none; border-top: 1px solid #334155; border-bottom: 1px solid #334155; padding: 6px 4px; font-size: 11px; font-weight: 600; text-align: center; vertical-align: middle; text-transform: uppercase; letter-spacing: 0.04em; width: 42px; color: #334155;">
             QTY
           </th>
-          <th style="border: 1.5px solid #000000; padding: 7px 6px; font-size: 12.5px; font-weight: 800; text-align: center; vertical-align: middle; text-transform: uppercase; width: 75px; color: #000000;">
+          <th style="border: none; border-top: 1px solid #334155; border-bottom: 1px solid #334155; padding: 6px 4px; font-size: 11px; font-weight: 600; text-align: right; vertical-align: middle; text-transform: uppercase; letter-spacing: 0.04em; width: 70px; color: #334155;">
             PRICE
           </th>
-          <th style="border: 1.5px solid #000000; padding: 7px 6px; font-size: 12.5px; font-weight: 800; text-align: center; vertical-align: middle; text-transform: uppercase; width: 85px; color: #000000;">
+          <th style="border: none; border-top: 1px solid #334155; border-bottom: 1px solid #334155; padding: 6px 4px; font-size: 11px; font-weight: 600; text-align: right; vertical-align: middle; text-transform: uppercase; letter-spacing: 0.04em; width: 78px; color: #334155;">
             TOTAL
           </th>
         </tr>
       </thead>
       <tbody>
         ${linesHtml}
+      </tbody>
+    </table>
 
-        <!-- Total Rows -->
+    <!-- Clean Minimal Summary Block (No cell walls, no loud pink/red boxes) -->
+    <table style="width: 100%; border-collapse: collapse; margin-top: 2px; margin-bottom: 14px; border: none; border-top: 1px solid #334155; font-size: 12.5px;">
+      <tbody>
         ${
-          Number(inv.discount || 0) > 0
+          hasDiscount
             ? `
         <tr>
-          <td colspan="3" style="border: 1.5px solid #000000; padding: 6px 8px; font-size: 13px; font-weight: 700; text-align: left; vertical-align: middle; color: #000000;">
+          <td style="border: none; padding: 6px 4px 3px 4px; font-weight: 400; text-align: left; color: #475569;">
             Subtotal
           </td>
-          <td style="border: 1.5px solid #000000; padding: 6px 8px; font-size: 13.5px; font-weight: 700; text-align: right; vertical-align: middle; color: #000000;">
+          <td style="border: none; padding: 6px 4px 3px 4px; font-weight: 500; text-align: right; color: #111827;">
             ₹${Number(inv.subtotal || totalAmt + Number(inv.discount)).toLocaleString('en-IN')}
           </td>
         </tr>
         <tr>
-          <td colspan="3" style="border: 1.5px solid #000000; padding: 6px 8px; font-size: 13px; font-weight: 700; text-align: left; vertical-align: middle; color: #15803d;">
+          <td style="border: none; padding: 3px 4px 5px 4px; font-weight: 400; text-align: left; color: #475569;">
             Discount
           </td>
-          <td style="border: 1.5px solid #000000; padding: 6px 8px; font-size: 13.5px; font-weight: 700; text-align: right; vertical-align: middle; color: #15803d;">
+          <td style="border: none; padding: 3px 4px 5px 4px; font-weight: 500; text-align: right; color: #15803d;">
             -₹${Number(inv.discount).toLocaleString('en-IN')}
           </td>
         </tr>
@@ -200,10 +205,10 @@ function buildInvoiceReceiptHtml(inv: Invoice, salonData?: SalonData): HTMLEleme
             : ''
         }
         <tr>
-          <td colspan="3" style="border: 1.5px solid #000000; padding: 7px 8px; font-size: 13.5px; font-weight: 800; text-align: left; vertical-align: middle; color: #000000;">
+          <td style="border: none; ${hasDiscount ? 'border-top: 1px solid #e2e8f0; ' : ''}padding: 6px 4px 4px 4px; font-size: 13.5px; font-weight: 700; text-align: left; color: #111827;">
             Grand Total
           </td>
-          <td style="border: 1.5px solid #000000; padding: 7px 8px; font-size: 14.5px; font-weight: 800; text-align: right; vertical-align: middle; color: #000000;">
+          <td style="border: none; ${hasDiscount ? 'border-top: 1px solid #e2e8f0; ' : ''}padding: 6px 4px 4px 4px; font-size: 13.5px; font-weight: 700; text-align: right; color: #111827;">
             ₹${totalAmt.toLocaleString('en-IN')}
           </td>
         </tr>
@@ -211,10 +216,10 @@ function buildInvoiceReceiptHtml(inv: Invoice, salonData?: SalonData): HTMLEleme
           advanceAmt > 0
             ? `
         <tr>
-          <td colspan="3" style="border: 1.5px solid #000000; padding: 6px 8px; font-size: 13px; font-weight: 700; text-align: left; vertical-align: middle; color: #000000;">
+          <td style="border: none; padding: 4px 4px; font-weight: 400; text-align: left; color: #475569;">
             Advance Received
           </td>
-          <td style="border: 1.5px solid #000000; padding: 6px 8px; font-size: 13.5px; font-weight: 700; text-align: right; vertical-align: middle; color: #000000;">
+          <td style="border: none; padding: 4px 4px; font-weight: 500; text-align: right; color: #111827;">
             ₹${advanceAmt.toLocaleString('en-IN')}
           </td>
         </tr>
@@ -225,10 +230,10 @@ function buildInvoiceReceiptHtml(inv: Invoice, salonData?: SalonData): HTMLEleme
           paymentPaid > 0 && paymentPaid !== totalAmt
             ? `
         <tr>
-          <td colspan="3" style="border: 1.5px solid #000000; padding: 6px 8px; font-size: 13px; font-weight: 700; text-align: left; vertical-align: middle; color: #000000;">
+          <td style="border: none; padding: 4px 4px; font-weight: 400; text-align: left; color: #475569;">
             Paid Amount
           </td>
-          <td style="border: 1.5px solid #000000; padding: 6px 8px; font-size: 13.5px; font-weight: 700; text-align: right; vertical-align: middle; color: #000000;">
+          <td style="border: none; padding: 4px 4px; font-weight: 500; text-align: right; color: #111827;">
             ₹${paymentPaid.toLocaleString('en-IN')}
           </td>
         </tr>
@@ -239,10 +244,10 @@ function buildInvoiceReceiptHtml(inv: Invoice, salonData?: SalonData): HTMLEleme
           advanceAmt === 0 && paymentPaid >= totalAmt
             ? `
         <tr>
-          <td colspan="3" style="border: 1.5px solid #000000; padding: 6px 8px; font-size: 13px; font-weight: 700; text-align: left; vertical-align: middle; color: #000000;">
-            Received / Paid (${inv.mode || 'Cash'})
+          <td style="border: none; padding: 4px 4px; font-weight: 400; text-align: left; color: #475569;">
+            Paid (${inv.mode || 'Cash'})
           </td>
-          <td style="border: 1.5px solid #000000; padding: 6px 8px; font-size: 13.5px; font-weight: 700; text-align: right; vertical-align: middle; color: #000000;">
+          <td style="border: none; padding: 4px 4px; font-weight: 500; text-align: right; color: #111827;">
             ₹${paymentPaid.toLocaleString('en-IN')}
           </td>
         </tr>
@@ -252,12 +257,11 @@ function buildInvoiceReceiptHtml(inv: Invoice, salonData?: SalonData): HTMLEleme
         ${
           balanceDue > 0
             ? `
-        <!-- Balance Due row -->
-        <tr style="background: #fff1f2;">
-          <td colspan="3" style="border: 1.5px solid #000000; padding: 7px 8px; font-size: 13.5px; font-weight: 800; text-align: left; vertical-align: middle; color: #000000;">
+        <tr>
+          <td style="border: none; border-top: 1px dashed #cbd5e1; padding: 6px 4px 2px 4px; font-size: 13.5px; font-weight: 700; text-align: left; color: #111827;">
             Balance Due
           </td>
-          <td style="border: 1.5px solid #000000; padding: 7px 8px; font-size: 14.5px; font-weight: 900; text-align: right; vertical-align: middle; color: #b91c1c;">
+          <td style="border: none; border-top: 1px dashed #cbd5e1; padding: 6px 4px 2px 4px; font-size: 13.5px; font-weight: 700; text-align: right; color: #111827;">
             ₹${balanceDue.toLocaleString('en-IN')}
           </td>
         </tr>
@@ -267,12 +271,14 @@ function buildInvoiceReceiptHtml(inv: Invoice, salonData?: SalonData): HTMLEleme
       </tbody>
     </table>
 
-    <!-- Heartfelt Footer with 1-row space -->
-    <div style="text-align: center; margin-top: 22px; padding-top: 4px;">
-      <div style="font-size: 13px; font-weight: 700; color: #000000; margin-bottom: 5px; text-align: center;">
+    <div style="border-top: 1px dashed #cbd5e1; margin: 12px 0 10px 0;"></div>
+
+    <!-- Clean Minimal Footer -->
+    <div style="text-align: center; padding-top: 2px;">
+      <div style="font-size: 13px; font-weight: 600; color: #111827; margin-bottom: 4px; text-align: center;">
         Thank you for choosing us! 🙏
       </div>
-      <div style="font-size: 11.5px; color: #222222; line-height: 1.5; max-width: 340px; margin: 0 auto; font-weight: 500;">
+      <div style="font-size: 11px; color: #64748b; line-height: 1.45; max-width: 310px; margin: 0 auto; font-weight: 400;">
         We truly value your trust and hope your experience was wonderful !!
       </div>
     </div>
