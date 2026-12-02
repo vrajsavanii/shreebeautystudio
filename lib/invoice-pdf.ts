@@ -139,14 +139,14 @@ function buildInvoiceReceiptHtml(inv: Invoice, salonData?: SalonData): HTMLEleme
     .join('');
 
   const itemHeadersHtml = [
-    { label: 'SERVICE', width: '' },
-    { label: 'QTY', width: 'width: 44px;' },
-    { label: 'PRICE', width: 'width: 70px;' },
-    { label: 'TOTAL', width: 'width: 76px;' },
+    { label: 'SERVICE', width: '', align: 'left', justify: 'flex-start' },
+    { label: 'QTY', width: 'width: 44px;', align: 'center', justify: 'center' },
+    { label: 'PRICE', width: 'width: 70px;', align: 'center', justify: 'center' },
+    { label: 'TOTAL', width: 'width: 76px;', align: 'center', justify: 'center' },
   ]
     .map(
       (h) =>
-        `<th style="border: none; border-top: 1px solid #334155; border-bottom: 1px solid #334155; background: #ffffff; padding: 3px 4px; text-align: center; vertical-align: middle; ${h.width}"><div style="display: flex; align-items: center; justify-content: center; height: 22px; line-height: 1; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: #334155;">${h.label}</div></th>`
+        `<th style="border: none; border-top: 1px solid #334155; border-bottom: 1px solid #334155; background: #ffffff; padding: 3px 4px; text-align: ${h.align}; vertical-align: middle; ${h.width}"><div style="display: flex; align-items: center; justify-content: ${h.justify}; height: 22px; line-height: 1; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: #334155;">${h.label}</div></th>`
     )
     .join('');
 

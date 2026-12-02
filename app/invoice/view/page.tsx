@@ -279,10 +279,10 @@ function InvoiceViewerContent() {
             <thead>
               <tr style={{ background: '#ffffff' }}>
                 {[
-                  { label: 'SERVICE' },
-                  { label: 'QTY', width: 44 },
-                  { label: 'PRICE', width: 70 },
-                  { label: 'TOTAL', width: 76 },
+                  { label: 'SERVICE', align: 'left' as const, justify: 'flex-start' },
+                  { label: 'QTY', width: 44, align: 'center' as const, justify: 'center' },
+                  { label: 'PRICE', width: 70, align: 'center' as const, justify: 'center' },
+                  { label: 'TOTAL', width: 76, align: 'center' as const, justify: 'center' },
                 ].map((h) => (
                   <th
                     key={h.label}
@@ -291,7 +291,7 @@ function InvoiceViewerContent() {
                       borderBottom: '1px solid #334155',
                       background: '#ffffff',
                       padding: '3px 4px',
-                      textAlign: 'center',
+                      textAlign: h.align,
                       verticalAlign: 'middle',
                       width: h.width,
                       fontSize: 11,
@@ -301,7 +301,7 @@ function InvoiceViewerContent() {
                       letterSpacing: '0.04em',
                     }}
                   >
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: 22 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: h.justify, height: 22 }}>
                       {h.label}
                     </div>
                   </th>

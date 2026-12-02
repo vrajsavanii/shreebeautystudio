@@ -253,6 +253,7 @@ export function buildReceiptHtml(
   }
 
   .col-service { text-align: left; font-weight: 500; }
+  .items-table th.col-service { text-align: left; }
   .col-qty { text-align: center; width: 44px; color: #334155; }
   .col-price { text-align: center; width: 70px; color: #334155; }
   .col-total { text-align: center; width: 76px; font-weight: 600; }

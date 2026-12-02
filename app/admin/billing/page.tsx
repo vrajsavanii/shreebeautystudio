@@ -2961,10 +2961,10 @@ function BillingContent() {
             <thead>
               <tr style={{ background: '#ffffff' }}>
                 {[
-                  { label: 'SERVICE' },
-                  { label: 'QTY', width: 42 },
-                  { label: 'PRICE', width: 65 },
-                  { label: 'TOTAL', width: 75 },
+                  { label: 'SERVICE', align: 'left' as const, justify: 'flex-start' },
+                  { label: 'QTY', width: 42, align: 'center' as const, justify: 'center' },
+                  { label: 'PRICE', width: 65, align: 'center' as const, justify: 'center' },
+                  { label: 'TOTAL', width: 75, align: 'center' as const, justify: 'center' },
                 ].map((h) => (
                   <th
                     key={h.label}
@@ -2975,7 +2975,7 @@ function BillingContent() {
                       padding: '3px 4px',
                       fontSize: 11,
                       fontWeight: 600,
-                      textAlign: 'center',
+                      textAlign: h.align,
                       verticalAlign: 'middle',
                       lineHeight: 1,
                       width: h.width,
@@ -2983,7 +2983,7 @@ function BillingContent() {
                       letterSpacing: '0.04em',
                     }}
                   >
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: 22 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: h.justify, height: 22 }}>
                       {h.label}
                     </div>
                   </th>

@@ -856,9 +856,13 @@ tbody tr.today-row {
   background: #ffffff !important;
   color: #334155;
   vertical-align: middle !important;
-  text-align: center !important;
+  text-align: center;
   line-height: 1 !important;
   padding: 3px 4px !important;
+}
+
+.receipt-items-table thead th:first-child {
+  text-align: left !important;
 }
 
 .receipt-items-table tbody tr:hover {
