@@ -7,7 +7,7 @@ import { Download, Printer, MessageCircle, CheckCircle2, ShieldCheck, Sparkles, 
 import { Invoice, SalonData } from '@/types/salon';
 import { downloadInvoicePDF, formatIndianDate, cleanServiceNameForBill } from '@/lib/invoice-pdf';
 import { money, formatSalonPhones, formatEstimateNo, stripEstimatePrefix } from '@/lib/utils';
-import { SHREE_INVOICE_BILL_LOGO_BASE64 } from '@/lib/logo-base64';
+import { SHREE_INVOICE_BILL_LOGO_BASE64, SHREE_INVOICE_THERMAL_LOGO_BASE64 } from '@/lib/logo-base64';
 
 function InvoiceViewerContent() {
   const searchParams = useSearchParams();
@@ -210,11 +210,20 @@ function InvoiceViewerContent() {
           {/* Header & Logo */}
           <div style={{ textAlign: 'center', marginBottom: 10 }}>
             {SHREE_INVOICE_BILL_LOGO_BASE64 ? (
-              <img
-                src={SHREE_INVOICE_BILL_LOGO_BASE64}
-                alt="Shree Beauty Studio"
-                style={{ maxWidth: 205, width: '60%', height: 'auto', objectFit: 'contain', margin: '0 auto 8px', display: 'block' }}
-              />
+              <>
+                <img
+                  src={SHREE_INVOICE_BILL_LOGO_BASE64}
+                  alt="Shree Beauty Studio"
+                  className="logo-screen-only"
+                  style={{ maxWidth: 205, width: '60%', height: 'auto', objectFit: 'contain', margin: '0 auto 8px', display: 'block' }}
+                />
+                <img
+                  src={SHREE_INVOICE_THERMAL_LOGO_BASE64}
+                  alt="Shree Beauty Studio"
+                  className="logo-print-only"
+                  style={{ maxWidth: 205, width: '60%', height: 'auto', objectFit: 'contain', margin: '0 auto 8px' }}
+                />
+              </>
             ) : null}
             <div style={{ fontSize: 11.5, color: '#52525b', lineHeight: 1.45, maxWidth: 340, margin: '0 auto 2px', fontWeight: 400 }}>
               {salonAddress}
@@ -232,40 +241,39 @@ function InvoiceViewerContent() {
           {/* Customer & Estimate Meta Details */}
           <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 12, fontSize: 12.5, lineHeight: 1.45 }}>
             <tbody>
-              <tr>
-                <td style={{ width: '82px', padding: '2.5px 0', fontWeight: 600, color: '#475569' }}>Est. No :</td>
-                <td style={{ padding: '2.5px 0', fontWeight: 500, color: '#111827' }}>{estCompactNo}</td>
-              </tr>
-              <tr>
-                <td style={{ padding: '2.5px 0', fontWeight: 600, color: '#475569' }}>Date :</td>
-                <td style={{ padding: '2.5px 0', fontWeight: 500, color: '#111827' }}>{formatIndianDate(invoice.date)}</td>
-              </tr>
-              <tr>
-                <td style={{ padding: '2.5px 0', fontWeight: 600, color: '#475569' }}>Name :</td>
-                <td style={{ padding: '2.5px 0', fontWeight: 600, color: '#111827' }}>{invoice.customer || 'Customer'}</td>
-              </tr>
-              <tr>
-                <td style={{ padding: '2.5px 0', fontWeight: 600, color: '#475569' }}>Phone :</td>
-                <td style={{ padding: '2.5px 0', fontWeight: 500, color: '#111827' }}>{invoice.mobile || '—'}</td>
-              </tr>
-              {(invoice.eventDate || invoice.appointmentDate || invoice.bridalBookingId) && (
-                <tr>
-                  <td style={{ padding: '2.5px 0', fontWeight: 600, color: '#475569' }}>Event Date :</td>
-                  <td style={{ padding: '2.5px 0', fontWeight: 500, color: '#111827' }}>
-                    {invoice.eventDate
-                      ? formatIndianDate(invoice.eventDate)
-                      : invoice.appointmentDate
-                      ? formatIndianDate(invoice.appointmentDate)
-                      : '—'}
+              {[
+                { label: 'Est. No', value: estCompactNo },
+                { label: 'Date', value: formatIndianDate(invoice.date) },
+                { label: 'Name', value: invoice.customer || 'Customer', bold: true },
+                { label: 'Phone', value: invoice.mobile || '—' },
+                ...(invoice.eventDate || invoice.appointmentDate || invoice.bridalBookingId
+                  ? [
+                      {
+                        label: 'Event Date',
+                        value: invoice.eventDate
+                          ? formatIndianDate(invoice.eventDate)
+                          : invoice.appointmentDate
+                          ? formatIndianDate(invoice.appointmentDate)
+                          : '—',
+                      },
+                    ]
+                  : []),
+                ...(invoice.venue || invoice.bridalBookingId
+                  ? [{ label: 'Venue', value: invoice.venue || '—' }]
+                  : []),
+              ].map((row) => (
+                <tr key={row.label}>
+                  <td style={{ width: '78px', whiteSpace: 'nowrap', padding: '2.5px 0', fontWeight: 600, color: '#475569' }}>
+                    {row.label}
+                  </td>
+                  <td style={{ width: '14px', textAlign: 'center', padding: '2.5px 0', fontWeight: 600, color: '#475569' }}>
+                    :
+                  </td>
+                  <td style={{ padding: '2.5px 0 2.5px 4px', fontWeight: row.bold ? 600 : 500, color: '#111827' }}>
+                    {row.value}
                   </td>
                 </tr>
-              )}
-              {(invoice.venue || invoice.bridalBookingId) && (
-                <tr>
-                  <td style={{ padding: '2.5px 0', fontWeight: 600, color: '#475569' }}>Venue :</td>
-                  <td style={{ padding: '2.5px 0', fontWeight: 500, color: '#111827' }}>{invoice.venue || '—'}</td>
-                </tr>
-              )}
+              ))}
             </tbody>
           </table>
 

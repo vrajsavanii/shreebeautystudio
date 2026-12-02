@@ -56,7 +56,7 @@ import { useToast } from '@/components/ui/Toast';
 import { downloadInvoicePDF, formatIndianDate, sendInvoicePDFViaWhatsApp, sendInvoiceTextViaWhatsApp, cleanServiceNameForBill, shareInvoicePDFViaDirectWhatsApp } from '@/lib/invoice-pdf';
 import { isCustomerIn24HourWindow } from '@/lib/whatsapp';
 import ReceptionDeskQRModal from '@/components/whatsapp/ReceptionDeskQRModal';
-import { SHREE_INVOICE_BILL_LOGO_BASE64 } from '@/lib/logo-base64';
+import { SHREE_INVOICE_THERMAL_LOGO_BASE64 } from '@/lib/logo-base64';
 import InvoiceReceiptModal from '@/components/billing/InvoiceReceiptModal';
 import ContactImportModal from '@/components/billing/ContactImportModal';
 import PetpoojaPosView from '@/components/billing/PetpoojaPosView';
@@ -2920,7 +2920,7 @@ function BillingContent() {
           {/* Official Logo */}
           <div style={{ textAlign: 'center', marginBottom: 12 }}>
             <img
-              src={SHREE_INVOICE_BILL_LOGO_BASE64}
+              src={SHREE_INVOICE_THERMAL_LOGO_BASE64}
               alt="Shree Beauty Studio"
               style={{ maxWidth: 210, width: '60%', height: 'auto', margin: '0 auto 6px', display: 'block' }}
             />
@@ -2940,30 +2940,20 @@ function BillingContent() {
           {/* Key-Value Info */}
           <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 12, fontSize: 12.5 }}>
             <tbody>
-              <tr>
-                <td style={{ width: 82, padding: '2.5px 0', fontWeight: 600, color: '#475569' }}>Est. No :</td>
-                <td style={{ padding: '2.5px 0', fontWeight: 500, color: '#111827' }}>{stripEstimatePrefix(printInv.no, '1001')}</td>
-              </tr>
-              <tr>
-                <td style={{ padding: '2.5px 0', fontWeight: 600, color: '#475569' }}>Date :</td>
-                <td style={{ padding: '2.5px 0', fontWeight: 500, color: '#111827' }}>{formatIndianDate(printInv.date)}</td>
-              </tr>
-              <tr>
-                <td style={{ padding: '2.5px 0', fontWeight: 600, color: '#475569' }}>Name :</td>
-                <td style={{ padding: '2.5px 0', fontWeight: 600, color: '#111827', textTransform: 'capitalize' }}>{printInv.customer}</td>
-              </tr>
-              <tr>
-                <td style={{ padding: '2.5px 0', fontWeight: 600, color: '#475569' }}>Phone :</td>
-                <td style={{ padding: '2.5px 0', fontWeight: 500, color: '#111827' }}>{printInv.mobile || '—'}</td>
-              </tr>
-              <tr>
-                <td style={{ padding: '2.5px 0', fontWeight: 600, color: '#475569' }}>Event :</td>
-                <td style={{ padding: '2.5px 0', fontWeight: 500, color: '#111827' }}>{formatIndianDate(printInv.date)}</td>
-              </tr>
-              <tr>
-                <td style={{ padding: '2.5px 0', fontWeight: 600, color: '#475569' }}>Venue :</td>
-                <td style={{ padding: '2.5px 0', fontWeight: 500, color: '#111827' }}>Katargam Studio</td>
-              </tr>
+              {[
+                { label: 'Est. No', value: stripEstimatePrefix(printInv.no, '1001') },
+                { label: 'Date', value: formatIndianDate(printInv.date) },
+                { label: 'Name', value: printInv.customer, bold: true, capitalize: true },
+                { label: 'Phone', value: printInv.mobile || '—' },
+                { label: 'Event', value: formatIndianDate(printInv.date) },
+                { label: 'Venue', value: 'Katargam Studio' },
+              ].map((row) => (
+                <tr key={row.label}>
+                  <td style={{ width: 78, whiteSpace: 'nowrap', padding: '2.5px 0', fontWeight: 600, color: '#475569' }}>{row.label}</td>
+                  <td style={{ width: 14, textAlign: 'center', padding: '2.5px 0', fontWeight: 600, color: '#475569' }}>:</td>
+                  <td style={{ padding: '2.5px 0 2.5px 4px', fontWeight: row.bold ? 600 : 500, color: '#111827', textTransform: row.capitalize ? 'capitalize' : undefined }}>{row.value}</td>
+                </tr>
+              ))}
             </tbody>
           </table>
 

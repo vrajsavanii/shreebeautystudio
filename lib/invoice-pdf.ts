@@ -118,6 +118,30 @@ function buildInvoiceReceiptHtml(inv: Invoice, salonData?: SalonData): HTMLEleme
       : Math.max(0, totalAmt - advanceAmt - paymentPaid)
   );
 
+  const infoRows: Array<{ label: string; value: string; boldValue?: boolean }> = [
+    { label: 'Est. No', value: invNo },
+    { label: 'Date', value: invDate },
+    { label: 'Name', value: inv.customer || 'Customer', boldValue: true },
+    { label: 'Phone', value: inv.mobile || '—' },
+  ];
+  if (eventDate || isEventOrBridal) {
+    infoRows.push({ label: 'Event Date', value: eventDate || '—' });
+  }
+  if (venueText || isEventOrBridal) {
+    infoRows.push({ label: 'Venue', value: venueText || '—' });
+  }
+
+  const infoRowsHtml = infoRows
+    .map(
+      (r) => `
+        <tr style="border: none;">
+          <td style="width: 78px; white-space: nowrap; padding: 2.5px 0; font-weight: 600; color: #475569; border: none; border-bottom: none;">${r.label}</td>
+          <td style="width: 14px; text-align: center; padding: 2.5px 0; font-weight: 600; color: #475569; border: none; border-bottom: none;">:</td>
+          <td style="padding: 2.5px 0 2.5px 4px; font-weight: ${r.boldValue ? 600 : 500}; color: #111827; border: none; border-bottom: none;">${r.value}</td>
+        </tr>`
+    )
+    .join('');
+
   container.innerHTML = `
     <!-- Official High-Res Studio Logo -->
     <div style="width: 100%; text-align: center; margin-bottom: 10px;">
@@ -137,37 +161,10 @@ function buildInvoiceReceiptHtml(inv: Invoice, salonData?: SalonData): HTMLEleme
 
     <div style="border-top: 1px dashed #cbd5e1; margin: 12px 0;"></div>
 
-    <!-- Key-Value Info Grid (Borderless, natural casing) -->
+    <!-- Key-Value Info Grid (Borderless, straight colon column) -->
     <table class="receipt-info-table" style="width: 100%; border-collapse: collapse; border: none; margin-bottom: 12px; font-size: 12.5px; line-height: 1.45;">
       <tbody>
-        <tr style="border: none;">
-          <td style="width: 82px; padding: 2.5px 0; font-weight: 600; color: #475569; border: none; border-bottom: none;">Est. No :</td>
-          <td style="padding: 2.5px 0; font-weight: 500; color: #111827; border: none; border-bottom: none;">${invNo}</td>
-        </tr>
-        <tr style="border: none;">
-          <td style="padding: 2.5px 0; font-weight: 600; color: #475569; border: none; border-bottom: none;">Date :</td>
-          <td style="padding: 2.5px 0; font-weight: 500; color: #111827; border: none; border-bottom: none;">${invDate}</td>
-        </tr>
-        <tr style="border: none;">
-          <td style="padding: 2.5px 0; font-weight: 600; color: #475569; border: none; border-bottom: none;">Name :</td>
-          <td style="padding: 2.5px 0; font-weight: 600; color: #111827; border: none; border-bottom: none;">${inv.customer || 'Customer'}</td>
-        </tr>
-        <tr style="border: none;">
-          <td style="padding: 2.5px 0; font-weight: 600; color: #475569; border: none; border-bottom: none;">Phone :</td>
-          <td style="padding: 2.5px 0; font-weight: 500; color: #111827; border: none; border-bottom: none;">${inv.mobile || '—'}</td>
-        </tr>
-        ${(eventDate || isEventOrBridal) ? `
-        <tr style="border: none;">
-          <td style="padding: 2.5px 0; font-weight: 600; color: #475569; border: none; border-bottom: none;">Event Date :</td>
-          <td style="padding: 2.5px 0; font-weight: 500; color: #111827; border: none; border-bottom: none;">${eventDate || '—'}</td>
-        </tr>
-        ` : ''}
-        ${(venueText || isEventOrBridal) ? `
-        <tr style="border: none;">
-          <td style="padding: 2.5px 0; font-weight: 600; color: #475569; border: none; border-bottom: none;">Venue :</td>
-          <td style="padding: 2.5px 0; font-weight: 500; color: #111827; border: none; border-bottom: none;">${venueText || '—'}</td>
-        </tr>
-        ` : ''}
+        ${infoRowsHtml}
       </tbody>
     </table>
 

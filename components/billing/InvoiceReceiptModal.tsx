@@ -22,7 +22,7 @@ import {
   Pencil,
 } from 'lucide-react';
 import { Invoice, SalonData } from '@/types/salon';
-import { SHREE_INVOICE_BILL_LOGO_BASE64 } from '@/lib/logo-base64';
+import { SHREE_INVOICE_BILL_LOGO_BASE64, SHREE_INVOICE_THERMAL_LOGO_BASE64 } from '@/lib/logo-base64';
 import {
   downloadInvoicePDF,
   formatIndianDate,
@@ -395,7 +395,7 @@ Have a wonderful day! 🙏✨`;
     document.body.appendChild(iframe);
 
     try {
-      const res = await fetch(`/api/billing/${invoice.id || invoice.no || '105'}/preview`);
+      const res = await fetch(`/api/billing/${invoice.id || invoice.no || '105'}/preview?thermal=1`);
       if (res.ok) {
         const html = await res.text();
         const doc = iframe.contentWindow?.document;
@@ -437,6 +437,8 @@ Have a wonderful day! 🙏✨`;
               * { box-sizing: border-box !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
               body { margin: 0; padding: 0; background: #fff; font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif; }
               .print-container { width: 400px; margin: 0 auto; padding: 24px 24px 28px 24px; box-sizing: border-box; }
+              .logo-screen-only { display: none !important; }
+              .logo-print-only { display: block !important; }
             </style>
           </head>
           <body>
@@ -597,16 +599,29 @@ Have a wonderful day! 🙏✨`;
               margin: '0 auto',
             }}
           >
-            {/* 1. Original Shree Beauty Studio Logo (With Official Studio Name) */}
+            {/* 1. Original Shree Beauty Studio Logo (Color on screen, solid pure-black on Thermal Print) */}
             <img
               src={SHREE_INVOICE_BILL_LOGO_BASE64}
               alt="Shree Beauty Studio Logo"
+              className="logo-screen-only"
               style={{
                 width: '62%',
                 maxWidth: 215,
                 height: 'auto',
                 objectFit: 'contain',
                 display: 'block',
+                margin: '0 auto 6px auto',
+              }}
+            />
+            <img
+              src={SHREE_INVOICE_THERMAL_LOGO_BASE64}
+              alt="Shree Beauty Studio Logo"
+              className="logo-print-only"
+              style={{
+                width: '62%',
+                maxWidth: 215,
+                height: 'auto',
+                objectFit: 'contain',
                 margin: '0 auto 6px auto',
               }}
             />
@@ -646,58 +661,26 @@ Have a wonderful day! 🙏✨`;
               }}
             >
               <tbody>
-                <tr>
-                  <td style={{ width: 82, padding: '2px 0', fontWeight: 600, color: '#475569', border: 'none', borderBottom: 'none' }}>
-                    Est. No :
-                  </td>
-                  <td style={{ padding: '2px 0', fontWeight: 500, color: '#111827', border: 'none', borderBottom: 'none' }}>
-                    {invNo}
-                  </td>
-                </tr>
-                <tr>
-                  <td style={{ width: 82, padding: '2px 0', fontWeight: 600, color: '#475569', border: 'none', borderBottom: 'none' }}>
-                    Date :
-                  </td>
-                  <td style={{ padding: '2px 0', fontWeight: 500, color: '#111827', border: 'none', borderBottom: 'none' }}>
-                    {invDate}
-                  </td>
-                </tr>
-                <tr>
-                  <td style={{ width: 82, padding: '2px 0', fontWeight: 600, color: '#475569', border: 'none', borderBottom: 'none' }}>
-                    Name :
-                  </td>
-                  <td style={{ padding: '2px 0', fontWeight: 600, color: '#111827', border: 'none', borderBottom: 'none' }}>
-                    {invoice.customer || ''}
-                  </td>
-                </tr>
-                <tr>
-                  <td style={{ width: 82, padding: '2px 0', fontWeight: 600, color: '#475569', border: 'none', borderBottom: 'none' }}>
-                    Phone :
-                  </td>
-                  <td style={{ padding: '2px 0', fontWeight: 500, color: '#111827', border: 'none', borderBottom: 'none' }}>
-                    {invoice.mobile || ''}
-                  </td>
-                </tr>
-                {(eventDate || isEventOrBridal) && (
-                  <tr>
-                    <td style={{ width: 82, padding: '2px 0', fontWeight: 600, color: '#475569', border: 'none', borderBottom: 'none' }}>
-                      Event Date :
+                {[
+                  { label: 'Est. No', value: invNo },
+                  { label: 'Date', value: invDate },
+                  { label: 'Name', value: invoice.customer || '', bold: true },
+                  { label: 'Phone', value: invoice.mobile || '' },
+                  ...(eventDate || isEventOrBridal ? [{ label: 'Event Date', value: eventDate || '—' }] : []),
+                  ...(venueText || isEventOrBridal ? [{ label: 'Venue', value: venueText || '—' }] : []),
+                ].map((row) => (
+                  <tr key={row.label}>
+                    <td style={{ width: 78, whiteSpace: 'nowrap', padding: '2px 0', fontWeight: 600, color: '#475569', border: 'none', borderBottom: 'none' }}>
+                      {row.label}
                     </td>
-                    <td style={{ padding: '2px 0', fontWeight: 500, color: '#111827', border: 'none', borderBottom: 'none' }}>
-                      {eventDate || '—'}
+                    <td style={{ width: 14, textAlign: 'center', padding: '2px 0', fontWeight: 600, color: '#475569', border: 'none', borderBottom: 'none' }}>
+                      :
+                    </td>
+                    <td style={{ padding: '2px 0 2px 4px', fontWeight: row.bold ? 600 : 500, color: '#111827', border: 'none', borderBottom: 'none' }}>
+                      {row.value}
                     </td>
                   </tr>
-                )}
-                {(venueText || isEventOrBridal) && (
-                  <tr>
-                    <td style={{ width: 82, padding: '2px 0', fontWeight: 600, color: '#475569', border: 'none', borderBottom: 'none' }}>
-                      Venue :
-                    </td>
-                    <td style={{ padding: '2px 0', fontWeight: 500, color: '#111827', border: 'none', borderBottom: 'none' }}>
-                      {venueText || '—'}
-                    </td>
-                  </tr>
-                )}
+                ))}
               </tbody>
             </table>
 

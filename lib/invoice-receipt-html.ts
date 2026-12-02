@@ -7,6 +7,7 @@ import path from 'path';
 import { Invoice, SalonData } from '@/types/salon';
 import { format, parseISO } from 'date-fns';
 import { formatSalonPhones, stripEstimatePrefix } from './utils';
+import { SHREE_INVOICE_THERMAL_LOGO_BASE64 } from './logo-base64';
 
 export function formatIndianDate(dateStr?: string): string {
   if (!dateStr) return '';
@@ -57,8 +58,13 @@ function getAssetsBase64() {
   };
 }
 
-export function buildReceiptHtml(inv: Invoice, salonData?: SalonData): string {
+export function buildReceiptHtml(
+  inv: Invoice,
+  salonData?: SalonData,
+  options?: { thermalPrint?: boolean }
+): string {
   const { logoBase64 } = getAssetsBase64();
+  const useThermalLogo = Boolean(options?.thermalPrint);
 
   // Salon defaults matching reference exactly
   const salonAddress =
@@ -196,12 +202,21 @@ export function buildReceiptHtml(inv: Invoice, salonData?: SalonData): string {
   }
 
   .info-table .label {
-    width: 82px;
+    width: 78px;
+    white-space: nowrap;
+    font-weight: 600;
+    color: #475569;
+  }
+
+  .info-table .colon {
+    width: 14px;
+    text-align: center;
     font-weight: 600;
     color: #475569;
   }
 
   .info-table .value {
+    padding-left: 4px;
     color: #111827;
     font-weight: 500;
   }
@@ -307,12 +322,21 @@ export function buildReceiptHtml(inv: Invoice, salonData?: SalonData): string {
     max-width: 310px;
     margin: 0 auto;
   }
+  .logo-print-only { display: none; }
+  @media print {
+    .logo-screen-only { display: none !important; }
+    .logo-print-only { display: block !important; }
+  }
 </style>
 </head>
 <body>
   <div id="receipt-container">
-    <!-- 1. Original Shree Beauty Studio Logo (With Studio Name) -->
-    <img class="logo-img" src="data:image/png;base64,${logoBase64}" alt="Shree Beauty Studio" />
+    <!-- 1. Official Shree Beauty Studio Logo (Thermal pure-black when printing so golden elements print dark & sharp) -->
+    ${useThermalLogo
+      ? `<img class="logo-img" src="${SHREE_INVOICE_THERMAL_LOGO_BASE64}" alt="Shree Beauty Studio" />`
+      : `<img class="logo-img logo-screen-only" src="data:image/png;base64,${logoBase64}" alt="Shree Beauty Studio" />
+         <img class="logo-img logo-print-only" src="${SHREE_INVOICE_THERMAL_LOGO_BASE64}" alt="Shree Beauty Studio" />`
+    }
 
     <!-- 3. Address block -->
     <div class="address-block">
@@ -326,34 +350,23 @@ export function buildReceiptHtml(inv: Invoice, salonData?: SalonData): string {
 
     <!-- 5. Info rows -->
     <table class="info-table">
+      ${[
+        { label: 'Est. No', value: invNo },
+        { label: 'Date', value: invDate },
+        { label: 'Name', value: customerName },
+        { label: 'Phone', value: customerPhone },
+        ...(eventDate || isEventOrBridal ? [{ label: 'Event Date', value: eventDate || '—' }] : []),
+        ...(venue || isEventOrBridal ? [{ label: 'Venue', value: venue || '—' }] : []),
+      ]
+        .map(
+          (r) => `
       <tr>
-        <td class="label">Est. No :</td>
-        <td class="value">${invNo}</td>
-      </tr>
-      <tr>
-        <td class="label">Date :</td>
-        <td class="value">${invDate}</td>
-      </tr>
-      <tr>
-        <td class="label">Name :</td>
-        <td class="value">${customerName}</td>
-      </tr>
-      <tr>
-        <td class="label">Phone :</td>
-        <td class="value">${customerPhone}</td>
-      </tr>
-      ${(eventDate || isEventOrBridal) ? `
-      <tr>
-        <td class="label">Event Date :</td>
-        <td class="value">${eventDate || '—'}</td>
-      </tr>
-      ` : ''}
-      ${(venue || isEventOrBridal) ? `
-      <tr>
-        <td class="label">Venue :</td>
-        <td class="value">${venue || '—'}</td>
-      </tr>
-      ` : ''}
+        <td class="label">${r.label}</td>
+        <td class="colon">:</td>
+        <td class="value">${r.value}</td>
+      </tr>`
+        )
+        .join('')}
     </table>
 
     <!-- 6. Services table -->
