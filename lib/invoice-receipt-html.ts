@@ -256,7 +256,8 @@ export function buildReceiptHtml(
   .items-table th.col-service { text-align: left; }
   .col-qty { text-align: center; width: 44px; color: #334155; }
   .col-price { text-align: center; width: 70px; color: #334155; }
-  .col-total { text-align: center; width: 76px; font-weight: 600; }
+  .col-total { text-align: right; width: 76px; font-weight: 600; }
+  .items-table th.col-total { text-align: right; }
 
   /* Summary table: clean borderless 2-column ledger */
   .summary-table {

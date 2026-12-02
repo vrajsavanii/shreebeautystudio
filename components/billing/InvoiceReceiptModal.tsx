@@ -699,7 +699,7 @@ Have a wonderful day! 🙏✨`;
                     { label: 'SERVICE', align: 'left' as const, justify: 'flex-start' },
                     { label: 'QTY', width: 42, align: 'center' as const, justify: 'center' },
                     { label: 'PRICE', width: 66, align: 'center' as const, justify: 'center' },
-                    { label: 'TOTAL', width: 72, align: 'center' as const, justify: 'center' },
+                    { label: 'TOTAL', width: 72, align: 'right' as const, justify: 'flex-end' },
                   ].map((h) => (
                     <th
                       key={h.label}
@@ -777,7 +777,7 @@ Have a wonderful day! 🙏✨`;
                         style={{
                           border: 'none',
                           padding: '4.5px 4px',
-                          textAlign: 'center',
+                          textAlign: 'right',
                           fontWeight: 600,
                           color: '#111827',
                         }}

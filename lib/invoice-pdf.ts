@@ -99,7 +99,7 @@ function buildInvoiceReceiptHtml(inv: Invoice, salonData?: SalonData): HTMLEleme
           <td style="border: none; padding: 5px 4px; font-size: 12.5px; font-weight: 400; text-align: center; vertical-align: middle; color: #334155;">
             ${price.toLocaleString('en-IN')}
           </td>
-          <td style="border: none; padding: 5px 4px; font-size: 12.5px; font-weight: 600; text-align: center; vertical-align: middle; color: #111827;">
+          <td style="border: none; padding: 5px 4px; font-size: 12.5px; font-weight: 600; text-align: right; vertical-align: middle; color: #111827;">
             ${lineTotal.toLocaleString('en-IN')}
           </td>
         </tr>
@@ -142,7 +142,7 @@ function buildInvoiceReceiptHtml(inv: Invoice, salonData?: SalonData): HTMLEleme
     { label: 'SERVICE', width: '', align: 'left', justify: 'flex-start' },
     { label: 'QTY', width: 'width: 44px;', align: 'center', justify: 'center' },
     { label: 'PRICE', width: 'width: 70px;', align: 'center', justify: 'center' },
-    { label: 'TOTAL', width: 'width: 76px;', align: 'center', justify: 'center' },
+    { label: 'TOTAL', width: 'width: 76px;', align: 'right', justify: 'flex-end' },
   ]
     .map(
       (h) =>

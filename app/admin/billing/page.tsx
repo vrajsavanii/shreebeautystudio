@@ -2964,7 +2964,7 @@ function BillingContent() {
                   { label: 'SERVICE', align: 'left' as const, justify: 'flex-start' },
                   { label: 'QTY', width: 42, align: 'center' as const, justify: 'center' },
                   { label: 'PRICE', width: 65, align: 'center' as const, justify: 'center' },
-                  { label: 'TOTAL', width: 75, align: 'center' as const, justify: 'center' },
+                  { label: 'TOTAL', width: 75, align: 'right' as const, justify: 'flex-end' },
                 ].map((h) => (
                   <th
                     key={h.label}
@@ -3007,7 +3007,7 @@ function BillingContent() {
                     </td>
                     <td style={{ textAlign: 'center', verticalAlign: 'middle', padding: '5px 4px', fontSize: 12, color: '#334155' }}>{l.qty}</td>
                     <td style={{ textAlign: 'center', verticalAlign: 'middle', padding: '5px 4px', fontSize: 12, color: '#334155' }}>{Number(l.price).toLocaleString('en-IN')}</td>
-                    <td style={{ textAlign: 'center', verticalAlign: 'middle', padding: '5px 4px', fontSize: 12.5, fontWeight: 600, color: '#111827' }}>{netAmt.toLocaleString('en-IN')}</td>
+                    <td style={{ textAlign: 'right', verticalAlign: 'middle', padding: '5px 4px', fontSize: 12.5, fontWeight: 600, color: '#111827' }}>{netAmt.toLocaleString('en-IN')}</td>
                   </tr>
                 );
               })}

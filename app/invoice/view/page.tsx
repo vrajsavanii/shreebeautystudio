@@ -282,7 +282,7 @@ function InvoiceViewerContent() {
                   { label: 'SERVICE', align: 'left' as const, justify: 'flex-start' },
                   { label: 'QTY', width: 44, align: 'center' as const, justify: 'center' },
                   { label: 'PRICE', width: 70, align: 'center' as const, justify: 'center' },
-                  { label: 'TOTAL', width: 76, align: 'center' as const, justify: 'center' },
+                  { label: 'TOTAL', width: 76, align: 'right' as const, justify: 'flex-end' },
                 ].map((h) => (
                   <th
                     key={h.label}
@@ -324,7 +324,7 @@ function InvoiceViewerContent() {
                     <td style={{ padding: '5px 4px', textAlign: 'center', color: '#334155' }}>
                       {p.toLocaleString('en-IN')}
                     </td>
-                    <td style={{ padding: '5px 4px', textAlign: 'center', fontWeight: 600, color: '#111827' }}>
+                    <td style={{ padding: '5px 4px', textAlign: 'right', fontWeight: 600, color: '#111827' }}>
                       {sub.toLocaleString('en-IN')}
                     </td>
                   </tr>
