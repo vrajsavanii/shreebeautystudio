@@ -42,6 +42,7 @@ import {
   Volume2,
   VolumeX,
   Keyboard,
+  Crown,
 } from 'lucide-react';
 import { AppointmentsPanel } from '@/app/admin/appointments/AppointmentsView';
 import { BridalPanel } from '@/app/admin/bridal/BridalView';
@@ -114,8 +115,8 @@ export interface ParkedBill {
   total: number;
 }
 
-type BillingViewTab = 'appointments' | 'bridal' | 'builder' | 'history';
-const TAB_ORDER: BillingViewTab[] = ['appointments', 'bridal', 'builder', 'history'];
+type BillingViewTab = 'appointments' | 'bridal' | 'builder' | 'history' | 'bridal-history';
+const TAB_ORDER: BillingViewTab[] = ['appointments', 'bridal', 'builder', 'history', 'bridal-history'];
 
 const isSwipeBlockedTarget = (target: HTMLElement | null, boundary: HTMLElement | null): boolean => {
   if (!target) return false;
@@ -317,7 +318,7 @@ function BillingContent() {
         url.searchParams.delete('new');
         url.searchParams.delete('action');
       }
-      if (tab !== 'history') {
+      if (tab !== 'history' && tab !== 'bridal-history') {
         url.searchParams.delete('search');
       }
       window.history.replaceState(null, '', url.pathname + url.search);
@@ -514,11 +515,11 @@ function BillingContent() {
   const [historySearch, setHistorySearch] = useState(searchParam || '');
 
   useEffect(() => {
-    if (searchParam) {
+    if (searchParam && tabParam !== 'bridal-history') {
       setHistorySearch(searchParam);
       setActiveTab('history');
     }
-  }, [searchParam]);
+  }, [searchParam, tabParam]);
   const [layoutOrientation, setLayoutOrientation] = useState<'up-down' | 'side-by-side'>('side-by-side');
 
   useEffect(() => {
@@ -2674,6 +2675,13 @@ function BillingContent() {
       icon: History,
       count: recentInvoices.length,
     },
+    {
+      id: 'bridal-history',
+      label: 'Bridal Booking History',
+      shortLabel: 'Bridal History',
+      icon: Crown,
+      count: (data?.bridal || []).length,
+    },
   ];
 
   const sharedCustomerBridge: SharedCustomerBridge = useMemo(
@@ -2781,12 +2789,12 @@ function BillingContent() {
             {tabs.find((t) => t.id === activeTab)?.label}
           </span>
           <span style={{ fontSize: 10, color: '#64748b' }}>
-            ({TAB_ORDER.indexOf(activeTab) + 1}/4 · ⇄ Swipe)
+            ({TAB_ORDER.indexOf(activeTab) + 1}/{TAB_ORDER.length} · ⇄ Swipe)
           </span>
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          {/* 4 Active Dots for visual swipe position */}
+          {/* Active Dots for visual swipe position */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
             {TAB_ORDER.map((t) => {
               const tabInfo = tabs.find((item) => item.id === t);
@@ -2968,7 +2976,7 @@ function BillingContent() {
       )}
 
       {/* Common Customer Name & Mobile Number Bar (Shared across Appointments, Bridal Booking & Billing POS) */}
-      {activeTab !== 'history' && (
+      {activeTab !== 'history' && activeTab !== 'bridal-history' && (
         <div
           className="card billing-builder-card billing-unified-card no-print"
           style={{
@@ -3211,9 +3219,11 @@ function BillingContent() {
             style={{ marginTop: 2 }}
           >
             <BridalPanel
+              viewMode="form"
               sharedCustomer={sharedCustomerBridge}
               editingBookingId={editingBridalBookingId}
               onClearEdit={() => setEditingBridalBookingId(null)}
+              onViewHistory={() => handleSwitchTab('bridal-history', 'left')}
               onImportToPOS={(b) => {
                 handleImportBridal(b);
                 handleSwitchTab('builder', 'left');
@@ -5856,21 +5866,6 @@ function BillingContent() {
           </div>
 
           <div style={{ marginTop: 14 }}>
-            <BridalPanel
-              viewMode="history"
-              onRequestNewBooking={() => handleSwitchTab('bridal', 'right')}
-              onEditBooking={(b) => {
-                setEditingBridalBookingId(b.id);
-                handleSwitchTab('bridal', 'right');
-              }}
-              onImportToPOS={(b) => {
-                handleImportBridal(b);
-                handleSwitchTab('builder', 'right');
-              }}
-            />
-          </div>
-
-          <div style={{ marginTop: 14 }}>
             <AppointmentsPanel
               viewMode="queue"
               onRequestNewAppointment={() => handleSwitchTab('appointments', 'right')}
@@ -5879,6 +5874,33 @@ function BillingContent() {
           </>
         )}
       </motion.div>
+      )}
+
+      {/* 5. Bridal Booking History View */}
+      {activeTab === 'bridal-history' && (
+        <motion.div
+          key="bridal-history"
+          initial={{ opacity: 0, x: swipeDirection === 'left' ? 24 : -24 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.18, ease: 'easeOut' }}
+          style={{ marginTop: 2 }}
+        >
+          <BridalPanel
+            viewMode="history"
+            onRequestNewBooking={() => {
+              setEditingBridalBookingId(null);
+              handleSwitchTab('bridal', 'right');
+            }}
+            onEditBooking={(b) => {
+              setEditingBridalBookingId(b.id);
+              handleSwitchTab('bridal', 'right');
+            }}
+            onImportToPOS={(b) => {
+              handleImportBridal(b);
+              handleSwitchTab('builder', 'right');
+            }}
+          />
+        </motion.div>
       )}
       </div>
       {/* End billing-swipe-stage */}

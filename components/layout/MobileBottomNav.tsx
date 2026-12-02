@@ -684,7 +684,7 @@ export default function MobileBottomNav() {
             ? tab.id === 'appointments'
               ? currentTabParam === 'appointments'
               : tab.id === 'bridal'
-              ? currentTabParam === 'bridal'
+              ? currentTabParam === 'bridal' || currentTabParam === 'bridal-history'
               : tab.id === 'billing'
               ? currentTabParam === '' || currentTabParam === 'builder' || currentTabParam === 'history'
               : false

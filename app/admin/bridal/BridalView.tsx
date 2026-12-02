@@ -33,6 +33,7 @@ export function BridalPanel({
   onImportToPOS,
   onEditBooking,
   onRequestNewBooking,
+  onViewHistory,
 }: {
   sharedCustomer?: SharedCustomerBridge;
   editingBookingId?: string | null;
@@ -41,6 +42,7 @@ export function BridalPanel({
   onImportToPOS?: (booking: BridalBooking) => void;
   onEditBooking?: (booking: BridalBooking) => void;
   onRequestNewBooking?: () => void;
+  onViewHistory?: () => void;
 } = {}) {
   const showForm = viewMode !== 'history';
   const showHistory = viewMode !== 'form';
@@ -1653,11 +1655,15 @@ const OTHER_EVENT_OPTIONS = [
                     </option>
                   ))}
                 </select>
-                {showHistory && (
+                {(showHistory || onViewHistory) && (
                   <button
                     type="button"
                     className="btn btn-xs"
                     onClick={() => {
+                      if (onViewHistory) {
+                        onViewHistory();
+                        return;
+                      }
                       const el = document.getElementById('bridal-booking-history-section');
                       if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
                     }}
@@ -1676,9 +1682,9 @@ const OTHER_EVENT_OPTIONS = [
                       gap: 4,
                       whiteSpace: 'nowrap',
                     }}
-                    title="Jump to Bridal Booking History"
+                    title="Open Bridal Booking History"
                   >
-                    <History size={12} /> History ↓
+                    <History size={12} /> {onViewHistory ? 'History →' : 'History ↓'}
                   </button>
                 )}
               </div>
