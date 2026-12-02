@@ -68,7 +68,6 @@ function buildInvoiceReceiptHtml(inv: Invoice, salonData?: SalonData): HTMLEleme
     linkedBridal?.date ||
     '';
   const eventDate = rawEventDate ? formatIndianDate(rawEventDate) : '';
-  const venueText = (inv.venue || linkedBridal?.venue || '').trim();
   const isEventOrBridal = Boolean(
     inv.bridalBookingId ||
     linkedBridal ||
@@ -126,9 +125,6 @@ function buildInvoiceReceiptHtml(inv: Invoice, salonData?: SalonData): HTMLEleme
   ];
   if (eventDate || isEventOrBridal) {
     infoRows.push({ label: 'Event Date', value: eventDate || '—' });
-  }
-  if (venueText || isEventOrBridal) {
-    infoRows.push({ label: 'Venue', value: venueText || '—' });
   }
 
   const infoRowsHtml = infoRows

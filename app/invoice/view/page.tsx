@@ -258,9 +258,6 @@ function InvoiceViewerContent() {
                       },
                     ]
                   : []),
-                ...(invoice.venue || invoice.bridalBookingId
-                  ? [{ label: 'Venue', value: invoice.venue || '—' }]
-                  : []),
               ].map((row) => (
                 <tr key={row.label}>
                   <td style={{ width: '78px', whiteSpace: 'nowrap', padding: '2.5px 0', fontWeight: 600, color: '#475569' }}>

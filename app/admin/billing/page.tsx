@@ -2946,7 +2946,6 @@ function BillingContent() {
                 { label: 'Name', value: printInv.customer, bold: true, capitalize: true },
                 { label: 'Phone', value: printInv.mobile || '—' },
                 { label: 'Event', value: formatIndianDate(printInv.date) },
-                { label: 'Venue', value: 'Katargam Studio' },
               ].map((row) => (
                 <tr key={row.label}>
                   <td style={{ width: 78, whiteSpace: 'nowrap', padding: '2.5px 0', fontWeight: 600, color: '#475569' }}>{row.label}</td>

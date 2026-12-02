@@ -89,7 +89,6 @@ export function buildReceiptHtml(
     linkedBridal?.date ||
     '';
   const eventDate = rawEventDate ? formatIndianDate(rawEventDate) : '';
-  const venue = (inv.venue || linkedBridal?.venue || '').trim();
   const isEventOrBridal = Boolean(
     inv.bridalBookingId ||
     linkedBridal ||
@@ -323,9 +322,25 @@ export function buildReceiptHtml(
     margin: 0 auto;
   }
   .logo-print-only { display: none; }
+  ${useThermalLogo ? `
+  #receipt-container, #receipt-container * {
+    color: #000000 !important;
+    border-color: #000000 !important;
+  }
+  .address-block, .info-table .label, .footer-subtitle {
+    font-weight: 600 !important;
+  }
+  ` : ''}
   @media print {
     .logo-screen-only { display: none !important; }
     .logo-print-only { display: block !important; }
+    #receipt-container, #receipt-container * {
+      color: #000000 !important;
+      border-color: #000000 !important;
+    }
+    .address-block, .info-table .label, .footer-subtitle {
+      font-weight: 600 !important;
+    }
   }
 </style>
 </head>
@@ -356,7 +371,6 @@ export function buildReceiptHtml(
         { label: 'Name', value: customerName },
         { label: 'Phone', value: customerPhone },
         ...(eventDate || isEventOrBridal ? [{ label: 'Event Date', value: eventDate || '—' }] : []),
-        ...(venue || isEventOrBridal ? [{ label: 'Venue', value: venue || '—' }] : []),
       ]
         .map(
           (r) => `

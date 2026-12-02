@@ -101,7 +101,6 @@ export default function InvoiceReceiptModal({
     linkedBridal?.date ||
     '';
   const eventDate = rawEventDate ? formatIndianDate(rawEventDate) : '';
-  const venueText = (invoice.venue || linkedBridal?.venue || '').trim();
   const isEventOrBridal = Boolean(
     invoice.bridalBookingId ||
     linkedBridal ||
@@ -434,8 +433,8 @@ Have a wonderful day! 🙏✨`;
             <title>Estimate Receipt - ${displayEstNo} - ${invoice.customer}</title>
             <style>
               @page { size: auto; margin: 0mm !important; }
-              * { box-sizing: border-box !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-              body { margin: 0; padding: 0; background: #fff; font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif; }
+              * { box-sizing: border-box !important; color: #000000 !important; border-color: #000000 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+              body { margin: 0; padding: 0; background: #fff; color: #000000; font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif; }
               .print-container { width: 400px; margin: 0 auto; padding: 24px 24px 28px 24px; box-sizing: border-box; }
               .logo-screen-only { display: none !important; }
               .logo-print-only { display: block !important; }
@@ -667,7 +666,6 @@ Have a wonderful day! 🙏✨`;
                   { label: 'Name', value: invoice.customer || '', bold: true },
                   { label: 'Phone', value: invoice.mobile || '' },
                   ...(eventDate || isEventOrBridal ? [{ label: 'Event Date', value: eventDate || '—' }] : []),
-                  ...(venueText || isEventOrBridal ? [{ label: 'Venue', value: venueText || '—' }] : []),
                 ].map((row) => (
                   <tr key={row.label}>
                     <td style={{ width: 78, whiteSpace: 'nowrap', padding: '2px 0', fontWeight: 600, color: '#475569', border: 'none', borderBottom: 'none' }}>
