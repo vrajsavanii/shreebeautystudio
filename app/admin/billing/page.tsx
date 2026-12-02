@@ -2935,7 +2935,7 @@ function BillingContent() {
             </div>
           </div>
 
-          <div style={{ borderTop: '1px dashed #cbd5e1', margin: '10px 0 12px 0' }} />
+          <div style={{ borderTop: '1px solid #334155', margin: '10px 0 12px 0' }} />
 
           {/* Key-Value Info */}
           <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 12, fontSize: 12.5 }}>
@@ -2950,7 +2950,7 @@ function BillingContent() {
                 <tr key={row.label}>
                   <td style={{ width: 78, whiteSpace: 'nowrap', padding: '2.5px 0', fontWeight: 600, color: '#475569' }}>{row.label}</td>
                   <td style={{ width: 14, textAlign: 'center', padding: '2.5px 0', fontWeight: 600, color: '#475569' }}>:</td>
-                  <td style={{ padding: '2.5px 0 2.5px 4px', fontWeight: row.bold ? 600 : 500, color: '#111827', textTransform: row.capitalize ? 'capitalize' : undefined }}>{row.value}</td>
+                  <td style={{ padding: '2.5px 0 2.5px 16px', fontWeight: row.bold ? 600 : 500, color: '#111827', textTransform: row.capitalize ? 'capitalize' : undefined }}>{row.value}</td>
                 </tr>
               ))}
             </tbody>
@@ -2999,7 +2999,7 @@ function BillingContent() {
               </tr>
               {Number(printInv.advance || 0) > 0 && (
                 <tr>
-                  <td style={{ padding: '3.5px 4px', fontSize: 12.5, color: '#475569', verticalAlign: 'middle' }}>Advance Received</td>
+                  <td style={{ padding: '3.5px 4px', fontSize: 12.5, color: '#475569', verticalAlign: 'middle' }}>Advance Received ({printInv.advanceMode || printInv.mode || 'Cash'})</td>
                   <td style={{ padding: '3.5px 4px', fontSize: 12.5, fontWeight: 500, textAlign: 'right', verticalAlign: 'middle', color: '#111827' }}>₹{Number(printInv.advance).toLocaleString('en-IN')}</td>
                 </tr>
               )}
@@ -3018,7 +3018,7 @@ function BillingContent() {
 
           {/* Heartfelt Footer with 1-row space */}
           <div style={{ textAlign: 'center', marginTop: 22 }}>
-            <div style={{ fontSize: 12.5, fontWeight: 700, color: '#111', marginBottom: 5 }}>Thank you for choosing us! 🙏</div>
+            <div style={{ fontSize: 12.5, fontWeight: 700, color: '#111', marginBottom: 5 }}>Thank you for choosing us!</div>
             <div style={{ fontSize: 10.5, color: '#4b5563', lineHeight: 1.5, maxWidth: 300, margin: '0 auto' }}>
               We truly value your trust and hope your experience was wonderful !!
             </div>

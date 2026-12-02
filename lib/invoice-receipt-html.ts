@@ -179,9 +179,9 @@ export function buildReceiptHtml(
     margin: 1.5px 0;
   }
 
-  /* Dashed horizontal line */
+  /* Solid horizontal line */
   .divider-dashed {
-    border-top: 1px dashed #cbd5e1;
+    border-top: 1px solid #334155;
     margin: 12px 0;
     width: 100%;
   }
@@ -215,7 +215,7 @@ export function buildReceiptHtml(
   }
 
   .info-table .value {
-    padding-left: 4px;
+    padding-left: 16px;
     color: #111827;
     font-weight: 500;
   }
@@ -419,7 +419,7 @@ export function buildReceiptHtml(
       ` : ''}
       ${advanceAmt > 0 ? `
       <tr>
-        <td class="sum-label">Advance Received</td>
+        <td class="sum-label">Advance Received (${inv.advanceMode || linkedBridal?.advanceAccount || linkedBridal?.advanceMode || inv.mode || 'Cash'})</td>
         <td class="sum-value">₹${advanceAmt.toLocaleString('en-IN')}</td>
       </tr>
       ` : ''}
@@ -432,7 +432,7 @@ export function buildReceiptHtml(
     <!-- 8. Footer -->
     <div class="footer-block">
       <div class="footer-title">
-        Thank you for choosing us! <span class="emoji">🙏</span>
+        Thank you for choosing us!
       </div>
       <div class="footer-subtitle">
         We truly value your trust and hope your experience was everything you imagined !!

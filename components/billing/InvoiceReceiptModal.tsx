@@ -644,8 +644,8 @@ Have a wonderful day! 🙏✨`;
               </p>
             </div>
 
-            {/* 4. Dashed line */}
-            <div style={{ borderTop: '1px dashed #cbd5e1', margin: '8px 0 10px 0', width: '100%' }} />
+            {/* 4. Horizontal line */}
+            <div style={{ borderTop: '1px solid #334155', margin: '8px 0 10px 0', width: '100%' }} />
 
             {/* 5. Info rows */}
             <table
@@ -674,7 +674,7 @@ Have a wonderful day! 🙏✨`;
                     <td style={{ width: 14, textAlign: 'center', padding: '2px 0', fontWeight: 600, color: '#475569', border: 'none', borderBottom: 'none' }}>
                       :
                     </td>
-                    <td style={{ padding: '2px 0 2px 4px', fontWeight: row.bold ? 600 : 500, color: '#111827', border: 'none', borderBottom: 'none' }}>
+                    <td style={{ padding: '2px 0 2px 16px', fontWeight: row.bold ? 600 : 500, color: '#111827', border: 'none', borderBottom: 'none' }}>
                       {row.value}
                     </td>
                   </tr>
@@ -897,7 +897,7 @@ Have a wonderful day! 🙏✨`;
                         color: '#475569',
                       }}
                     >
-                      Advance Received
+                      Advance Received ({invoice.advanceMode || linkedBridal?.advanceAccount || linkedBridal?.advanceMode || invoice.mode || 'Cash'})
                     </td>
                     <td
                       style={{
@@ -957,7 +957,7 @@ Have a wonderful day! 🙏✨`;
                   gap: 5,
                 }}
               >
-                Thank you for choosing us! <span>🙏</span>
+                Thank you for choosing us!
               </div>
               <div
                 style={{

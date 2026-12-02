@@ -133,7 +133,7 @@ function buildInvoiceReceiptHtml(inv: Invoice, salonData?: SalonData): HTMLEleme
         <tr style="border: none;">
           <td style="width: 78px; white-space: nowrap; padding: 2.5px 0; font-weight: 600; color: #475569; border: none; border-bottom: none;">${r.label}</td>
           <td style="width: 14px; text-align: center; padding: 2.5px 0; font-weight: 600; color: #475569; border: none; border-bottom: none;">:</td>
-          <td style="padding: 2.5px 0 2.5px 4px; font-weight: ${r.boldValue ? 600 : 500}; color: #111827; border: none; border-bottom: none;">${r.value}</td>
+          <td style="padding: 2.5px 0 2.5px 16px; font-weight: ${r.boldValue ? 600 : 500}; color: #111827; border: none; border-bottom: none;">${r.value}</td>
         </tr>`
     )
     .join('');
@@ -155,7 +155,7 @@ function buildInvoiceReceiptHtml(inv: Invoice, salonData?: SalonData): HTMLEleme
       </div>
     </div>
 
-    <div style="border-top: 1px dashed #cbd5e1; margin: 12px 0;"></div>
+    <div style="border-top: 1px solid #334155; margin: 12px 0;"></div>
 
     <!-- Key-Value Info Grid (Borderless, straight colon column) -->
     <table class="receipt-info-table" style="width: 100%; border-collapse: collapse; border: none; margin-bottom: 12px; font-size: 12.5px; line-height: 1.45;">
@@ -225,7 +225,7 @@ function buildInvoiceReceiptHtml(inv: Invoice, salonData?: SalonData): HTMLEleme
             ? `
         <tr>
           <td style="border: none; padding: 4px 4px; font-weight: 400; text-align: left; color: #475569;">
-            Advance Received
+            Advance Received (${inv.advanceMode || linkedBridal?.advanceAccount || linkedBridal?.advanceMode || inv.mode || 'Cash'})
           </td>
           <td style="border: none; padding: 4px 4px; font-weight: 500; text-align: right; color: #111827;">
             ₹${advanceAmt.toLocaleString('en-IN')}
@@ -282,7 +282,7 @@ function buildInvoiceReceiptHtml(inv: Invoice, salonData?: SalonData): HTMLEleme
     <!-- Clean Minimal Footer -->
     <div style="text-align: center; padding-top: 2px;">
       <div style="font-size: 13px; font-weight: 600; color: #111827; margin-bottom: 4px; text-align: center;">
-        Thank you for choosing us! 🙏
+        Thank you for choosing us!
       </div>
       <div style="font-size: 11px; color: #64748b; line-height: 1.45; max-width: 310px; margin: 0 auto; font-weight: 400;">
         We truly value your trust and hope your experience was wonderful !!

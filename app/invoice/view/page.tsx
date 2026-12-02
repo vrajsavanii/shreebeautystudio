@@ -236,7 +236,7 @@ function InvoiceViewerContent() {
             </div>
           </div>
 
-          <div style={{ borderTop: '1px dashed #cbd5e1', margin: '12px 0' }} />
+          <div style={{ borderTop: '1px solid #334155', margin: '12px 0' }} />
 
           {/* Customer & Estimate Meta Details */}
           <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 12, fontSize: 12.5, lineHeight: 1.45 }}>
@@ -266,7 +266,7 @@ function InvoiceViewerContent() {
                   <td style={{ width: '14px', textAlign: 'center', padding: '2.5px 0', fontWeight: 600, color: '#475569' }}>
                     :
                   </td>
-                  <td style={{ padding: '2.5px 0 2.5px 4px', fontWeight: row.bold ? 600 : 500, color: '#111827' }}>
+                  <td style={{ padding: '2.5px 0 2.5px 16px', fontWeight: row.bold ? 600 : 500, color: '#111827' }}>
                     {row.value}
                   </td>
                 </tr>
@@ -320,7 +320,7 @@ function InvoiceViewerContent() {
               </tr>
               {advanceAmt > 0 && (
                 <tr>
-                  <td style={{ padding: '3.5px 4px', color: '#475569' }}>Advance Received</td>
+                  <td style={{ padding: '3.5px 4px', color: '#475569' }}>Advance Received ({invoice.advanceMode || invoice.mode || 'Cash'})</td>
                   <td style={{ padding: '3.5px 4px', fontWeight: 500, textAlign: 'right', color: '#111827' }}>
                     ₹{advanceAmt.toLocaleString('en-IN')}
                   </td>
@@ -346,7 +346,7 @@ function InvoiceViewerContent() {
           {/* Footer Note with 1-row space */}
           <div style={{ textAlign: 'center', marginTop: 22, paddingTop: 4 }}>
             <div style={{ fontWeight: 800, fontSize: 13, marginBottom: 5 }}>
-              Thank you for choosing us! 🙏
+              Thank you for choosing us!
             </div>
             <div style={{ fontSize: 11.5, color: '#333', lineHeight: 1.5 }}>
               We truly value your trust and hope your experience was wonderful !!
