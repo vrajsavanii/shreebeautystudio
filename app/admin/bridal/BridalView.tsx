@@ -249,18 +249,6 @@ export function BridalPanel({
     });
   };
 
-const OTHER_EVENT_OPTIONS = [
-  'Mandap Muhurat',
-  'Haldi Ceremony',
-  'Carnival / Pool Party',
-  'Engagement / Ring Ceremony',
-  'Mehndi Ceremony',
-  'Cocktail / Sangeet Party',
-  'Pre-Wedding Shoot',
-  'Reception',
-  'Custom Event',
-];
-
   // Customer Autocomplete: auto-fills Birthday, Sagai Date, and Wedding Date
   const handleSelectCustomerName = (query: string) => {
     const capitalizedQuery = autoCapitalizeName(query);
@@ -2707,7 +2695,7 @@ const OTHER_EVENT_OPTIONS = [
                     borderRadius: 99,
                   }}
                 >
-                  {[form.includeWedding !== false, form.includeSagai, form.includeMandap !== false, form.includeMusic !== false, form.includeOther].filter(Boolean).length} Selected
+                  {[form.includeWedding !== false, form.includeSagai, form.includeMandap !== false, form.includeMusic !== false].filter(Boolean).length} Selected
                 </span>
               </div>
               <button
@@ -2830,80 +2818,6 @@ const OTHER_EVENT_OPTIONS = [
                     </div>
                   );
                 })}
-
-                {/* Haldi / Carnival / Pre-Wedding Ceremony */}
-                <div
-                  style={{
-                    background: form.includeOther ? '#f8fafc' : '#ffffff',
-                    border: form.includeOther ? '1.5px solid #05424A' : '1px solid #e2e8f0',
-                    borderRadius: 7,
-                    padding: '6px 8px',
-                    opacity: form.includeOther ? 1 : 0.62,
-                  }}
-                >
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4, gap: 4 }}>
-                    <span style={{ fontSize: 11.5, fontWeight: 700, color: form.includeOther ? '#05424A' : '#64748b', whiteSpace: 'nowrap' }}>
-                      🎪 Pre-Wed
-                    </span>
-                    <label style={{ display: 'flex', alignItems: 'center', gap: 3, fontSize: 10.5, fontWeight: 700, cursor: 'pointer', color: '#05424A', whiteSpace: 'nowrap' }}>
-                      <input
-                        type="checkbox"
-                        checked={form.includeOther === true}
-                        onChange={(e) => set('includeOther', e.target.checked)}
-                        style={{ accentColor: '#05424A', width: 13, height: 13 }}
-                      />
-                      <span>Include</span>
-                    </label>
-                  </div>
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 84px', gap: 4 }}>
-                    <input
-                      type="date"
-                      className="input"
-                      disabled={!form.includeOther}
-                      value={form.otherDate || ''}
-                      onChange={(e) => set('otherDate', e.target.value)}
-                      style={{ height: 30, fontSize: 11.5, padding: '0 4px', borderRadius: 5, minWidth: 0 }}
-                    />
-                    <select
-                      className="input"
-                      disabled={!form.includeOther}
-                      value={form.otherTime || '11:00'}
-                      onChange={(e) => set('otherTime', e.target.value)}
-                      style={{ height: 30, fontSize: 11.5, padding: '0 4px', borderRadius: 5, minWidth: 0 }}
-                    >
-                      {form.otherTime && !FIFTEEN_MIN_TIME_SLOTS.some((s) => s.value === form.otherTime) && (
-                        <option value={form.otherTime}>{form.otherTime}</option>
-                      )}
-                      {FIFTEEN_MIN_TIME_SLOTS.map((slot) => (
-                        <option key={slot.value} value={slot.value}>{slot.label}</option>
-                      ))}
-                    </select>
-                  </div>
-                  {form.includeOther && (
-                    <div style={{ marginTop: 4, display: 'flex', flexDirection: 'column', gap: 4 }}>
-                      <select
-                        className="input"
-                        style={{ height: 26, fontSize: 11, fontWeight: 700, padding: '0 5px', borderRadius: 5 }}
-                        value={OTHER_EVENT_OPTIONS.includes(form.otherEventName || '') ? form.otherEventName : 'Custom Event'}
-                        onChange={(e) => set('otherEventName', e.target.value)}
-                      >
-                        {OTHER_EVENT_OPTIONS.map((opt) => (
-                          <option key={opt} value={opt}>{opt}</option>
-                        ))}
-                      </select>
-                      {(!OTHER_EVENT_OPTIONS.includes(form.otherEventName || '') || form.otherEventName === 'Custom Event') && (
-                        <input
-                          type="text"
-                          className="input"
-                          style={{ height: 26, fontSize: 11, padding: '0 6px', borderRadius: 5 }}
-                          placeholder="Custom event name…"
-                          value={form.otherEventName === 'Custom Event' ? '' : form.otherEventName || ''}
-                          onChange={(e) => set('otherEventName', e.target.value || 'Custom Event')}
-                        />
-                      )}
-                    </div>
-                  )}
-                </div>
               </div>
             )}
           </div>
