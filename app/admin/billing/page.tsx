@@ -3214,6 +3214,10 @@ function BillingContent() {
               sharedCustomer={sharedCustomerBridge}
               editingBookingId={editingBridalBookingId}
               onClearEdit={() => setEditingBridalBookingId(null)}
+              onImportToPOS={(b) => {
+                handleImportBridal(b);
+                handleSwitchTab('builder', 'left');
+              }}
             />
           </motion.div>
         )}
@@ -5849,6 +5853,21 @@ function BillingContent() {
                 </div>
               </div>
             </div>
+          </div>
+
+          <div style={{ marginTop: 14 }}>
+            <BridalPanel
+              viewMode="history"
+              onRequestNewBooking={() => handleSwitchTab('bridal', 'right')}
+              onEditBooking={(b) => {
+                setEditingBridalBookingId(b.id);
+                handleSwitchTab('bridal', 'right');
+              }}
+              onImportToPOS={(b) => {
+                handleImportBridal(b);
+                handleSwitchTab('builder', 'right');
+              }}
+            />
           </div>
 
           <div style={{ marginTop: 14 }}>

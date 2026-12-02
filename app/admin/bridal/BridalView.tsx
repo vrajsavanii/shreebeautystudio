@@ -7,7 +7,7 @@ import {
   Plus, Pencil, Trash2, Heart, Calendar, MessageCircle,
   Sparkles, Check, Crown, User, CalendarDays, ShoppingBag, FileText, CheckCircle,
   Receipt, Download, Eye, Loader2, ExternalLink, RefreshCw, Mail, Zap, History,
-  Smartphone, RotateCcw, ChevronDown, ChevronUp
+  Smartphone, RotateCcw, ChevronDown, ChevronUp, Search
 } from 'lucide-react';
 import { useSalonStore, resolveBridalBookingPrice, DEFAULT_BRIDAL_PACKAGES } from '@/lib/store';
 import { scheduleSave } from '@/lib/sync';
@@ -29,14 +29,27 @@ export function BridalPanel({
   sharedCustomer,
   editingBookingId,
   onClearEdit,
+  viewMode = 'all',
+  onImportToPOS,
+  onEditBooking,
+  onRequestNewBooking,
 }: {
   sharedCustomer?: SharedCustomerBridge;
   editingBookingId?: string | null;
   onClearEdit?: () => void;
+  viewMode?: 'all' | 'form' | 'history';
+  onImportToPOS?: (booking: BridalBooking) => void;
+  onEditBooking?: (booking: BridalBooking) => void;
+  onRequestNewBooking?: () => void;
 } = {}) {
+  const showForm = viewMode !== 'history';
+  const showHistory = viewMode !== 'form';
   const router = useRouter();
   const { data, updateData } = useSalonStore();
   const { toast } = useToast();
+
+  const [historySearch, setHistorySearch] = useState('');
+  const [historyStatusFilter, setHistoryStatusFilter] = useState<'all' | 'Confirmed' | 'Completed' | 'Cancelled'>('all');
 
   const [modalOpen, setModalOpen] = useState(false);
   const [editId, setEditId] = useState<string | null>(null);
@@ -1482,9 +1495,57 @@ const OTHER_EVENT_OPTIONS = [
   const sidersPackages = bridalPackages.filter((p) => p.type === 'Siders Package');
   const bridalFullPackages = bridalPackages.filter((p) => p.type === 'Bridal Package');
 
+  const allBridalBookings = data?.bridal || [];
+
+  const historyCounts = useMemo(() => {
+    const confirmed = allBridalBookings.filter((b) => (b.status || 'Confirmed') === 'Confirmed').length;
+    const completed = allBridalBookings.filter((b) => b.status === 'Completed').length;
+    const cancelled = allBridalBookings.filter((b) => b.status === 'Cancelled').length;
+    return {
+      all: allBridalBookings.length,
+      confirmed,
+      completed,
+      cancelled,
+    };
+  }, [allBridalBookings]);
+
+  const filteredHistoryBookings = useMemo(() => {
+    const q = historySearch.toLowerCase().trim();
+    return allBridalBookings.filter((b) => {
+      const status = b.status || 'Confirmed';
+      if (historyStatusFilter !== 'all' && status !== historyStatusFilter) return false;
+      if (!q) return true;
+      return (
+        (b.name || '').toLowerCase().includes(q) ||
+        (b.mobile || '').toLowerCase().includes(q) ||
+        (b.packageName || '').toLowerCase().includes(q) ||
+        (b.venue || '').toLowerCase().includes(q) ||
+        (b.weddingDate || b.date || '').toLowerCase().includes(q) ||
+        (b.notes || '').toLowerCase().includes(q)
+      );
+    });
+  }, [allBridalBookings, historySearch, historyStatusFilter]);
+
+  const bridalHistoryStats = useMemo(() => {
+    const count = filteredHistoryBookings.length;
+    const totalPackage = filteredHistoryBookings.reduce(
+      (sum, b) => sum + (Number(b.package || 0) || resolveBridalBookingPrice(b, bridalPackages, data?.services)),
+      0
+    );
+    const totalAdvance = filteredHistoryBookings.reduce((sum, b) => sum + (Number(b.advance || 0)), 0);
+    const totalDue = filteredHistoryBookings.reduce((sum, b) => {
+      const pkgPrice = Number(b.package || 0) || resolveBridalBookingPrice(b, bridalPackages, data?.services);
+      const due = b.balance !== undefined ? Number(b.balance) : Math.max(0, pkgPrice - Number(b.advance || 0));
+      return sum + Math.max(0, due);
+    }, 0);
+    return { count, totalPackage, totalAdvance, totalDue };
+  }, [filteredHistoryBookings, bridalPackages, data?.services]);
+
   return (
     <div>
       {/* Unified Bridal Booking Card (Exact Same Layout as Billing POS) */}
+      {showForm && (
+      <>
       <div className="billing-layout">
         <div
           className="card billing-builder-card billing-unified-card"
@@ -1559,37 +1620,68 @@ const OTHER_EVENT_OPTIONS = [
               <div style={{ display: 'flex', alignItems: 'center', gap: 5, fontSize: 11.5, fontWeight: 700, color: '#9d174d', whiteSpace: 'nowrap' }}>
                 👑 <span>Existing Bookings ({data.bridal.length}):</span>
               </div>
-              <select
-                style={{
-                  flex: 1,
-                  maxWidth: 380,
-                  height: 28,
-                  fontSize: 11.5,
-                  fontWeight: 600,
-                  borderRadius: 6,
-                  border: '1px solid #f472b6',
-                  background: '#ffffff',
-                  color: '#831843',
-                  padding: '0 6px',
-                  cursor: 'pointer',
-                }}
-                defaultValue=""
-                onChange={(e) => {
-                  if (!e.target.value) return;
-                  const b = (data.bridal || []).find((x) => x.id === e.target.value);
-                  if (b) {
-                    openEdit(b);
-                    e.target.value = '';
-                  }
-                }}
-              >
-                <option value="" disabled>Select a booking to view, edit or delete…</option>
-                {data.bridal.map((b) => (
-                  <option key={b.id} value={b.id}>
-                    {b.name} ({b.mobile || 'No mob'}) — {b.packageName || 'Bridal'} ({money(resolveBridalBookingPrice(b, data?.bridalPackages, data?.services))})
-                  </option>
-                ))}
-              </select>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 6, flex: 1, justifyContent: 'flex-end', flexWrap: 'wrap' }}>
+                <select
+                  style={{
+                    flex: 1,
+                    minWidth: 160,
+                    maxWidth: 340,
+                    height: 28,
+                    fontSize: 11.5,
+                    fontWeight: 600,
+                    borderRadius: 6,
+                    border: '1px solid #f472b6',
+                    background: '#ffffff',
+                    color: '#831843',
+                    padding: '0 6px',
+                    cursor: 'pointer',
+                  }}
+                  defaultValue=""
+                  onChange={(e) => {
+                    if (!e.target.value) return;
+                    const b = (data.bridal || []).find((x) => x.id === e.target.value);
+                    if (b) {
+                      openEdit(b);
+                      e.target.value = '';
+                    }
+                  }}
+                >
+                  <option value="" disabled>Select a booking to view, edit or delete…</option>
+                  {data.bridal.map((b) => (
+                    <option key={b.id} value={b.id}>
+                      {b.name} ({b.mobile || 'No mob'}) — {b.packageName || 'Bridal'} ({money(resolveBridalBookingPrice(b, data?.bridalPackages, data?.services))})
+                    </option>
+                  ))}
+                </select>
+                {showHistory && (
+                  <button
+                    type="button"
+                    className="btn btn-xs"
+                    onClick={() => {
+                      const el = document.getElementById('bridal-booking-history-section');
+                      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }}
+                    style={{
+                      height: 28,
+                      padding: '0 9px',
+                      fontSize: 11,
+                      fontWeight: 700,
+                      borderRadius: 6,
+                      border: '1px solid #f472b6',
+                      background: '#ffffff',
+                      color: '#9d174d',
+                      cursor: 'pointer',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: 4,
+                      whiteSpace: 'nowrap',
+                    }}
+                    title="Jump to Bridal Booking History"
+                  >
+                    <History size={12} /> History ↓
+                  </button>
+                )}
+              </div>
             </div>
           )}
 
@@ -3205,6 +3297,669 @@ const OTHER_EVENT_OPTIONS = [
           </button>
         </div>
       </div>
+      </>
+      )}
+
+      {/* 👑 Bridal Booking History Section (Desktop Table + Mobile Responsive Cards) */}
+      {showHistory && (
+        <div
+          id="bridal-booking-history-section"
+          className="card billing-builder-card"
+          style={{
+            marginTop: showForm ? 14 : 0,
+            padding: '14px 16px',
+            border: '1px solid #fbcfe8',
+            borderRadius: 12,
+            background: '#ffffff',
+            boxShadow: '0 2px 10px rgba(0, 0, 0, 0.04)',
+          }}
+        >
+          {/* Header & Controls */}
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12, gap: 10, flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+              <h2 style={{ fontWeight: 800, fontSize: 15.5, margin: 0, color: '#831843', display: 'flex', alignItems: 'center', gap: 6 }}>
+                👑 Bridal Booking History
+              </h2>
+              <span
+                style={{
+                  fontSize: 11,
+                  fontWeight: 800,
+                  background: '#fdf2f8',
+                  color: '#be185d',
+                  border: '1px solid #fbcfe8',
+                  padding: '2px 8px',
+                  borderRadius: 99,
+                  lineHeight: 1.2,
+                }}
+              >
+                {filteredHistoryBookings.length}
+              </span>
+            </div>
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', flex: 1, justifyContent: 'flex-end' }}>
+              <div className="search-wrap" style={{ maxWidth: 240, flex: 1, minWidth: 150 }}>
+                <Search size={13} className="search-icon" />
+                <input
+                  type="search"
+                  className="input"
+                  placeholder="Search bride, mobile, package…"
+                  value={historySearch}
+                  onChange={(e) => setHistorySearch(e.target.value)}
+                  style={{ padding: '5px 10px 5px 28px', fontSize: 11.5, height: 32, borderRadius: 8 }}
+                />
+              </div>
+
+              {allBridalBookings.length > 0 && (
+                <button
+                  type="button"
+                  className="btn btn-ghost btn-sm"
+                  onClick={handleBulkSyncBridal}
+                  disabled={bulkSyncing}
+                  style={{
+                    height: 32,
+                    padding: '0 10px',
+                    background: '#eff6ff',
+                    borderColor: '#bfdbfe',
+                    color: '#1d4ed8',
+                    fontWeight: 700,
+                    fontSize: 11.5,
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 5,
+                    borderRadius: 8,
+                  }}
+                  title="Sync all active bridal bookings directly into Google Calendar"
+                >
+                  {bulkSyncing ? <Loader2 size={13} className="spin" /> : <RefreshCw size={13} />}
+                  <span className="hide-on-mobile">{bulkSyncing ? 'Syncing…' : 'Sync Calendar'}</span>
+                </button>
+              )}
+
+              {viewMode === 'history' && onRequestNewBooking && (
+                <button
+                  type="button"
+                  className="btn btn-primary btn-sm"
+                  onClick={onRequestNewBooking}
+                  style={{
+                    height: 32,
+                    padding: '0 12px',
+                    fontSize: 11.5,
+                    fontWeight: 700,
+                    borderRadius: 8,
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 4,
+                  }}
+                >
+                  <Plus size={13} /> New Bridal Booking
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* Status Filter Tabs */}
+          <div className="tabs" style={{ marginBottom: 10 }}>
+            <button
+              type="button"
+              className={`tab-btn ${historyStatusFilter === 'all' ? 'active' : ''}`}
+              onClick={() => setHistoryStatusFilter('all')}
+            >
+              <span>All Bookings</span>
+              <span className="tab-badge">{historyCounts.all}</span>
+            </button>
+            <button
+              type="button"
+              className={`tab-btn ${historyStatusFilter === 'Confirmed' ? 'active' : ''}`}
+              onClick={() => setHistoryStatusFilter('Confirmed')}
+            >
+              <span>✅ Confirmed</span>
+              <span className="tab-badge">{historyCounts.confirmed}</span>
+            </button>
+            <button
+              type="button"
+              className={`tab-btn ${historyStatusFilter === 'Completed' ? 'active' : ''}`}
+              onClick={() => setHistoryStatusFilter('Completed')}
+            >
+              <span>🎉 Completed</span>
+              <span className="tab-badge">{historyCounts.completed}</span>
+            </button>
+            <button
+              type="button"
+              className={`tab-btn ${historyStatusFilter === 'Cancelled' ? 'active' : ''}`}
+              onClick={() => setHistoryStatusFilter('Cancelled')}
+            >
+              <span>❌ Cancelled</span>
+              <span className="tab-badge danger">{historyCounts.cancelled}</span>
+            </button>
+          </div>
+
+          {/* Quick Metrics Strip */}
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(3, 1fr)',
+              gap: 8,
+              marginBottom: 12,
+            }}
+          >
+            <div
+              style={{
+                background: '#fdf2f8',
+                padding: '8px 10px',
+                borderRadius: 8,
+                border: '1px solid #fbcfe8',
+                textAlign: 'center',
+              }}
+            >
+              <div style={{ fontSize: 10, color: '#9d174d', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                Bookings ({bridalHistoryStats.count})
+              </div>
+              <div style={{ fontSize: 15, fontWeight: 800, color: '#831843', marginTop: 2, lineHeight: 1.2 }}>
+                {money(bridalHistoryStats.totalPackage)}
+              </div>
+            </div>
+            <div
+              style={{
+                background: '#f0fdf4',
+                padding: '8px 10px',
+                borderRadius: 8,
+                border: '1px solid #bbf7d0',
+                textAlign: 'center',
+              }}
+            >
+              <div style={{ fontSize: 10, color: '#15803d', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                Advance Collected
+              </div>
+              <div style={{ fontSize: 15, fontWeight: 800, color: '#16a34a', marginTop: 2, lineHeight: 1.2 }}>
+                {money(bridalHistoryStats.totalAdvance)}
+              </div>
+            </div>
+            <div
+              style={{
+                background: bridalHistoryStats.totalDue > 0 ? '#fef2f2' : '#f8fafc',
+                padding: '8px 10px',
+                borderRadius: 8,
+                border: bridalHistoryStats.totalDue > 0 ? '1px solid #fecaca' : '1px solid #e2e8f0',
+                textAlign: 'center',
+              }}
+            >
+              <div style={{ fontSize: 10, color: bridalHistoryStats.totalDue > 0 ? '#dc2626' : '#64748b', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                Balance Due
+              </div>
+              <div style={{ fontSize: 15, fontWeight: 800, color: bridalHistoryStats.totalDue > 0 ? '#dc2626' : '#0f172a', marginTop: 2, lineHeight: 1.2 }}>
+                {money(bridalHistoryStats.totalDue)}
+              </div>
+            </div>
+          </div>
+
+          {filteredHistoryBookings.length === 0 ? (
+            <div className="empty-state" style={{ padding: '24px 16px' }}>
+              <Heart size={32} />
+              <h3 style={{ fontSize: 13.5, marginTop: 6 }}>
+                {historySearch ? 'No matching bridal bookings found' : 'No bridal bookings yet'}
+              </h3>
+              <p style={{ fontSize: 11.5 }}>
+                Book bridal &amp; siders makeup packages with multi-event scheduling and advance tracking.
+              </p>
+              {!historySearch && showForm && (
+                <button
+                  type="button"
+                  className="btn btn-primary btn-sm"
+                  onClick={() => {
+                    openNew(true);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  style={{ marginTop: 8 }}
+                >
+                  <Plus size={14} /> New Bridal Booking
+                </button>
+              )}
+            </div>
+          ) : (
+            <>
+              {/* Desktop & Tablet Table (>= 681px) */}
+              <div className="billing-invoices-desktop">
+                <div className="table-wrap" style={{ maxHeight: 'calc(100vh - 340px)', minHeight: 200, overflowY: 'auto', overflowX: 'auto', border: '1px solid #fbcfe8', borderRadius: 8 }}>
+                  <table style={{ width: '100%', borderCollapse: 'collapse', tableLayout: 'auto' }}>
+                    <thead style={{ background: '#fdf2f8', borderBottom: '1px solid #fbcfe8' }}>
+                      <tr>
+                        <th style={{ padding: '9px 10px', fontSize: 10, textAlign: 'left', fontWeight: 700, color: '#9d174d', textTransform: 'uppercase', letterSpacing: '0.04em', whiteSpace: 'nowrap' }}>Bride &amp; Mobile</th>
+                        <th style={{ padding: '9px 10px', fontSize: 10, textAlign: 'left', fontWeight: 700, color: '#9d174d', textTransform: 'uppercase', letterSpacing: '0.04em' }}>Events &amp; Schedule</th>
+                        <th style={{ padding: '9px 10px', fontSize: 10, textAlign: 'left', fontWeight: 700, color: '#9d174d', textTransform: 'uppercase', letterSpacing: '0.04em', whiteSpace: 'nowrap' }}>Package Tier</th>
+                        <th style={{ padding: '9px 10px', fontSize: 10, textAlign: 'left', fontWeight: 700, color: '#9d174d', textTransform: 'uppercase', letterSpacing: '0.04em', whiteSpace: 'nowrap' }}>Advance &amp; Due</th>
+                        <th style={{ padding: '9px 10px', fontSize: 10, textAlign: 'right', fontWeight: 700, color: '#9d174d', textTransform: 'uppercase', letterSpacing: '0.04em', whiteSpace: 'nowrap' }}>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {filteredHistoryBookings.map((b) => {
+                        const pkgPrice = Number(b.package || 0) || resolveBridalBookingPrice(b, bridalPackages, data?.services);
+                        const advAmt = Number(b.advance || 0);
+                        const dueAmt = b.balance !== undefined ? Number(b.balance) : Math.max(0, pkgPrice - advAmt);
+                        const status = b.status || 'Confirmed';
+                        const statusBg = status === 'Cancelled' ? '#fef2f2' : status === 'Completed' ? '#f0fdf4' : '#eff6ff';
+                        const statusColor = status === 'Cancelled' ? '#dc2626' : status === 'Completed' ? '#16a34a' : '#2563eb';
+                        const statusBorder = status === 'Cancelled' ? '#fecaca' : status === 'Completed' ? '#bbf7d0' : '#bfdbfe';
+
+                        return (
+                          <tr key={b.id} style={{ borderBottom: '1px solid #fce7f3', background: '#fffbfd' }}>
+                            {/* 1. Bride & Mobile */}
+                            <td style={{ padding: '10px 10px', verticalAlign: 'top', whiteSpace: 'nowrap' }}>
+                              <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                                <span style={{ fontWeight: 800, color: '#0f172a', fontSize: 13 }}>
+                                  {b.name}
+                                </span>
+                                <span
+                                  style={{
+                                    fontSize: 9.5,
+                                    fontWeight: 800,
+                                    padding: '1px 6px',
+                                    borderRadius: 4,
+                                    background: statusBg,
+                                    color: statusColor,
+                                    border: `1px solid ${statusBorder}`,
+                                  }}
+                                >
+                                  {status}
+                                </span>
+                              </div>
+                              <div style={{ fontSize: 11, color: '#64748b', marginTop: 2 }}>
+                                {b.mobile || '—'}
+                                {b.birthday ? ` • 🎂 ${fmtDate(b.birthday)}` : ''}
+                              </div>
+                            </td>
+
+                            {/* 2. Events & Schedule */}
+                            <td style={{ padding: '10px 10px', verticalAlign: 'top', minWidth: 165 }}>
+                              <div style={{ fontWeight: 700, color: '#05424A', fontSize: 12 }}>
+                                💍 {fmtDate(b.weddingDate || b.date)}
+                              </div>
+                              <div style={{ fontSize: 10.5, color: '#64748b', marginTop: 2, lineHeight: 1.35 }}>
+                                {eventSummary(b) || 'Bridal Makeup'}
+                                {b.venue ? ` • 📍 ${b.venue}` : ''}
+                              </div>
+                            </td>
+
+                            {/* 3. Package Tier */}
+                            <td style={{ padding: '10px 10px', verticalAlign: 'top' }}>
+                              <div style={{ fontWeight: 700, color: '#05424A', fontSize: 12, maxWidth: 200 }}>
+                                {b.packageName || 'Bridal Package'}
+                              </div>
+                              <div style={{ fontSize: 11.5, color: '#475569', fontWeight: 700, marginTop: 2 }}>
+                                {money(pkgPrice)}
+                              </div>
+                            </td>
+
+                            {/* 4. Advance & Due */}
+                            <td style={{ padding: '10px 10px', verticalAlign: 'top', whiteSpace: 'nowrap' }}>
+                              <div style={{ fontSize: 11.5, color: '#16a34a', fontWeight: 700 }}>
+                                Adv: {money(advAmt)} {b.advanceAccount ? `(${b.advanceAccount})` : ''}
+                              </div>
+                              {dueAmt > 0 ? (
+                                <div style={{ color: '#dc2626', fontWeight: 800, fontSize: 11.5, marginTop: 2 }}>
+                                  Due: {money(dueAmt)}
+                                </div>
+                              ) : (
+                                <span style={{ display: 'inline-block', marginTop: 2, fontSize: 10, fontWeight: 800, color: '#15803d', background: '#dcfce7', padding: '1px 6px', borderRadius: 4 }}>
+                                  ✅ Fully Paid
+                                </span>
+                              )}
+                            </td>
+
+                            {/* 5. Actions */}
+                            <td style={{ padding: '10px 10px', verticalAlign: 'top', textAlign: 'right', whiteSpace: 'nowrap' }}>
+                              <div style={{ display: 'inline-flex', gap: 4, alignItems: 'center' }}>
+                                <button
+                                  type="button"
+                                  className="pos-action-btn"
+                                  style={{
+                                    fontSize: 10.5,
+                                    padding: '0 8px',
+                                    height: 26,
+                                    color: '#047857',
+                                    borderColor: '#a7f3d0',
+                                    background: '#ecfdf5',
+                                    fontWeight: 700,
+                                  }}
+                                  title="View, Download or Print Official PDF Bill Receipt"
+                                  onClick={() => handleViewPDF(b)}
+                                >
+                                  <FileText size={11} /> View PDF
+                                </button>
+
+                                {onImportToPOS ? (
+                                  <button
+                                    type="button"
+                                    className="pos-action-btn"
+                                    style={{
+                                      fontSize: 10.5,
+                                      padding: '0 8px',
+                                      height: 26,
+                                      color: '#4338ca',
+                                      borderColor: '#c7d2fe',
+                                      background: '#eef2ff',
+                                      fontWeight: 700,
+                                    }}
+                                    title="Load into Billing (POS) to collect balance or add services"
+                                    onClick={() => onImportToPOS(b)}
+                                  >
+                                    <Receipt size={11} /> POS
+                                  </button>
+                                ) : (
+                                  <a
+                                    href={`/admin/billing?bridalId=${b.id}`}
+                                    className="pos-action-btn"
+                                    style={{
+                                      fontSize: 10.5,
+                                      padding: '0 8px',
+                                      height: 26,
+                                      color: '#4338ca',
+                                      borderColor: '#c7d2fe',
+                                      background: '#eef2ff',
+                                      fontWeight: 700,
+                                      textDecoration: 'none',
+                                    }}
+                                    title="Open in Billing (POS)"
+                                  >
+                                    <Receipt size={11} /> POS
+                                  </a>
+                                )}
+
+                                <button
+                                  type="button"
+                                  className="pos-action-btn"
+                                  style={{
+                                    fontSize: 10.5,
+                                    padding: '0 8px',
+                                    height: 26,
+                                    color: '#7c3aed',
+                                    borderColor: '#ddd6fe',
+                                    background: '#f5f3ff',
+                                    fontWeight: 700,
+                                  }}
+                                  title="Edit Bridal Booking"
+                                  onClick={() => {
+                                    if (onEditBooking) {
+                                      onEditBooking(b);
+                                    } else {
+                                      openEdit(b);
+                                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                                    }
+                                  }}
+                                >
+                                  <Pencil size={11} /> Edit
+                                </button>
+
+                                <button
+                                  type="button"
+                                  className="pos-action-btn"
+                                  style={{
+                                    width: 26,
+                                    height: 26,
+                                    padding: 0,
+                                    background: '#eff6ff',
+                                    color: '#2563eb',
+                                    borderColor: '#bfdbfe',
+                                  }}
+                                  title="Google Calendar Events"
+                                  onClick={() => setCalendarModalBridal(b)}
+                                >
+                                  <CalendarDays size={11} />
+                                </button>
+
+                                <button
+                                  type="button"
+                                  className="pos-action-btn"
+                                  style={{
+                                    width: 26,
+                                    height: 26,
+                                    padding: 0,
+                                    background: '#f0fdf4',
+                                    color: '#16a34a',
+                                    borderColor: '#bbf7d0',
+                                  }}
+                                  title="Send WhatsApp via Cloud API"
+                                  onClick={() => handleSendWhatsAppAPIBridal(b)}
+                                >
+                                  <Zap size={11} />
+                                </button>
+
+                                <button
+                                  type="button"
+                                  className="pos-action-btn"
+                                  style={{
+                                    width: 26,
+                                    height: 26,
+                                    padding: 0,
+                                    background: '#ecfdf5',
+                                    color: '#059669',
+                                    borderColor: '#86efac',
+                                  }}
+                                  title="Open Direct WhatsApp Chat"
+                                  onClick={() => handleSendDirectWABridal(b)}
+                                >
+                                  <MessageCircle size={11} />
+                                </button>
+
+                                {b.email && (
+                                  <button
+                                    type="button"
+                                    className="pos-action-btn"
+                                    style={{
+                                      width: 26,
+                                      height: 26,
+                                      padding: 0,
+                                      background: '#fdf2f8',
+                                      color: '#db2777',
+                                      borderColor: '#fbcfe8',
+                                    }}
+                                    title="Send Confirmation Email"
+                                    onClick={() => handleSendEmailBridal(b)}
+                                  >
+                                    <Mail size={11} />
+                                  </button>
+                                )}
+
+                                <button
+                                  type="button"
+                                  className="pos-action-btn"
+                                  style={{
+                                    width: 26,
+                                    height: 26,
+                                    padding: 0,
+                                    background: '#fef2f2',
+                                    color: '#dc2626',
+                                    borderColor: '#fecaca',
+                                  }}
+                                  title="Delete Bridal Booking"
+                                  onClick={() => setDeleteId(b.id)}
+                                >
+                                  <Trash2 size={11} />
+                                </button>
+                              </div>
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              {/* Mobile Cards View (<= 680px) */}
+              <div className="billing-invoices-mobile" style={{ maxHeight: '460px', overflowY: 'auto' }}>
+                {filteredHistoryBookings.map((b) => {
+                  const pkgPrice = Number(b.package || 0) || resolveBridalBookingPrice(b, bridalPackages, data?.services);
+                  const advAmt = Number(b.advance || 0);
+                  const dueAmt = b.balance !== undefined ? Number(b.balance) : Math.max(0, pkgPrice - advAmt);
+                  const status = b.status || 'Confirmed';
+                  const statusBg = status === 'Cancelled' ? '#fef2f2' : status === 'Completed' ? '#f0fdf4' : '#eff6ff';
+                  const statusColor = status === 'Cancelled' ? '#dc2626' : status === 'Completed' ? '#16a34a' : '#2563eb';
+                  const statusBorder = status === 'Cancelled' ? '#fecaca' : status === 'Completed' ? '#bbf7d0' : '#bfdbfe';
+
+                  return (
+                    <div
+                      key={b.id}
+                      style={{
+                        background: '#ffffff',
+                        border: '1px solid #fbcfe8',
+                        borderRadius: 9,
+                        padding: '10px 12px',
+                        boxShadow: '0 1px 3px rgba(0, 0, 0, 0.04)',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: 8,
+                      }}
+                    >
+                      {/* Top Row: Name, Status, Date */}
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6 }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 6, minWidth: 0 }}>
+                          <span style={{ fontWeight: 800, fontSize: 13.5, color: '#0f172a', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                            {b.name}
+                          </span>
+                          <span
+                            style={{
+                              fontSize: 9.5,
+                              fontWeight: 800,
+                              color: statusColor,
+                              background: statusBg,
+                              border: `1px solid ${statusBorder}`,
+                              padding: '1px 5px',
+                              borderRadius: 4,
+                              flexShrink: 0,
+                            }}
+                          >
+                            {status}
+                          </span>
+                        </div>
+                        <span style={{ fontSize: 10.5, fontWeight: 700, color: '#9d174d', whiteSpace: 'nowrap' }}>
+                          💍 {fmtDate(b.weddingDate || b.date)}
+                        </span>
+                      </div>
+
+                      {/* Middle Row: Mobile & Amounts */}
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                        <div style={{ fontSize: 11.5, color: '#64748b' }}>
+                          📞 {b.mobile || '—'}
+                          {b.birthday ? ` • 🎂 ${fmtDate(b.birthday)}` : ''}
+                        </div>
+                        <div style={{ textAlign: 'right' }}>
+                          <div style={{ fontWeight: 700, fontSize: 11.5, color: '#16a34a' }}>
+                            Adv: {money(advAmt)} {b.advanceAccount ? `(${b.advanceAccount})` : ''}
+                          </div>
+                          <div style={{ fontWeight: 800, fontSize: 12.5, color: dueAmt > 0 ? '#dc2626' : '#16a34a', marginTop: 1 }}>
+                            {dueAmt > 0 ? `Due: ${money(dueAmt)}` : '✅ Fully Paid'}
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Package & Events Strip */}
+                      <div style={{ background: '#fdf4f8', border: '1px solid #fce7f3', borderRadius: 7, padding: '7px 10px', fontSize: 11, display: 'flex', flexDirection: 'column', gap: 3 }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6 }}>
+                          <span style={{ fontWeight: 700, color: '#05424A' }}>
+                            👑 {b.packageName || 'Bridal Package'}
+                          </span>
+                          <span style={{ fontWeight: 800, color: '#831843', whiteSpace: 'nowrap' }}>
+                            {money(pkgPrice)}
+                          </span>
+                        </div>
+                        <div style={{ color: '#64748b', fontSize: 10.5, lineHeight: 1.3 }}>
+                          {eventSummary(b) || 'Bridal Events Schedule'}
+                          {b.venue ? ` • 📍 ${b.venue}` : ''}
+                        </div>
+                      </div>
+
+                      {/* Actions Row */}
+                      <div
+                        style={{
+                          display: 'flex',
+                          gap: 5,
+                          borderTop: '1px solid #f1f5f9',
+                          paddingTop: 8,
+                          alignItems: 'center',
+                          flexWrap: 'wrap',
+                        }}
+                      >
+                        <button
+                          type="button"
+                          className="btn btn-xs"
+                          onClick={() => handleViewPDF(b)}
+                          style={{ height: 26, fontSize: 10.5, borderRadius: 5, background: '#ecfdf5', color: '#047857', border: '1px solid #a7f3d0', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 3, padding: '0 8px' }}
+                        >
+                          <FileText size={11} /> View PDF
+                        </button>
+
+                        {onImportToPOS ? (
+                          <button
+                            type="button"
+                            className="btn btn-xs"
+                            onClick={() => onImportToPOS(b)}
+                            style={{ height: 26, fontSize: 10.5, borderRadius: 5, background: '#eef2ff', color: '#4338ca', border: '1px solid #c7d2fe', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 3, padding: '0 8px' }}
+                          >
+                            <Receipt size={11} /> POS
+                          </button>
+                        ) : (
+                          <a
+                            href={`/admin/billing?bridalId=${b.id}`}
+                            className="btn btn-xs"
+                            style={{ height: 26, fontSize: 10.5, borderRadius: 5, background: '#eef2ff', color: '#4338ca', border: '1px solid #c7d2fe', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 3, padding: '0 8px', textDecoration: 'none' }}
+                          >
+                            <Receipt size={11} /> POS
+                          </a>
+                        )}
+
+                        <button
+                          type="button"
+                          className="btn btn-xs"
+                          onClick={() => {
+                            if (onEditBooking) {
+                              onEditBooking(b);
+                            } else {
+                              openEdit(b);
+                              window.scrollTo({ top: 0, behavior: 'smooth' });
+                            }
+                          }}
+                          style={{ height: 26, fontSize: 10.5, borderRadius: 5, background: '#f5f3ff', color: '#7c3aed', border: '1px solid #ddd6fe', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 3, padding: '0 8px' }}
+                        >
+                          <Pencil size={11} /> Edit
+                        </button>
+
+                        <button
+                          type="button"
+                          className="btn btn-xs"
+                          onClick={() => setCalendarModalBridal(b)}
+                          style={{ height: 26, fontSize: 10.5, borderRadius: 5, background: '#eff6ff', color: '#2563eb', border: '1px solid #bfdbfe', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 3, padding: '0 7px' }}
+                          title="Google Calendar"
+                        >
+                          <CalendarDays size={11} />
+                        </button>
+
+                        <button
+                          type="button"
+                          className="btn btn-xs"
+                          onClick={() => handleSendDirectWABridal(b)}
+                          style={{ height: 26, fontSize: 10.5, borderRadius: 5, background: '#ecfdf5', color: '#059669', border: '1px solid #86efac', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 3, padding: '0 8px' }}
+                        >
+                          <MessageCircle size={11} /> WA
+                        </button>
+
+                        <button
+                          type="button"
+                          className="pos-action-btn"
+                          title="Delete Bridal Booking"
+                          onClick={() => setDeleteId(b.id)}
+                          style={{ width: 26, height: 26, borderRadius: 5, background: '#fef2f2', color: '#dc2626', border: '1px solid #fecaca', marginLeft: 'auto' }}
+                        >
+                          <Trash2 size={11} />
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </>
+          )}
+        </div>
+      )}
 
       {/* Contact Import Modal */}
       <ContactImportModal
@@ -3252,7 +4007,12 @@ const OTHER_EVENT_OPTIONS = [
               (inv.customer === b.name && inv.mobile === b.mobile)
           );
           if (target) {
-            openEdit(target);
+            if (onEditBooking) {
+              onEditBooking(target);
+            } else {
+              openEdit(target);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
           }
         }}
       />
