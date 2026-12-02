@@ -65,7 +65,47 @@ export async function GET(req: NextRequest, { params }: { params: { id: string }
               inv.no?.toLowerCase() === `inv-${cleanTargetId}` ||
               inv.no?.toLowerCase()?.replace(/^inv-/, '') === cleanTargetId
           );
-          if (match) invoice = match;
+          if (match) {
+            invoice = match;
+          } else {
+            const bridalTargetId = cleanTargetId.replace(/^booking-/, '');
+            const bMatch = (salonData?.bridal || []).find(
+              (b) => b.id?.toLowerCase() === bridalTargetId
+            );
+            if (bMatch) {
+              const totalPkg = Number(bMatch.package || 0);
+              const advPaid = Number(bMatch.advance || 0);
+              const bal = bMatch.balance !== undefined ? Number(bMatch.balance) : Math.max(0, totalPkg - advPaid);
+              invoice = {
+                id: `booking-${bMatch.id}`,
+                no: `BK-${bMatch.id.slice(-4).toUpperCase()}`,
+                date: bMatch.date || new Date().toISOString().split('T')[0],
+                customer: bMatch.name,
+                mobile: bMatch.mobile || '',
+                bridalBookingId: bMatch.id,
+                eventDate: bMatch.weddingDate || bMatch.date,
+                venue: bMatch.venue || '',
+                lines: (bMatch.selectedPackages && bMatch.selectedPackages.length > 0)
+                  ? bMatch.selectedPackages.map((p: any) => ({
+                      type: 'S' as const,
+                      name: p.customerName?.trim() ? `${p.name} — ${p.customerName.trim()}` : p.name,
+                      qty: 1,
+                      price: Number(p.price || 0),
+                      discount: 0,
+                      discountType: '%' as const,
+                    }))
+                  : [{ type: 'S' as const, name: bMatch.packageName || 'Bridal Package', qty: 1, price: totalPkg, discount: 0, discountType: '%' as const }],
+                subtotal: totalPkg,
+                discount: 0,
+                total: totalPkg,
+                advance: advPaid,
+                advanceMode: (bMatch as any).advanceAccount || bMatch.advanceMode || 'Cash',
+                paid: 0,
+                balance: bal,
+                mode: (bMatch as any).advanceAccount || bMatch.advanceMode || 'Cash',
+              };
+            }
+          }
         }
       }
     } catch {}

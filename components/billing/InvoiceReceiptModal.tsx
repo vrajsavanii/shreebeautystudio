@@ -19,7 +19,6 @@ import {
   Send,
   Copy,
   ExternalLink,
-  QrCode,
   Pencil,
 } from 'lucide-react';
 import { Invoice, SalonData } from '@/types/salon';
@@ -34,8 +33,6 @@ import {
   buildPublicInvoiceMessage,
 } from '@/lib/invoice-pdf';
 import { getQuickBillGoogleCalendarUrl } from '@/lib/calendar';
-import { isCustomerIn24HourWindow } from '@/lib/whatsapp';
-import ReceptionDeskQRModal from '@/components/whatsapp/ReceptionDeskQRModal';
 import { money, fmtExpiry } from '@/lib/utils';
 import { useToast } from '@/components/ui/Toast';
 
@@ -79,11 +76,8 @@ export default function InvoiceReceiptModal({
     body: string;
     isDomainRestriction?: boolean;
   } | null>(null);
-  const [receptionQRModalOpen, setReceptionQRModalOpen] = useState(false);
 
   if (!isOpen || !invoice) return null;
-
-  const cust24h = isCustomerIn24HourWindow(invoice.mobile, salonData);
 
   const salon = salonData?.settings?.salon || 'Shree Beauty Studio';
   const salonAddress =
@@ -456,7 +450,7 @@ Have a wonderful day! 🙏✨`;
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        padding: 16,
+        padding: 8,
       }}
     >
       <motion.div
@@ -465,11 +459,11 @@ Have a wonderful day! 🙏✨`;
         exit={{ opacity: 0, scale: 0.95, y: 10 }}
         style={{
           background: '#ffffff',
-          borderRadius: 16,
+          borderRadius: 14,
           boxShadow: '0 25px 50px -12px rgba(0,0,0,0.25)',
           width: '100%',
-          maxWidth: 580,
-          maxHeight: '92vh',
+          maxWidth: 460,
+          maxHeight: '96vh',
           display: 'flex',
           flexDirection: 'column',
           overflow: 'hidden',
@@ -481,31 +475,33 @@ Have a wonderful day! 🙏✨`;
           style={{
             background: 'linear-gradient(135deg, #023d38 0%, #0d544c 100%)',
             color: '#fff',
-            padding: '16px 20px',
+            padding: '10px 14px',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
+            flexShrink: 0,
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
             <div
               style={{
                 background: 'rgba(255,255,255,0.2)',
                 borderRadius: '50%',
-                width: 32,
-                height: 32,
+                width: 28,
+                height: 28,
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
+                flexShrink: 0,
               }}
             >
-              <CheckCircle2 size={18} color="#fff" />
+              <CheckCircle2 size={16} color="#fff" />
             </div>
             <div>
-              <div style={{ fontWeight: 700, fontSize: 14 }}>
+              <div style={{ fontWeight: 700, fontSize: 13.5, lineHeight: 1.2 }}>
                 Official Invoice Receipt
               </div>
-              <div style={{ fontSize: 11, opacity: 0.85 }}>
+              <div style={{ fontSize: 10.5, opacity: 0.85 }}>
                 Invoice #{invoice.no} • {invoice.customer}
               </div>
             </div>
@@ -544,8 +540,8 @@ Have a wonderful day! 🙏✨`;
                 background: 'rgba(255,255,255,0.15)',
                 border: 'none',
                 borderRadius: '50%',
-                width: 30,
-                height: 30,
+                width: 28,
+                height: 28,
                 color: '#fff',
                 display: 'flex',
                 alignItems: 'center',
@@ -553,18 +549,18 @@ Have a wonderful day! 🙏✨`;
                 cursor: 'pointer',
               }}
             >
-              <X size={16} />
+              <X size={15} />
             </button>
           </div>
         </div>
 
-        {/* Scrollable Receipt Body with EXACT User Sample Layout */}
         {/* Scrollable Receipt Body */}
         <div
+          className="no-scrollbar"
           style={{
             flex: 1,
             overflowY: 'auto',
-            padding: '24px 28px',
+            padding: '10px 12px',
             background: '#f8fafc',
           }}
         >
@@ -573,14 +569,15 @@ Have a wonderful day! 🙏✨`;
             style={{
               background: '#ffffff',
               borderRadius: 8,
-              padding: '24px 24px 28px 24px',
+              padding: '14px 16px 14px 16px',
               boxShadow: '0 4px 20px rgba(0,0,0,0.06)',
               border: '1px solid #111111',
               fontFamily:
                 "'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif",
               color: '#111111',
-              width: 400,
-              maxWidth: 400,
+              width: '100%',
+              maxWidth: '100%',
+              boxSizing: 'border-box',
               margin: '0 auto',
             }}
           >
@@ -589,11 +586,11 @@ Have a wonderful day! 🙏✨`;
               src={SHREE_ONLY_LOGO_BASE64}
               alt="Shree Beauty Studio Logo"
               style={{
-                width: 200,
-                maxWidth: 200,
+                width: 145,
+                maxWidth: '45%',
                 height: 'auto',
                 display: 'block',
-                margin: '0 auto 4px auto',
+                margin: '0 auto 2px auto',
               }}
             />
 
@@ -601,14 +598,14 @@ Have a wonderful day! 🙏✨`;
             <div
               style={{
                 fontFamily: "'Great Vibes', 'Allura', cursive",
-                fontSize: 46,
+                fontSize: 'clamp(30px, 7.5vw, 38px)',
                 fontWeight: 'bold',
                 color: '#012a2a',
-                WebkitTextStroke: '0.8px #012a2a',
+                WebkitTextStroke: '0.6px #012a2a',
                 textAlign: 'center',
                 lineHeight: 1.05,
-                marginTop: 2,
-                marginBottom: 8,
+                marginTop: 0,
+                marginBottom: 4,
                 letterSpacing: 0.5,
               }}
             >
@@ -619,79 +616,81 @@ Have a wonderful day! 🙏✨`;
             <div
               style={{
                 textAlign: 'center',
-                fontSize: 11.5,
-                lineHeight: 1.45,
+                fontSize: 11,
+                lineHeight: 1.35,
                 color: '#666666',
-                marginBottom: 14,
+                marginBottom: 8,
               }}
             >
-              <p style={{ margin: '1.5px 0' }}>{salonAddress}</p>
-              <p style={{ margin: '1.5px 0' }}>Email: {salonEmail}</p>
-              <p style={{ margin: '1.5px 0' }}>Phone / WhatsApp: {salonPhone}</p>
+              <p style={{ margin: '1px 0' }}>{salonAddress}</p>
+              <p style={{ margin: '1px 0' }}>Email: {salonEmail}</p>
+              <p style={{ margin: '1px 0' }}>Phone / WhatsApp: {salonPhone}</p>
             </div>
 
             {/* 4. Dashed line */}
-            <div style={{ borderTop: '1px dashed #777777', margin: '14px 0 16px 0', width: '100%' }} />
+            <div style={{ borderTop: '1px dashed #777777', margin: '8px 0 10px 0', width: '100%' }} />
 
             {/* 5. Info rows */}
             <table
+              className="receipt-info-table"
               style={{
                 width: '100%',
                 borderCollapse: 'collapse',
-                marginBottom: 16,
-                fontSize: 13,
-                lineHeight: 1.4,
+                border: 'none',
+                marginBottom: 10,
+                fontSize: 12.5,
+                lineHeight: 1.35,
               }}
             >
               <tbody>
                 <tr>
-                  <td style={{ width: 90, padding: '3.5px 0', fontWeight: 700, color: '#111111' }}>
+                  <td style={{ width: 85, padding: '2.5px 0', fontWeight: 700, color: '#111111', border: 'none', borderBottom: 'none' }}>
                     Inv. No :
                   </td>
-                  <td style={{ padding: '3.5px 0', fontWeight: 500, color: '#111111' }}>
+                  <td style={{ padding: '2.5px 0', fontWeight: 500, color: '#111111', border: 'none', borderBottom: 'none' }}>
                     {invNo}
                   </td>
                 </tr>
                 <tr>
-                  <td style={{ width: 90, padding: '3.5px 0', fontWeight: 700, color: '#111111' }}>
+                  <td style={{ width: 85, padding: '2.5px 0', fontWeight: 700, color: '#111111', border: 'none', borderBottom: 'none' }}>
                     Date :
                   </td>
-                  <td style={{ padding: '3.5px 0', fontWeight: 500, color: '#111111' }}>
+                  <td style={{ padding: '2.5px 0', fontWeight: 500, color: '#111111', border: 'none', borderBottom: 'none' }}>
                     {invDate}
                   </td>
                 </tr>
                 <tr>
-                  <td style={{ width: 90, padding: '3.5px 0', fontWeight: 700, color: '#111111' }}>
+                  <td style={{ width: 85, padding: '2.5px 0', fontWeight: 700, color: '#111111', border: 'none', borderBottom: 'none' }}>
                     Name :
                   </td>
-                  <td style={{ padding: '3.5px 0', fontWeight: 500, color: '#111111' }}>
+                  <td style={{ padding: '2.5px 0', fontWeight: 500, color: '#111111', border: 'none', borderBottom: 'none' }}>
                     {invoice.customer || ''}
                   </td>
                 </tr>
                 <tr>
-                  <td style={{ width: 90, padding: '3.5px 0', fontWeight: 700, color: '#111111' }}>
+                  <td style={{ width: 85, padding: '2.5px 0', fontWeight: 700, color: '#111111', border: 'none', borderBottom: 'none' }}>
                     Phone :
                   </td>
-                  <td style={{ padding: '3.5px 0', fontWeight: 500, color: '#111111' }}>
+                  <td style={{ padding: '2.5px 0', fontWeight: 500, color: '#111111', border: 'none', borderBottom: 'none' }}>
                     {invoice.mobile || ''}
                   </td>
                 </tr>
                 {eventDate && eventDate !== invDate && (
                   <tr>
-                    <td style={{ width: 90, padding: '3.5px 0', fontWeight: 700, color: '#111111' }}>
+                    <td style={{ width: 85, padding: '2.5px 0', fontWeight: 700, color: '#111111', border: 'none', borderBottom: 'none' }}>
                       Event :
                     </td>
-                    <td style={{ padding: '3.5px 0', fontWeight: 500, color: '#111111' }}>
+                    <td style={{ padding: '2.5px 0', fontWeight: 500, color: '#111111', border: 'none', borderBottom: 'none' }}>
                       {eventDate}
                     </td>
                   </tr>
                 )}
                 {invoice.venue && (
                   <tr>
-                    <td style={{ width: 90, padding: '3.5px 0', fontWeight: 700, color: '#111111' }}>
+                    <td style={{ width: 85, padding: '2.5px 0', fontWeight: 700, color: '#111111', border: 'none', borderBottom: 'none' }}>
                       Venue :
                     </td>
-                    <td style={{ padding: '3.5px 0', fontWeight: 500, color: '#111111' }}>
+                    <td style={{ padding: '2.5px 0', fontWeight: 500, color: '#111111', border: 'none', borderBottom: 'none' }}>
                       {invoice.venue}
                     </td>
                   </tr>
@@ -705,7 +704,7 @@ Have a wonderful day! 🙏✨`;
                 width: '100%',
                 borderCollapse: 'collapse',
                 border: '1px solid #111111',
-                marginBottom: 12,
+                marginBottom: 8,
                 fontSize: 12.5,
               }}
             >
@@ -714,8 +713,8 @@ Have a wonderful day! 🙏✨`;
                   <th
                     style={{
                       border: '1px solid #111111',
-                      padding: '6px 4px',
-                      fontSize: 11.5,
+                      padding: '5px 4px',
+                      fontSize: 11,
                       fontWeight: 700,
                       textAlign: 'center',
                       color: '#111111',
@@ -727,11 +726,11 @@ Have a wonderful day! 🙏✨`;
                   <th
                     style={{
                       border: '1px solid #111111',
-                      padding: '6px 4px',
-                      fontSize: 11.5,
+                      padding: '5px 4px',
+                      fontSize: 11,
                       fontWeight: 700,
                       textAlign: 'center',
-                      width: 44,
+                      width: 40,
                       color: '#111111',
                       letterSpacing: 0.5,
                     }}
@@ -741,11 +740,11 @@ Have a wonderful day! 🙏✨`;
                   <th
                     style={{
                       border: '1px solid #111111',
-                      padding: '6px 4px',
-                      fontSize: 11.5,
+                      padding: '5px 4px',
+                      fontSize: 11,
                       fontWeight: 700,
                       textAlign: 'center',
-                      width: 68,
+                      width: 64,
                       color: '#111111',
                       letterSpacing: 0.5,
                     }}
@@ -755,11 +754,11 @@ Have a wonderful day! 🙏✨`;
                   <th
                     style={{
                       border: '1px solid #111111',
-                      padding: '6px 4px',
-                      fontSize: 11.5,
+                      padding: '5px 4px',
+                      fontSize: 11,
                       fontWeight: 700,
                       textAlign: 'center',
-                      width: 78,
+                      width: 72,
                       color: '#111111',
                       letterSpacing: 0.5,
                     }}
@@ -787,7 +786,7 @@ Have a wonderful day! 🙏✨`;
                       <td
                         style={{
                           border: '1px solid #111111',
-                          padding: '6.5px 6px',
+                          padding: '5px 6px',
                           textAlign: 'left',
                           color: '#111111',
                         }}
@@ -797,7 +796,7 @@ Have a wonderful day! 🙏✨`;
                       <td
                         style={{
                           border: '1px solid #111111',
-                          padding: '6.5px 6px',
+                          padding: '5px 6px',
                           textAlign: 'center',
                           color: '#111111',
                         }}
@@ -807,7 +806,7 @@ Have a wonderful day! 🙏✨`;
                       <td
                         style={{
                           border: '1px solid #111111',
-                          padding: '6.5px 6px',
+                          padding: '5px 6px',
                           textAlign: 'center',
                           color: '#111111',
                         }}
@@ -817,7 +816,7 @@ Have a wonderful day! 🙏✨`;
                       <td
                         style={{
                           border: '1px solid #111111',
-                          padding: '6.5px 6px',
+                          padding: '5px 6px',
                           textAlign: 'center',
                           fontWeight: 700,
                           color: '#111111',
@@ -837,8 +836,8 @@ Have a wonderful day! 🙏✨`;
                 width: '100%',
                 borderCollapse: 'collapse',
                 border: '1px solid #111111',
-                marginBottom: 22,
-                fontSize: 13,
+                marginBottom: 12,
+                fontSize: 12.5,
               }}
             >
               <tbody>
@@ -846,7 +845,7 @@ Have a wonderful day! 🙏✨`;
                   <td
                     style={{
                       border: '1px solid #111111',
-                      padding: '6.5px 10px',
+                      padding: '5px 10px',
                       background: '#fafafa',
                       fontWeight: 700,
                       width: '50%',
@@ -858,7 +857,7 @@ Have a wonderful day! 🙏✨`;
                   <td
                     style={{
                       border: '1px solid #111111',
-                      padding: '6.5px 10px',
+                      padding: '5px 10px',
                       textAlign: 'right',
                       fontWeight: 700,
                       width: '50%',
@@ -873,7 +872,7 @@ Have a wonderful day! 🙏✨`;
                     <td
                       style={{
                         border: '1px solid #111111',
-                        padding: '6.5px 10px',
+                        padding: '5px 10px',
                         background: '#fafafa',
                         width: '50%',
                         color: '#111111',
@@ -884,7 +883,7 @@ Have a wonderful day! 🙏✨`;
                     <td
                       style={{
                         border: '1px solid #111111',
-                        padding: '6.5px 10px',
+                        padding: '5px 10px',
                         textAlign: 'right',
                         fontWeight: 700,
                         width: '50%',
@@ -900,7 +899,7 @@ Have a wonderful day! 🙏✨`;
                     <td
                       style={{
                         border: '1px solid #111111',
-                        padding: '6.5px 10px',
+                        padding: '5px 10px',
                         background: '#fafafa',
                         width: '50%',
                         color: '#111111',
@@ -911,7 +910,7 @@ Have a wonderful day! 🙏✨`;
                     <td
                       style={{
                         border: '1px solid #111111',
-                        padding: '6.5px 10px',
+                        padding: '5px 10px',
                         textAlign: 'right',
                         width: '50%',
                         color: '#111111',
@@ -925,7 +924,7 @@ Have a wonderful day! 🙏✨`;
                   <td
                     style={{
                       border: '1px solid #111111',
-                      padding: '6.5px 10px',
+                      padding: '5px 10px',
                       background: '#fafafa',
                       fontWeight: 700,
                       width: '50%',
@@ -937,7 +936,7 @@ Have a wonderful day! 🙏✨`;
                   <td
                     style={{
                       border: '1px solid #111111',
-                      padding: '6.5px 10px',
+                      padding: '5px 10px',
                       textAlign: 'right',
                       fontWeight: 700,
                       width: '50%',
@@ -951,13 +950,13 @@ Have a wonderful day! 🙏✨`;
             </table>
 
             {/* 8. Footer */}
-            <div style={{ textAlign: 'center', paddingTop: 4 }}>
+            <div style={{ textAlign: 'center', paddingTop: 2 }}>
               <div
                 style={{
-                  fontSize: 18,
+                  fontSize: 15.5,
                   fontWeight: 700,
                   color: '#111111',
-                  marginBottom: 6,
+                  marginBottom: 3,
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -970,7 +969,7 @@ Have a wonderful day! 🙏✨`;
                 style={{
                   fontSize: 10.5,
                   color: '#666666',
-                  lineHeight: 1.4,
+                  lineHeight: 1.35,
                   maxWidth: 320,
                   margin: '0 auto',
                 }}
@@ -984,12 +983,13 @@ Have a wonderful day! 🙏✨`;
         {/* Footer Action Buttons */}
         <div
           style={{
-            padding: '14px 18px',
+            padding: '10px 12px',
             background: '#f8fafc',
             borderTop: '1px solid #e2e8f0',
             display: 'flex',
             flexDirection: 'column',
-            gap: 10,
+            gap: 8,
+            flexShrink: 0,
           }}
         >
           {/* Status feedback bar if any */}
@@ -1252,310 +1252,39 @@ Have a wonderful day! 🙏✨`;
             </div>
           )}
 
-          {/* 24-Hour Free Service Window Status Banner */}
-          {invoice.mobile && (
-            <div
-              style={{
-                background: cust24h.active ? '#f0fdf4' : '#f8fafc',
-                border: `1px solid ${cust24h.active ? '#bbf7d0' : '#e2e8f0'}`,
-                borderRadius: 10,
-                padding: '8px 12px',
-                marginBottom: 12,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                flexWrap: 'wrap',
-                gap: 8,
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                <span
-                  style={{
-                    width: 8,
-                    height: 8,
-                    borderRadius: '50%',
-                    background: cust24h.active ? '#16a34a' : '#94a3b8',
-                    display: 'inline-block',
-                  }}
-                />
-                <span
-                  style={{
-                    fontSize: 12,
-                    fontWeight: 700,
-                    color: cust24h.active ? '#15803d' : '#475569',
-                  }}
-                >
-                  {cust24h.active
-                    ? `🟢 24h Free Window Active (${cust24h.formattedRemaining})`
-                    : '⚪ Outside 24h Window'}
-                </span>
-                <span style={{ fontSize: 11, color: '#64748b' }}>
-                  {cust24h.active ? '• Meta Cloud API ₹0' : '• Scan QR to activate ₹0 session'}
-                </span>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => setReceptionQRModalOpen(true)}
-                style={{
-                  background: '#ffffff',
-                  border: '1px solid #cbd5e1',
-                  borderRadius: 6,
-                  padding: '4px 8px',
-                  fontSize: 11,
-                  fontWeight: 600,
-                  color: '#05424A',
-                  cursor: 'pointer',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: 4,
-                }}
-                title="Show Reception Desk QR Code to customer"
-              >
-                <QrCode size={12} />
-                <span>{cust24h.active ? 'Desk QR' : '📱 Scan Desk QR'}</span>
-              </button>
-            </div>
-          )}
-
-          {/* Row 1: Share & PDF Export Actions */}
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(105px, 1fr))',
-              gap: 8,
-            }}
-          >
-            {/* 1. Send on WhatsApp Button */}
-            <button
-              type="button"
-              className="btn btn-sm"
-              onClick={handleSendWhatsAppPDF}
-              disabled={waPdfResult.status === 'sending'}
-              title="Send invoice PDF directly to customer WhatsApp using WhatsApp Connect integration"
-              style={{
-                background:
-                  waPdfResult.status === 'sent'
-                    ? '#16a34a'
-                    : waPdfResult.status === 'failed'
-                    ? '#dc2626'
-                    : '#15803d',
-                color: '#ffffff',
-                fontWeight: 700,
-                border: 'none',
-                padding: '9px 13px',
-                borderRadius: 8,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: 6,
-                fontSize: 12.5,
-                cursor: waPdfResult.status === 'sending' ? 'wait' : 'pointer',
-                opacity: waPdfResult.status === 'sending' ? 0.8 : 1,
-                transition: 'all 0.2s',
-                whiteSpace: 'nowrap',
-              }}
-            >
-              {waPdfResult.status === 'sending' ? (
-                <>
-                  <Loader2 size={14} style={{ animation: 'spin 1s linear infinite' }} />
-                  <span>Sending on WA…</span>
-                </>
-              ) : waPdfResult.status === 'sent' ? (
-                <>
-                  <CheckCircle2 size={14} />
-                  <span>WA Sent!</span>
-                </>
-              ) : (
-                <>
-                  <MessageCircle size={15} />
-                  <span>Send on WhatsApp</span>
-                </>
-              )}
-            </button>
-
-            {/* 2. Download PDF Button */}
-            <button
-              type="button"
-              className="btn btn-sm"
-              onClick={handleDownloadPDF}
-              disabled={downloading}
-              style={{
-                background: '#012a2a',
-                color: '#ffffff',
-                fontWeight: 700,
-                border: 'none',
-                padding: '9px 13px',
-                borderRadius: 8,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: 6,
-                fontSize: 12.5,
-                cursor: downloading ? 'wait' : 'pointer',
-                whiteSpace: 'nowrap',
-              }}
-              title="Download official receipt PDF"
-            >
-              {downloading ? (
-                <>
-                  <Loader2 size={14} style={{ animation: 'spin 1s linear infinite' }} />
-                  <span>Generating…</span>
-                </>
-              ) : (
-                <>
-                  <Download size={14} />
-                  <span>Download PDF</span>
-                </>
-              )}
-            </button>
-
-            {/* Direct WhatsApp (wa.me) — Works for 100% of New Numbers */}
-            {invoice.mobile && (
-              <a
-                href={`https://wa.me/91${invoice.mobile.replace(/\D/g, '').slice(-10)}?text=${encodeURIComponent(buildRichInvoiceMessage())}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-sm"
-                title="Send bill directly via WhatsApp Web link"
-                style={{
-                  background: '#f0fdf4',
-                  color: '#15803d',
-                  fontWeight: 700,
-                  border: '1px solid #86efac',
-                  padding: '9px 10px',
-                  borderRadius: 8,
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: 5,
-                  fontSize: 12,
-                  textDecoration: 'none',
-                  whiteSpace: 'nowrap',
-                }}
-              >
-                <MessageCircle size={14} color="#16a34a" />
-                <span>Direct WA</span>
-              </a>
-            )}
-
-            {/* Google Calendar button for Advance Bookings / Event Bills */}
-            {(invoice.eventDate || Number(invoice.advance || 0) > 0 || invoice.bridalBookingId) && (
-              <a
-                href={getQuickBillGoogleCalendarUrl(
-                  {
-                    customerName: invoice.customer,
-                    customerPhone: invoice.mobile,
-                    eventDate: invoice.eventDate || invoice.date,
-                    venue: invoice.venue,
-                    items: (invoice.lines || []).map((l) => ({ service: l.name, qty: l.qty, price: l.price })),
-                    total: invoice.total,
-                    advance: invoice.advance || 0,
-                    balance: invoice.balance || 0,
-                    invoiceNo: invoice.no,
-                  },
-                  salon,
-                  salonAddress
-                )}
-                target="_blank"
-                rel="noreferrer"
-                className="btn btn-sm"
-                title="Open in Google Calendar to view scheduled event & reminders"
-                style={{
-                  background: '#eff6ff',
-                  color: '#2563eb',
-                  fontWeight: 700,
-                  border: '1px solid #bfdbfe',
-                  padding: '9px 12px',
-                  borderRadius: 8,
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: 5,
-                  fontSize: 12,
-                  textDecoration: 'none',
-                  whiteSpace: 'nowrap',
-                }}
-              >
-                <ExternalLink size={13} />
-                <span>📅 Google Cal</span>
-              </a>
-            )}
-
-            {/* Email Invoice Button */}
-            <button
-              type="button"
-              className="btn btn-sm"
-              onClick={handleSendEmail}
-              disabled={emailResult.status === 'sending'}
-              style={{
-                background: '#FDF2F8',
-                color: '#9D174D',
-                fontWeight: 700,
-                border: '1px solid #FBCFE8',
-                padding: '9px 10px',
-                borderRadius: 8,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: 5,
-                fontSize: 12,
-                cursor: 'pointer',
-                whiteSpace: 'nowrap',
-              }}
-              title="Send Official Tax Invoice Receipt to Customer Email"
-            >
-              {emailResult.status === 'sending' ? (
-                <>
-                  <Loader2 size={14} style={{ animation: 'spin 1s linear infinite' }} />
-                  <span>Sending…</span>
-                </>
-              ) : emailResult.status === 'sent' ? (
-                <>
-                  <CheckCircle2 size={14} />
-                  <span>Sent!</span>
-                </>
-              ) : (
-                <>
-                  <Mail size={15} />
-                  <span>Email Invoice</span>
-                </>
-              )}
-            </button>
-          </div>
-
-          {/* Row 2: Print Bill & Done Actions */}
+          {/* Print Bill, Full PDF, Edit & Done Actions */}
           <div
             style={{
               display: 'flex',
               justifyContent: 'space-between',
               alignItems: 'center',
-              paddingTop: 8,
-              borderTop: '1px solid #e2e8f0',
+              flexWrap: 'wrap',
+              gap: 6,
             }}
           >
-            <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+            <div style={{ display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}>
               <a
                 href={`/api/billing/${invoice.id || invoice.no}/pdf?inline=1`}
                 target="_blank"
                 rel="noreferrer"
                 className="btn btn-ghost btn-sm"
                 style={{
-                  display: 'flex',
+                  display: 'inline-flex',
                   alignItems: 'center',
-                  gap: 6,
-                  padding: '8px 14px',
+                  gap: 5,
+                  padding: '6px 10px',
                   fontWeight: 700,
-                  fontSize: 12.5,
+                  fontSize: 11.5,
                   border: '1.5px solid #a7f3d0',
-                  borderRadius: 8,
+                  borderRadius: 7,
                   background: '#ecfdf5',
                   color: '#047857',
                   textDecoration: 'none',
+                  whiteSpace: 'nowrap',
                 }}
                 title="Open high-definition PDF in new browser tab"
               >
-                <FileText size={14} /> Open Full PDF
+                <FileText size={13} /> Open Full PDF
               </a>
 
               <button
@@ -1563,20 +1292,21 @@ Have a wonderful day! 🙏✨`;
                 className="btn btn-ghost btn-sm"
                 onClick={handlePrint}
                 style={{
-                  display: 'flex',
+                  display: 'inline-flex',
                   alignItems: 'center',
-                  gap: 6,
-                  padding: '8px 16px',
+                  gap: 5,
+                  padding: '6px 10px',
                   fontWeight: 700,
-                  fontSize: 12.5,
+                  fontSize: 11.5,
                   border: '1.5px solid #cbd5e1',
-                  borderRadius: 8,
+                  borderRadius: 7,
                   background: '#ffffff',
                   color: '#334155',
                   cursor: 'pointer',
+                  whiteSpace: 'nowrap',
                 }}
               >
-                <Printer size={14} /> Print Bill
+                <Printer size={13} /> Print Bill
               </button>
 
               {onEdit && (
@@ -1588,21 +1318,22 @@ Have a wonderful day! 🙏✨`;
                     onEdit(invoice);
                   }}
                   style={{
-                    display: 'flex',
+                    display: 'inline-flex',
                     alignItems: 'center',
-                    gap: 6,
-                    padding: '8px 16px',
+                    gap: 5,
+                    padding: '6px 10px',
                     fontWeight: 700,
-                    fontSize: 12.5,
+                    fontSize: 11.5,
                     border: '1.5px solid #ddd6fe',
-                    borderRadius: 8,
+                    borderRadius: 7,
                     background: '#f5f3ff',
                     color: '#7c3aed',
                     cursor: 'pointer',
+                    whiteSpace: 'nowrap',
                   }}
                   title="✏️ Edit this Bill / Invoice"
                 >
-                  <Pencil size={14} /> Edit Bill
+                  <Pencil size={13} /> Edit Bill
                 </button>
               )}
             </div>
@@ -1612,14 +1343,15 @@ Have a wonderful day! 🙏✨`;
               className="btn btn-primary btn-sm"
               onClick={onClose}
               style={{
-                padding: '8px 24px',
+                padding: '6px 16px',
                 fontWeight: 800,
-                fontSize: 12.5,
-                borderRadius: 8,
+                fontSize: 11.5,
+                borderRadius: 7,
                 background: '#0d9488',
                 color: '#ffffff',
                 border: 'none',
                 cursor: 'pointer',
+                whiteSpace: 'nowrap',
               }}
             >
               Done
@@ -1627,15 +1359,6 @@ Have a wonderful day! 🙏✨`;
           </div>
         </div>
       </motion.div>
-
-      <ReceptionDeskQRModal
-        isOpen={receptionQRModalOpen}
-        onClose={() => setReceptionQRModalOpen(false)}
-        studioName={salon}
-        studioMobile={salonPhone}
-        customerMobile={invoice.mobile}
-        customerName={invoice.customer}
-      />
     </div>
   );
 }

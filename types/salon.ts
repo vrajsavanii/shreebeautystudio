@@ -288,6 +288,8 @@ export interface Invoice {
   loyaltyPointsRedeemed?: number;
   walletAmountUsed?: number;
   notes?: string;
+  /** Explicitly true when invoice was generated/settled via POS Billing Builder */
+  billedInPos?: boolean;
 }
 
 export interface ProductBatch {

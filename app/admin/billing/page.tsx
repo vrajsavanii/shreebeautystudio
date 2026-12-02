@@ -2093,6 +2093,7 @@ function BillingContent() {
             }
           : undefined,
         roundOff: roundOffDiff,
+        billedInPos: true,
       };
 
       updateData((d) => {
@@ -2211,6 +2212,7 @@ function BillingContent() {
         balance,
         mode: isSplitPayment ? 'Split Payment' : mode,
         roundOff: roundOffDiff,
+        billedInPos: true,
         bridalBookingId: matchedBridal?.id || existingDuplicateInv.bridalBookingId,
       };
 
@@ -2218,7 +2220,16 @@ function BillingContent() {
         ...d,
         invoices: (d.invoices || []).map((i) => (i.id === existingDuplicateInv.id ? updatedInv : i)),
         bridal: (d.bridal || []).map((b) =>
-          matchedBridal && b.id === matchedBridal.id ? { ...b, invoiceId: existingDuplicateInv.id } : b
+          matchedBridal && b.id === matchedBridal.id
+            ? {
+                ...b,
+                invoiceId: existingDuplicateInv.id,
+                package: roundedTotal,
+                advance: Number(advance || 0),
+                balance,
+                status: balance <= 0 ? 'Completed' : (b.status || 'Confirmed'),
+              }
+            : b
         ),
       }));
 
@@ -2261,6 +2272,7 @@ function BillingContent() {
           }
         : undefined,
       roundOff: roundOffDiff,
+      billedInPos: true,
     };
 
     // Compute loyalty points to earn
@@ -2413,11 +2425,20 @@ function BillingContent() {
         walletTx.push({ id: uid(), date: todayISO(), customerId: customer, customerName: customer, type: 'Redeemed', amount: -Number(useWallet || 0), balanceAfter: custAfter?.walletBalance || 0, invoiceNo: no });
       }
 
-      // Update bridal booking invoice ID if linked
+      // Update bridal booking invoice ID and status if linked
       let bridal = [...(d.bridal || [])];
       if (matchedBridal) {
         bridal = bridal.map((b) =>
-          b.id === matchedBridal.id ? { ...b, invoiceId: invId } : b
+          b.id === matchedBridal.id
+            ? {
+                ...b,
+                invoiceId: invId,
+                package: roundedTotal,
+                advance: Number(advance || 0),
+                balance,
+                status: balance <= 0 ? 'Completed' : (b.status || 'Confirmed'),
+              }
+            : b
         );
       }
 
@@ -2592,7 +2613,7 @@ function BillingContent() {
         if (i.id === settleInvoice.id) {
           const newPaid = Number(i.paid || 0) + numPaid;
           const newBal = Math.max(0, Number(i.total || 0) - Number(i.advance || 0) - newPaid);
-          return { ...i, paid: newPaid, balance: newBal };
+          return { ...i, paid: newPaid, balance: newBal, billedInPos: true };
         }
         return i;
       });
@@ -2603,7 +2624,7 @@ function BillingContent() {
           if (b.id === settleInvoice.bridalBookingId) {
             const newAdv = Number(b.advance || 0) + numPaid;
             const newBal = Math.max(0, Number(b.package || 0) - newAdv);
-            return { ...b, advance: newAdv, balance: newBal };
+            return { ...b, advance: newAdv, balance: newBal, status: newBal <= 0 ? 'Completed' : (b.status || 'Confirmed') };
           }
           return b;
         });
@@ -2623,10 +2644,52 @@ function BillingContent() {
     setPaymentInModalOpen(false);
   };
 
+  const isGeneratedInvoiceBill = (inv: Invoice, bridalList?: BridalBooking[]): boolean => {
+    if (!inv || inv.no === 'INV-1025' || inv.id === 'mtvk1tvbmodfe') return false;
+    // Explicitly billed in POS, or payment collected, or settled/zero balance
+    if (inv.billedInPos) return true;
+    if (Number(inv.paid || 0) > 0) return true;
+    if (Number(inv.balance || 0) <= 0) return true;
+    if (inv.roundOff !== undefined || inv.walletAmountUsed !== undefined || inv.loyaltyPointsEarned !== undefined) {
+      return true;
+    }
+    // Unbilled advance-only bridal bookings stay in Bridal Booking History until billed in POS
+    const linkedBridal = (bridalList || []).find(
+      (b) =>
+        (inv.bridalBookingId && b.id === inv.bridalBookingId) ||
+        (b.invoiceId && b.invoiceId === inv.id) ||
+        (b.name && inv.customer && b.name.trim().toLowerCase() === inv.customer.trim().toLowerCase() &&
+          (!b.mobile || !inv.mobile || b.mobile.replace(/\D/g, '').endsWith(inv.mobile.replace(/\D/g, '').slice(-10))))
+    );
+    if (inv.bridalBookingId || (linkedBridal && linkedBridal.status !== 'Completed')) {
+      return false;
+    }
+    return true;
+  };
+
   const recentInvoices = useMemo(
-    () => [...(data?.invoices || [])].filter((i) => i.no !== 'INV-1025' && i.id !== 'mtvk1tvbmodfe').sort((a, b) => b.date.localeCompare(a.date)),
-    [data?.invoices]
+    () =>
+      [...(data?.invoices || [])]
+        .filter((i) => isGeneratedInvoiceBill(i, data?.bridal))
+        .sort((a, b) => b.date.localeCompare(a.date)),
+    [data?.invoices, data?.bridal]
   );
+
+  const pendingBridalCount = useMemo(() => {
+    const invs = data?.invoices || [];
+    return (data?.bridal || []).filter((b) => {
+      if (b.status === 'Cancelled' || b.status === 'Completed') return false;
+      const linkedInv = invs.find(
+        (i) => (b.invoiceId && i.id === b.invoiceId) || i.bridalBookingId === b.id
+      );
+      if (linkedInv && isGeneratedInvoiceBill(linkedInv, data?.bridal) && Number(linkedInv.balance || 0) <= 0) {
+        return false;
+      }
+      const pkg = Number(b.package || 0);
+      const due = b.balance !== undefined ? Number(b.balance) : Math.max(0, pkg - Number(b.advance || 0));
+      return due > 0 || !linkedInv || !isGeneratedInvoiceBill(linkedInv, data?.bridal);
+    }).length;
+  }, [data?.bridal, data?.invoices]);
 
   const filteredInvoices = useMemo(() => {
     const q = historySearch.toLowerCase();
@@ -2660,7 +2723,7 @@ function BillingContent() {
       label: 'Bridal Booking',
       shortLabel: 'Bridal',
       icon: Heart,
-      count: (data?.bridal || []).length,
+      count: pendingBridalCount,
     },
     {
       id: 'builder',
@@ -2680,7 +2743,7 @@ function BillingContent() {
       label: 'Bridal Booking History',
       shortLabel: 'Bridal History',
       icon: Crown,
-      count: (data?.bridal || []).length,
+      count: pendingBridalCount,
     },
   ];
 

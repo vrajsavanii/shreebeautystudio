@@ -51,7 +51,7 @@ export function BridalPanel({
   const { toast } = useToast();
 
   const [historySearch, setHistorySearch] = useState('');
-  const [historyStatusFilter, setHistoryStatusFilter] = useState<'all' | 'Confirmed' | 'Completed' | 'Cancelled'>('all');
+  const [historyStatusFilter, setHistoryStatusFilter] = useState<'all' | 'Confirmed' | 'Completed' | 'Cancelled'>('Confirmed');
 
   const [modalOpen, setModalOpen] = useState(false);
   const [editId, setEditId] = useState<string | null>(null);
@@ -1308,16 +1308,9 @@ const OTHER_EVENT_OPTIONS = [
     toast(`📲 Opened WhatsApp App / Web for ${b.name}`);
   };
 
-  // Generate an official Invoice with package line items
-  // Generate an official Invoice with package line items
-  const handleGenerateInvoice = (b: BridalBooking) => {
-    const totalPkg = Number(b.package || 0) || resolveBridalBookingPrice(b, bridalPackages, data?.services);
-    
-    // 1. Build line items with full support for selectedPackages and ticked multi-events
-    let lines: InvoiceLine[] = [];
-
+  const buildBridalLineItems = (b: BridalBooking, totalPkg: number): InvoiceLine[] => {
     if (b.selectedPackages && b.selectedPackages.length > 0) {
-      lines = b.selectedPackages.map((p) => ({
+      return b.selectedPackages.map((p) => ({
         type: 'S',
         name: (b.includeClientNamesInBill !== false && p.customerName?.trim()) ? `${p.name} — 👤 ${p.customerName.trim()}` : p.name,
         qty: 1,
@@ -1325,68 +1318,84 @@ const OTHER_EVENT_OPTIONS = [
         discount: 0,
         discountType: '%',
       }));
-    } else {
-      // Collect all ticked / dated events
-      const events: { name: string; date?: string; time?: string }[] = [];
-      if (b.includeWedding !== false && b.weddingDate) {
-        events.push({ name: 'Wedding Day Bridal Makeup & Draping', date: b.weddingDate, time: b.weddingTime });
-      }
-      if (b.includeSagai && b.sagaiDate) {
-        events.push({ name: 'Sagai / Engagement Ceremony Makeup & Styling', date: b.sagaiDate, time: b.sagaiTime });
-      }
-      if (b.includeMandap !== false && b.mandapDate) {
-        events.push({ name: 'Mandap Muhurat Makeup & Styling', date: b.mandapDate, time: b.mandapTime });
-      }
-      if (b.includeMusic !== false && b.musicDate) {
-        events.push({ name: 'Music / Sangeet Night Makeup & Hair Styling', date: b.musicDate, time: b.musicTime });
-      }
-      if (b.includeOther && b.otherDate) {
-        events.push({ name: `${b.otherEventName || 'Pre-Wedding Ceremony'} Makeup & Styling`, date: b.otherDate, time: b.otherTime });
-      }
-
-      if (events.length > 0) {
-        const perEventPrice = Math.round(totalPkg / events.length);
-        lines = events.map((ev, idx) => {
-          const isLast = idx === events.length - 1;
-          const price = isLast ? totalPkg - perEventPrice * (events.length - 1) : perEventPrice;
-          return {
-            type: 'S',
-            name: `${b.packageName ? `[${b.packageName}] ` : ''}${ev.name}${ev.date ? ` (${fmtDate(ev.date)}${ev.time ? ` @ ${ev.time}` : ''})` : ''}`,
-            qty: 1,
-            price,
-            discount: 0,
-            discountType: '%',
-          };
-        });
-      } else if (b.selectedEvents && b.selectedEvents.length > 0) {
-        const perEventPrice = Math.round(totalPkg / b.selectedEvents.length);
-        lines = b.selectedEvents.map((evName, idx) => {
-          const isLast = idx === b.selectedEvents!.length - 1;
-          const price = isLast ? totalPkg - perEventPrice * (b.selectedEvents!.length - 1) : perEventPrice;
-          return {
-            type: 'S',
-            name: `${b.packageName ? `[${b.packageName}] ` : ''}${evName} Makeup & Styling`,
-            qty: 1,
-            price,
-            discount: 0,
-            discountType: '%',
-          };
-        });
-      } else {
-        lines = [
-          {
-            type: 'S',
-            name: b.packageName 
-              ? `${b.packageName}${b.packageType && !b.packageName.toLowerCase().includes('package') ? ` (${b.packageType})` : ''}`
-              : (b.packageType || 'Bridal & Makeup Package'),
-            qty: 1,
-            price: totalPkg,
-            discount: 0,
-            discountType: '%',
-          },
-        ];
-      }
     }
+    const events: { name: string; date?: string; time?: string }[] = [];
+    if (b.includeWedding !== false && b.weddingDate) {
+      events.push({ name: 'Wedding Day Bridal Makeup & Draping', date: b.weddingDate, time: b.weddingTime });
+    }
+    if (b.includeSagai && b.sagaiDate) {
+      events.push({ name: 'Sagai / Engagement Ceremony Makeup & Styling', date: b.sagaiDate, time: b.sagaiTime });
+    }
+    if (b.includeMandap !== false && b.mandapDate) {
+      events.push({ name: 'Mandap Muhurat Makeup & Styling', date: b.mandapDate, time: b.mandapTime });
+    }
+    if (b.includeMusic !== false && b.musicDate) {
+      events.push({ name: 'Music / Sangeet Night Makeup & Hair Styling', date: b.musicDate, time: b.musicTime });
+    }
+    if (b.includeOther && b.otherDate) {
+      events.push({ name: `${b.otherEventName || 'Pre-Wedding Ceremony'} Makeup & Styling`, date: b.otherDate, time: b.otherTime });
+    }
+
+    if (events.length > 0) {
+      const perEventPrice = Math.round(totalPkg / events.length);
+      return events.map((ev, idx) => {
+        const isLast = idx === events.length - 1;
+        const price = isLast ? totalPkg - perEventPrice * (events.length - 1) : perEventPrice;
+        return {
+          type: 'S',
+          name: `${b.packageName ? `[${b.packageName}] ` : ''}${ev.name}${ev.date ? ` (${fmtDate(ev.date)}${ev.time ? ` @ ${ev.time}` : ''})` : ''}`,
+          qty: 1,
+          price,
+          discount: 0,
+          discountType: '%',
+        };
+      });
+    }
+    if (b.selectedEvents && b.selectedEvents.length > 0) {
+      const perEventPrice = Math.round(totalPkg / b.selectedEvents.length);
+      return b.selectedEvents.map((evName, idx) => {
+        const isLast = idx === b.selectedEvents!.length - 1;
+        const price = isLast ? totalPkg - perEventPrice * (b.selectedEvents!.length - 1) : perEventPrice;
+        return {
+          type: 'S',
+          name: `${b.packageName ? `[${b.packageName}] ` : ''}${evName} Makeup & Styling`,
+          qty: 1,
+          price,
+          discount: 0,
+          discountType: '%',
+        };
+      });
+    }
+    return [
+      {
+        type: 'S',
+        name: b.packageName
+          ? `${b.packageName}${b.packageType && !b.packageName.toLowerCase().includes('package') ? ` (${b.packageType})` : ''}`
+          : (b.packageType || 'Bridal & Makeup Package'),
+        qty: 1,
+        price: totalPkg,
+        discount: 0,
+        discountType: '%',
+      },
+    ];
+  };
+
+  const isBookingFinalBilled = (b: BridalBooking, inv?: Invoice): boolean => {
+    if (b.status === 'Cancelled') return false;
+    if (b.status === 'Completed') return true;
+    const pkgPrice = Number(b.package || 0) || resolveBridalBookingPrice(b, bridalPackages, data?.services);
+    const dueAmt = b.balance !== undefined ? Number(b.balance) : Math.max(0, pkgPrice - Number(b.advance || 0));
+    if (dueAmt <= 0 && inv) return true;
+    if (inv && (inv.billedInPos || Number(inv.paid || 0) > 0 || inv.roundOff !== undefined) && Number(inv.balance || 0) <= 0) {
+      return true;
+    }
+    return false;
+  };
+
+  // Generate an official Invoice with package line items
+  const handleGenerateInvoice = (b: BridalBooking) => {
+    const totalPkg = Number(b.package || 0) || resolveBridalBookingPrice(b, bridalPackages, data?.services);
+    const lines = buildBridalLineItems(b, totalPkg);
 
     const existingInv = (data?.invoices || []).find(
       (i) => (b.invoiceId && i.id === b.invoiceId) || i.bridalBookingId === b.id || (i.mobile === b.mobile && i.customer === b.name)
@@ -1416,12 +1425,13 @@ const OTHER_EVENT_OPTIONS = [
       paid: 0,
       balance: bal,
       mode: (b as any).advanceAccount || b.advanceMode || data?.settings?.payments?.[0] || 'Cash',
+      billedInPos: true,
     };
 
     updateData((d) => {
       const otherInvoices = (d.invoices || []).filter((i) => i.id !== invId);
       const updatedBridal = (d.bridal || []).map((br) =>
-        br.id === b.id ? { ...br, invoiceId: invId } : br
+        br.id === b.id ? { ...br, invoiceId: invId, status: bal <= 0 ? 'Completed' : (br.status || 'Confirmed') } : br
       );
       return {
         ...d,
@@ -1448,24 +1458,47 @@ const OTHER_EVENT_OPTIONS = [
     setReceiptModalInv(newInv);
   };
 
+  // Preview Booking PDF without pushing an unbilled booking into Invoice History
   const handleViewPDF = (b: BridalBooking) => {
     const existingInv = (data?.invoices || []).find(
       (i) => (b.invoiceId && i.id === b.invoiceId) || i.bridalBookingId === b.id || (i.mobile === b.mobile && i.customer === b.name)
     );
 
-    if (existingInv) {
-      if (!b.invoiceId || existingInv.bridalBookingId !== b.id) {
-        updateData((d) => ({
-          ...d,
-          bridal: (d.bridal || []).map((item) => (item.id === b.id ? { ...item, invoiceId: existingInv.id } : item)),
-          invoices: (d.invoices || []).map((inv) => (inv.id === existingInv.id ? { ...inv, bridalBookingId: b.id } : inv)),
-        }));
-        scheduleSave();
-      }
+    const isGenerated = existingInv && (
+      existingInv.billedInPos ||
+      Number(existingInv.paid || 0) > 0 ||
+      Number(existingInv.balance || 0) <= 0 ||
+      existingInv.roundOff !== undefined
+    );
+
+    if (existingInv && isGenerated) {
       setReceiptModalInv(existingInv);
-    } else {
-      handleGenerateInvoice(b);
+      return;
     }
+
+    const totalPkg = Number(b.package || 0) || resolveBridalBookingPrice(b, bridalPackages, data?.services);
+    const advPaid = Number(b.advance || 0);
+    const bal = Math.max(0, totalPkg - advPaid);
+    const previewInv: Invoice = {
+      id: `booking-${b.id}`,
+      no: existingInv?.no || `BK-${b.id.slice(-4).toUpperCase()}`,
+      date: b.date || todayISO(),
+      customer: b.name,
+      mobile: b.mobile || '',
+      bridalBookingId: b.id,
+      eventDate: b.weddingDate || b.date,
+      venue: b.venue || '',
+      lines: buildBridalLineItems(b, totalPkg),
+      subtotal: totalPkg,
+      discount: 0,
+      total: totalPkg,
+      advance: advPaid,
+      advanceMode: (b as any).advanceAccount || b.advanceMode || 'Cash',
+      paid: 0,
+      balance: bal,
+      mode: (b as any).advanceAccount || b.advanceMode || data?.settings?.payments?.[0] || 'Cash',
+    };
+    setReceiptModalInv(previewInv);
   };
 
   const handleMoveToInvoiceHistory = (b: BridalBooking) => {
@@ -1499,22 +1532,32 @@ const OTHER_EVENT_OPTIONS = [
 
   const allBridalBookings = data?.bridal || [];
 
+  const getEffectiveBookingStatus = (b: BridalBooking): 'Confirmed' | 'Completed' | 'Cancelled' => {
+    if (b.status === 'Cancelled') return 'Cancelled';
+    const inv = (data?.invoices || []).find(
+      (i) => (b.invoiceId && i.id === b.invoiceId) || i.bridalBookingId === b.id
+    );
+    if (isBookingFinalBilled(b, inv)) return 'Completed';
+    return 'Confirmed';
+  };
+
   const historyCounts = useMemo(() => {
-    const confirmed = allBridalBookings.filter((b) => (b.status || 'Confirmed') === 'Confirmed').length;
-    const completed = allBridalBookings.filter((b) => b.status === 'Completed').length;
-    const cancelled = allBridalBookings.filter((b) => b.status === 'Cancelled').length;
+    const confirmed = allBridalBookings.filter((b) => getEffectiveBookingStatus(b) === 'Confirmed').length;
+    const completed = allBridalBookings.filter((b) => getEffectiveBookingStatus(b) === 'Completed').length;
+    const cancelled = allBridalBookings.filter((b) => getEffectiveBookingStatus(b) === 'Cancelled').length;
     return {
       all: allBridalBookings.length,
       confirmed,
       completed,
       cancelled,
     };
-  }, [allBridalBookings]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [allBridalBookings, data?.invoices]);
 
   const filteredHistoryBookings = useMemo(() => {
     const q = historySearch.toLowerCase().trim();
     return allBridalBookings.filter((b) => {
-      const status = b.status || 'Confirmed';
+      const status = getEffectiveBookingStatus(b);
       if (historyStatusFilter !== 'all' && status !== historyStatusFilter) return false;
       if (!q) return true;
       return (
@@ -1526,7 +1569,8 @@ const OTHER_EVENT_OPTIONS = [
         (b.notes || '').toLowerCase().includes(q)
       );
     });
-  }, [allBridalBookings, historySearch, historyStatusFilter]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [allBridalBookings, data?.invoices, historySearch, historyStatusFilter]);
 
   const bridalHistoryStats = useMemo(() => {
     const count = filteredHistoryBookings.length;
@@ -3407,18 +3451,10 @@ const OTHER_EVENT_OPTIONS = [
           <div className="tabs" style={{ marginBottom: 10 }}>
             <button
               type="button"
-              className={`tab-btn ${historyStatusFilter === 'all' ? 'active' : ''}`}
-              onClick={() => setHistoryStatusFilter('all')}
-            >
-              <span>All Bookings</span>
-              <span className="tab-badge">{historyCounts.all}</span>
-            </button>
-            <button
-              type="button"
               className={`tab-btn ${historyStatusFilter === 'Confirmed' ? 'active' : ''}`}
               onClick={() => setHistoryStatusFilter('Confirmed')}
             >
-              <span>✅ Confirmed</span>
+              <span>⏳ Pending Bookings</span>
               <span className="tab-badge">{historyCounts.confirmed}</span>
             </button>
             <button
@@ -3426,8 +3462,16 @@ const OTHER_EVENT_OPTIONS = [
               className={`tab-btn ${historyStatusFilter === 'Completed' ? 'active' : ''}`}
               onClick={() => setHistoryStatusFilter('Completed')}
             >
-              <span>🎉 Completed</span>
+              <span>🎉 Billed / Completed</span>
               <span className="tab-badge">{historyCounts.completed}</span>
+            </button>
+            <button
+              type="button"
+              className={`tab-btn ${historyStatusFilter === 'all' ? 'active' : ''}`}
+              onClick={() => setHistoryStatusFilter('all')}
+            >
+              <span>All Bookings</span>
+              <span className="tab-badge">{historyCounts.all}</span>
             </button>
             <button
               type="button"

@@ -110,6 +110,16 @@ body {
 ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
 ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
 
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
 /* ─── Layout Shell ───────────────────────────────────────────────── */
 .app-shell {
   display: flex;
@@ -822,6 +832,19 @@ tbody tr:hover {
 
 tbody tr.today-row {
   border-left: 3px solid var(--gold);
+}
+
+.receipt-info-table,
+.receipt-info-table tr,
+.receipt-info-table td,
+.receipt-info-table tbody td {
+  border: none !important;
+  border-bottom: none !important;
+  background: transparent !important;
+}
+
+.receipt-info-table tbody tr:hover {
+  background: transparent !important;
 }
 
 /* ─── Modals ─────────────────────────────────────────────────────── */
