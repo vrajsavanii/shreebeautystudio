@@ -1,4 +1,9 @@
 // Service Worker for Shree Beauty Studio PWA & Offline / Low-Network Acceleration
+const IS_LOCALHOST =
+  self.location.hostname === 'localhost' ||
+  self.location.hostname === '127.0.0.1' ||
+  self.location.hostname === '[::1]';
+
 const CACHE_VERSION = 'shree-beauty-v3';
 const API_CACHE = 'shree-api-v2';
 const STATIC_CACHE = 'shree-static-v2';
@@ -32,6 +37,10 @@ const PRECACHE_ASSETS = [
 const SWR_API_PATTERNS = ['/api/public-data', '/api/google-reviews'];
 
 self.addEventListener('install', (event) => {
+  if (IS_LOCALHOST) {
+    self.skipWaiting();
+    return;
+  }
   event.waitUntil(
     caches.open(CACHE_VERSION).then((cache) => {
       // Precache critical routes with graceful individual fallback (so one missing image doesn't fail install)
@@ -50,6 +59,16 @@ self.addEventListener('install', (event) => {
 });
 
 self.addEventListener('activate', (event) => {
+  if (IS_LOCALHOST) {
+    event.waitUntil(
+      caches
+        .keys()
+        .then((keys) => Promise.all(keys.map((key) => caches.delete(key))))
+        .then(() => self.clients.claim())
+        .then(() => self.registration.unregister())
+    );
+    return;
+  }
   const allowedCaches = [CACHE_VERSION, API_CACHE, STATIC_CACHE];
   event.waitUntil(
     caches.keys().then((keys) => {
@@ -66,6 +85,9 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
+  if (IS_LOCALHOST) {
+    return;
+  }
   const { request } = event;
   const url = new URL(request.url);
 

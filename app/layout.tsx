@@ -102,23 +102,52 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: `
               if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
-                window.addEventListener('load', function() {
-                  navigator.serviceWorker.register('/sw.js', { scope: '/' })
-                    .then(function(reg) {
-                      // Check for service worker updates in background
-                      reg.onupdatefound = function() {
-                        var installingWorker = reg.installing;
-                        if (installingWorker) {
-                          installingWorker.onstatechange = function() {
-                            if (installingWorker.state === 'installed' && navigator.serviceWorker.controller) {
-                              // New content is available; will activate seamlessly
-                            }
-                          };
-                        }
-                      };
+                var isDevEnv = ${process.env.NODE_ENV !== 'production' ? 'true' : 'false'};
+                var host = window.location.hostname;
+                var isLocalHost = host === 'localhost' || host === '127.0.0.1' || host === '[::1]';
+                if (isDevEnv || isLocalHost) {
+                  var hadController = Boolean(navigator.serviceWorker.controller);
+                  Promise.all([
+                    navigator.serviceWorker.getRegistrations().then(function(regs) {
+                      return Promise.all(regs.map(function(reg) { return reg.unregister(); }));
+                    }),
+                    'caches' in window
+                      ? caches.keys().then(function(keys) {
+                          return Promise.all(keys.map(function(key) { return caches.delete(key); }));
+                        })
+                      : Promise.resolve([]),
+                  ])
+                    .then(function(results) {
+                      var unregistered = Array.isArray(results[0]) && results[0].some(Boolean);
+                      if (hadController || unregistered) {
+                        try {
+                          if (!sessionStorage.getItem('__shree_sw_dev_cleaned')) {
+                            sessionStorage.setItem('__shree_sw_dev_cleaned', '1');
+                            window.location.reload();
+                          }
+                        } catch (e) {}
+                      }
                     })
                     .catch(function() {});
-                });
+                } else {
+                  window.addEventListener('load', function() {
+                    navigator.serviceWorker.register('/sw.js', { scope: '/' })
+                      .then(function(reg) {
+                        // Check for service worker updates in background
+                        reg.onupdatefound = function() {
+                          var installingWorker = reg.installing;
+                          if (installingWorker) {
+                            installingWorker.onstatechange = function() {
+                              if (installingWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                                // New content is available; will activate seamlessly
+                              }
+                            };
+                          }
+                        };
+                      })
+                      .catch(function() {});
+                  });
+                }
               }
             `,
           }}

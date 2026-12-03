@@ -28,8 +28,25 @@ const nextConfig = {
       { protocol: 'https', hostname: 'images.unsplash.com' },
     ],
   },
-  // Aggressive caching headers for static assets and immutable Next.js chunks
+  // Aggressive caching headers for static assets and immutable Next.js chunks (production only)
   async headers() {
+    if (process.env.NODE_ENV !== 'production') {
+      return [
+        {
+          source: '/sw.js',
+          headers: [
+            { key: 'Cache-Control', value: 'no-store, no-cache, must-revalidate' },
+            { key: 'Service-Worker-Allowed', value: '/' },
+          ],
+        },
+        {
+          source: '/_next/static/(.*)',
+          headers: [
+            { key: 'Cache-Control', value: 'no-store, no-cache, must-revalidate' },
+          ],
+        },
+      ];
+    }
     return [
       // Service worker — must revalidate immediately so updates deploy instantly
       {
