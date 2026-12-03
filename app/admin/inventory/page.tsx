@@ -1297,7 +1297,7 @@ export default function InventoryPage() {
         <motion.div className="stat-card" variants={fadeSlideUp} style={{ padding: '8px 12px', gap: 4 }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
             <span className="stat-card-label" style={{ fontSize: 10, letterSpacing: '0.04em' }}>Cost Value</span>
-            <div className="stat-card-icon" style={{ background: 'rgba(35,163,109,.12)', color: '#23a36d', width: 26, height: 26, marginBottom: 0 }}>
+            <div className="stat-card-icon" style={{ background: 'rgba(5, 66, 74,.12)', color: '#05424A', width: 26, height: 26, marginBottom: 0 }}>
               <DollarSign size={14} />
             </div>
           </div>
@@ -1310,7 +1310,7 @@ export default function InventoryPage() {
         <motion.div className="stat-card" variants={fadeSlideUp} style={{ padding: '8px 12px', gap: 4 }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
             <span className="stat-card-label" style={{ fontSize: 10, letterSpacing: '0.04em' }}>Retail MRP</span>
-            <div className="stat-card-icon" style={{ background: 'rgba(230,154,34,.12)', color: '#e69a22', width: 26, height: 26, marginBottom: 0 }}>
+            <div className="stat-card-icon" style={{ background: 'rgba(5, 66, 74,.12)', color: '#05424A', width: 26, height: 26, marginBottom: 0 }}>
               <Tag size={14} />
             </div>
           </div>
@@ -1325,7 +1325,7 @@ export default function InventoryPage() {
         <motion.div className="stat-card" variants={fadeSlideUp} style={{ padding: '8px 12px', gap: 4 }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
             <span className="stat-card-label" style={{ fontSize: 10, letterSpacing: '0.04em' }}>Low Stock</span>
-            <div className="stat-card-icon" style={{ background: 'rgba(217,48,37,.1)', color: '#d93025', width: 26, height: 26, marginBottom: 0 }}>
+            <div className="stat-card-icon" style={{ background: 'rgba(15, 23, 42,.1)', color: '#0f172a', width: 26, height: 26, marginBottom: 0 }}>
               <AlertTriangle size={14} />
             </div>
           </div>
@@ -1400,7 +1400,7 @@ export default function InventoryPage() {
             <button
               type="button"
               className="btn btn-ghost btn-sm"
-              style={{ height: 30, padding: '4px 8px', color: '#dc2626', fontSize: 11, fontWeight: 700, whiteSpace: 'nowrap' }}
+              style={{ height: 30, padding: '4px 8px', color: '#0f172a', fontSize: 11, fontWeight: 700, whiteSpace: 'nowrap' }}
               onClick={() => {
                 setSearch('');
                 setCategoryFilter('');
@@ -1428,9 +1428,9 @@ export default function InventoryPage() {
               display: 'flex',
               alignItems: 'center',
               gap: 5,
-              background: '#e0f2fe',
-              color: '#0369a1',
-              border: '1px solid #bae6fd',
+              background: '#eef5f6',
+              color: '#05424A',
+              border: '1px solid #c2d7da',
               fontWeight: 700,
               borderRadius: 6,
               cursor: 'pointer',
@@ -1448,7 +1448,7 @@ export default function InventoryPage() {
           <button
             type="button"
             className="btn btn-ghost btn-sm"
-            style={{ height: 30, padding: '4px 8px', color: '#05424A', background: '#f0fdf4', border: '1px solid #bbf7d0', fontWeight: 700, fontSize: 11 }}
+            style={{ height: 30, padding: '4px 8px', color: '#05424A', background: '#eef5f6', border: '1px solid #c2d7da', fontWeight: 700, fontSize: 11 }}
             onClick={() => {
               if (window.confirm('Are you sure you want to set all product stock levels to Nil (0)?')) {
                 updateData((d) => ({
@@ -1547,7 +1547,7 @@ export default function InventoryPage() {
                                 position: 'relative',
                                 userSelect: resizingColIdx !== null ? 'none' : 'auto',
                                 padding: '8px 10px',
-                                background: isSorted ? '#f0fdfa' : undefined,
+                                background: isSorted ? '#eef5f6' : undefined,
                               }}
                             >
                               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 4 }}>
@@ -1601,15 +1601,15 @@ export default function InventoryPage() {
                                         setActiveFilterPopover(activeFilterPopover === col.id ? null : colKey);
                                       }}
                                       style={{
-                                        background: hasFilter ? '#dcfce7' : 'transparent',
-                                        border: hasFilter ? '1.5px solid #86efac' : '1px solid transparent',
+                                        background: hasFilter ? '#eef5f6' : 'transparent',
+                                        border: hasFilter ? '1.5px solid #c2d7da' : '1px solid transparent',
                                         borderRadius: 5,
                                         padding: '2px 4px',
                                         cursor: 'pointer',
                                         display: 'flex',
                                         alignItems: 'center',
                                         gap: 2,
-                                        color: hasFilter ? '#15803d' : '#94a3b8',
+                                        color: hasFilter ? '#05424A' : '#94a3b8',
                                       }}
                                       title={`Filter ${col.label} (Excel Funnel ▽)`}
                                     >
@@ -1720,8 +1720,8 @@ export default function InventoryPage() {
                                                     borderRadius: 4,
                                                     cursor: 'pointer',
                                                     fontSize: 11.5,
-                                                    background: isChecked ? '#f0fdf4' : 'transparent',
-                                                    color: isChecked ? '#166534' : '#1e293b',
+                                                    background: isChecked ? '#eef5f6' : 'transparent',
+                                                    color: isChecked ? '#032B30' : '#1e293b',
                                                   }}
                                                 >
                                                   <div style={{ display: 'flex', alignItems: 'center', gap: 6, overflow: 'hidden' }}>
@@ -1756,7 +1756,7 @@ export default function InventoryPage() {
                                             type="button"
                                             className="btn btn-ghost btn-xs"
                                             onClick={() => clearColFilter(colKey)}
-                                            style={{ color: '#ef4444', fontSize: 11 }}
+                                            style={{ color: '#0f172a', fontSize: 11 }}
                                           >
                                             Reset Filter
                                           </button>
@@ -1799,7 +1799,7 @@ export default function InventoryPage() {
                                       width: resizingColIdx === idx ? 2.5 : 1.5,
                                       height: resizingColIdx === idx ? '100%' : '60%',
                                       background: resizingColIdx === idx ? 'var(--teal)' : '#cbd5e1',
-                                      boxShadow: resizingColIdx === idx ? '0 0 6px rgba(13,148,136,0.7)' : 'none',
+                                      boxShadow: resizingColIdx === idx ? '0 0 6px rgba(5, 66, 74,0.7)' : 'none',
                                       borderRadius: 1,
                                     }}
                                   />
@@ -1871,7 +1871,7 @@ export default function InventoryPage() {
                                     Expired ({fmtExpiry(item.expiry)})
                                   </span>
                                 ) : isExpiringSoon ? (
-                                  <span style={{ background: '#fef3c7', color: '#b45309', fontWeight: 700, fontSize: 10.5, padding: '2px 6px', borderRadius: 99 }}>
+                                  <span style={{ background: '#eef5f6', color: '#05424A', fontWeight: 700, fontSize: 10.5, padding: '2px 6px', borderRadius: 99 }}>
                                     Exp: {fmtExpiry(item.expiry)}
                                   </span>
                                 ) : item.expiry ? (
@@ -1886,8 +1886,8 @@ export default function InventoryPage() {
                                     style={{
                                       fontSize: 10,
                                       fontWeight: 700,
-                                      background: '#e0f2fe',
-                                      color: '#0369a1',
+                                      background: '#eef5f6',
+                                      color: '#05424A',
                                       padding: '2px 6px',
                                       borderRadius: 4,
                                       display: 'inline-flex',
@@ -1993,20 +1993,20 @@ export default function InventoryPage() {
                                 borderRadius: 99,
                                 background:
                                   tx.type === 'Buy'
-                                    ? '#f0fdf4'
+                                    ? '#eef5f6'
                                     : tx.type === 'Sell'
-                                    ? '#eff6ff'
+                                    ? '#eef5f6'
                                     : tx.type === 'Salon Use'
-                                    ? '#fef3c7'
-                                    : '#fef2f2',
+                                    ? '#eef5f6'
+                                    : '#f1f5f9',
                                 color:
                                   tx.type === 'Buy'
-                                    ? '#15803d'
+                                    ? '#05424A'
                                     : tx.type === 'Sell'
-                                    ? '#1d4ed8'
+                                    ? '#05424A'
                                     : tx.type === 'Salon Use'
-                                    ? '#b45309'
-                                    : '#b91c1c',
+                                    ? '#05424A'
+                                    : '#0f172a',
                               }}
                             >
                               {tx.type}
@@ -2090,8 +2090,8 @@ export default function InventoryPage() {
                                 fontWeight: 700,
                                 padding: '2px 8px',
                                 borderRadius: 99,
-                                background: a.type === 'Add' ? '#f0fdf4' : '#fef2f2',
-                                color: a.type === 'Add' ? '#15803d' : '#b91c1c',
+                                background: a.type === 'Add' ? '#eef5f6' : '#f1f5f9',
+                                color: a.type === 'Add' ? '#05424A' : '#0f172a',
                               }}
                             >
                               {a.type === 'Add' ? '+ Increase Stock' : '- Deduct Stock'}
@@ -2130,8 +2130,8 @@ export default function InventoryPage() {
             <div className="card">
               {lowStockItems.length === 0 ? (
                 <div className="empty-state">
-                  <CheckCircle2 size={48} color="#16a34a" />
-                  <h3 style={{ color: '#16a34a' }}>Inventory is Healthy!</h3>
+                  <CheckCircle2 size={48} color="#05424A" />
+                  <h3 style={{ color: '#05424A' }}>Inventory is Healthy!</h3>
                   <p>All product stocks are above their minimum threshold alert level.</p>
                 </div>
               ) : (
@@ -2194,8 +2194,8 @@ export default function InventoryPage() {
             <div className="card">
               {expiringItems.length === 0 ? (
                 <div className="empty-state">
-                  <CheckCircle2 size={48} color="#16a34a" />
-                  <h3 style={{ color: '#16a34a' }}>No Expiring Products!</h3>
+                  <CheckCircle2 size={48} color="#05424A" />
+                  <h3 style={{ color: '#05424A' }}>No Expiring Products!</h3>
                   <p>All salon products have healthy expiry dates beyond 60 days.</p>
                 </div>
               ) : (
@@ -2239,7 +2239,7 @@ export default function InventoryPage() {
                                   Expired on {fmtExpiry(item.expiry)}
                                 </span>
                               ) : (
-                                <span style={{ background: '#fef3c7', color: '#b45309', fontWeight: 700, fontSize: 11, padding: '3px 8px', borderRadius: 99 }}>
+                                <span style={{ background: '#eef5f6', color: '#05424A', fontWeight: 700, fontSize: 11, padding: '3px 8px', borderRadius: 99 }}>
                                   Expiring {fmtExpiry(item.expiry)}
                                 </span>
                               )}
@@ -2625,7 +2625,7 @@ export default function InventoryPage() {
                     <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                       <span style={{
                         fontWeight: 700,
-                        color: b.expiry && b.expiry < todayISO() ? '#dc2626' : 'var(--teal)',
+                        color: b.expiry && b.expiry < todayISO() ? '#0f172a' : 'var(--teal)',
                       }}>
                         📅 Exp: {fmtExpiry(b.expiry)}
                       </span>
@@ -3011,8 +3011,8 @@ export default function InventoryPage() {
                           key={p.name}
                           onClick={() => setSelectedPresetProducts((prev) => ({ ...prev, [key]: !prev[key] }))}
                           style={{
-                            background: isChecked ? '#f0fdf4' : '#ffffff',
-                            border: isChecked ? '1.5px solid #22c55e' : '1px solid #cbd5e1',
+                            background: isChecked ? '#eef5f6' : '#ffffff',
+                            border: isChecked ? '1.5px solid #05424A' : '1px solid #cbd5e1',
                             borderRadius: 8,
                             padding: 10,
                             cursor: 'pointer',
@@ -3022,13 +3022,13 @@ export default function InventoryPage() {
                             transition: 'all 0.15s ease',
                           }}
                         >
-                          <div style={{ color: isChecked ? '#16a34a' : '#94a3b8' }}>
+                          <div style={{ color: isChecked ? '#05424A' : '#94a3b8' }}>
                             {isChecked ? <CheckSquare size={18} /> : <Square size={18} />}
                           </div>
                           <div style={{ flex: 1 }}>
                             <div style={{ fontSize: 13, fontWeight: 700, color: '#1e293b' }}>
                               {p.name}
-                              {alreadyExists && <span style={{ fontSize: 10, background: '#fef3c7', color: '#92400e', padding: '1px 5px', borderRadius: 4, marginLeft: 6 }}>Already Added</span>}
+                              {alreadyExists && <span style={{ fontSize: 10, background: '#eef5f6', color: '#032B30', padding: '1px 5px', borderRadius: 4, marginLeft: 6 }}>Already Added</span>}
                             </div>
                             <div style={{ fontSize: 11.5, color: '#64748b' }}>
                               Sell: ₹{p.sell} • Buy: ₹{p.buy} • Initial Stock: {p.stock} {p.unit}
@@ -3197,7 +3197,7 @@ export default function InventoryPage() {
                           fontFamily: 'monospace',
                           fontWeight: 700,
                           color: 'var(--teal)',
-                          background: '#f0fdfa',
+                          background: '#eef5f6',
                           padding: '1px 6px',
                           borderRadius: 4,
                           display: 'inline-flex',
@@ -3271,23 +3271,23 @@ export default function InventoryPage() {
                 style={{
                   padding: 14,
                   borderRadius: 10,
-                  background: viewProduct.stock <= viewProduct.low ? '#fef2f2' : '#f8fafc',
-                  border: `1px solid ${viewProduct.stock <= viewProduct.low ? '#fecaca' : 'var(--border)'}`,
+                  background: viewProduct.stock <= viewProduct.low ? '#f1f5f9' : '#f8fafc',
+                  border: `1px solid ${viewProduct.stock <= viewProduct.low ? '#cbd5e1' : 'var(--border)'}`,
                 }}
               >
                 <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--muted)', textTransform: 'uppercase', letterSpacing: 0.5 }}>
                   Current Stock
                 </div>
-                <div style={{ fontSize: 24, fontWeight: 900, color: viewProduct.stock <= viewProduct.low ? '#dc2626' : '#0f172a', marginTop: 4 }}>
+                <div style={{ fontSize: 24, fontWeight: 900, color: viewProduct.stock <= viewProduct.low ? '#0f172a' : '#0f172a', marginTop: 4 }}>
                   {viewProduct.stock} <span style={{ fontSize: 13, fontWeight: 600 }}>{viewProduct.unit || 'Pcs'}</span>
                 </div>
                 <div style={{ fontSize: 11, color: 'var(--muted)', marginTop: 4 }}>
                   {viewProduct.stock <= 0 ? (
-                    <span style={{ color: '#dc2626', fontWeight: 700 }}>⚠️ Out of Stock</span>
+                    <span style={{ color: '#0f172a', fontWeight: 700 }}>⚠️ Out of Stock</span>
                   ) : viewProduct.stock <= viewProduct.low ? (
-                    <span style={{ color: '#b45309', fontWeight: 700 }}>⚠️ Low Stock (Min: {viewProduct.low})</span>
+                    <span style={{ color: '#05424A', fontWeight: 700 }}>⚠️ Low Stock (Min: {viewProduct.low})</span>
                   ) : (
-                    <span style={{ color: '#16a34a', fontWeight: 600 }}>✓ Optimal Stock (Min: {viewProduct.low})</span>
+                    <span style={{ color: '#05424A', fontWeight: 600 }}>✓ Optimal Stock (Min: {viewProduct.low})</span>
                   )}
                 </div>
               </div>
@@ -3330,7 +3330,7 @@ export default function InventoryPage() {
                 <div style={{ fontSize: 22, fontWeight: 900, color: '#334155', marginTop: 4 }}>
                   {money(viewProduct.buy)}
                 </div>
-                <div style={{ fontSize: 11, color: '#15803d', fontWeight: 700, marginTop: 4 }}>
+                <div style={{ fontSize: 11, color: '#05424A', fontWeight: 700, marginTop: 4 }}>
                   Margin: {money(Math.max(0, viewProduct.sell - viewProduct.buy))} (
                   {viewProduct.sell > 0 ? (((viewProduct.sell - viewProduct.buy) / viewProduct.sell) * 100).toFixed(1) : 0}%)
                 </div>
@@ -3406,8 +3406,8 @@ export default function InventoryPage() {
                                 fontWeight: 700,
                                 padding: '1px 6px',
                                 borderRadius: 4,
-                                background: tx.type === 'Buy' ? '#f0fdf4' : tx.type === 'Sell' ? '#eff6ff' : '#fef2f2',
-                                color: tx.type === 'Buy' ? '#15803d' : tx.type === 'Sell' ? '#1d4ed8' : '#b91c1c',
+                                background: tx.type === 'Buy' ? '#eef5f6' : tx.type === 'Sell' ? '#eef5f6' : '#f1f5f9',
+                                color: tx.type === 'Buy' ? '#05424A' : tx.type === 'Sell' ? '#05424A' : '#0f172a',
                               }}
                             >
                               {tx.type}

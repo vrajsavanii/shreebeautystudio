@@ -484,18 +484,18 @@ export default function PetpoojaPosView({
 
         {/* Bridal Booking Quick Import (if available) */}
         {data?.bridal && data.bridal.length > 0 && (
-          <div style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '4px 8px', background: '#fdf2f8', border: '1px solid #fbcfe8', borderRadius: 8 }}>
-            <span style={{ fontSize: 11, fontWeight: 800, color: '#be185d' }}>👑 Bridal Quick Import:</span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '4px 8px', background: '#eef5f6', border: '1px solid #c2d7da', borderRadius: 8 }}>
+            <span style={{ fontSize: 11, fontWeight: 800, color: '#05424A' }}>👑 Bridal Quick Import:</span>
             <select
               style={{
                 flex: 1,
                 height: 28,
                 fontSize: 11.5,
                 fontWeight: 600,
-                border: '1px solid #f472b6',
+                border: '1px solid #05424A',
                 borderRadius: 6,
                 background: '#ffffff',
-                color: '#831843',
+                color: '#05424A',
                 padding: '0 6px',
               }}
               onChange={(e) => {
@@ -573,9 +573,9 @@ export default function PetpoojaPosView({
                         textTransform: 'uppercase',
                         padding: '1px 5px',
                         borderRadius: 4,
-                        background: item.type === 'P' ? '#fef3c7' : '#f0fdf4',
-                        color: item.type === 'P' ? '#b45309' : '#15803d',
-                        border: item.type === 'P' ? '1px solid #fde68a' : '1px solid #bbf7d0',
+                        background: item.type === 'P' ? '#ffffff' : '#eef5f6',
+                        color: '#05424A',
+                        border: item.type === 'P' ? '1px solid #05424A' : '1px solid #c2d7da',
                         maxWidth: '85%',
                         overflow: 'hidden',
                         textOverflow: 'ellipsis',
@@ -686,8 +686,8 @@ export default function PetpoojaPosView({
                           fontSize: 11,
                           fontWeight: 700,
                           color: '#05424A',
-                          background: '#f0fdfa',
-                          border: '1px solid #ccfbf1',
+                          background: '#eef5f6',
+                          border: '1px solid #c2d7da',
                           padding: '2px 7px',
                           borderRadius: 5,
                         }}
@@ -717,7 +717,7 @@ export default function PetpoojaPosView({
               </span>
             </div>
             {appointmentRef && (
-              <span style={{ fontSize: 10, color: '#15803d', fontWeight: 700 }}>
+              <span style={{ fontSize: 10, color: '#05424A', fontWeight: 700 }}>
                 Linked Appt: {appointmentRef}
               </span>
             )}
@@ -732,7 +732,7 @@ export default function PetpoojaPosView({
                 fontWeight: 600,
                 border: '1px solid #cbd5e1',
                 borderRadius: 6,
-                background: '#f8fafc',
+                background: '#ffffff',
                 color: '#334155',
                 padding: '0 6px',
               }}
@@ -758,9 +758,9 @@ export default function PetpoojaPosView({
                   padding: '0 8px',
                   fontSize: 11,
                   fontWeight: 700,
-                  border: '1px solid #fecdd3',
-                  background: '#fff1f2',
-                  color: '#e11d48',
+                  border: '1px solid #0f172a',
+                  background: '#ffffff',
+                  color: '#0f172a',
                   borderRadius: 6,
                   cursor: 'pointer',
                   display: 'inline-flex',
@@ -892,17 +892,17 @@ export default function PetpoojaPosView({
           {matchedClient && (
             <div style={{ display: 'flex', gap: 6, marginTop: 6, flexWrap: 'wrap', alignItems: 'center' }}>
               {Number(matchedClient.loyaltyPoints || 0) > 0 && (
-                <span style={{ fontSize: 10, fontWeight: 800, color: '#b45309', background: '#fef3c7', padding: '1px 6px', borderRadius: 4, border: '1px solid #fde68a' }}>
+                <span style={{ fontSize: 10, fontWeight: 800, color: '#05424A', background: '#eef5f6', padding: '1px 6px', borderRadius: 4, border: '1px solid #c2d7da' }}>
                   🪙 {matchedClient.loyaltyPoints} pts
                 </span>
               )}
               {Number(matchedClient.walletBalance || 0) > 0 && (
-                <span style={{ fontSize: 10, fontWeight: 800, color: '#15803d', background: '#dcfce7', padding: '1px 6px', borderRadius: 4, border: '1px solid #86efac' }}>
+                <span style={{ fontSize: 10, fontWeight: 800, color: '#ffffff', background: '#05424A', padding: '1px 6px', borderRadius: 4, border: '1px solid #05424A' }}>
                   👛 {money(matchedClient.walletBalance)} Wallet
                 </span>
               )}
               {matchedClient.openingBalanceType === 'To Receive' && Number(matchedClient.openingBalance || 0) > 0 && (
-                <span style={{ fontSize: 10, fontWeight: 800, color: '#b91c1c', background: '#fee2e2', padding: '1px 6px', borderRadius: 4, border: '1px solid #fca5a5' }}>
+                <span style={{ fontSize: 10, fontWeight: 800, color: '#0f172a', background: '#ffffff', padding: '1px 6px', borderRadius: 4, border: '1px solid #0f172a' }}>
                   ⚠️ Due: {money(matchedClient.openingBalance)}
                 </span>
               )}
@@ -936,8 +936,9 @@ export default function PetpoojaPosView({
                             fontWeight: 800,
                             padding: '1px 4px',
                             borderRadius: 3,
-                            background: line.type === 'P' ? '#fef3c7' : '#f0fdf4',
-                            color: line.type === 'P' ? '#b45309' : '#15803d',
+                            background: line.type === 'P' ? '#ffffff' : '#eef5f6',
+                            border: '1px solid #c2d7da',
+                            color: '#05424A',
                           }}
                         >
                           {line.type === 'P' ? 'P' : 'S'}
@@ -1009,7 +1010,7 @@ export default function PetpoojaPosView({
                       <button
                         type="button"
                         onClick={() => handleRemoveLine(idx)}
-                        style={{ background: 'none', border: 'none', color: '#e11d48', cursor: 'pointer', padding: 2 }}
+                        style={{ background: 'none', border: 'none', color: '#0f172a', cursor: 'pointer', padding: 2 }}
                         title="Remove item"
                       >
                         <Trash2 size={12} />
@@ -1029,7 +1030,7 @@ export default function PetpoojaPosView({
           </div>
 
           {/* Discount presets & input */}
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', color: '#c2410c', marginBottom: 3 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', color: '#05424A', marginBottom: 3 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
               <span>Bill Discount</span>
               <div style={{ display: 'inline-flex', gap: 2 }}>
@@ -1048,9 +1049,9 @@ export default function PetpoojaPosView({
                       fontWeight: 800,
                       padding: '1px 4px',
                       borderRadius: 3,
-                      border: '1px solid #fdba74',
-                      background: billDiscountPercent === pct ? '#c2410c' : '#ffffff',
-                      color: billDiscountPercent === pct ? '#ffffff' : '#c2410c',
+                      border: '1px solid #05424A',
+                      background: billDiscountPercent === pct ? '#05424A' : '#ffffff',
+                      color: billDiscountPercent === pct ? '#ffffff' : '#05424A',
                       cursor: 'pointer',
                     }}
                   >
@@ -1072,7 +1073,7 @@ export default function PetpoojaPosView({
                   textAlign: 'right',
                   padding: '0 4px',
                   borderRadius: 4,
-                  border: '1px solid #fdba74',
+                  border: '1px solid #c2d7da',
                 }}
                 value={discount || ''}
                 placeholder="0"
@@ -1087,7 +1088,7 @@ export default function PetpoojaPosView({
 
           {/* Advance Deduction if any */}
           {Number(advance || 0) > 0 && (
-            <div style={{ display: 'flex', justifyContent: 'space-between', color: '#15803d', marginBottom: 3 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', color: '#05424A', marginBottom: 3 }}>
               <span>Advance Paid ({advanceMode})</span>
               <span style={{ fontWeight: 700 }}>- {money(advance)}</span>
             </div>
@@ -1311,9 +1312,9 @@ export default function PetpoojaPosView({
               fontSize: 12,
               fontWeight: 700,
               borderRadius: 8,
-              border: '1px solid #fed7aa',
-              background: '#fff7ed',
-              color: '#c2410c',
+              border: '1px solid #05424A',
+              background: '#eef5f6',
+              color: '#05424A',
               cursor: 'pointer',
               display: 'inline-flex',
               alignItems: 'center',
@@ -1335,9 +1336,9 @@ export default function PetpoojaPosView({
               fontSize: 12,
               fontWeight: 700,
               borderRadius: 8,
-              border: '1px solid #fecdd3',
-              background: '#fff1f2',
-              color: '#e11d48',
+              border: '1px solid #cbd5e1',
+              background: '#ffffff',
+              color: '#0f172a',
               cursor: 'pointer',
               display: 'inline-flex',
               alignItems: 'center',
@@ -1360,7 +1361,8 @@ export default function PetpoojaPosView({
               fontWeight: 800,
               borderRadius: 8,
               cursor: 'pointer',
-              background: hasBelowBuyLines ? '#dc2626' : 'linear-gradient(135deg, #05424A 0%, #0a6572 100%)',
+              background: hasBelowBuyLines ? '#0f172a' : '#05424A',
+              color: '#ffffff',
               boxShadow: '0 2px 8px rgba(5, 66, 74, 0.25)',
               display: 'inline-flex',
               alignItems: 'center',

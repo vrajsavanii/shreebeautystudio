@@ -71,7 +71,7 @@ export default function StatCard({
 
   return (
     <motion.div
-      className={`stat-card ${alert ? 'red' : ''} ${className}`}
+      className={`stat-card ${className}`}
       variants={scaleIn}
       initial="hidden"
       animate="visible"
@@ -79,11 +79,11 @@ export default function StatCard({
       whileHover={{ 
         y: -6,
         scale: 1.02,
-        boxShadow: '0 20px 40px rgba(5, 66, 74, 0.15)'
+        boxShadow: '0 20px 40px rgba(5, 66, 74, 0.12)'
       }}
       style={{
-        borderColor: alert && Number(value) > 0 ? '#fecaca' : undefined,
-        background: alert && Number(value) > 0 ? '#fff9f9' : undefined,
+        borderColor: alert && Number(value) > 0 ? '#05424A' : undefined,
+        background: '#ffffff',
       }}
       {...rest}
     >
@@ -91,9 +91,7 @@ export default function StatCard({
       <div
         className="absolute top-0 left-0 w-full h-1"
         style={{
-          background: alert && Number(value) > 0 
-            ? 'linear-gradient(90deg, #dc2626, #f87171)'
-            : `linear-gradient(90deg, ${iconColor}, #05424A)`,
+          background: '#05424A',
           opacity: 0,
           transition: 'opacity 0.3s ease',
         }}
@@ -114,9 +112,9 @@ export default function StatCard({
           transition={{ type: 'spring', stiffness: 300 }}
           style={{ 
             background: alert && Number(value) > 0 
-              ? 'rgba(220, 38, 38, 0.15)' 
-              : iconBg,
-            boxShadow: `0 0 15px ${iconColor}20`
+              ? '#05424A' 
+              : 'rgba(5, 66, 74, 0.08)',
+            boxShadow: '0 0 0 1px rgba(5, 66, 74, 0.14)'
           }}
         >
           <motion.span
@@ -130,7 +128,7 @@ export default function StatCard({
               repeatDelay: 3,
               ease: "easeInOut"
             }}
-            style={{ color: alert && Number(value) > 0 ? '#dc2626' : iconColor }}
+            style={{ color: alert && Number(value) > 0 ? '#ffffff' : '#05424A' }}
           >
             {icon}
           </motion.span>
@@ -143,7 +141,7 @@ export default function StatCard({
         <motion.div
           className="stat-card-value"
           style={{ 
-            color: alert && Number(value) > 0 ? 'var(--red)' : undefined,
+            color: alert && Number(value) > 0 ? '#0f172a' : '#05424A',
             fontSize: isMoney ? '26px' : '24px'
           }}
           initial={{ opacity: 0, y: 10 }}

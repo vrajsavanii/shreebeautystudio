@@ -57,10 +57,10 @@ export default function RemindersPage() {
   };
 
   const typeStyles: Record<string, { bg: string; text: string; icon: any }> = {
-    birthday: { bg: '#e1f6ea', text: '#166534', icon: Cake },
-    anniversary: { bg: '#fdf2f8', text: '#9d174d', icon: Heart },
-    appointment: { bg: '#eff6ff', text: '#1e40af', icon: Calendar },
-    bridal: { bg: '#fff7ed', text: '#9a3412', icon: Sparkles },
+    birthday: { bg: '#eef5f6', text: '#032B30', icon: Cake },
+    anniversary: { bg: '#eef5f6', text: '#032B30', icon: Heart },
+    appointment: { bg: '#eef5f6', text: '#032B30', icon: Calendar },
+    bridal: { bg: '#eef5f6', text: '#032B30', icon: Sparkles },
   };
 
   const tabs: { id: TabFilter; label: string; icon: any }[] = [

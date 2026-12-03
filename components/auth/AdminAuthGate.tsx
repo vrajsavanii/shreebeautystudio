@@ -162,15 +162,15 @@ export default function AdminAuthGate({ children }: { children: React.ReactNode 
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          background: 'linear-gradient(135deg, #032B30 0%, #05424A 100%)',
-          color: '#ffffff',
+          background: '#f8fafc',
+          color: '#05424A',
           fontFamily: 'var(--font-sans, system-ui, sans-serif)',
         }}
       >
         <div style={{ textAlign: 'center' }}>
           <Loader2
             size={36}
-            style={{ animation: 'spin 1s linear infinite', color: '#EABA38', margin: '0 auto 16px' }}
+            style={{ animation: 'spin 1s linear infinite', color: '#05424A', margin: '0 auto 16px' }}
           />
           <div style={{ fontSize: 15, fontWeight: 600, letterSpacing: '0.02em' }}>
             Verifying Admin Access...
@@ -189,7 +189,7 @@ export default function AdminAuthGate({ children }: { children: React.ReactNode 
           alignItems: 'center',
           justifyContent: 'center',
           padding: 20,
-          background: 'radial-gradient(ellipse at center, #05424A 0%, #021a1d 100%)',
+          background: '#f8fafc',
           position: 'relative',
           fontFamily: 'var(--font-sans, system-ui, sans-serif)',
         }}
@@ -201,11 +201,11 @@ export default function AdminAuthGate({ children }: { children: React.ReactNode 
           style={{
             width: '100%',
             maxWidth: 450,
-            background: 'rgba(255, 255, 255, 0.98)',
-            backdropFilter: 'blur(20px)',
+            background: '#ffffff',
+            border: '1px solid #e2e8f0',
             borderRadius: 24,
             padding: 'clamp(24px, 5vw, 40px)',
-            boxShadow: '0 25px 60px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(234, 186, 56, 0.25)',
+            boxShadow: '0 24px 56px rgba(5, 66, 74, 0.12)',
             position: 'relative',
             zIndex: 2,
           }}
@@ -220,9 +220,9 @@ export default function AdminAuthGate({ children }: { children: React.ReactNode 
                 width: 76,
                 height: 76,
                 borderRadius: '50%',
-                background: 'linear-gradient(135deg, #05424A 0%, #032B30 100%)',
-                border: '3px solid #EABA38',
-                boxShadow: '0 8px 24px rgba(5, 66, 74, 0.3)',
+                background: '#05424A',
+                border: '3px solid #eef5f6',
+                boxShadow: '0 8px 24px rgba(5, 66, 74, 0.25)',
                 margin: '0 auto 14px',
                 overflow: 'hidden',
               }}
@@ -338,8 +338,8 @@ export default function AdminAuthGate({ children }: { children: React.ReactNode 
                 animate={{ opacity: 1, height: 'auto' }}
                 exit={{ opacity: 0, height: 0 }}
                 style={{
-                  background: '#fef2f2',
-                  border: '1px solid #fecaca',
+                  background: '#f8fafc',
+                  border: '1.5px solid #0f172a',
                   borderRadius: 12,
                   padding: '10px 14px',
                   marginBottom: 18,
@@ -347,7 +347,7 @@ export default function AdminAuthGate({ children }: { children: React.ReactNode 
                   alignItems: 'center',
                   gap: 8,
                   fontSize: 12.5,
-                  color: '#b91c1c',
+                  color: '#0f172a',
                   fontWeight: 600,
                 }}
               >
@@ -511,7 +511,7 @@ export default function AdminAuthGate({ children }: { children: React.ReactNode 
               gap: 5,
             }}
           >
-            <ShieldCheck size={14} color="#16a34a" />
+            <ShieldCheck size={14} color="#05424A" />
             End-to-End Protected · Authorized Personnel Only
           </div>
         </motion.div>

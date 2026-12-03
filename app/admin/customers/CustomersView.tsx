@@ -407,7 +407,7 @@ export default function CustomersView() {
               setCampaignModalOpen(true);
             }}
             title="Launch branded promotional email campaign to clients"
-            style={{ fontSize: 12, display: 'flex', alignItems: 'center', gap: 6, background: '#FDF2F8', borderColor: '#FBCFE8', color: '#9D174D' }}
+            style={{ fontSize: 12, display: 'flex', alignItems: 'center', gap: 6, background: '#eef5f6', borderColor: '#c2d7da', color: '#032B30' }}
           >
             <Mail size={14} /> Email Campaign
           </button>
@@ -470,8 +470,8 @@ export default function CustomersView() {
                     </td>
                     <td>
                       {c.birthday && <div style={{ fontSize: 12 }}>🎂 {fmtDate(c.birthday)}</div>}
-                      {c.sagaiDate && <div style={{ fontSize: 11, color: '#0284c7', fontWeight: 600, marginTop: 2 }}>💍 Sagai: {fmtDate(c.sagaiDate)}</div>}
-                      {c.anniversary && <div style={{ fontSize: 11, color: '#b45309', fontWeight: 600, marginTop: 2 }}>👰 Wedding: {fmtDate(c.anniversary)}</div>}
+                      {c.sagaiDate && <div style={{ fontSize: 11, color: '#05424A', fontWeight: 600, marginTop: 2 }}>💍 Sagai: {fmtDate(c.sagaiDate)}</div>}
+                      {c.anniversary && <div style={{ fontSize: 11, color: '#05424A', fontWeight: 600, marginTop: 2 }}>👰 Wedding: {fmtDate(c.anniversary)}</div>}
                       {!c.birthday && !c.sagaiDate && !c.anniversary && <span style={{ color: 'var(--muted)' }}>—</span>}
                     </td>
                     <td>
@@ -480,7 +480,7 @@ export default function CustomersView() {
                     </td>
                     <td>
                       <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
-                        <span style={{ fontSize: 11.5, fontWeight: 700, color: '#92741a', background: '#fef9c3', borderRadius: 5, padding: '2px 7px', display: 'inline-flex', alignItems: 'center', gap: 3 }}>
+                        <span style={{ fontSize: 11.5, fontWeight: 700, color: '#05424A', background: '#eef5f6', borderRadius: 5, padding: '2px 7px', display: 'inline-flex', alignItems: 'center', gap: 3 }}>
                           ⭐ {c.loyaltyPoints || 0} pts
                         </span>
                         <span style={{ fontSize: 11.5, fontWeight: 700, color: 'var(--teal)', background: 'var(--teal-subtle)', borderRadius: 5, padding: '2px 7px', display: 'inline-flex', alignItems: 'center', gap: 3 }}>
@@ -503,8 +503,8 @@ export default function CustomersView() {
                         >
                           <MessageCircle size={13} />
                         </button>
-                        <button className="btn-icon" title="Wallet Top-up" style={{ background: '#e0f2fe', color: '#0369a1', border: 'none', borderRadius: 6, width: 28, height: 28, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }} onClick={() => openWalletModal(c)}><Wallet size={13} /></button>
-                        <button className="btn-icon" title="Loyalty Points" style={{ background: '#fef9c3', color: '#92741a', border: 'none', borderRadius: 6, width: 28, height: 28, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }} onClick={() => openLoyaltyModal(c)}><Star size={13} /></button>
+                        <button className="btn-icon" title="Wallet Top-up" style={{ background: '#eef5f6', color: '#05424A', border: 'none', borderRadius: 6, width: 28, height: 28, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }} onClick={() => openWalletModal(c)}><Wallet size={13} /></button>
+                        <button className="btn-icon" title="Loyalty Points" style={{ background: '#eef5f6', color: '#05424A', border: 'none', borderRadius: 6, width: 28, height: 28, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }} onClick={() => openLoyaltyModal(c)}><Star size={13} /></button>
                         <button className="btn-icon danger" onClick={() => setDeleteId(c.id)} title="Delete"><Trash2 size={13} /></button>
                       </div>
                     </td>
@@ -659,9 +659,9 @@ export default function CustomersView() {
           </>
         }
       >
-        <div style={{ display: 'flex', gap: 8, alignItems: 'center', background: '#fef9c3', borderRadius: 10, padding: '10px 14px', marginBottom: 14 }}>
-          <Star size={18} color="#92741a" />
-          <span style={{ fontWeight: 700, color: '#92741a' }}>Current Points: {loyaltyCustomer?.loyaltyPoints || 0} pts</span>
+        <div style={{ display: 'flex', gap: 8, alignItems: 'center', background: '#eef5f6', borderRadius: 10, padding: '10px 14px', marginBottom: 14 }}>
+          <Star size={18} color="#05424A" />
+          <span style={{ fontWeight: 700, color: '#05424A' }}>Current Points: {loyaltyCustomer?.loyaltyPoints || 0} pts</span>
         </div>
         <div className="form-grid">
           <div className="form-group">
@@ -683,7 +683,7 @@ export default function CustomersView() {
               {loyaltyHistory.map((tx) => (
                 <div key={tx.id} style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12.5, padding: '6px 10px', background: '#f8fafc', borderRadius: 6 }}>
                   <span style={{ color: 'var(--muted)' }}>{fmtDate(tx.date)} · {tx.type}</span>
-                  <span style={{ fontWeight: 700, color: tx.points > 0 ? '#92741a' : 'var(--red)' }}>
+                  <span style={{ fontWeight: 700, color: tx.points > 0 ? '#05424A' : 'var(--red)' }}>
                     {tx.points > 0 ? '+' : ''}{tx.points} pts
                   </span>
                 </div>

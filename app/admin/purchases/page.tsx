@@ -1171,7 +1171,7 @@ export default function PurchasesPage() {
       {/* Top KPIs */}
       <motion.div className="stats-grid" variants={staggerContainer} initial="hidden" animate="visible">
         <StatCard label="Total Purchases" value={money(kpis.total)} icon={<ShoppingBag size={18} />} />
-        <StatCard label="Paid Amount" value={money(kpis.paid)} icon={<CheckCircle size={18} />} iconBg="#e6f7ef" iconColor="#19734b" />
+        <StatCard label="Paid Amount" value={money(kpis.paid)} icon={<CheckCircle size={18} />} iconBg="#eef5f6" iconColor="#05424A" />
         <StatCard label="Supplier Due" value={money(kpis.due)} icon={<FileText size={18} />} alert={kpis.due > 0} />
         <StatCard label="Purchase Invoices" value={kpis.count} icon={<Calendar size={18} />} />
       </motion.div>
@@ -1179,16 +1179,16 @@ export default function PurchasesPage() {
       {/* Supplier Notice Alert if no suppliers */}
       {suppliers.length === 0 && (
         <div style={{
-          background: '#fffbeb', border: '1px solid #fef3c7', borderRadius: 10, padding: '14px 18px',
+          background: '#eef5f6', border: '1px solid #eef5f6', borderRadius: 10, padding: '14px 18px',
           display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 18, flexWrap: 'wrap', gap: 10
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <AlertTriangle size={20} color="#b45309" />
+            <AlertTriangle size={20} color="#05424A" />
             <div>
-              <div style={{ fontWeight: 700, fontSize: 13.5, color: '#92400e' }}>
+              <div style={{ fontWeight: 700, fontSize: 13.5, color: '#032B30' }}>
                 Please add a Supplier first before creating a purchase.
               </div>
-              <div style={{ fontSize: 12, color: '#b45309' }}>
+              <div style={{ fontSize: 12, color: '#05424A' }}>
                 Register your distributors and cosmetic stockists to track vendor purchase orders and dues.
               </div>
             </div>
@@ -1196,7 +1196,7 @@ export default function PurchasesPage() {
           <button
             className="btn btn-primary btn-sm"
             onClick={() => setQuickSupplierModal(true)}
-            style={{ background: '#b45309', borderColor: '#b45309' }}
+            style={{ background: '#05424A', borderColor: '#05424A' }}
           >
             <UserPlus size={14} /> Add Supplier Now
           </button>
@@ -1232,9 +1232,9 @@ export default function PurchasesPage() {
               display: 'flex',
               alignItems: 'center',
               gap: 6,
-              background: '#f0fdf4',
-              borderColor: '#86efac',
-              color: '#15803d',
+              background: '#eef5f6',
+              borderColor: '#c2d7da',
+              color: '#05424A',
               fontWeight: 700,
             }}
             title="Upload vendor bill image / PDF to auto-create purchase order"
@@ -1405,7 +1405,7 @@ export default function PurchasesPage() {
                                 className="btn-icon"
                                 onClick={() => setPreviewImageModal(p.billImageUrl!)}
                                 title="View Original Bill Photo"
-                                style={{ color: '#15803d', background: '#f0fdf4', borderColor: '#86efac' }}
+                                style={{ color: '#05424A', background: '#eef5f6', borderColor: '#c2d7da' }}
                               >
                                 <FileText size={13} />
                               </button>
@@ -1509,8 +1509,8 @@ export default function PurchasesPage() {
                                                     fontWeight: 800,
                                                     padding: '2px 7px',
                                                     borderRadius: 4,
-                                                    background: isHigh ? '#dcfce7' : isMed ? '#e0f2fe' : isLow ? '#fef3c7' : '#fee2e2',
-                                                    color: isHigh ? '#15803d' : isMed ? '#0369a1' : isLow ? '#b45309' : '#b91c1c',
+                                                    background: isHigh ? '#eef5f6' : isMed ? '#eef5f6' : isLow ? '#eef5f6' : '#f1f5f9',
+                                                    color: isHigh ? '#05424A' : isMed ? '#05424A' : isLow ? '#05424A' : '#0f172a',
                                                   }}
                                                    title={"Margin: " + margin.toFixed(1) + "% | Profit: ₹" + (Number(line.mrp) - Number(line.rate)).toFixed(2) + " / unit"}
                                                 >
@@ -1700,8 +1700,8 @@ export default function PurchasesPage() {
           display: 'flex',
           gap: 8,
           alignItems: 'center',
-          background: '#f0fdfa',
-          border: '1px solid #ccfbf1',
+          background: '#eef5f6',
+          border: '1px solid #eef5f6',
           padding: '8px 12px',
           borderRadius: 10,
           marginBottom: 12,
@@ -1732,9 +1732,9 @@ export default function PurchasesPage() {
                 display: 'flex',
                 alignItems: 'center',
                 gap: 5,
-                color: '#15803d',
-                borderColor: '#86efac',
-                background: '#f0fdf4',
+                color: '#05424A',
+                borderColor: '#c2d7da',
+                background: '#eef5f6',
                 fontWeight: 700,
               }}
               title="Upload vendor bill image / PDF to auto-fill items and rates"
@@ -1750,8 +1750,8 @@ export default function PurchasesPage() {
                   display: 'flex',
                   alignItems: 'center',
                   gap: 4,
-                  color: '#15803d',
-                  background: '#dcfce7',
+                  color: '#05424A',
+                  background: '#eef5f6',
                   padding: '3px 8px',
                   borderRadius: 6,
                   fontWeight: 700,
@@ -1783,10 +1783,10 @@ export default function PurchasesPage() {
             background: '#ffffff',
             padding: '3px 8px',
             borderRadius: 8,
-            border: '1px solid #99f6e4',
+            border: '1px solid #c2d7da',
             fontSize: 11.5,
           }}>
-            <span style={{ color: '#0f766e', fontWeight: 700 }}>Scan Mode:</span>
+            <span style={{ color: '#05424A', fontWeight: 700 }}>Scan Mode:</span>
             <button
               type="button"
               className={`btn btn-xs ${scanMode === 'qty' ? 'btn-primary' : 'btn-ghost'}`}
@@ -1892,7 +1892,7 @@ export default function PurchasesPage() {
                             height: resizingColIdx === i ? '100%' : '65%',
                             background: resizingColIdx === i ? 'var(--teal)' : '#94a3b8',
                             borderRadius: 1,
-                            boxShadow: resizingColIdx === i ? '0 0 6px rgba(13,148,136,0.7)' : 'none',
+                            boxShadow: resizingColIdx === i ? '0 0 6px rgba(5, 66, 74,0.7)' : 'none',
                             transition: 'background 0.15s, height 0.15s',
                           }}
                         />
@@ -2012,9 +2012,9 @@ export default function PurchasesPage() {
                             fontWeight: 800,
                             padding: '3px 7px',
                             borderRadius: 5,
-                            background: isHigh ? '#dcfce7' : isMed ? '#e0f2fe' : isLow ? '#fef3c7' : '#fee2e2',
-                            border: `1px solid ${isHigh ? '#bbf7d0' : isMed ? '#bae6fd' : isLow ? '#fde68a' : '#fecaca'}`,
-                            color: isHigh ? '#15803d' : isMed ? '#0369a1' : isLow ? '#b45309' : '#b91c1c',
+                            background: isHigh ? '#eef5f6' : isMed ? '#eef5f6' : isLow ? '#eef5f6' : '#f1f5f9',
+                            border: `1px solid ${isHigh ? '#c2d7da' : isMed ? '#c2d7da' : isLow ? '#c2d7da' : '#cbd5e1'}`,
+                            color: isHigh ? '#05424A' : isMed ? '#05424A' : isLow ? '#05424A' : '#0f172a',
                             display: 'inline-block',
                           }}
                           title={"Margin: " + margin.toFixed(1) + "% | Profit: ₹" + (Number(l.mrp) - Number(l.rate)).toFixed(2) + " per unit"}
@@ -2098,7 +2098,7 @@ export default function PurchasesPage() {
             flexWrap: 'wrap',
           }}>
             <span>💡 <strong>Tip:</strong> એક જ બારકોડમાં અલગ Expiry Date માટે રો પર <strong>[+]</strong> દબાવો અથવા ઉપર <strong>&quot;📅 + New Expiry Batch&quot;</strong> મોડ વાપરો.</span>
-            <span style={{ fontSize: 10.5, color: '#0f766e', fontWeight: 600 }}>↔ હેડર વર્ટિકલ લાઈન ડ્રેગ/સ્વાઈપ કરીને કોલમ નાની-મોટી (Resize) કરી શકો છો</span>
+            <span style={{ fontSize: 10.5, color: '#05424A', fontWeight: 600 }}>↔ હેડર વર્ટિકલ લાઈન ડ્રેગ/સ્વાઈપ કરીને કોલમ નાની-મોટી (Resize) કરી શકો છો</span>
           </div>
         </div>
 
@@ -2178,10 +2178,10 @@ export default function PurchasesPage() {
         }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8, flexWrap: 'wrap', gap: 6 }}>
             <label className="label" style={{ marginBottom: 0, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 6, color: '#1e293b' }}>
-              <FileUp size={15} color="#2563eb" /> 🧾 Bill Photo / File Attachment (બિલનો ફોટો / ફાઈલ)
+              <FileUp size={15} color="#05424A" /> 🧾 Bill Photo / File Attachment (બિલનો ફોટો / ફાઈલ)
             </label>
             {billImage && (
-              <span style={{ fontSize: 11, color: '#15803d', background: '#dcfce7', padding: '2px 8px', borderRadius: 12, fontWeight: 700 }}>
+              <span style={{ fontSize: 11, color: '#05424A', background: '#eef5f6', padding: '2px 8px', borderRadius: 12, fontWeight: 700 }}>
                 ✓ Attached & Ready to Save
               </span>
             )}
@@ -2242,7 +2242,7 @@ export default function PurchasesPage() {
                   type="button"
                   className="btn btn-sm btn-ghost"
                   onClick={() => setPreviewImageModal(billImage)}
-                  style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 12, fontWeight: 600, color: '#0284c7' }}
+                  style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 12, fontWeight: 600, color: '#05424A' }}
                 >
                   <Eye size={13} /> 🔍 View
                 </button>
@@ -2268,7 +2268,7 @@ export default function PurchasesPage() {
                   type="button"
                   className="btn btn-sm btn-ghost"
                   onClick={() => setBillImage('')}
-                  style={{ color: '#ef4444', fontSize: 12 }}
+                  style={{ color: '#0f172a', fontSize: 12 }}
                   title="Remove photo"
                 >
                   <Trash2 size={13} />
@@ -2287,11 +2287,11 @@ export default function PurchasesPage() {
                   gap: 6,
                   fontWeight: 700,
                   background: '#ffffff',
-                  borderColor: '#0284c7',
-                  color: '#0369a1',
+                  borderColor: '#05424A',
+                  color: '#05424A',
                 }}
               >
-                <Camera size={14} color="#0284c7" /> 📷 Camera Foto (ફોટો પાડો)
+                <Camera size={14} color="#05424A" /> 📷 Camera Foto (ફોટો પાડો)
               </button>
               <button
                 type="button"
@@ -2303,11 +2303,11 @@ export default function PurchasesPage() {
                   gap: 6,
                   fontWeight: 700,
                   background: '#ffffff',
-                  borderColor: '#16a34a',
-                  color: '#15803d',
+                  borderColor: '#05424A',
+                  color: '#05424A',
                 }}
               >
-                <Upload size={14} color="#16a34a" /> 📁 Upload File / PDF (પસંદ કરો)
+                <Upload size={14} color="#05424A" /> 📁 Upload File / PDF (પસંદ કરો)
               </button>
               <span style={{ fontSize: 11.5, color: '#64748b' }}>
                 (બિલનો ફોટો પાડીને કે અપલોડ કરીને બિલ સાથે કાયમ માટે સેવ કરો)
@@ -2374,7 +2374,7 @@ export default function PurchasesPage() {
                 />
                 <div>
                   <div style={{ fontSize: 13, fontWeight: 700, color: '#0f172a', display: 'flex', alignItems: 'center', gap: 6 }}>
-                    <FileText size={15} color="#15803d" /> 🧾 Original Bill Photo Attached
+                    <FileText size={15} color="#05424A" /> 🧾 Original Bill Photo Attached
                   </div>
                   <div style={{ fontSize: 11.5, color: '#64748b' }}>
                     આ ખરીદી સાથે અસલ બિલનો ફોટો સાચવેલો છે.
@@ -2436,8 +2436,8 @@ export default function PurchasesPage() {
                                   fontWeight: 800,
                                   padding: '2px 7px',
                                   borderRadius: 4,
-                                  background: isHigh ? '#dcfce7' : isMed ? '#e0f2fe' : isLow ? '#fef3c7' : '#fee2e2',
-                                  color: isHigh ? '#15803d' : isMed ? '#0369a1' : isLow ? '#b45309' : '#b91c1c',
+                                  background: isHigh ? '#eef5f6' : isMed ? '#eef5f6' : isLow ? '#eef5f6' : '#f1f5f9',
+                                  color: isHigh ? '#05424A' : isMed ? '#05424A' : isLow ? '#05424A' : '#0f172a',
                                 }}
                                 title={"Margin: " + margin.toFixed(1) + "% | Profit: ₹" + (Number(l.mrp) - Number(l.rate)).toFixed(2) + " per unit"}
                               >
@@ -2522,8 +2522,8 @@ export default function PurchasesPage() {
               width: 58,
               height: 58,
               borderRadius: 29,
-              background: '#f0fdf4',
-              color: '#15803d',
+              background: '#eef5f6',
+              color: '#05424A',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -2583,17 +2583,17 @@ export default function PurchasesPage() {
         >
           {/* Header Explanation */}
           <div style={{
-            background: '#f0fdf4',
-            border: '1px solid #bbf7d0',
+            background: '#eef5f6',
+            border: '1px solid #c2d7da',
             borderRadius: 10,
             padding: '12px 16px',
             marginBottom: 16,
             fontSize: 12.5,
-            color: '#166534',
+            color: '#032B30',
             lineHeight: 1.5,
           }}>
             <div style={{ fontWeight: 700, fontSize: 13, marginBottom: 3, display: 'flex', alignItems: 'center', gap: 6 }}>
-              <Sparkles size={16} color="#15803d" /> AI એ બિલના નામોને તમારી સલૂન Inventory સાથે સ્માર્ટલી મેચ કર્યા છે:
+              <Sparkles size={16} color="#05424A" /> AI એ બિલના નામોને તમારી સલૂન Inventory સાથે સ્માર્ટલી મેચ કર્યા છે:
             </div>
             <div>
               જેમ કે બિલમાં <code>JC-INTENSE FIRMING AMPOULE</code> છે અને Inventory માં <code>Jeannot Intense Firming Ampoule 7 x 2 ml</code> છે.
@@ -2686,8 +2686,8 @@ export default function PurchasesPage() {
                         {item.matchScore > 0 && (
                           <span style={{
                             fontSize: 10.5,
-                            background: '#dcfce7',
-                            color: '#15803d',
+                            background: '#eef5f6',
+                            color: '#05424A',
                             padding: '1px 6px',
                             borderRadius: 10,
                             fontWeight: 700,
@@ -2707,7 +2707,7 @@ export default function PurchasesPage() {
                           padding: '6px 8px',
                           width: '100%',
                           background: item.action === 'match_existing' ? '#ffffff' : '#f1f5f9',
-                          borderColor: item.action === 'match_existing' ? '#86efac' : '#cbd5e1',
+                          borderColor: item.action === 'match_existing' ? '#c2d7da' : '#cbd5e1',
                         }}
                       >
                         {invList.map((inv) => (

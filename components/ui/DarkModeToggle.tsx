@@ -49,9 +49,9 @@ export default function DarkModeToggle() {
         transition={{ duration: 0.3 }}
       >
         {darkMode ? (
-          <Sun size={20} className="text-yellow-400" />
+          <Sun size={20} style={{ color: '#05424A' }} />
         ) : (
-          <Moon size={20} className="text-slate-700" />
+          <Moon size={20} style={{ color: '#05424A' }} />
         )}
       </motion.div>
     </motion.button>

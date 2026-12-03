@@ -359,6 +359,7 @@ export function playAudioPreview(
 
 export type StickerTheme = 'gold_luxury' | 'instagram_gradient' | 'minimal_white' | 'neon_cyber' | 'rose_gold';
 export type StickerLayout = 'top_split' | 'floating_pills' | 'diagonal_corners' | 'compact_hud';
+export type EngagementStickerType = 'none' | 'poll' | 'question' | 'countdown' | 'link';
 
 export interface RenderStickerOptions {
   ctx: CanvasRenderingContext2D;
@@ -377,9 +378,13 @@ export interface RenderStickerOptions {
   showMentions?: boolean;
   showWhatsAppCta?: boolean;
   showBanner?: boolean;
+  engagementStickerType?: EngagementStickerType;
+  engagementStickerTitle?: string;
+  engagementOptionA?: string;
+  engagementOptionB?: string;
 }
 
-// ── REUSABLE HIGH-RES CANVAS STICKER RENDERER ──
+// ── REUSABLE HIGH-RES CANVAS STICKER RENDERER (WITH 9:16 INSTAGRAM SAFE ZONES) ──
 export function renderStoryStickersOnCanvas(options: RenderStickerOptions) {
   const {
     ctx,
@@ -398,6 +403,10 @@ export function renderStoryStickersOnCanvas(options: RenderStickerOptions) {
     showMentions = true,
     showWhatsAppCta = true,
     showBanner = true,
+    engagementStickerType = 'none',
+    engagementStickerTitle = '',
+    engagementOptionA = 'HD Glam ✨',
+    engagementOptionB = 'Soft Dewy 💖',
   } = options;
 
   if (!showBanner) return;
@@ -407,6 +416,8 @@ export function renderStoryStickersOnCanvas(options: RenderStickerOptions) {
   const photoText = photographerHandle && photographerHandle.trim() ? (photographerHandle.startsWith('@') ? photographerHandle : '@' + photographerHandle) : '';
   const storySubtitle = (bannerSubtitle.trim() || 'Royal Bridal Makeover in Katargam, Surat').substring(0, 48);
   const waCta = (whatsappCtaText && whatsappCtaText.trim()) || `💬 WhatsApp: +91 ${bannerPhone} • Tap to Book`;
+  const topSafeY = Math.round(height * 0.095); // Clears Instagram Story top @handle bar safely
+  const bottomSafePad = Math.round(height * 0.095); // Clears Instagram bottom Send Message bar safely
 
   // Pill drawing helper
   const drawPill = (
@@ -449,122 +460,51 @@ export function renderStoryStickersOnCanvas(options: RenderStickerOptions) {
     ctx.restore();
   };
 
-  // Build Theme Palette
+  // Build 2-Color Studio Palette (White Primary + #05424A Secondary)
   const getThemePalette = () => {
     switch (theme) {
-      case 'instagram_gradient': {
-        const locGrad = ctx.createLinearGradient(0, 0, width * 0.4, 0);
-        locGrad.addColorStop(0, '#f09433');
-        locGrad.addColorStop(0.5, '#dc2743');
-        locGrad.addColorStop(1, '#bc1888');
-
-        const brideGrad = ctx.createLinearGradient(0, 0, width * 0.4, 0);
-        brideGrad.addColorStop(0, '#dc2743');
-        brideGrad.addColorStop(1, '#bc1888');
-
-        const bannerGrad = ctx.createLinearGradient(0, height - 300, width, height - 100);
-        bannerGrad.addColorStop(0, 'rgba(240, 148, 51, 0.94)');
-        bannerGrad.addColorStop(0.5, 'rgba(220, 39, 67, 0.94)');
-        bannerGrad.addColorStop(1, 'rgba(188, 24, 136, 0.94)');
-
-        return {
-          locFill: locGrad,
-          locStroke: '#ffffff',
-          locText: '#ffffff',
-          brideFill: brideGrad,
-          brideStroke: '#ffffff',
-          brideText: '#ffffff',
-          photoFill: 'rgba(24, 24, 27, 0.92)',
-          photoStroke: '#ffffff',
-          photoText: '#ffffff',
-          bannerFill: bannerGrad,
-          bannerStroke: '#ffffff',
-          bannerTitle: '#ffffff',
-          bannerSubtitle: '#ffffff',
-          waFill: '#ffffff',
-          waStroke: 'rgba(255,255,255,0.95)',
-          waText: '#dc2743',
-        };
-      }
+      case 'instagram_gradient':
       case 'minimal_white': {
         return {
           locFill: 'rgba(255, 255, 255, 0.96)',
-          locStroke: 'rgba(15, 23, 42, 0.15)',
-          locText: '#0f172a',
-          brideFill: 'rgba(255, 255, 255, 0.96)',
-          brideStroke: 'rgba(225, 48, 108, 0.5)',
-          brideText: '#be185d',
+          locStroke: '#05424A',
+          locText: '#05424A',
+          brideFill: '#05424A',
+          brideStroke: '#ffffff',
+          brideText: '#ffffff',
           photoFill: 'rgba(255, 255, 255, 0.96)',
-          photoStroke: 'rgba(15, 23, 42, 0.2)',
+          photoStroke: 'rgba(15, 23, 42, 0.22)',
           photoText: '#0f172a',
           bannerFill: 'rgba(255, 255, 255, 0.96)',
-          bannerStroke: 'rgba(15, 23, 42, 0.14)',
-          bannerTitle: '#b45309',
+          bannerStroke: '#05424A',
+          bannerTitle: '#05424A',
           bannerSubtitle: '#0f172a',
-          waFill: 'rgba(16, 185, 129, 0.96)',
-          waStroke: 'rgba(255, 255, 255, 0.8)',
-          waText: '#ffffff',
-        };
-      }
-      case 'neon_cyber': {
-        return {
-          locFill: 'rgba(2, 44, 34, 0.94)',
-          locStroke: '#10b981',
-          locText: '#a7f3d0',
-          brideFill: 'rgba(80, 7, 36, 0.94)',
-          brideStroke: '#f43f5e',
-          brideText: '#fecdd3',
-          photoFill: 'rgba(6, 78, 59, 0.94)',
-          photoStroke: '#34d399',
-          photoText: '#6ee7b7',
-          bannerFill: 'rgba(2, 44, 34, 0.94)',
-          bannerStroke: '#10b981',
-          bannerTitle: '#34d399',
-          bannerSubtitle: '#ffffff',
-          waFill: 'rgba(16, 185, 129, 0.96)',
-          waStroke: '#a7f3d0',
-          waText: '#ffffff',
-        };
-      }
-      case 'rose_gold': {
-        return {
-          locFill: 'rgba(76, 17, 48, 0.92)',
-          locStroke: '#f472b6',
-          locText: '#fdf2f8',
-          brideFill: 'rgba(157, 23, 77, 0.94)',
-          brideStroke: '#fbcfe8',
-          brideText: '#ffffff',
-          photoFill: 'rgba(76, 17, 48, 0.94)',
-          photoStroke: '#fde047',
-          photoText: '#fde047',
-          bannerFill: 'rgba(76, 17, 48, 0.94)',
-          bannerStroke: '#f472b6',
-          bannerTitle: '#fbcfe8',
-          bannerSubtitle: '#ffffff',
-          waFill: 'rgba(244, 114, 182, 0.96)',
+          waFill: '#05424A',
           waStroke: '#ffffff',
-          waText: '#4c1130',
+          waText: '#ffffff',
         };
       }
+      case 'neon_cyber':
+      case 'rose_gold':
       case 'gold_luxury':
       default: {
         return {
-          locFill: 'rgba(15, 23, 42, 0.92)',
-          locStroke: '#eaba38',
+          locFill: '#05424A',
+          locStroke: 'rgba(255, 255, 255, 0.85)',
           locText: '#ffffff',
-          brideFill: 'rgba(225, 48, 108, 0.92)',
-          brideStroke: '#ffffff',
-          brideText: '#ffffff',
-          photoFill: 'rgba(3, 43, 48, 0.94)',
-          photoStroke: '#eaba38',
-          photoText: '#eaba38',
-          bannerFill: 'rgba(3, 43, 48, 0.92)',
-          bannerStroke: '#eaba38',
-          bannerTitle: '#eaba38',
+          brideFill: 'rgba(255, 255, 255, 0.96)',
+          brideStroke: '#05424A',
+          brideText: '#05424A',
+          photoFill: '#05424A',
+          photoStroke: 'rgba(255, 255, 255, 0.65)',
+          photoText: '#ffffff',
+          bannerFill: 'rgba(5, 66, 74, 0.95)',
+          bannerStroke: 'rgba(255, 255, 255, 0.85)',
+          bannerTitle: '#ffffff',
           bannerSubtitle: '#ffffff',
-          waFill: 'rgba(16, 185, 129, 0.96)',
+          waFill: '#ffffff',
           waStroke: '#ffffff',
-          waText: '#ffffff',
+          waText: '#05424A',
         };
       }
     }
@@ -574,14 +514,14 @@ export function renderStoryStickersOnCanvas(options: RenderStickerOptions) {
 
   // ── 1. LAYOUT: TOP_SPLIT ──
   if (layout === 'top_split') {
-    // Location Tag (Top-Left)
+    // Location Tag (Top-Left inside Safe Zone)
     if (showLocationTag && locText) {
       ctx.save();
       ctx.font = 'bold 24px sans-serif';
       const locWidth = ctx.measureText(locText).width + 50;
       const locHeight = 52;
       const locX = 40;
-      const locY = 60;
+      const locY = topSafeY;
       drawPill(locX, locY, locWidth, locHeight, 999, pal.locFill, pal.locStroke, 2.5);
       ctx.fillStyle = pal.locText;
       ctx.textAlign = 'left';
@@ -589,10 +529,10 @@ export function renderStoryStickersOnCanvas(options: RenderStickerOptions) {
       ctx.restore();
     }
 
-    // @Mentions (Top-Right)
+    // @Mentions (Top-Right inside Safe Zone)
     if (showMentions && (brideText || photoText)) {
       ctx.save();
-      let mY = 60;
+      let mY = topSafeY;
       const mX = width - 40;
 
       if (brideText) {
@@ -622,11 +562,11 @@ export function renderStoryStickersOnCanvas(options: RenderStickerOptions) {
       ctx.restore();
     }
 
-    // Bottom Luxury Banner + WhatsApp CTA
+    // Bottom Luxury Banner + WhatsApp CTA inside Safe Zone
     const badgeW = width * 0.9;
     const badgeH = 200;
     const badgeX = (width - badgeW) / 2;
-    const badgeY = height - badgeH - 130;
+    const badgeY = height - badgeH - bottomSafePad;
 
     drawPill(badgeX, badgeY, badgeW, badgeH, 24, pal.bannerFill, pal.bannerStroke, 3.5, 'rgba(0,0,0,0.6)', 16);
 
@@ -660,14 +600,14 @@ export function renderStoryStickersOnCanvas(options: RenderStickerOptions) {
 
   // ── 2. LAYOUT: FLOATING_PILLS ──
   else if (layout === 'floating_pills') {
-    // Location Top-Left
+    // Location Top-Left inside Safe Zone
     if (showLocationTag && locText) {
       ctx.save();
       ctx.font = 'bold 24px sans-serif';
       const locWidth = ctx.measureText(locText).width + 50;
       const locHeight = 52;
       const locX = 40;
-      const locY = 60;
+      const locY = topSafeY;
       drawPill(locX, locY, locWidth, locHeight, 999, pal.locFill, pal.locStroke, 2.5);
       ctx.fillStyle = pal.locText;
       ctx.textAlign = 'left';
@@ -683,7 +623,7 @@ export function renderStoryStickersOnCanvas(options: RenderStickerOptions) {
       const bWidth = ctx.measureText(brideLabel).width + 40;
       const bHeight = 46;
       const bX = 40;
-      const bY = 124;
+      const bY = topSafeY + 64;
       drawPill(bX, bY, bWidth, bHeight, 999, pal.brideFill, pal.brideStroke, 2);
       ctx.fillStyle = pal.brideText;
       ctx.textAlign = 'left';
@@ -699,7 +639,7 @@ export function renderStoryStickersOnCanvas(options: RenderStickerOptions) {
       const pWidth = ctx.measureText(photoLabel).width + 40;
       const pHeight = 46;
       const pX = width - pWidth - 40;
-      const pY = 60;
+      const pY = topSafeY;
       drawPill(pX, pY, pWidth, pHeight, 999, pal.photoFill, pal.photoStroke, 2);
       ctx.fillStyle = pal.photoText;
       ctx.textAlign = 'left';
@@ -711,7 +651,7 @@ export function renderStoryStickersOnCanvas(options: RenderStickerOptions) {
     const cardW = width * 0.88;
     const cardH = 150;
     const cardX = (width - cardW) / 2;
-    const cardY = height - cardH - 120;
+    const cardY = height - cardH - bottomSafePad;
 
     drawPill(cardX, cardY, cardW, cardH, 30, pal.bannerFill, pal.bannerStroke, 3, 'rgba(0,0,0,0.5)', 14);
 
@@ -745,14 +685,14 @@ export function renderStoryStickersOnCanvas(options: RenderStickerOptions) {
 
   // ── 3. LAYOUT: DIAGONAL_CORNERS ──
   else if (layout === 'diagonal_corners') {
-    // Location Top-Left
+    // Location Top-Left inside Safe Zone
     if (showLocationTag && locText) {
       ctx.save();
       ctx.font = 'bold 24px sans-serif';
       const locWidth = ctx.measureText(locText).width + 50;
       const locHeight = 52;
       const locX = 40;
-      const locY = 60;
+      const locY = topSafeY;
       drawPill(locX, locY, locWidth, locHeight, 999, pal.locFill, pal.locStroke, 2.5);
       ctx.fillStyle = pal.locText;
       ctx.textAlign = 'left';
@@ -767,17 +707,17 @@ export function renderStoryStickersOnCanvas(options: RenderStickerOptions) {
     const tWidth = ctx.measureText(titlePillTxt).width + 44;
     const tHeight = 52;
     const tX = width - tWidth - 40;
-    const tY = 60;
+    const tY = topSafeY;
     drawPill(tX, tY, tWidth, tHeight, 999, pal.bannerFill, pal.bannerStroke, 2.5);
     ctx.fillStyle = pal.bannerTitle;
     ctx.textAlign = 'left';
     ctx.fillText(titlePillTxt, tX + 22, tY + 34);
     ctx.restore();
 
-    // Mentions Bottom-Left
+    // Mentions Bottom-Left inside Safe Zone
     if (showMentions && (brideText || photoText)) {
       ctx.save();
-      let mY = height - 250;
+      let mY = height - bottomSafePad - 135;
       if (brideText) {
         const brideLabel = `👰 ${brideText}`;
         ctx.font = 'bold 22px sans-serif';
@@ -806,7 +746,7 @@ export function renderStoryStickersOnCanvas(options: RenderStickerOptions) {
     const rightCardW = width * 0.48;
     const rightCardH = 140;
     const rightCardX = width - rightCardW - 40;
-    const rightCardY = height - rightCardH - 120;
+    const rightCardY = height - rightCardH - bottomSafePad;
 
     drawPill(rightCardX, rightCardY, rightCardW, rightCardH, 20, pal.bannerFill, pal.bannerStroke, 3, 'rgba(0,0,0,0.5)', 12);
 
@@ -846,7 +786,7 @@ export function renderStoryStickersOnCanvas(options: RenderStickerOptions) {
     const hudW = Math.min(width * 0.92, ctx.measureText(hudText).width + 50);
     const hudH = 54;
     const hudX = (width - hudW) / 2;
-    const hudY = 60;
+    const hudY = topSafeY;
 
     drawPill(hudX, hudY, hudW, hudH, 999, pal.locFill, pal.locStroke, 2.5, 'rgba(0,0,0,0.5)', 10);
 
@@ -859,7 +799,7 @@ export function renderStoryStickersOnCanvas(options: RenderStickerOptions) {
     const badgeW = width * 0.92;
     const badgeH = 150;
     const badgeX = (width - badgeW) / 2;
-    const badgeY = height - badgeH - 120;
+    const badgeY = height - badgeH - bottomSafePad;
 
     drawPill(badgeX, badgeY, badgeW, badgeH, 24, pal.bannerFill, pal.bannerStroke, 3, 'rgba(0,0,0,0.5)', 14);
 
@@ -890,6 +830,73 @@ export function renderStoryStickersOnCanvas(options: RenderStickerOptions) {
       ctx.restore();
     }
   }
+
+  // ── 5. INTERACTIVE-STYLE ENGAGEMENT STICKER (POLL / Q&A / COUNTDOWN / LINK) ──
+  if (engagementStickerType && engagementStickerType !== 'none') {
+    const stickY = height - bottomSafePad - 355;
+    if (engagementStickerType === 'poll') {
+      const boxW = width * 0.72;
+      const boxH = 132;
+      const boxX = (width - boxW) / 2;
+      drawPill(boxX, stickY, boxW, boxH, 22, 'rgba(255,255,255,0.96)', 'rgba(15,23,42,0.12)', 2, 'rgba(0,0,0,0.45)', 14);
+
+      ctx.save();
+      ctx.fillStyle = '#0f172a';
+      ctx.font = 'bold 26px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText((engagementStickerTitle || 'Rate this Bridal Look!').slice(0, 32), width / 2, stickY + 42);
+
+      const btnW = (boxW - 44) / 2;
+      drawPill(boxX + 14, stickY + 60, btnW, 52, 12, '#05424A', '#05424A', 1.5, '', 0);
+      drawPill(boxX + boxW - btnW - 14, stickY + 60, btnW, 52, 12, '#eef5f6', '#05424A', 1.5, '', 0);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 22px sans-serif';
+      ctx.fillText((engagementOptionA || 'HD Glam ✨').slice(0, 14), boxX + 14 + btnW / 2, stickY + 94);
+      ctx.fillStyle = '#05424A';
+      ctx.fillText((engagementOptionB || 'Soft Dewy 💖').slice(0, 14), boxX + boxW - 14 - btnW / 2, stickY + 94);
+      ctx.restore();
+    } else if (engagementStickerType === 'question') {
+      const boxW = width * 0.74;
+      const boxH = 128;
+      const boxX = (width - boxW) / 2;
+      drawPill(boxX, stickY, boxW, boxH, 22, 'rgba(255,255,255,0.96)', '#05424A', 2.5, 'rgba(0,0,0,0.45)', 14);
+      ctx.save();
+      ctx.fillStyle = '#05424A';
+      ctx.font = 'bold 24px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText((engagementStickerTitle || 'Ask Wedding Dates / Price? 💬').slice(0, 34), width / 2, stickY + 42);
+      drawPill(boxX + 20, stickY + 60, boxW - 40, 48, 12, '#eef5f6', '#cbd5e1', 1, '', 0);
+      ctx.fillStyle = '#475569';
+      ctx.font = '600 20px sans-serif';
+      ctx.fillText('Type your wedding month...', width / 2, stickY + 91);
+      ctx.restore();
+    } else if (engagementStickerType === 'countdown') {
+      const boxW = width * 0.72;
+      const boxH = 118;
+      const boxX = (width - boxW) / 2;
+      drawPill(boxX, stickY, boxW, boxH, 22, '#05424A', '#ffffff', 2.5, 'rgba(0,0,0,0.45)', 14);
+      ctx.save();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 24px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText((engagementStickerTitle || '⏳ 2026/27 Bridal Slots Open').slice(0, 32), width / 2, stickY + 46);
+      ctx.fillStyle = 'rgba(255,255,255,0.88)';
+      ctx.font = 'bold 22px sans-serif';
+      ctx.fillText('DM or WhatsApp to Lock Date 💍', width / 2, stickY + 88);
+      ctx.restore();
+    } else if (engagementStickerType === 'link') {
+      const boxW = width * 0.68;
+      const boxH = 66;
+      const boxX = (width - boxW) / 2;
+      drawPill(boxX, stickY + 38, boxW, boxH, 999, 'rgba(255,255,255,0.97)', '#05424A', 2.5, 'rgba(0,0,0,0.45)', 14);
+      ctx.save();
+      ctx.fillStyle = '#05424A';
+      ctx.font = 'bold 25px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(`🔗 ${(engagementStickerTitle || 'shreebeauty.studio/book').slice(0, 28)}`, width / 2, stickY + 79);
+      ctx.restore();
+    }
+  }
 }
 
 // ── COMPOSER: MERGE PHOTO + GOLDEN BANNER + AUDIO INTO 1080×1920 MP4/WEBM VIDEO ──
@@ -913,6 +920,10 @@ export async function composePhotoAndAudioToVideo(options: {
   showMentions?: boolean;
   showWhatsAppCta?: boolean;
   showBanner?: boolean;
+  engagementStickerType?: EngagementStickerType;
+  engagementStickerTitle?: string;
+  engagementOptionA?: string;
+  engagementOptionB?: string;
   onProgress?: (step: string) => void;
 }): Promise<File> {
   const {
@@ -935,6 +946,10 @@ export async function composePhotoAndAudioToVideo(options: {
     showMentions = true,
     showWhatsAppCta = true,
     showBanner = true,
+    engagementStickerType = 'none',
+    engagementStickerTitle = '',
+    engagementOptionA = 'HD Glam ✨',
+    engagementOptionB = 'Soft Dewy 💖',
     onProgress,
   } = options;
 
@@ -1037,7 +1052,7 @@ export async function composePhotoAndAudioToVideo(options: {
     const progress = Math.min(elapsed / totalMs, 1);
 
     // Background fill
-    ctx.fillStyle = '#031b1e';
+    ctx.fillStyle = '#05424A';
     ctx.fillRect(0, 0, width, height);
 
     // Subtle Ken Burns scale (1.0 to 1.08)
@@ -1070,13 +1085,13 @@ export async function composePhotoAndAudioToVideo(options: {
 
     ctx.drawImage(img, (width - scaledW) / 2, (height - scaledH) / 2, scaledW, scaledH);
 
-    // Golden Sparkle Shimmer Light Effect
+    // Subtle White Sparkle Shimmer Light Effect
     ctx.save();
     const shimmerX = width * progress * 1.5 - width * 0.25;
     const shimmerGrad = ctx.createLinearGradient(shimmerX - 120, 0, shimmerX + 120, height);
-    shimmerGrad.addColorStop(0, 'rgba(234, 186, 56, 0)');
-    shimmerGrad.addColorStop(0.5, 'rgba(234, 186, 56, 0.12)');
-    shimmerGrad.addColorStop(1, 'rgba(234, 186, 56, 0)');
+    shimmerGrad.addColorStop(0, 'rgba(255, 255, 255, 0)');
+    shimmerGrad.addColorStop(0.5, 'rgba(255, 255, 255, 0.14)');
+    shimmerGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
     ctx.fillStyle = shimmerGrad;
     ctx.fillRect(0, 0, width, height);
     ctx.restore();
@@ -1099,6 +1114,10 @@ export async function composePhotoAndAudioToVideo(options: {
       showMentions,
       showWhatsAppCta,
       showBanner,
+      engagementStickerType,
+      engagementStickerTitle,
+      engagementOptionA,
+      engagementOptionB,
     });
 
     if (progress < 1) {

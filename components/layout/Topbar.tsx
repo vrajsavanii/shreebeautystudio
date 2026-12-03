@@ -184,7 +184,7 @@ export default function Topbar({ onMenuClick }: TopbarProps) {
             display: 'inline-flex',
             alignItems: 'center',
             gap: 5,
-            background: '#f8fafc',
+            background: '#ffffff',
             border: '1px solid #e2e8f0',
             padding: '0 8px',
             height: 28,
@@ -196,12 +196,12 @@ export default function Topbar({ onMenuClick }: TopbarProps) {
           }}
           className="topbar-datetime"
         >
-          <CalendarIcon size={12} color="var(--gold-dark)" />
+          <CalendarIcon size={12} color="#05424A" />
           <span style={{ fontWeight: 600 }}>{todayFormatted}</span>
           {timeStr && (
             <>
               <span style={{ color: '#cbd5e1' }}>·</span>
-              <Clock size={11.5} color="var(--teal)" />
+              <Clock size={11.5} color="#05424A" />
               <span>{timeStr}</span>
             </>
           )}
@@ -223,10 +223,9 @@ export default function Topbar({ onMenuClick }: TopbarProps) {
               gap: 4,
               flexShrink: 0,
               borderRadius: 99,
-              background: '#fffbeb',
-              color: '#b45309',
-              border: '1px solid #fde68a',
-              boxShadow: '0 0 10px rgba(245, 158, 11, 0.25)',
+              background: '#eef5f6',
+              color: '#05424A',
+              border: '1px solid #05424A',
             }}
             title={`${pendingApptsCount} pending booking request(s) awaiting approval`}
           >
@@ -252,13 +251,13 @@ export default function Topbar({ onMenuClick }: TopbarProps) {
               gap: 4,
               flexShrink: 0,
               borderRadius: 99,
-              background: '#e0f2fe',
-              color: '#0369a1',
-              border: '1px solid #bae6fd',
+              background: '#eef5f6',
+              color: '#05424A',
+              border: '1px solid #c2d7da',
             }}
             title={`${todayAppts} appointment(s) scheduled for today`}
           >
-            <Sparkles size={11} color="#0284c7" />
+            <Sparkles size={11} color="#05424A" />
             <span className="topbar-badge-label">{todayAppts} Today</span>
             <span className="topbar-badge-short">{todayAppts}</span>
           </Link>
@@ -280,13 +279,13 @@ export default function Topbar({ onMenuClick }: TopbarProps) {
               gap: 4,
               flexShrink: 0,
               borderRadius: 99,
-              background: '#fef2f2',
-              color: '#dc2626',
-              border: '1px solid #fecaca',
+              background: '#ffffff',
+              color: '#0f172a',
+              border: '1.5px solid #0f172a',
             }}
             title={`${lowStockCount} item(s) below re-order level`}
           >
-            <AlertTriangle size={11} color="#ef4444" />
+            <AlertTriangle size={11} color="#0f172a" />
             <span className="topbar-badge-label">{lowStockCount} Low</span>
             <span className="topbar-badge-short">{lowStockCount}</span>
           </Link>
@@ -306,12 +305,11 @@ export default function Topbar({ onMenuClick }: TopbarProps) {
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: 4,
-                background: '#25D366',
-                color: '#ffffff',
+                background: pathname === '/admin/whatsapp' ? '#05424A' : '#ffffff',
+                color: pathname === '/admin/whatsapp' ? '#ffffff' : '#05424A',
                 fontWeight: 700,
-                border: 'none',
+                border: '1px solid #05424A',
                 borderRadius: 6,
-                boxShadow: '0 1px 2px rgba(0,0,0,0.06)',
                 flexShrink: 0,
               }}
               title="Open WhatsApp Web & Client Messenger"
@@ -357,9 +355,9 @@ export default function Topbar({ onMenuClick }: TopbarProps) {
               alignItems: 'center',
               gap: 4,
               borderRadius: 6,
-              background: '#f1f5f9',
-              border: '1px solid #cbd5e1',
-              color: '#334155',
+              background: '#ffffff',
+              border: '1px solid #e2e8f0',
+              color: '#05424A',
               fontWeight: 600,
               flexShrink: 0,
             }}
@@ -381,7 +379,7 @@ export default function Topbar({ onMenuClick }: TopbarProps) {
               gap: 4,
               color: '#05424A',
               fontWeight: 600,
-              background: '#f8fafc',
+              background: '#ffffff',
               border: '1px solid #e2e8f0',
               borderRadius: 6,
               flexShrink: 0,
@@ -403,9 +401,9 @@ export default function Topbar({ onMenuClick }: TopbarProps) {
                 width: 28,
                 height: 28,
                 borderRadius: 6,
-                background: soundMuted ? '#fef2f2' : '#f0fdf4',
-                border: `1px solid ${soundMuted ? '#fecaca' : '#bbf7d0'}`,
-                color: soundMuted ? '#dc2626' : '#16a34a',
+                background: soundMuted ? '#ffffff' : '#eef5f6',
+                border: `1px solid ${soundMuted ? '#0f172a' : '#c2d7da'}`,
+                color: soundMuted ? '#0f172a' : '#05424A',
                 cursor: 'pointer',
                 flexShrink: 0,
                 padding: 0,
@@ -417,7 +415,7 @@ export default function Topbar({ onMenuClick }: TopbarProps) {
               {soundMuted ? <VolumeX size={14} /> : <Volume2 size={14} />}
             </button>
 
-            {/* Sound Center Popover */}
+            {/* Sound Center Popover (Clean 2-Color White + #05424A) */}
             {soundMenuOpen && (
               <div
                 style={{
@@ -425,21 +423,21 @@ export default function Topbar({ onMenuClick }: TopbarProps) {
                   top: '34px',
                   right: 0,
                   width: '290px',
-                  background: '#032B30',
-                  border: '1px solid rgba(234, 186, 56, 0.45)',
+                  background: '#ffffff',
+                  border: '1px solid #c2d7da',
                   borderRadius: '14px',
                   padding: '14px',
-                  boxShadow: '0 16px 40px rgba(0,0,0,0.5)',
+                  boxShadow: '0 16px 40px rgba(5, 66, 74, 0.16)',
                   zIndex: 9999,
-                  color: '#FFFFFF',
+                  color: '#0f172a',
                   animation: 'fadeInDown 0.2s ease-out forwards',
                 }}
               >
                 {/* Header */}
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <Volume2 size={16} color="#EABA38" />
-                    <span style={{ fontSize: '13px', fontWeight: 800, color: '#FFFFFF' }}>Studio Sound Center</span>
+                    <Volume2 size={16} color="#05424A" />
+                    <span style={{ fontSize: '13px', fontWeight: 800, color: '#05424A' }}>Studio Sound Center</span>
                   </div>
                   <button
                     type="button"
@@ -456,7 +454,7 @@ export default function Topbar({ onMenuClick }: TopbarProps) {
                       borderRadius: '6px',
                       border: 'none',
                       cursor: 'pointer',
-                      background: soundMuted ? '#ef4444' : '#10b981',
+                      background: soundMuted ? '#0f172a' : '#05424A',
                       color: '#ffffff',
                     }}
                   >
@@ -466,65 +464,65 @@ export default function Topbar({ onMenuClick }: TopbarProps) {
 
                 {/* Sound Profiles */}
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', marginBottom: '12px' }}>
-                  <div style={{ fontSize: '10.5px', textTransform: 'uppercase', letterSpacing: '0.05em', color: 'rgba(255,255,255,0.6)', fontWeight: 700 }}>
+                  <div style={{ fontSize: '10.5px', textTransform: 'uppercase', letterSpacing: '0.05em', color: '#64748b', fontWeight: 700 }}>
                     Unique Audio Signatures
                   </div>
 
                   {/* 1. New Booking */}
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: 'rgba(255,255,255,0.06)', padding: '6px 8px', borderRadius: '8px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: '#f8fafc', border: '1px solid #e2e8f0', padding: '6px 8px', borderRadius: '8px' }}>
                     <div>
-                      <div style={{ fontSize: '11.5px', fontWeight: 700, color: '#FFFFFF' }}>🔔 New Booking</div>
-                      <div style={{ fontSize: '10px', color: 'rgba(255,255,255,0.65)' }}>4-Tone Concierge Chime</div>
+                      <div style={{ fontSize: '11.5px', fontWeight: 700, color: '#0f172a' }}>🔔 New Booking</div>
+                      <div style={{ fontSize: '10px', color: '#64748b' }}>4-Tone Concierge Chime</div>
                     </div>
                     <button
                       type="button"
                       onClick={() => playNewBookingChime(true)}
-                      style={{ fontSize: '11px', fontWeight: 700, background: '#EABA38', color: '#032B30', border: 'none', borderRadius: '5px', padding: '3px 8px', cursor: 'pointer' }}
+                      style={{ fontSize: '11px', fontWeight: 700, background: '#05424A', color: '#ffffff', border: 'none', borderRadius: '5px', padding: '3px 8px', cursor: 'pointer' }}
                     >
                       ▶ Test
                     </button>
                   </div>
 
                   {/* 2. Appointment Reminder */}
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: 'rgba(255,255,255,0.06)', padding: '6px 8px', borderRadius: '8px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: '#f8fafc', border: '1px solid #e2e8f0', padding: '6px 8px', borderRadius: '8px' }}>
                     <div>
-                      <div style={{ fontSize: '11.5px', fontWeight: 700, color: '#FFFFFF' }}>⏰ Appointment Due</div>
-                      <div style={{ fontSize: '10px', color: 'rgba(255,255,255,0.65)' }}>Salon Paging Chime (15-30m)</div>
+                      <div style={{ fontSize: '11.5px', fontWeight: 700, color: '#0f172a' }}>⏰ Appointment Due</div>
+                      <div style={{ fontSize: '10px', color: '#64748b' }}>Salon Paging Chime (15-30m)</div>
                     </div>
                     <button
                       type="button"
                       onClick={() => playAdminAppointmentReminderSound(true)}
-                      style={{ fontSize: '11px', fontWeight: 700, background: '#EABA38', color: '#032B30', border: 'none', borderRadius: '5px', padding: '3px 8px', cursor: 'pointer' }}
+                      style={{ fontSize: '11px', fontWeight: 700, background: '#05424A', color: '#ffffff', border: 'none', borderRadius: '5px', padding: '3px 8px', cursor: 'pointer' }}
                     >
                       ▶ Test
                     </button>
                   </div>
 
                   {/* 3. Pending Bill Alert */}
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: 'rgba(255,255,255,0.06)', padding: '6px 8px', borderRadius: '8px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: '#f8fafc', border: '1px solid #e2e8f0', padding: '6px 8px', borderRadius: '8px' }}>
                     <div>
-                      <div style={{ fontSize: '11.5px', fontWeight: 700, color: '#FFFFFF' }}>💰 Pending Bill / Dues</div>
-                      <div style={{ fontSize: '10px', color: 'rgba(255,255,255,0.65)' }}>Gold Metallic Coin Ding</div>
+                      <div style={{ fontSize: '11.5px', fontWeight: 700, color: '#0f172a' }}>💰 Pending Bill / Dues</div>
+                      <div style={{ fontSize: '10px', color: '#64748b' }}>Studio Alert Chime</div>
                     </div>
                     <button
                       type="button"
                       onClick={() => playAdminPendingBillSound(true)}
-                      style={{ fontSize: '11px', fontWeight: 700, background: '#EABA38', color: '#032B30', border: 'none', borderRadius: '5px', padding: '3px 8px', cursor: 'pointer' }}
+                      style={{ fontSize: '11px', fontWeight: 700, background: '#05424A', color: '#ffffff', border: 'none', borderRadius: '5px', padding: '3px 8px', cursor: 'pointer' }}
                     >
                       ▶ Test
                     </button>
                   </div>
 
                   {/* 4. Customer Sparkle */}
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: 'rgba(255,255,255,0.06)', padding: '6px 8px', borderRadius: '8px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: '#f8fafc', border: '1px solid #e2e8f0', padding: '6px 8px', borderRadius: '8px' }}>
                     <div>
-                      <div style={{ fontSize: '11.5px', fontWeight: 700, color: '#FFFFFF' }}>✨ Customer Sparkle</div>
-                      <div style={{ fontSize: '10px', color: 'rgba(255,255,255,0.65)' }}>5-Note Luxury Arpeggio</div>
+                      <div style={{ fontSize: '11.5px', fontWeight: 700, color: '#0f172a' }}>✨ Customer Sparkle</div>
+                      <div style={{ fontSize: '10px', color: '#64748b' }}>5-Note Studio Arpeggio</div>
                     </div>
                     <button
                       type="button"
                       onClick={() => playCustomerNotificationSound(true)}
-                      style={{ fontSize: '11px', fontWeight: 700, background: '#EABA38', color: '#032B30', border: 'none', borderRadius: '5px', padding: '3px 8px', cursor: 'pointer' }}
+                      style={{ fontSize: '11px', fontWeight: 700, background: '#05424A', color: '#ffffff', border: 'none', borderRadius: '5px', padding: '3px 8px', cursor: 'pointer' }}
                     >
                       ▶ Test
                     </button>
@@ -532,9 +530,9 @@ export default function Topbar({ onMenuClick }: TopbarProps) {
                 </div>
 
                 {/* Device Push Status */}
-                <div style={{ borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: '8px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <span style={{ fontSize: '10.5px', color: 'rgba(255,255,255,0.7)' }}>
-                    Device Push: {notifPermission === 'granted' ? '🟢 Active' : notifPermission === 'denied' ? '🔴 Blocked' : '🟡 Inactive'}
+                <div style={{ borderTop: '1px solid #e2e8f0', paddingTop: '8px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                  <span style={{ fontSize: '10.5px', color: '#475569', fontWeight: 600 }}>
+                    Device Push: {notifPermission === 'granted' ? 'Active' : notifPermission === 'denied' ? 'Blocked' : 'Inactive'}
                   </span>
                   {notifPermission === 'default' && (
                     <button
@@ -548,9 +546,9 @@ export default function Topbar({ onMenuClick }: TopbarProps) {
                       style={{
                         fontSize: '10px',
                         fontWeight: 700,
-                        background: 'rgba(234, 186, 56, 0.2)',
-                        border: '1px solid #EABA38',
-                        color: '#EABA38',
+                        background: '#eef5f6',
+                        border: '1px solid #05424A',
+                        color: '#05424A',
                         borderRadius: '4px',
                         padding: '2px 6px',
                         cursor: 'pointer',
@@ -573,8 +571,8 @@ export default function Topbar({ onMenuClick }: TopbarProps) {
             alignItems: 'center',
             height: 28,
             gap: 5,
-            background: isSalesperson ? '#f0fdf4' : '#fefce8',
-            border: isSalesperson ? '1px solid #bbf7d0' : '1px solid #fef08a',
+            background: '#eef5f6',
+            border: '1px solid #c2d7da',
             padding: '0 8px',
             borderRadius: 99,
             fontSize: 11.5,
@@ -582,8 +580,8 @@ export default function Topbar({ onMenuClick }: TopbarProps) {
             flexShrink: 0,
           }}
         >
-          {isSalesperson ? <UserCheck size={13} color="#16a34a" /> : <ShieldCheck size={13} color="#ca8a04" />}
-          <span className="topbar-user-name" style={{ fontWeight: 700, color: isSalesperson ? '#15803d' : '#854d0e' }}>
+          {isSalesperson ? <UserCheck size={13} color="#05424A" /> : <ShieldCheck size={13} color="#05424A" />}
+          <span className="topbar-user-name" style={{ fontWeight: 700, color: '#05424A' }}>
             {(() => {
               const raw = currentUser?.name || 'Owner';
               const clean = raw.replace(/\s*\([^)]*\)/g, '').trim();
@@ -591,7 +589,7 @@ export default function Topbar({ onMenuClick }: TopbarProps) {
               return clean.split(' ')[0] || 'Owner';
             })()}
           </span>
-          <span style={{ fontSize: 9.5, padding: '1px 5px', borderRadius: 99, background: isSalesperson ? '#dcfce7' : '#fef9c3', color: isSalesperson ? '#166534' : '#713f12', fontWeight: 800 }}>
+          <span style={{ fontSize: 9.5, padding: '1px 5px', borderRadius: 99, background: '#05424A', color: '#ffffff', fontWeight: 800 }}>
             {isSalesperson ? 'Sales' : 'Admin'}
           </span>
           <button

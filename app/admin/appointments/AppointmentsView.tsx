@@ -991,8 +991,8 @@ export function AppointmentsPanel({
                 fontSize: 13.5,
                 fontWeight: 600,
                 color: '#05424A',
-                background: '#E2F7F4',
-                border: '1px solid #7EDAD0',
+                background: '#eef5f6',
+                border: '1px solid #c2d7da',
                 borderRadius: 4,
                 padding: '2px 8px',
                 cursor: 'pointer',
@@ -1092,19 +1092,19 @@ export function AppointmentsPanel({
             <div style={{ marginTop: 2, display: 'flex', alignItems: 'center', fontSize: 9.5 }}>
               <span
                 style={{
-                  color: '#16a34a',
+                  color: '#05424A',
                   fontWeight: 700,
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: 3,
-                  background: '#f0fdf4',
+                  background: '#eef5f6',
                   padding: '1px 5px',
                   borderRadius: 4,
-                  border: '1px solid #bbf7d0',
+                  border: '1px solid #c2d7da',
                 }}
                 title={`Incoming message received. Meta Cloud API dispatch is ₹0 until ${cust24hStatus.expiresAt}`}
               >
-                <span style={{ width: 4, height: 4, borderRadius: '50%', background: '#16a34a', display: 'inline-block' }} />
+                <span style={{ width: 4, height: 4, borderRadius: '50%', background: '#05424A', display: 'inline-block' }} />
                 🟢 24h Free ({cust24hStatus.formattedRemaining})
               </span>
             </div>
@@ -1195,9 +1195,9 @@ export function AppointmentsPanel({
             {holidayCheck.isBlocked && (
               <div
                 style={{
-                  background: holidayCheck.holiday?.type === 'Holiday' ? '#fef3c7' : '#fee2e2',
-                  border: `1px solid ${holidayCheck.holiday?.type === 'Holiday' ? '#fde68a' : '#fecaca'}`,
-                  color: holidayCheck.holiday?.type === 'Holiday' ? '#92400e' : '#991b1b',
+                  background: holidayCheck.holiday?.type === 'Holiday' ? '#eef5f6' : '#f1f5f9',
+                  border: `1px solid ${holidayCheck.holiday?.type === 'Holiday' ? '#c2d7da' : '#cbd5e1'}`,
+                  color: holidayCheck.holiday?.type === 'Holiday' ? '#032B30' : '#0f172a',
                   borderRadius: 8,
                   padding: '6px 10px',
                   fontSize: 11.5,
@@ -1214,9 +1214,9 @@ export function AppointmentsPanel({
             {pastWarning && (
               <div
                 style={{
-                  background: '#fff1f2',
-                  border: '1px solid #fecdd3',
-                  color: '#be123c',
+                  background: '#f1f5f9',
+                  border: '1px solid #cbd5e1',
+                  color: '#032B30',
                   borderRadius: 8,
                   padding: '6px 10px',
                   fontSize: 11.5,
@@ -1566,9 +1566,9 @@ export function AppointmentsPanel({
                   style={{
                     fontSize: 14,
                     fontWeight: 700,
-                    color: apptBalance > 0 ? '#dc2626' : '#16a34a',
-                    background: apptBalance > 0 ? '#fee2e2' : '#f0fdf4',
-                    border: apptBalance > 0 ? '1px solid #fca5a5' : '1px solid #bbf7d0',
+                    color: apptBalance > 0 ? '#0f172a' : '#05424A',
+                    background: apptBalance > 0 ? '#f1f5f9' : '#eef5f6',
+                    border: apptBalance > 0 ? '1px solid #cbd5e1' : '1px solid #c2d7da',
                     padding: '2px 8px',
                     borderRadius: 5,
                   }}
@@ -1587,7 +1587,7 @@ export function AppointmentsPanel({
                     userSelect: 'none',
                     fontSize: 14.5,
                     fontWeight: 700,
-                    color: apptPriceNum > 0 && apptBalance === 0 ? '#16a34a' : '#05424A',
+                    color: apptPriceNum > 0 && apptBalance === 0 ? '#05424A' : '#05424A',
                   }}
                 >
                   <input
@@ -1603,7 +1603,7 @@ export function AppointmentsPanel({
                         setSplitAdvanceAmounts({});
                       }
                     }}
-                    style={{ accentColor: '#16a34a', cursor: 'pointer', width: 17, height: 17 }}
+                    style={{ accentColor: '#05424A', cursor: 'pointer', width: 17, height: 17 }}
                   />
                   <span>Fully Paid</span>
                 </label>
@@ -1792,9 +1792,9 @@ export function AppointmentsPanel({
               fontSize: 16,
               fontWeight: 700,
               borderRadius: 8,
-              color: '#e11d48',
-              borderColor: '#fecdd3',
-              background: '#fff1f2',
+              color: '#05424A',
+              borderColor: '#cbd5e1',
+              background: '#f1f5f9',
               cursor: 'pointer',
             }}
           >
@@ -1811,9 +1811,9 @@ export function AppointmentsPanel({
               fontSize: 16,
               fontWeight: 700,
               borderRadius: 8,
-              color: '#e11d48',
-              borderColor: '#fecdd3',
-              background: '#fff1f2',
+              color: '#05424A',
+              borderColor: '#cbd5e1',
+              background: '#f1f5f9',
               display: 'inline-flex',
               alignItems: 'center',
               gap: 6,
@@ -1836,16 +1836,16 @@ export function AppointmentsPanel({
             height: 46,
             padding: '0 14px',
             borderRadius: 8,
-            background: 'linear-gradient(135deg, #25D366 0%, #128C7E 100%)',
+            background: 'linear-gradient(135deg, #05424A 0%, #05424A 100%)',
             color: '#ffffff',
-            borderColor: '#128C7E',
+            borderColor: '#05424A',
             fontWeight: 800,
             fontSize: 15,
             display: 'inline-flex',
             alignItems: 'center',
             justifyContent: 'center',
             gap: 6,
-            boxShadow: '0 2px 6px rgba(37, 211, 102, 0.25)',
+            boxShadow: '0 2px 6px rgba(5, 66, 74, 0.25)',
             cursor: 'pointer',
             whiteSpace: 'nowrap',
           }}
@@ -1868,7 +1868,7 @@ export function AppointmentsPanel({
             fontWeight: 800,
             borderRadius: 8,
             cursor: 'pointer',
-            background: 'linear-gradient(135deg, #05424A 0%, #0a6572 100%)',
+            background: 'linear-gradient(135deg, #05424A 0%, #0a5a65 100%)',
             boxShadow: '0 2px 8px rgba(5, 66, 74, 0.25)',
             display: 'inline-flex',
             alignItems: 'center',
@@ -1903,7 +1903,7 @@ export function AppointmentsPanel({
             target="_blank"
             rel="noopener noreferrer"
             style={{
-              color: '#2563eb',
+              color: '#05424A',
               fontWeight: 700,
               textDecoration: 'none',
               display: 'inline-flex',
@@ -1957,9 +1957,9 @@ export function AppointmentsPanel({
         return (
           <div
             style={{
-              background: isHoli ? '#fef3c7' : '#fee2e2',
-              border: `1.5px solid ${isHoli ? '#fde68a' : '#fecaca'}`,
-              color: isHoli ? '#92400e' : '#991b1b',
+              background: isHoli ? '#eef5f6' : '#f1f5f9',
+              border: `1.5px solid ${isHoli ? '#c2d7da' : '#cbd5e1'}`,
+              color: isHoli ? '#032B30' : '#0f172a',
               borderRadius: 12,
               padding: '12px 18px',
               marginBottom: 14,
@@ -1998,9 +1998,9 @@ export function AppointmentsPanel({
       {counts.pending > 0 && (
         <div
           style={{
-            background: 'linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%)',
-            border: '1.5px solid #f59e0b',
-            color: '#92400e',
+            background: 'linear-gradient(135deg, #eef5f6 0%, #eef5f6 100%)',
+            border: '1.5px solid #05424A',
+            color: '#032B30',
             borderRadius: 14,
             padding: '14px 18px',
             marginBottom: 14,
@@ -2009,7 +2009,7 @@ export function AppointmentsPanel({
             justifyContent: 'space-between',
             gap: 12,
             flexWrap: 'wrap',
-            boxShadow: '0 4px 14px rgba(245, 158, 11, 0.15)',
+            boxShadow: '0 4px 14px rgba(5, 66, 74, 0.15)',
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
@@ -2018,20 +2018,20 @@ export function AppointmentsPanel({
                 width: 44,
                 height: 44,
                 borderRadius: '50%',
-                background: '#fef08a',
-                border: '1.5px solid #eab308',
+                background: '#c2d7da',
+                border: '1.5px solid #05424A',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 fontSize: 22,
                 flexShrink: 0,
-                boxShadow: '0 2px 8px rgba(234,179,8,0.25)',
+                boxShadow: '0 2px 8px rgba(5, 66, 74,0.25)',
               }}
             >
               🔔
             </div>
             <div>
-              <div style={{ fontWeight: 800, fontSize: 14, color: '#78350f' }}>
+              <div style={{ fontWeight: 800, fontSize: 14, color: '#032B30' }}>
                 {counts.pending} New Pending Booking Request{counts.pending > 1 ? 's' : ''} (નવી બુકિંગ વિનંતી)!
               </div>
               <div style={{ fontSize: 12, opacity: 0.9, marginTop: 2 }}>
@@ -2051,8 +2051,8 @@ export function AppointmentsPanel({
                 padding: '6px 12px',
                 borderRadius: 8,
                 background: '#ffffff',
-                border: '1.5px solid #d97706',
-                color: '#92400e',
+                border: '1.5px solid #05424A',
+                color: '#032B30',
                 fontSize: 12,
                 fontWeight: 700,
                 cursor: 'pointer',
@@ -2078,8 +2078,8 @@ export function AppointmentsPanel({
                 padding: '6px 12px',
                 borderRadius: 8,
                 background: soundMuted ? '#f1f5f9' : '#ffffff',
-                border: `1.5px solid ${soundMuted ? '#94a3b8' : '#d97706'}`,
-                color: soundMuted ? '#64748b' : '#92400e',
+                border: `1.5px solid ${soundMuted ? '#94a3b8' : '#05424A'}`,
+                color: soundMuted ? '#64748b' : '#032B30',
                 fontSize: 12,
                 fontWeight: 700,
                 cursor: 'pointer',
@@ -2168,15 +2168,15 @@ export function AppointmentsPanel({
           className={`tab-btn ${activeTab === 'pending' ? 'active' : ''}`}
           onClick={() => setActiveTab('pending')}
           style={{
-            borderBottom: activeTab === 'pending' ? '2px solid #f59e0b' : undefined,
-            color: activeTab === 'pending' ? '#b45309' : undefined,
+            borderBottom: activeTab === 'pending' ? '2px solid #05424A' : undefined,
+            color: activeTab === 'pending' ? '#05424A' : undefined,
           }}
         >
           <span>⏳ Pending Requests</span>
           <span
             className="tab-badge"
             style={{
-              background: counts.pending > 0 ? '#f59e0b' : '#f1f5f9',
+              background: counts.pending > 0 ? '#05424A' : '#f1f5f9',
               color: counts.pending > 0 ? '#ffffff' : '#64748b',
               fontWeight: 800,
             }}
@@ -2230,8 +2230,8 @@ export function AppointmentsPanel({
           <span
             className="tab-badge"
             style={{
-              background: counts.notAttempted > 0 ? '#fef3c7' : '#f1f5f9',
-              color: counts.notAttempted > 0 ? '#92400e' : '#64748b',
+              background: counts.notAttempted > 0 ? '#eef5f6' : '#f1f5f9',
+              color: counts.notAttempted > 0 ? '#032B30' : '#64748b',
               fontWeight: 800,
             }}
           >
@@ -2311,13 +2311,13 @@ export function AppointmentsPanel({
                                     fontWeight: 800,
                                     padding: '3px 8px',
                                     borderRadius: 999,
-                                    background: '#fef3c7',
-                                    color: '#b45309',
-                                    border: '1.5px solid #fde68a',
+                                    background: '#eef5f6',
+                                    color: '#05424A',
+                                    border: '1.5px solid #c2d7da',
                                     display: 'inline-flex',
                                     alignItems: 'center',
                                     gap: 4,
-                                    boxShadow: '0 1px 3px rgba(245,158,11,0.15)',
+                                    boxShadow: '0 1px 3px rgba(5, 66, 74,0.15)',
                                   }}
                                   title="Customer has requested this booking online; pending studio confirmation"
                                 >
@@ -2332,9 +2332,9 @@ export function AppointmentsPanel({
                                     fontWeight: 700,
                                     padding: '3px 8px',
                                     borderRadius: 999,
-                                    background: '#fef3c7',
-                                    color: '#92400e',
-                                    border: '1px solid #fde68a',
+                                    background: '#eef5f6',
+                                    color: '#032B30',
+                                    border: '1px solid #c2d7da',
                                     display: 'inline-flex',
                                     alignItems: 'center',
                                     gap: 3,
@@ -2351,8 +2351,8 @@ export function AppointmentsPanel({
                                       fontWeight: 700,
                                       padding: '2px 5px',
                                       borderRadius: 999,
-                                      background: ws === 'Booked' ? '#fff0c9' : '#eef3f4',
-                                      color: ws === 'Booked' ? '#806012' : '#6b7880',
+                                      background: ws === 'Booked' ? '#eef5f6' : '#eef5f6',
+                                      color: ws === 'Booked' ? '#032B30' : '#6b7880',
                                     }}
                                   >
                                     Booked
@@ -2366,11 +2366,11 @@ export function AppointmentsPanel({
                                       borderRadius: 999,
                                       background:
                                         ws === 'In Service' || ws === 'Completed' || ws === 'Billed'
-                                          ? '#dff5e8'
-                                          : '#eef3f4',
+                                          ? '#eef5f6'
+                                          : '#eef5f6',
                                       color:
                                         ws === 'In Service' || ws === 'Completed' || ws === 'Billed'
-                                          ? '#19734b'
+                                          ? '#05424A'
                                           : '#6b7880',
                                     }}
                                   >
@@ -2384,8 +2384,8 @@ export function AppointmentsPanel({
                                       padding: '2px 5px',
                                       borderRadius: 999,
                                       background:
-                                        ws === 'Completed' || ws === 'Billed' ? '#dff5e8' : '#eef3f4',
-                                      color: ws === 'Completed' || ws === 'Billed' ? '#19734b' : '#6b7880',
+                                        ws === 'Completed' || ws === 'Billed' ? '#eef5f6' : '#eef5f6',
+                                      color: ws === 'Completed' || ws === 'Billed' ? '#05424A' : '#6b7880',
                                     }}
                                   >
                                     Done
@@ -2397,7 +2397,7 @@ export function AppointmentsPanel({
                                       fontWeight: 700,
                                       padding: '2px 5px',
                                       borderRadius: 999,
-                                      background: ws === 'Billed' ? 'var(--teal)' : '#eef3f4',
+                                      background: ws === 'Billed' ? 'var(--teal)' : '#eef5f6',
                                       color: ws === 'Billed' ? '#fff' : '#6b7880',
                                     }}
                                   >
@@ -2417,8 +2417,8 @@ export function AppointmentsPanel({
                                         fontSize: 10.5,
                                         padding: '4px 8px',
                                         fontWeight: 800,
-                                        background: 'linear-gradient(135deg, #10b981, #059669)',
-                                        borderColor: '#059669',
+                                        background: 'linear-gradient(135deg, #05424A, #05424A)',
+                                        borderColor: '#05424A',
                                         color: '#ffffff',
                                         display: 'inline-flex',
                                         alignItems: 'center',
@@ -2435,9 +2435,9 @@ export function AppointmentsPanel({
                                       style={{
                                         fontSize: 10.5,
                                         padding: '4px 6px',
-                                        color: '#ef4444',
-                                        borderColor: '#fca5a5',
-                                        background: '#fef2f2',
+                                        color: '#0f172a',
+                                        borderColor: '#cbd5e1',
+                                        background: '#f1f5f9',
                                         fontWeight: 700,
                                       }}
                                       onClick={() => handleRejectAppointment(a)}
@@ -2505,7 +2505,7 @@ export function AppointmentsPanel({
                                   <button
                                     type="button"
                                     className="btn-icon"
-                                    style={{ background: '#fdf2f8', color: '#db2777' }}
+                                    style={{ background: '#eef5f6', color: '#05424A' }}
                                     title="📧 Send Confirmation Email ONLY to Customer"
                                     onClick={() => handleSendEmailConfirmation(a)}
                                   >
@@ -2517,7 +2517,7 @@ export function AppointmentsPanel({
                                 <button
                                   type="button"
                                   className="btn-icon"
-                                  style={{ background: '#f0fdf4', color: '#16a34a' }}
+                                  style={{ background: '#eef5f6', color: '#05424A' }}
                                   title="⚡ Send WhatsApp via Official Cloud API ONLY"
                                   onClick={() => handleSendWhatsAppAPI(a)}
                                 >
@@ -2541,8 +2541,8 @@ export function AppointmentsPanel({
                                   className="btn-icon"
                                   title="📅 Save & Remind in Google Calendar"
                                   style={{
-                                    background: '#eff6ff',
-                                    color: '#2563eb',
+                                    background: '#eef5f6',
+                                    color: '#05424A',
                                     textDecoration: 'none',
                                     display: 'inline-flex',
                                     alignItems: 'center',
@@ -2690,7 +2690,7 @@ export function AppointmentsPanel({
               type="submit"
               className="btn btn-primary btn-sm"
               style={{
-                background: holidayForm.type === 'Holiday' ? 'linear-gradient(135deg, #d97706, #b45309)' : holidayForm.type === 'Full Booking' ? 'linear-gradient(135deg, #e11d48, #be123c)' : 'var(--teal)',
+                background: holidayForm.type === 'Holiday' ? 'linear-gradient(135deg, #05424A, #05424A)' : holidayForm.type === 'Full Booking' ? 'linear-gradient(135deg, #05424A, #032B30)' : 'var(--teal)',
                 borderColor: 'transparent',
                 fontWeight: 800,
               }}
@@ -2724,8 +2724,8 @@ export function AppointmentsPanel({
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'space-between',
-                      background: isHoli ? '#fffbeb' : isFull ? '#fff1f2' : '#f8fafc',
-                      border: `1.5px solid ${isHoli ? '#fde68a' : isFull ? '#fecdd3' : 'var(--border)'}`,
+                      background: isHoli ? '#eef5f6' : isFull ? '#f1f5f9' : '#f8fafc',
+                      border: `1.5px solid ${isHoli ? '#c2d7da' : isFull ? '#cbd5e1' : 'var(--border)'}`,
                       borderRadius: 10,
                       padding: '10px 14px',
                       gap: 10,
@@ -2744,8 +2744,8 @@ export function AppointmentsPanel({
                               fontWeight: 800,
                               padding: '2px 8px',
                               borderRadius: 999,
-                              background: isHoli ? '#fef3c7' : isFull ? '#ffe4e6' : '#e2e8f0',
-                              color: isHoli ? '#92400e' : isFull ? '#9f1239' : '#334155',
+                              background: isHoli ? '#eef5f6' : isFull ? '#f1f5f9' : '#e2e8f0',
+                              color: isHoli ? '#032B30' : isFull ? '#0f172a' : '#334155',
                             }}
                           >
                             {h.type}
@@ -2790,12 +2790,12 @@ export function AppointmentsPanel({
         </p>
 
         {/* Method 1: 1-Click .ICS File Export & Import (Instant for all appointments) */}
-        <div style={{ background: '#f0fdf4', border: '1.5px solid #86efac', borderRadius: 12, padding: 16, marginBottom: 16 }}>
+        <div style={{ background: '#eef5f6', border: '1.5px solid #c2d7da', borderRadius: 12, padding: 16, marginBottom: 16 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6, flexWrap: 'wrap', gap: 6 }}>
-            <span style={{ fontWeight: 800, fontSize: 14, color: '#166534', display: 'flex', alignItems: 'center', gap: 6 }}>
+            <span style={{ fontWeight: 800, fontSize: 14, color: '#032B30', display: 'flex', alignItems: 'center', gap: 6 }}>
               📥 Method 1: Instant 1-Click Export All to Google Calendar
             </span>
-            <span style={{ fontSize: 11, fontWeight: 800, background: '#dcfce7', color: '#15803d', padding: '2px 8px', borderRadius: 6 }}>
+            <span style={{ fontSize: 11, fontWeight: 800, background: '#eef5f6', color: '#05424A', padding: '2px 8px', borderRadius: 6 }}>
               Fastest &amp; Guaranteed
             </span>
           </div>
@@ -2816,7 +2816,7 @@ export function AppointmentsPanel({
                 );
                 toast('📥 Downloaded .ICS file with appointments (cleaned older than 2 days)!');
               }}
-              style={{ background: '#16a34a', borderColor: '#15803d', fontWeight: 800, display: 'inline-flex', alignItems: 'center', gap: 6 }}
+              style={{ background: '#05424A', borderColor: '#05424A', fontWeight: 800, display: 'inline-flex', alignItems: 'center', gap: 6 }}
             >
               <Download size={14} /> 1. Download All Appointments (.ICS)
             </button>
@@ -2827,8 +2827,8 @@ export function AppointmentsPanel({
               className="btn btn-ghost btn-sm"
               style={{
                 background: '#ffffff',
-                borderColor: '#86efac',
-                color: '#166534',
+                borderColor: '#c2d7da',
+                color: '#032B30',
                 fontWeight: 800,
                 textDecoration: 'none',
                 display: 'inline-flex',
@@ -2866,13 +2866,13 @@ export function AppointmentsPanel({
                       toast(`❌ Error: ${err?.message || 'Failed'}`, 'error');
                     });
                 }}
-                style={{ background: '#7c3aed', borderColor: '#6d28d9', fontWeight: 800, display: 'inline-flex', alignItems: 'center', gap: 6 }}
+                style={{ background: '#05424A', borderColor: '#05424A', fontWeight: 800, display: 'inline-flex', alignItems: 'center', gap: 6 }}
               >
                 <RefreshCw size={14} /> ☁️ Sync ALL Old Orders to Google Calendar
               </button>
             )}
           </div>
-          <div style={{ background: '#ffffff', borderRadius: 8, padding: '10px 12px', border: '1px solid #bbf7d0', marginTop: 12, fontSize: 11.5, color: '#14532d' }}>
+          <div style={{ background: '#ffffff', borderRadius: 8, padding: '10px 12px', border: '1px solid #c2d7da', marginTop: 12, fontSize: 11.5, color: '#032B30' }}>
             <b>Step-by-step Gujarati Guide (Google Calendar માં બધી અપોઇન્ટમેન્ટ્સ કેવી રીતે સેવ કરવી):</b>
             <ol style={{ margin: '4px 0 0', paddingLeft: 18, lineHeight: 1.5 }}>
               <li>પહેલા <b>&quot;1. Download All Appointments&quot;</b> બટન દબાવી ફાઇલ ડાઉનલોડ કરો.</li>
@@ -2883,12 +2883,12 @@ export function AppointmentsPanel({
         </div>
 
         {/* Method 2: Live WebCal Google Calendar Feed URL (Continuous 24/7 background sync) */}
-        <div style={{ background: '#eff6ff', border: '1.5px solid #93c5fd', borderRadius: 12, padding: 16, marginBottom: 16 }}>
+        <div style={{ background: '#eef5f6', border: '1.5px solid #c2d7da', borderRadius: 12, padding: 16, marginBottom: 16 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6, flexWrap: 'wrap', gap: 6 }}>
-            <span style={{ fontWeight: 800, fontSize: 14, color: '#1e40af', display: 'flex', alignItems: 'center', gap: 6 }}>
+            <span style={{ fontWeight: 800, fontSize: 14, color: '#032B30', display: 'flex', alignItems: 'center', gap: 6 }}>
               ⚡ Method 2: Live 24/7 Auto-Sync Feed URL
             </span>
-            <span style={{ fontSize: 11, fontWeight: 800, background: '#dbeafe', color: '#1d4ed8', padding: '2px 8px', borderRadius: 6 }}>
+            <span style={{ fontSize: 11, fontWeight: 800, background: '#eef5f6', color: '#05424A', padding: '2px 8px', borderRadius: 6 }}>
               Zero-Maintenance
             </span>
           </div>
@@ -2901,7 +2901,7 @@ export function AppointmentsPanel({
               readOnly
               className="input"
               value={typeof window !== 'undefined' ? `${window.location.origin}/api/calendar/feed.ics` : '/api/calendar/feed.ics'}
-              style={{ background: '#fff', fontSize: 12, fontWeight: 600, color: '#1e3a8a' }}
+              style={{ background: '#fff', fontSize: 12, fontWeight: 600, color: '#032B30' }}
             />
             <button
               type="button"
@@ -2911,15 +2911,15 @@ export function AppointmentsPanel({
                 navigator.clipboard.writeText(url);
                 toast('🔗 Live Calendar Feed URL copied to clipboard!');
               }}
-              style={{ flexShrink: 0, background: '#2563eb', borderColor: '#1d4ed8', fontWeight: 800, display: 'inline-flex', alignItems: 'center', gap: 5 }}
+              style={{ flexShrink: 0, background: '#05424A', borderColor: '#05424A', fontWeight: 800, display: 'inline-flex', alignItems: 'center', gap: 5 }}
             >
               <Copy size={13} /> Copy Feed URL
             </button>
           </div>
-          <div style={{ background: '#ffffff', borderRadius: 8, padding: '10px 12px', border: '1px solid #bfdbfe', fontSize: 11.5, color: '#1e3a8a' }}>
+          <div style={{ background: '#ffffff', borderRadius: 8, padding: '10px 12px', border: '1px solid #c2d7da', fontSize: 11.5, color: '#032B30' }}>
             <b>How to Subscribe in Google Calendar (Google Calendar માં કાયમ માટે ઓટો-સિંક કેવી રીતે કરવું):</b>
             <ol style={{ margin: '4px 0 0', paddingLeft: 18, lineHeight: 1.5 }}>
-              <li>તમારા મોબાઈલ કે કમ્પ્યુટરમાં <a href="https://calendar.google.com" target="_blank" rel="noreferrer" style={{ color: '#2563eb', fontWeight: 700 }}>Google Calendar</a> ખોલો.</li>
+              <li>તમારા મોબાઈલ કે કમ્પ્યુટરમાં <a href="https://calendar.google.com" target="_blank" rel="noreferrer" style={{ color: '#05424A', fontWeight: 700 }}>Google Calendar</a> ખોલો.</li>
               <li>ડાબી બાજુ <b>&quot;Other calendars&quot;</b> પાસે <b>+</b> નિશાન દબાવી <b>&quot;From URL&quot;</b> પસંદ કરો.</li>
               <li>ઉપરથી Copy કરેલી Feed URL પેસ્ટ કરી <b>&quot;Add calendar&quot;</b> દબાવો. હવેથી બધી નવી એપોઇન્ટમેન્ટ્સ આપમેળે સિંક થતી રહેશે!</li>
             </ol>
@@ -2927,12 +2927,12 @@ export function AppointmentsPanel({
         </div>
 
         {/* Method 3: Cloud Webhook Direct Sync */}
-        <div style={{ background: '#faf5ff', border: '1.5px solid #d8b4fe', borderRadius: 12, padding: 16 }}>
+        <div style={{ background: '#eef5f6', border: '1.5px solid #c2d7da', borderRadius: 12, padding: 16 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6, flexWrap: 'wrap', gap: 6 }}>
-            <span style={{ fontWeight: 800, fontSize: 14, color: '#6b21a8' }}>
+            <span style={{ fontWeight: 800, fontSize: 14, color: '#032B30' }}>
               🚀 Method 3: Instant Cloud Webhook Auto-Sync
             </span>
-            <span style={{ fontSize: 11, fontWeight: 800, background: '#f3e8ff', color: '#7e22ce', padding: '2px 8px', borderRadius: 6 }}>
+            <span style={{ fontSize: 11, fontWeight: 800, background: '#eef5f6', color: '#05424A', padding: '2px 8px', borderRadius: 6 }}>
               {data?.settings?.googleCalendarWebhookUrl ? '✅ Webhook Configured' : '⚙️ Webhook Not Set'}
             </span>
           </div>
@@ -2941,7 +2941,7 @@ export function AppointmentsPanel({
           </div>
 
           <div className="form-group" style={{ marginBottom: 10 }}>
-            <label className="label" style={{ fontSize: 11.5, fontWeight: 700, color: '#581c87' }}>
+            <label className="label" style={{ fontSize: 11.5, fontWeight: 700, color: '#032B30' }}>
               Google Apps Script Web App URL
             </label>
             <input
@@ -2966,7 +2966,7 @@ export function AppointmentsPanel({
                 navigator.clipboard.writeText(SAMPLE_GOOGLE_APPS_SCRIPT_CODE);
                 toast('📋 Google Apps Script Code copied to clipboard!');
               }}
-              style={{ background: '#fff', borderColor: '#d8b4fe', color: '#7e22ce', fontSize: 11.5, fontWeight: 700 }}
+              style={{ background: '#fff', borderColor: '#c2d7da', color: '#05424A', fontSize: 11.5, fontWeight: 700 }}
             >
               <Copy size={12} /> 1. Copy Apps Script Code
             </button>
@@ -2975,7 +2975,7 @@ export function AppointmentsPanel({
               target="_blank"
               rel="noreferrer"
               className="btn btn-ghost btn-sm"
-              style={{ background: '#fff', borderColor: '#d8b4fe', color: '#7e22ce', fontSize: 11.5, fontWeight: 700, textDecoration: 'none' }}
+              style={{ background: '#fff', borderColor: '#c2d7da', color: '#05424A', fontSize: 11.5, fontWeight: 700, textDecoration: 'none' }}
             >
               <ExternalLink size={12} /> 2. Open script.google.com ↗
             </a>
@@ -2985,8 +2985,8 @@ export function AppointmentsPanel({
               onClick={handleBulkCloudSync}
               disabled={bulkSyncing}
               style={{
-                background: '#7e22ce',
-                borderColor: '#6b21a8',
+                background: '#05424A',
+                borderColor: '#032B30',
                 fontWeight: 800,
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -2999,7 +2999,7 @@ export function AppointmentsPanel({
             </button>
           </div>
 
-          <div style={{ background: '#ffffff', borderRadius: 8, padding: '10px 12px', border: '1px solid #e9d5ff', fontSize: 11.5, color: '#581c87' }}>
+          <div style={{ background: '#ffffff', borderRadius: 8, padding: '10px 12px', border: '1px solid #c2d7da', fontSize: 11.5, color: '#032B30' }}>
             <b>Free 1-Minute Cloud Setup (૧ મિનિટમાં ફ્રી સેટઅપ):</b>
             <ol style={{ margin: '4px 0 0', paddingLeft: 18, lineHeight: 1.5 }}>
               <li><b>&quot;1. Copy Apps Script Code&quot;</b> પર ક્લિક કરો.</li>
@@ -3080,7 +3080,7 @@ export function AppointmentsPanel({
                 fontWeight: 800,
                 borderRadius: 7,
                 border: 'none',
-                background: 'linear-gradient(135deg, #05424A 0%, #0a6572 100%)',
+                background: 'linear-gradient(135deg, #05424A 0%, #0a5a65 100%)',
                 color: '#ffffff',
                 cursor: 'pointer',
                 display: 'inline-flex',

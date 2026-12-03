@@ -86,7 +86,7 @@ export default function WhatsAppSmartMessagingBar({
             position: 'relative',
             background: showAiPanel ? '#ffffff' : '#f8fafc',
             border: '2px solid transparent',
-            backgroundImage: 'linear-gradient(white, white), linear-gradient(135deg, #f59e0b, #10b981)',
+            backgroundImage: 'linear-gradient(white, white), linear-gradient(135deg, #05424A, #05424A)',
             backgroundOrigin: 'border-box',
             backgroundClip: 'padding-box, border-box',
             borderRadius: 99,
@@ -103,13 +103,13 @@ export default function WhatsAppSmartMessagingBar({
           }}
           title="Toggle AI Smart Suggestions"
         >
-          <Sparkles size={14} color="#f59e0b" />
+          <Sparkles size={14} color="#05424A" />
           <span>Smart Messaging</span>
           <span
             style={{
               fontSize: 10,
-              background: '#dcfce7',
-              color: '#15803d',
+              background: '#eef5f6',
+              color: '#05424A',
               padding: '1px 6px',
               borderRadius: 99,
               fontWeight: 800,
@@ -139,7 +139,7 @@ export default function WhatsAppSmartMessagingBar({
           }}
           title="Send Customer Party Ledger / Statement PDF"
         >
-          <FileText size={14} color="#dc2626" />
+          <FileText size={14} color="#0f172a" />
           <span>Party Statement</span>
           <ChevronDown size={13} color="#64748b" />
         </button>
@@ -164,7 +164,7 @@ export default function WhatsAppSmartMessagingBar({
           }}
           title="Insert Online Store Link into Chat"
         >
-          <Smartphone size={14} color="#0284c7" />
+          <Smartphone size={14} color="#05424A" />
           <span>Share Online Store</span>
         </button>
       </div>
@@ -196,8 +196,8 @@ export default function WhatsAppSmartMessagingBar({
                     setTimeout(() => setCopiedIdx(null), 1200);
                   }}
                   style={{
-                    background: copiedIdx === idx ? '#dcfce7' : '#f8fafc',
-                    border: copiedIdx === idx ? '1px solid #86efac' : '1px solid #e2e8f0',
+                    background: copiedIdx === idx ? '#eef5f6' : '#f8fafc',
+                    border: copiedIdx === idx ? '1px solid #c2d7da' : '1px solid #e2e8f0',
                     borderRadius: 10,
                     padding: '8px 12px',
                     textAlign: 'left',
@@ -211,14 +211,14 @@ export default function WhatsAppSmartMessagingBar({
                     transition: 'all 0.15s ease',
                   }}
                   onMouseEnter={(e) => {
-                    if (copiedIdx !== idx) e.currentTarget.style.borderColor = '#25D366';
+                    if (copiedIdx !== idx) e.currentTarget.style.borderColor = '#05424A';
                   }}
                   onMouseLeave={(e) => {
                     if (copiedIdx !== idx) e.currentTarget.style.borderColor = '#e2e8f0';
                   }}
                   title="Click to insert into message box"
                 >
-                  <span style={{ color: '#16a34a', flexShrink: 0, marginTop: 1 }}>
+                  <span style={{ color: '#05424A', flexShrink: 0, marginTop: 1 }}>
                     {copiedIdx === idx ? <Check size={13} /> : '💬'}
                   </span>
                   <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical' }}>

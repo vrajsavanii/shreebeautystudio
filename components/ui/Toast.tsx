@@ -88,10 +88,10 @@ export function ToastProvider({ children }: { children: ReactNode }) {
 
   const getToastColor = (type: ToastType) => {
     switch (type) {
-      case 'success': return 'var(--green)';
-      case 'error': return 'var(--red)';
-      case 'warning': return 'var(--gold)';
-      case 'info': return 'var(--blue)';
+      case 'success': return '#05424A';
+      case 'error': return '#0f172a';
+      case 'warning': return '#05424A';
+      case 'info': return '#05424A';
     }
   };
 

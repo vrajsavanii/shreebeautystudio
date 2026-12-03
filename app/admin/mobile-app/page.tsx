@@ -44,7 +44,7 @@ import { useToast } from '@/components/ui/Toast';
 import { staggerContainer, fadeSlideUp } from '@/variants';
 import { trackApkDownload } from '@/lib/apk-tracker';
 
-const COLORS = ['#EABA38', '#05424A', '#22c55e', '#38bdf8', '#a855f7', '#f43f5e'];
+const COLORS = ['#05424A', '#0a5a65', '#2d727b', '#5d98a0', '#92bec4', '#0f172a'];
 
 export default function MobileAppAnalyticsPage() {
   const { toast } = useToast();
@@ -157,8 +157,8 @@ export default function MobileAppAnalyticsPage() {
                 width: 36,
                 height: 36,
                 borderRadius: 10,
-                background: 'linear-gradient(135deg, #05424A 0%, #032B30 100%)',
-                color: '#EABA38',
+                background: '#05424A',
+                color: '#ffffff',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -172,8 +172,8 @@ export default function MobileAppAnalyticsPage() {
             </h1>
             <span
               style={{
-                background: '#e0f2fe',
-                color: '#0369a1',
+                background: '#eef5f6',
+                color: '#05424A',
                 padding: '2px 8px',
                 borderRadius: 99,
                 fontSize: 11,
@@ -222,17 +222,17 @@ export default function MobileAppAnalyticsPage() {
               display: 'inline-flex',
               alignItems: 'center',
               gap: 6,
-              background: 'rgba(234, 186, 56, 0.15)',
-              border: '1px solid rgba(234, 186, 56, 0.4)',
+              background: 'rgba(5, 66, 74, 0.15)',
+              border: '1px solid rgba(5, 66, 74, 0.4)',
               padding: '8px 14px',
               borderRadius: 10,
               fontSize: 13,
               fontWeight: 700,
-              color: '#92400e',
+              color: '#032B30',
               cursor: 'pointer',
             }}
           >
-            <Activity size={14} color="#d97706" />
+            <Activity size={14} color="#05424A" />
             <span>Test Ping</span>
           </button>
 
@@ -253,7 +253,7 @@ export default function MobileAppAnalyticsPage() {
               boxShadow: '0 2px 8px rgba(5,66,74,0.25)',
             }}
           >
-            <ExternalLink size={14} color="#EABA38" />
+            <ExternalLink size={14} color="#ffffff" />
             <span>Public Download Page</span>
           </Link>
         </div>
@@ -294,8 +294,8 @@ export default function MobileAppAnalyticsPage() {
                 width: 42,
                 height: 42,
                 borderRadius: 12,
-                background: 'rgba(234, 186, 56, 0.15)',
-                color: '#d97706',
+                background: 'rgba(5, 66, 74, 0.15)',
+                color: '#05424A',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -349,7 +349,7 @@ export default function MobileAppAnalyticsPage() {
               <Smartphone size={20} />
             </div>
           </div>
-          <div style={{ marginTop: 14, fontSize: 12, color: '#22c55e', fontWeight: 600 }}>
+          <div style={{ marginTop: 14, fontSize: 12, color: '#05424A', fontWeight: 600 }}>
             <span>✓ Verified Unique Installation IDs</span>
           </div>
         </div>
@@ -378,8 +378,8 @@ export default function MobileAppAnalyticsPage() {
                 width: 42,
                 height: 42,
                 borderRadius: 12,
-                background: '#ecfdf5',
-                color: '#16a34a',
+                background: '#eef5f6',
+                color: '#05424A',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -410,7 +410,7 @@ export default function MobileAppAnalyticsPage() {
               <span style={{ fontSize: 12, fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>
                 Bookings via Mobile App
               </span>
-              <h3 style={{ margin: '6px 0 0', fontSize: 32, fontWeight: 900, color: '#d97706' }}>
+              <h3 style={{ margin: '6px 0 0', fontSize: 32, fontWeight: 900, color: '#05424A' }}>
                 {stats?.totalAppBookings ?? 0}
               </h3>
             </div>
@@ -419,8 +419,8 @@ export default function MobileAppAnalyticsPage() {
                 width: 42,
                 height: 42,
                 borderRadius: 12,
-                background: '#fffbeb',
-                color: '#d97706',
+                background: '#eef5f6',
+                color: '#05424A',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -512,16 +512,16 @@ export default function MobileAppAnalyticsPage() {
                   <YAxis tick={{ fontSize: 11, fill: '#64748b' }} allowDecimals={false} />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: '#011215',
-                      border: '1px solid #EABA38',
+                      backgroundColor: '#032B30',
+                      border: '1px solid #05424A',
                       borderRadius: 10,
                       color: '#ffffff',
                       fontSize: 12,
                     }}
                   />
                   <Legend />
-                  <Bar dataKey="customerDownloads" name="Customer APK Downloads" fill="#EABA38" radius={[4, 4, 0, 0]} />
-                  <Bar dataKey="adminDownloads" name="Admin APK Downloads" fill="#0369a1" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="customerDownloads" name="Customer APK Downloads" fill="#05424A" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="adminDownloads" name="Admin APK Downloads" fill="#05424A" radius={[4, 4, 0, 0]} />
                   <Bar dataKey="appOpens" name="In-App Active Opens" fill="#05424A" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
@@ -630,16 +630,16 @@ export default function MobileAppAnalyticsPage() {
                             fontWeight: 700,
                             background:
                               ev.eventType === 'APK Download'
-                                ? 'rgba(234, 186, 56, 0.15)'
+                                ? 'rgba(5, 66, 74, 0.15)'
                                 : ev.eventType === 'First App Install'
-                                ? '#ecfdf5'
-                                : '#e0f2fe',
+                                ? '#eef5f6'
+                                : '#eef5f6',
                             color:
                               ev.eventType === 'APK Download'
-                                ? '#b45309'
+                                ? '#05424A'
                                 : ev.eventType === 'First App Install'
-                                ? '#15803d'
-                                : '#0369a1',
+                                ? '#05424A'
+                                : '#05424A',
                           }}
                         >
                           {ev.eventType}
@@ -818,7 +818,7 @@ export default function MobileAppAnalyticsPage() {
                   textDecoration: 'none',
                 }}
               >
-                <Download size={15} color="#EABA38" />
+                <Download size={15} color="#05424A" />
                 <span>Download Customer APK</span>
               </a>
             </div>
@@ -868,7 +868,7 @@ export default function MobileAppAnalyticsPage() {
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: 8,
-                  background: 'linear-gradient(135deg, #0284c7 0%, #0369a1 100%)',
+                  background: 'linear-gradient(135deg, #05424A 0%, #05424A 100%)',
                   color: '#ffffff',
                   padding: '10px 18px',
                   borderRadius: 10,
@@ -922,7 +922,7 @@ export default function MobileAppAnalyticsPage() {
                   cursor: 'pointer',
                 }}
               >
-                {copiedLink ? <Check size={16} color="#16a34a" /> : <Copy size={16} />}
+                {copiedLink ? <Check size={16} color="#05424A" /> : <Copy size={16} />}
                 <span>{copiedLink ? 'Link Copied!' : 'Copy Download Webpage Link'}</span>
               </button>
 
@@ -940,7 +940,7 @@ export default function MobileAppAnalyticsPage() {
                   padding: '10px 16px',
                   borderRadius: 10,
                   border: 'none',
-                  background: '#25D366',
+                  background: '#05424A',
                   fontSize: 13,
                   fontWeight: 700,
                   color: '#ffffff',

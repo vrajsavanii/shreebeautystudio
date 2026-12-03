@@ -409,7 +409,7 @@ export default function SuppliersView() {
         </motion.div>
 
         <motion.div className="stat-card" variants={fadeSlideUp}>
-          <div className="stat-card-icon" style={{ background: 'rgba(35,163,109,.12)', color: '#23a36d' }}>
+          <div className="stat-card-icon" style={{ background: 'rgba(5, 66, 74,.12)', color: '#05424A' }}>
             <ShoppingBag size={20} />
           </div>
           <div className="stat-card-label">Total Purchased Volume</div>
@@ -418,7 +418,7 @@ export default function SuppliersView() {
         </motion.div>
 
         <motion.div className="stat-card" variants={fadeSlideUp}>
-          <div className="stat-card-icon" style={{ background: 'rgba(230,154,34,.12)', color: '#e69a22' }}>
+          <div className="stat-card-icon" style={{ background: 'rgba(5, 66, 74,.12)', color: '#05424A' }}>
             <CreditCard size={20} />
           </div>
           <div className="stat-card-label">Total Paid to Vendors</div>
@@ -429,7 +429,7 @@ export default function SuppliersView() {
         </motion.div>
 
         <motion.div className="stat-card" variants={fadeSlideUp}>
-          <div className="stat-card-icon" style={{ background: 'rgba(217,48,37,.1)', color: '#d93025' }}>
+          <div className="stat-card-icon" style={{ background: 'rgba(15, 23, 42,.1)', color: '#0f172a' }}>
             <AlertTriangle size={20} />
           </div>
           <div className="stat-card-label">Total Outstanding Dues</div>
@@ -585,7 +585,7 @@ export default function SuppliersView() {
                               <div style={{ display: 'flex', gap: 4, alignItems: 'center' }}>
                                 <button
                                   className="btn btn-sm btn-ghost"
-                                  style={{ fontSize: 10.5, padding: '3px 7px', color: 'var(--green)', borderColor: '#86efac' }}
+                                  style={{ fontSize: 10.5, padding: '3px 7px', color: 'var(--green)', borderColor: '#c2d7da' }}
                                   title="Record Payment-Out"
                                   onClick={() => openPaymentOut(s)}
                                 >
@@ -627,7 +627,7 @@ export default function SuppliersView() {
             <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', alignItems: 'center' }}>
               <div style={{ display: 'flex', gap: 8 }}>
                 <button className="btn btn-ghost btn-sm" onClick={() => sendWhatsAppStatement(viewLedgerSupplier)}>
-                  <MessageCircle size={13} color="#16a34a" /> WhatsApp Statement
+                  <MessageCircle size={13} color="#05424A" /> WhatsApp Statement
                 </button>
                 <button className="btn btn-ghost btn-sm" onClick={() => window.print()}>
                   <Printer size={13} /> Print Statement
@@ -745,15 +745,15 @@ export default function SuppliersView() {
                             borderRadius: 99,
                             background:
                               row.type === 'Purchase Bill'
-                                ? '#eff6ff'
+                                ? '#eef5f6'
                                 : row.type === 'Payment-Out'
-                                ? '#f0fdf4'
+                                ? '#eef5f6'
                                 : '#f8fafc',
                             color:
                               row.type === 'Purchase Bill'
-                                ? '#1d4ed8'
+                                ? '#05424A'
                                 : row.type === 'Payment-Out'
-                                ? '#15803d'
+                                ? '#05424A'
                                 : '#475569',
                           }}
                         >

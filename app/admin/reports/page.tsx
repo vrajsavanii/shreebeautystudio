@@ -39,7 +39,7 @@ import {
 import { staggerContainer, fadeSlideUp } from '@/variants';
 import { format, parseISO, eachDayOfInterval, startOfMonth, endOfMonth } from 'date-fns';
 
-const COLORS = ['#05424A', '#EABA38', '#23a36d', '#3b6ff5', '#e69a22', '#ff4a3d', '#8b2563'];
+const COLORS = ['#05424A', '#0a5a65', '#336b73', '#608e94', '#94b6bb', '#0f172a', '#64748b'];
 
 type ReportTab = 'overview' | 'daily' | 'pnl' | 'gstr' | 'services' | 'inventory' | 'kpi';
 
@@ -253,16 +253,16 @@ export default function ReportsPage() {
   }, [data, from, to]);
 
   const cards = [
-    { label: 'Total Sales Revenue', value: stats.totalRevenue, icon: <IndianRupee size={18} />, isMoney: true, color: '#05424A', bg: '#edf7f9' },
-    { label: 'Net Salon Profit', value: stats.netProfit, icon: <TrendingUp size={18} />, isMoney: true, color: stats.netProfit >= 0 ? '#16a34a' : '#dc2626', bg: '#f0fdf4' },
-    { label: 'Total Collected (Paid)', value: stats.totalCollection, icon: <CheckCircle size={18} />, isMoney: true, color: '#16a34a', bg: '#f0fdf4' },
-    { label: 'Pending Client Dues', value: stats.totalPending, icon: <BarChart3 size={18} />, isMoney: true, color: '#ea580c', bg: '#fff7ed' },
-    { label: 'Product Purchases Cost', value: stats.totalPurchasesCost, icon: <Package size={18} />, isMoney: true, color: '#2563eb', bg: '#eff6ff' },
-    { label: 'Operating Expenses', value: stats.totalOperatingExpenses, icon: <Coins size={18} />, isMoney: true, color: '#dc2626', bg: '#fef2f2' },
-    { label: 'Appointments Booked', value: stats.appointments, icon: <Calendar size={18} />, color: '#2563eb', bg: '#eff6ff' },
-    { label: 'New Client Registrations', value: stats.newCustomers, icon: <Users size={18} />, color: '#9333ea', bg: '#faf5ff' },
-    { label: 'Top Service Booked', value: stats.topService, icon: <Award size={18} />, color: '#05424A', bg: '#edf7f9' },
-    { label: 'Top Staff Performer', value: stats.topStaff, icon: <Award size={18} />, color: '#c49821', bg: '#fdf2cc' },
+    { label: 'Total Sales Revenue', value: stats.totalRevenue, icon: <IndianRupee size={18} />, isMoney: true, color: '#05424A', bg: '#eef5f6' },
+    { label: 'Net Salon Profit', value: stats.netProfit, icon: <TrendingUp size={18} />, isMoney: true, color: stats.netProfit >= 0 ? '#05424A' : '#0f172a', bg: '#eef5f6' },
+    { label: 'Total Collected (Paid)', value: stats.totalCollection, icon: <CheckCircle size={18} />, isMoney: true, color: '#05424A', bg: '#eef5f6' },
+    { label: 'Pending Client Dues', value: stats.totalPending, icon: <BarChart3 size={18} />, isMoney: true, color: '#05424A', bg: '#eef5f6' },
+    { label: 'Product Purchases Cost', value: stats.totalPurchasesCost, icon: <Package size={18} />, isMoney: true, color: '#05424A', bg: '#eef5f6' },
+    { label: 'Operating Expenses', value: stats.totalOperatingExpenses, icon: <Coins size={18} />, isMoney: true, color: '#0f172a', bg: '#f1f5f9' },
+    { label: 'Appointments Booked', value: stats.appointments, icon: <Calendar size={18} />, color: '#05424A', bg: '#eef5f6' },
+    { label: 'New Client Registrations', value: stats.newCustomers, icon: <Users size={18} />, color: '#05424A', bg: '#eef5f6' },
+    { label: 'Top Service Booked', value: stats.topService, icon: <Award size={18} />, color: '#05424A', bg: '#eef5f6' },
+    { label: 'Top Staff Performer', value: stats.topStaff, icon: <Award size={18} />, color: '#05424A', bg: '#eef5f6' },
   ];
 
   const tabs: { id: ReportTab; label: string; icon: any }[] = [
@@ -365,12 +365,12 @@ export default function ReportsPage() {
             {/* KPI Cards */}
             <div className="stats-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', marginBottom: 16 }}>
               {[
-                { label: 'Avg Ticket Size', value: money(stats.avgTicketSize), color: '#05424A', bg: '#edf7f9', icon: '🎫', sub: `${stats.appointments > 0 ? stats.appointments : (data?.invoices?.length || 0)} estimates` },
-                { label: 'Client Retention Rate', value: `${stats.clientRetentionRate.toFixed(1)}%`, color: '#9333ea', bg: '#faf5ff', icon: '🔄', sub: '90-day return rate' },
-                { label: 'Retail Attach Rate', value: `${stats.retailAttachRate.toFixed(1)}%`, color: '#2563eb', bg: '#eff6ff', icon: '📦', sub: 'Estimates with products' },
+                { label: 'Avg Ticket Size', value: money(stats.avgTicketSize), color: '#05424A', bg: '#eef5f6', icon: '🎫', sub: `${stats.appointments > 0 ? stats.appointments : (data?.invoices?.length || 0)} estimates` },
+                { label: 'Client Retention Rate', value: `${stats.clientRetentionRate.toFixed(1)}%`, color: '#05424A', bg: '#eef5f6', icon: '🔄', sub: '90-day return rate' },
+                { label: 'Retail Attach Rate', value: `${stats.retailAttachRate.toFixed(1)}%`, color: '#05424A', bg: '#eef5f6', icon: '📦', sub: 'Estimates with products' },
                 { label: 'Service Revenue', value: money(stats.serviceRevenue), color: 'var(--teal)', bg: 'var(--teal-subtle)', icon: '💄', sub: 'This period' },
-                { label: 'Product Revenue', value: money(stats.productRevenue), color: '#3b6ff5', bg: '#eff6ff', icon: '📦', sub: 'This period' },
-                { label: 'New Clients', value: String(stats.newCustomers), color: '#16a34a', bg: '#f0fdf4', icon: '👤', sub: 'First-time visitors' },
+                { label: 'Product Revenue', value: money(stats.productRevenue), color: '#05424A', bg: '#eef5f6', icon: '📦', sub: 'This period' },
+                { label: 'New Clients', value: String(stats.newCustomers), color: '#05424A', bg: '#eef5f6', icon: '👤', sub: 'First-time visitors' },
               ].map((k) => (
                 <motion.div key={k.label} className="stat-card" variants={fadeSlideUp}>
                   <div style={{ width: 38, height: 38, borderRadius: 8, background: k.bg, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20, marginBottom: 4 }}>{k.icon}</div>
@@ -391,7 +391,7 @@ export default function ReportsPage() {
                     <tbody>
                       {stats.top10Services.map((s, i) => (
                         <tr key={s.name}>
-                          <td style={{ fontWeight: 800, color: i < 3 ? '#c49821' : 'var(--muted)' }}>{i + 1}</td>
+                          <td style={{ fontWeight: 800, color: i < 3 ? '#05424A' : 'var(--muted)' }}>{i + 1}</td>
                           <td style={{ fontWeight: 600 }}>{s.name}</td>
                           <td style={{ textAlign: 'center', fontWeight: 700, color: 'var(--teal)' }}>{s.qty}</td>
                           <td style={{ color: 'var(--green)', fontWeight: 700 }}>{money(s.revenue)}</td>
@@ -410,7 +410,7 @@ export default function ReportsPage() {
                     <tbody>
                       {stats.top10Customers.map((c, i) => (
                         <tr key={c.mobile || c.name}>
-                          <td style={{ fontWeight: 800, color: i < 3 ? '#c49821' : 'var(--muted)' }}>{i + 1}</td>
+                          <td style={{ fontWeight: 800, color: i < 3 ? '#05424A' : 'var(--muted)' }}>{i + 1}</td>
                           <td>
                             <div style={{ fontWeight: 700 }}>{c.name}</div>
                             <div style={{ fontSize: 11, color: 'var(--muted)' }}>{c.mobile}</div>
@@ -436,7 +436,7 @@ export default function ReportsPage() {
                     <tbody>
                       {stats.staffLeaderboard.map((s, i) => (
                         <tr key={s.name}>
-                          <td style={{ fontWeight: 800, color: i < 3 ? '#c49821' : 'var(--muted)' }}>{i + 1}</td>
+                          <td style={{ fontWeight: 800, color: i < 3 ? '#05424A' : 'var(--muted)' }}>{i + 1}</td>
                           <td style={{ fontWeight: 700 }}>{s.name}</td>
                           <td style={{ textAlign: 'center', fontWeight: 700, color: 'var(--teal)' }}>{s.services}</td>
                           <td style={{ color: 'var(--green)', fontWeight: 700 }}>{money(s.revenue)}</td>
@@ -486,9 +486,9 @@ export default function ReportsPage() {
                       <td style={{ padding: '10px 14px' }}>📦 Cosmetic Retail Product Sales</td>
                       <td style={{ padding: '10px 14px', textAlign: 'right', fontWeight: 600 }}>{money(stats.productRevenue)}</td>
                     </tr>
-                    <tr style={{ background: '#f0fdf4', fontWeight: 800 }}>
-                      <td style={{ padding: '10px 14px', color: '#166534' }}>Total Gross Revenue (A)</td>
-                      <td style={{ padding: '10px 14px', textAlign: 'right', color: '#15803d' }}>{money(stats.totalRevenue)}</td>
+                    <tr style={{ background: '#eef5f6', fontWeight: 800 }}>
+                      <td style={{ padding: '10px 14px', color: '#032B30' }}>Total Gross Revenue (A)</td>
+                      <td style={{ padding: '10px 14px', textAlign: 'right', color: '#05424A' }}>{money(stats.totalRevenue)}</td>
                     </tr>
 
                     <tr style={{ background: '#f8fafc' }}>
@@ -499,7 +499,7 @@ export default function ReportsPage() {
                       <td style={{ padding: '10px 14px' }}>🛒 Vendor Product Purchases & Stock Refills</td>
                       <td style={{ padding: '10px 14px', textAlign: 'right', fontWeight: 600, color: 'var(--red)' }}>−{money(stats.totalPurchasesCost)}</td>
                     </tr>
-                    <tr style={{ background: '#fffbeb', fontWeight: 700 }}>
+                    <tr style={{ background: '#eef5f6', fontWeight: 700 }}>
                       <td style={{ padding: '10px 14px' }}>Gross Salon Margin (A − B)</td>
                       <td style={{ padding: '10px 14px', textAlign: 'right' }}>{money(stats.grossProfit)}</td>
                     </tr>
@@ -512,11 +512,11 @@ export default function ReportsPage() {
                       <td style={{ padding: '10px 14px' }}>🏢 Salon Operations (Rent, Utilities, Staff Tea, Laundry, Housekeeping)</td>
                       <td style={{ padding: '10px 14px', textAlign: 'right', fontWeight: 600, color: 'var(--red)' }}>−{money(stats.totalOperatingExpenses)}</td>
                     </tr>
-                    <tr style={{ background: stats.netProfit >= 0 ? '#dcfce7' : '#fee2e2', fontWeight: 900, fontSize: 15 }}>
-                      <td style={{ padding: '14px', color: stats.netProfit >= 0 ? '#15803d' : '#b91c1c' }}>
+                    <tr style={{ background: stats.netProfit >= 0 ? '#eef5f6' : '#f1f5f9', fontWeight: 900, fontSize: 15 }}>
+                      <td style={{ padding: '14px', color: stats.netProfit >= 0 ? '#05424A' : '#0f172a' }}>
                         🎉 NET SALON PROFIT / (LOSS)
                       </td>
-                      <td style={{ padding: '14px', textAlign: 'right', color: stats.netProfit >= 0 ? '#15803d' : '#b91c1c' }}>
+                      <td style={{ padding: '14px', textAlign: 'right', color: stats.netProfit >= 0 ? '#05424A' : '#0f172a' }}>
                         {money(stats.netProfit)}
                       </td>
                     </tr>
@@ -540,8 +540,8 @@ export default function ReportsPage() {
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 18, marginBottom: 22 }}>
                 {/* GSTR-1 Output */}
-                <div style={{ border: '1px solid #bfdbfe', borderRadius: 10, padding: 16, background: '#eff6ff' }}>
-                  <h4 style={{ margin: '0 0 10px', color: '#1d4ed8' }}>GSTR-1: Outward Supplies (Sales)</h4>
+                <div style={{ border: '1px solid #c2d7da', borderRadius: 10, padding: 16, background: '#eef5f6' }}>
+                  <h4 style={{ margin: '0 0 10px', color: '#05424A' }}>GSTR-1: Outward Supplies (Sales)</h4>
                   <div style={{ display: 'flex', justifyContent: 'space-between', padding: '6px 0', fontSize: 13 }}>
                     <span>Taxable Turnover:</span>
                     <b>{money(stats.taxableSales)}</b>
@@ -554,15 +554,15 @@ export default function ReportsPage() {
                     <span>State GST (SGST @ 9%):</span>
                     <b>{money(stats.sgstOutput)}</b>
                   </div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', padding: '8px 0 0', borderTop: '1px solid #bfdbfe', fontWeight: 800, color: '#1e40af' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', padding: '8px 0 0', borderTop: '1px solid #c2d7da', fontWeight: 800, color: '#032B30' }}>
                     <span>Total Output GST Liability:</span>
                     <span>{money(stats.totalOutputGst)}</span>
                   </div>
                 </div>
 
                 {/* GSTR-2 Input */}
-                <div style={{ border: '1px solid #bbf7d0', borderRadius: 10, padding: 16, background: '#f0fdf4' }}>
-                  <h4 style={{ margin: '0 0 10px', color: '#15803d' }}>GSTR-2: Inward Supplies (Purchases ITC)</h4>
+                <div style={{ border: '1px solid #c2d7da', borderRadius: 10, padding: 16, background: '#eef5f6' }}>
+                  <h4 style={{ margin: '0 0 10px', color: '#05424A' }}>GSTR-2: Inward Supplies (Purchases ITC)</h4>
                   <div style={{ display: 'flex', justifyContent: 'space-between', padding: '6px 0', fontSize: 13 }}>
                     <span>Taxable Purchases:</span>
                     <b>{money(stats.taxablePurchases)}</b>
@@ -575,7 +575,7 @@ export default function ReportsPage() {
                     <span>Input SGST Credit:</span>
                     <b>{money(stats.sgstInput)}</b>
                   </div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', padding: '8px 0 0', borderTop: '1px solid #bbf7d0', fontWeight: 800, color: '#166534' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', padding: '8px 0 0', borderTop: '1px solid #c2d7da', fontWeight: 800, color: '#032B30' }}>
                     <span>Total Eligible Input Credit (ITC):</span>
                     <span>{money(stats.totalInputGst)}</span>
                   </div>
@@ -709,12 +709,12 @@ export default function ReportsPage() {
                 </div>
                 <div style={{ background: '#f8fafc', padding: 18, borderRadius: 10, border: '1px solid var(--border)' }}>
                   <div style={{ fontSize: 12, color: 'var(--muted)', fontWeight: 600 }}>Retail Valuation (Sell Price)</div>
-                  <div style={{ fontSize: 24, fontWeight: 800, color: '#16a34a', marginTop: 4 }}>{money(stats.inventoryRetail)}</div>
+                  <div style={{ fontSize: 24, fontWeight: 800, color: '#05424A', marginTop: 4 }}>{money(stats.inventoryRetail)}</div>
                   <div style={{ fontSize: 11, color: 'var(--muted)', marginTop: 2 }}>Potential revenue if 100% sold</div>
                 </div>
                 <div style={{ background: '#f8fafc', padding: 18, borderRadius: 10, border: '1px solid var(--border)' }}>
                   <div style={{ fontSize: 12, color: 'var(--muted)', fontWeight: 600 }}>Projected Gross Inventory Profit</div>
-                  <div style={{ fontSize: 24, fontWeight: 800, color: '#e69a22', marginTop: 4 }}>
+                  <div style={{ fontSize: 24, fontWeight: 800, color: '#05424A', marginTop: 4 }}>
                     {money(stats.inventoryRetail - stats.inventoryValue)}
                   </div>
                   <div style={{ fontSize: 11, color: 'var(--muted)', marginTop: 2 }}>Retail Value − Cost Value</div>

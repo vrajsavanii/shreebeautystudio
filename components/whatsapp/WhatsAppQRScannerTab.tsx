@@ -70,26 +70,26 @@ export default function WhatsAppQRScannerTab({
     {
       title: 'Smart Messaging',
       desc: 'Bills, party statements, reminders and all transactions are shared instantly from a smart panel.',
-      icon: <Zap size={44} color="#0284c7" />,
+      icon: <Zap size={44} color="#05424A" />,
       tag: '1-Click Automation',
-      pillColor: '#e0f2fe',
-      textColor: '#0369a1',
+      pillColor: '#eef5f6',
+      textColor: '#05424A',
     },
     {
       title: 'Party Smart Connect',
       desc: 'Send booking confirmations with Google Calendar links and studio map directions in 1 click.',
-      icon: <Smartphone size={44} color="#16a34a" />,
+      icon: <Smartphone size={44} color="#05424A" />,
       tag: 'Calendar & Maps',
-      pillColor: '#dcfce7',
-      textColor: '#15803d',
+      pillColor: '#eef5f6',
+      textColor: '#05424A',
     },
     {
       title: 'Safety & Security',
       desc: 'All messages are end-to-end encrypted, keeping your data fully protected.',
-      icon: <ShieldCheck size={44} color="#7c3aed" />,
+      icon: <ShieldCheck size={44} color="#05424A" />,
       tag: 'E2E Encryption',
-      pillColor: '#f3e8ff',
-      textColor: '#6b21a8',
+      pillColor: '#eef5f6',
+      textColor: '#032B30',
     },
   ];
 
@@ -117,14 +117,14 @@ export default function WhatsAppQRScannerTab({
       {/* ── LEFT PANE: LIGHT BLUE CAROUSEL (ROTATES EVERY 3 SECONDS) ── */}
       <div
         style={{
-          background: 'linear-gradient(145deg, #f0f9ff 0%, #e0f2fe 100%)',
+          background: 'linear-gradient(145deg, #eef5f6 0%, #eef5f6 100%)',
           padding: '40px 32px',
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'space-between',
           textAlign: 'center',
-          borderRight: '1px solid #bae6fd',
+          borderRight: '1px solid #c2d7da',
         }}
       >
         <div style={{ width: '100%', maxWidth: 380 }}>
@@ -139,8 +139,8 @@ export default function WhatsAppQRScannerTab({
               borderRadius: 99,
               fontSize: 12,
               fontWeight: 800,
-              color: '#0369a1',
-              boxShadow: '0 2px 6px rgba(2,132,199,0.12)',
+              color: '#05424A',
+              boxShadow: '0 2px 6px rgba(5, 66, 74,0.12)',
               marginBottom: 32,
             }}
           >
@@ -173,8 +173,8 @@ export default function WhatsAppQRScannerTab({
                   alignItems: 'center',
                   justifyContent: 'center',
                   marginBottom: 24,
-                  boxShadow: '0 12px 28px -6px rgba(2, 132, 199, 0.18)',
-                  border: '2px solid #bae6fd',
+                  boxShadow: '0 12px 28px -6px rgba(5, 66, 74, 0.18)',
+                  border: '2px solid #c2d7da',
                 }}
               >
                 {currentSlide.icon}
@@ -236,7 +236,7 @@ export default function WhatsAppQRScannerTab({
                 width: activeSlide === idx ? 24 : 8,
                 height: 8,
                 borderRadius: 99,
-                background: activeSlide === idx ? '#0284c7' : '#94a3b8',
+                background: activeSlide === idx ? '#05424A' : '#94a3b8',
                 border: 'none',
                 cursor: 'pointer',
                 transition: 'all 0.25s ease',
@@ -275,9 +275,9 @@ export default function WhatsAppQRScannerTab({
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: 6,
-                background: '#dcfce7',
-                border: '1px solid #86efac',
-                color: '#15803d',
+                background: '#eef5f6',
+                border: '1px solid #c2d7da',
+                color: '#05424A',
                 padding: '4px 14px',
                 borderRadius: 99,
                 fontSize: 12,
@@ -290,8 +290,8 @@ export default function WhatsAppQRScannerTab({
                   width: 8,
                   height: 8,
                   borderRadius: '50%',
-                  background: '#16a34a',
-                  boxShadow: '0 0 0 3px rgba(34, 197, 94, 0.25)',
+                  background: '#05424A',
+                  boxShadow: '0 0 0 3px rgba(5, 66, 74, 0.25)',
                 }}
               />
               <span>Live &amp; Connected</span>
@@ -303,8 +303,8 @@ export default function WhatsAppQRScannerTab({
                 width: 90,
                 height: 90,
                 borderRadius: '50%',
-                background: 'linear-gradient(135deg, #22c55e 0%, #16a34a 100%)',
-                boxShadow: '0 12px 28px -4px rgba(22, 163, 74, 0.45)',
+                background: 'linear-gradient(135deg, #05424A 0%, #05424A 100%)',
+                boxShadow: '0 12px 28px -4px rgba(5, 66, 74, 0.45)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -354,15 +354,15 @@ export default function WhatsAppQRScannerTab({
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <span style={{ color: '#16a34a', fontWeight: 800 }}>✓</span>
+                <span style={{ color: '#05424A', fontWeight: 800 }}>✓</span>
                 <span>Real-time WhatsApp Web live chat active</span>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <span style={{ color: '#16a34a', fontWeight: 800 }}>✓</span>
+                <span style={{ color: '#05424A', fontWeight: 800 }}>✓</span>
                 <span>Send PDF estimates &amp; party statements in 1-click</span>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <span style={{ color: '#16a34a', fontWeight: 800 }}>✓</span>
+                <span style={{ color: '#05424A', fontWeight: 800 }}>✓</span>
                 <span>Automated appointment reminders &amp; wishes</span>
               </div>
             </div>
@@ -375,7 +375,7 @@ export default function WhatsAppQRScannerTab({
                   onClick={onOpenChat}
                   style={{
                     flex: 1,
-                    background: 'linear-gradient(135deg, #05424A 0%, #0a6572 100%)',
+                    background: 'linear-gradient(135deg, #05424A 0%, #0a5a65 100%)',
                     color: '#ffffff',
                     border: 'none',
                     borderRadius: 10,
@@ -485,7 +485,7 @@ export default function WhatsAppQRScannerTab({
                       width: 36,
                       height: 36,
                       borderRadius: '50%',
-                      background: '#25D366',
+                      background: '#05424A',
                       border: '2.5px solid #ffffff',
                       boxShadow: '0 2px 6px rgba(0,0,0,0.18)',
                       display: 'flex',
@@ -517,7 +517,7 @@ export default function WhatsAppQRScannerTab({
                         padding: 16,
                       }}
                     >
-                      <RefreshCw size={28} color="#25D366" style={{ marginBottom: 8 }} />
+                      <RefreshCw size={28} color="#05424A" style={{ marginBottom: 8 }} />
                       <span style={{ fontSize: 13, fontWeight: 700, margin: '0 0 4px' }}>
                         QR expired, click to reload
                       </span>
@@ -614,7 +614,7 @@ export default function WhatsAppQRScannerTab({
           />
           <span>
             Proceed with{' '}
-            <span style={{ color: '#0284c7', textDecoration: 'underline', fontWeight: 600 }}>
+            <span style={{ color: '#05424A', textDecoration: 'underline', fontWeight: 600 }}>
               Standard Usage Terms
             </span>
           </span>

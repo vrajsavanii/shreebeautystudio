@@ -2790,7 +2790,7 @@ function BillingContent() {
             fontSize: 11.5,
             fontWeight: 700,
             boxShadow: '0 6px 20px rgba(5, 66, 74, 0.35)',
-            border: '1px solid rgba(234, 186, 56, 0.65)',
+            border: '1px solid rgba(5, 66, 74, 0.65)',
             display: 'inline-flex',
             alignItems: 'center',
             gap: 6,
@@ -2848,7 +2848,7 @@ function BillingContent() {
       <div className="mobile-tab-swipe-bar no-print">
         <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
           <span style={{ fontSize: 11, fontWeight: 700, color: '#05424A', display: 'flex', alignItems: 'center', gap: 4 }}>
-            <Sparkles size={12} color="#EABA38" />
+            <Sparkles size={12} color="#05424A" />
             {tabs.find((t) => t.id === activeTab)?.label}
           </span>
           <span style={{ fontSize: 10, color: '#64748b' }}>
@@ -3003,7 +3003,7 @@ function BillingContent() {
                           Exp: {fmtExpiry(l.expiry)}{l.batch ? ` · Batch: ${l.batch}` : ''}
                         </div>
                       )}
-                      {discAmt > 0 && <div style={{ fontSize: 9.5, color: '#15803d' }}>(Disc: −₹{discAmt})</div>}
+                      {discAmt > 0 && <div style={{ fontSize: 9.5, color: '#05424A' }}>(Disc: −₹{discAmt})</div>}
                     </td>
                     <td style={{ textAlign: 'center', verticalAlign: 'middle', padding: '5px 4px', fontSize: 12, color: '#334155' }}>{l.qty}</td>
                     <td style={{ textAlign: 'center', verticalAlign: 'middle', padding: '5px 4px', fontSize: 12, color: '#334155' }}>{Number(l.price).toLocaleString('en-IN')}</td>
@@ -3109,8 +3109,8 @@ function BillingContent() {
                     fontSize: 13.5,
                     fontWeight: 600,
                     color: '#05424A',
-                    background: '#E2F7F4',
-                    border: '1px solid #7EDAD0',
+                    background: '#eef5f6',
+                    border: '1px solid #c2d7da',
                     borderRadius: 4,
                     padding: '2px 8px',
                     cursor: 'pointer',
@@ -3243,19 +3243,19 @@ function BillingContent() {
                 >
                   <span
                     style={{
-                      color: '#16a34a',
+                      color: '#05424A',
                       fontWeight: 700,
                       display: 'inline-flex',
                       alignItems: 'center',
                       gap: 3,
-                      background: '#f0fdf4',
+                      background: '#eef5f6',
                       padding: '1px 5px',
                       borderRadius: 4,
-                      border: '1px solid #bbf7d0',
+                      border: '1px solid #c2d7da',
                     }}
                     title={`Incoming message received. Meta Cloud API dispatch is ₹0 until ${cust24hStatus.expiresAt}`}
                   >
-                    <span style={{ width: 4, height: 4, borderRadius: '50%', background: '#16a34a', display: 'inline-block' }} />
+                    <span style={{ width: 4, height: 4, borderRadius: '50%', background: '#05424A', display: 'inline-block' }} />
                     🟢 24h Free ({cust24hStatus.formattedRemaining})
                   </span>
                 </div>
@@ -3395,9 +3395,9 @@ function BillingContent() {
                     fontSize: 11.5,
                     fontWeight: 700,
                     borderRadius: 7,
-                    border: '1px solid #fed7aa',
-                    background: '#fff7ed',
-                    color: '#c2410c',
+                    border: '1px solid #c2d7da',
+                    background: '#eef5f6',
+                    color: '#05424A',
                     cursor: 'pointer',
                     display: 'inline-flex',
                     alignItems: 'center',
@@ -3406,7 +3406,7 @@ function BillingContent() {
                 >
                   <PauseCircle size={13} />
                   <span>Hold Bill</span>
-                  <span style={{ fontSize: 9, opacity: 0.8, padding: '0 3px', background: '#ffedd5', borderRadius: 3 }}>F7</span>
+                  <span style={{ fontSize: 9, opacity: 0.8, padding: '0 3px', background: '#eef5f6', borderRadius: 3 }}>F7</span>
                 </button>
 
                 {/* Recall Held Bills Button */}
@@ -3419,9 +3419,9 @@ function BillingContent() {
                       fontSize: 11.5,
                       fontWeight: 800,
                       borderRadius: 7,
-                      border: '1px solid #bbf7d0',
-                      background: '#f0fdf4',
-                      color: '#15803d',
+                      border: '1px solid #c2d7da',
+                      background: '#eef5f6',
+                      color: '#05424A',
                       cursor: 'pointer',
                       display: 'inline-flex',
                       alignItems: 'center',
@@ -3446,8 +3446,8 @@ function BillingContent() {
                     fontWeight: 600,
                     borderRadius: 7,
                     border: '1px solid #e2e8f0',
-                    background: posAudioMuted ? '#fef2f2' : '#f8fafc',
-                    color: posAudioMuted ? '#dc2626' : '#475569',
+                    background: posAudioMuted ? '#f1f5f9' : '#f8fafc',
+                    color: posAudioMuted ? '#0f172a' : '#475569',
                     cursor: 'pointer',
                     display: 'inline-flex',
                     alignItems: 'center',
@@ -3561,12 +3561,12 @@ function BillingContent() {
                     alignItems: 'center',
                     marginBottom: 8,
                     padding: '6px 10px',
-                    background: editingInvoiceId ? '#eff6ff' : '#f0fdf4',
+                    background: editingInvoiceId ? '#eef5f6' : '#eef5f6',
                     borderRadius: 8,
-                    border: editingInvoiceId ? '1px solid #bfdbfe' : '1px solid #bbf7d0',
+                    border: editingInvoiceId ? '1px solid #c2d7da' : '1px solid #c2d7da',
                   }}
                 >
-                  <span style={{ fontSize: 12, fontWeight: 700, color: editingInvoiceId ? '#1d4ed8' : '#15803d' }}>
+                  <span style={{ fontSize: 12, fontWeight: 700, color: editingInvoiceId ? '#05424A' : '#05424A' }}>
                     {editingInvoiceId
                       ? `✎ Editing Estimate: ${formatEstimateNo(data?.invoices?.find((i) => i.id === editingInvoiceId)?.no)}`
                       : `Appt: ${appointmentRef}`}
@@ -3576,7 +3576,7 @@ function BillingContent() {
                       type="button"
                       className="btn btn-ghost btn-sm"
                       onClick={cancelEditInvoice}
-                      style={{ fontSize: 11, padding: '2px 8px', height: 24, borderRadius: 6, color: '#dc2626' }}
+                      style={{ fontSize: 11, padding: '2px 8px', height: 24, borderRadius: 6, color: '#0f172a' }}
                     >
                       Cancel Edit
                     </button>
@@ -3670,9 +3670,9 @@ function BillingContent() {
                           padding: '0 10px',
                           fontSize: 16,
                           fontWeight: 700,
-                          border: '1.5px solid #f472b6',
-                          background: '#fff1f2',
-                          color: '#9d174d',
+                          border: '1.5px solid #0a5a65',
+                          background: '#f1f5f9',
+                          color: '#032B30',
                           borderRadius: 7,
                           cursor: 'pointer',
                           display: 'inline-flex',
@@ -3697,10 +3697,10 @@ function BillingContent() {
                         <option value="" disabled>
                           👑 Bridal ({data.bridal.length})
                         </option>
-                        <option value="__new__" style={{ fontWeight: 800, color: '#be185d', background: '#fdf2f8' }}>
+                        <option value="__new__" style={{ fontWeight: 800, color: '#05424A', background: '#eef5f6' }}>
                           ✨ + New Bridal Booking
                         </option>
-                        <option value="__manage__" style={{ fontWeight: 700, color: '#4338ca', background: '#eef2ff' }}>
+                        <option value="__manage__" style={{ fontWeight: 700, color: '#05424A', background: '#eef5f6' }}>
                           ✎ View / Edit / Delete Bookings
                         </option>
                         {data.bridal.map((b) => {
@@ -3757,9 +3757,9 @@ function BillingContent() {
                           fontSize: 10.5,
                           fontWeight: 700,
                           borderRadius: 6,
-                          border: '1px solid #fecdd3',
-                          background: '#fff1f2',
-                          color: '#e11d48',
+                          border: '1px solid #cbd5e1',
+                          background: '#f1f5f9',
+                          color: '#05424A',
                           display: 'inline-flex',
                           alignItems: 'center',
                           gap: 3,
@@ -3846,10 +3846,10 @@ function BillingContent() {
                             gridTemplateColumns: layoutOrientation === 'up-down' ? 'minmax(180px, 1fr) 58px 90px 105px 95px 32px' : 'minmax(140px, 2fr) 52px 80px 92px 84px 30px',
                             gap: 6,
                             alignItems: 'center',
-                            background: isBelowBuy ? 'rgba(254, 242, 242, 0.75)' : 'transparent',
+                            background: isBelowBuy ? 'rgba(241, 245, 249, 0.75)' : 'transparent',
                             borderRadius: 6,
                             padding: isBelowBuy ? '3px 4px' : '0',
-                            border: isBelowBuy ? '1.5px solid #fca5a5' : 'none',
+                            border: isBelowBuy ? '1.5px solid #cbd5e1' : 'none',
                           }}
                         >
                         {/* Item Name + Type Badge */}
@@ -3914,9 +3914,9 @@ function BillingContent() {
                                     padding: '1px 5px',
                                     borderRadius: 4,
                                     fontWeight: 700,
-                                    background: isOutOfStock ? '#fef2f2' : isLowStock ? '#fff7ed' : '#f0fdf4',
-                                    color: isOutOfStock ? '#dc2626' : isLowStock ? '#c2410c' : '#15803d',
-                                    border: `1px solid ${isOutOfStock ? '#fca5a5' : isLowStock ? '#fed7aa' : '#bbf7d0'}`,
+                                    background: isOutOfStock ? '#f1f5f9' : isLowStock ? '#eef5f6' : '#eef5f6',
+                                    color: isOutOfStock ? '#0f172a' : isLowStock ? '#05424A' : '#05424A',
+                                    border: `1px solid ${isOutOfStock ? '#cbd5e1' : isLowStock ? '#c2d7da' : '#c2d7da'}`,
                                     display: 'inline-flex',
                                     alignItems: 'center',
                                     gap: 2,
@@ -3935,9 +3935,9 @@ function BillingContent() {
                                       padding: '1px 5px',
                                       borderRadius: 4,
                                       fontWeight: 700,
-                                      background: isExpired ? '#fef2f2' : '#f8fafc',
-                                      color: isExpired ? '#dc2626' : '#05424A',
-                                      border: `1px solid ${isExpired ? '#fca5a5' : '#cbd5e1'}`,
+                                      background: isExpired ? '#f1f5f9' : '#f8fafc',
+                                      color: isExpired ? '#0f172a' : '#05424A',
+                                      border: `1px solid ${isExpired ? '#cbd5e1' : '#cbd5e1'}`,
                                       display: 'inline-flex',
                                       alignItems: 'center',
                                       gap: 2,
@@ -3967,9 +3967,9 @@ function BillingContent() {
                                       fontSize: 9.5,
                                       padding: '0 4px',
                                       borderRadius: 4,
-                                      border: '1px solid #93c5fd',
-                                      background: '#eff6ff',
-                                      color: '#1d4ed8',
+                                      border: '1px solid #c2d7da',
+                                      background: '#eef5f6',
+                                      color: '#05424A',
                                       fontWeight: 700,
                                       cursor: 'pointer',
                                     }}
@@ -4000,9 +4000,9 @@ function BillingContent() {
                                       padding: '1.5px 6px',
                                       borderRadius: 4,
                                       fontWeight: 800,
-                                      background: '#fee2e2',
-                                      color: '#b91c1c',
-                                      border: '1.5px solid #ef4444',
+                                      background: '#f1f5f9',
+                                      color: '#0f172a',
+                                      border: '1.5px solid #0f172a',
                                       display: 'inline-flex',
                                       alignItems: 'center',
                                       gap: 3,
@@ -4125,9 +4125,9 @@ function BillingContent() {
                                 height: 36,
                                 fontSize: 15.5,
                                 padding: '0 6px',
-                                border: isLoss ? '1.5px solid #ef4444' : '1px solid #cbd5e1',
-                                background: isLoss ? '#fef2f2' : '#ffffff',
-                                color: isLoss ? '#dc2626' : 'inherit',
+                                border: isLoss ? '1.5px solid #0f172a' : '1px solid #cbd5e1',
+                                background: isLoss ? '#f1f5f9' : '#ffffff',
+                                color: isLoss ? '#0f172a' : 'inherit',
                                 fontWeight: isLoss ? 800 : 400,
                                 borderRadius: 6,
                               }}
@@ -4161,10 +4161,10 @@ function BillingContent() {
                                   height: 36,
                                   fontSize: 15.5,
                                   padding: '0 4px',
-                                  border: isLoss ? '1.5px solid #ef4444' : '1px solid #cbd5e1',
-                                  background: isLoss ? '#fef2f2' : '#ffffff',
+                                  border: isLoss ? '1.5px solid #0f172a' : '1px solid #cbd5e1',
+                                  background: isLoss ? '#f1f5f9' : '#ffffff',
                                   borderRadius: 6,
-                                  color: isLoss ? '#dc2626' : (Number(line.discount || 0) > 0 ? '#16a34a' : 'inherit'),
+                                  color: isLoss ? '#0f172a' : (Number(line.discount || 0) > 0 ? '#05424A' : 'inherit'),
                                   fontWeight: 700,
                                 }}
                               />
@@ -4178,10 +4178,10 @@ function BillingContent() {
                                   fontSize: 13,
                                   fontWeight: 700,
                                   borderRadius: 5,
-                                  color: isLoss ? '#dc2626' : ((line.discountType || '%') === '%' ? '#2563eb' : '#05424A'),
+                                  color: isLoss ? '#0f172a' : ((line.discountType || '%') === '%' ? '#05424A' : '#05424A'),
                                   background:
-                                    isLoss ? '#fee2e2' : ((line.discountType || '%') === '%' ? '#eff6ff' : '#f0fdf4'),
-                                  border: isLoss ? '1px solid #fca5a5' : '1px solid #cbd5e1',
+                                    isLoss ? '#f1f5f9' : ((line.discountType || '%') === '%' ? '#eef5f6' : '#eef5f6'),
+                                  border: isLoss ? '1px solid #cbd5e1' : '1px solid #cbd5e1',
                                   flexShrink: 0,
                                 }}
                                 title={`Toggle Discount Unit: currently ${line.discountType || '%'}`}
@@ -4207,8 +4207,8 @@ function BillingContent() {
                                 style={{
                                   fontSize: 16,
                                   fontWeight: 800,
-                                  color: isLoss ? '#dc2626' : '#0f172a',
-                                  background: isLoss ? '#fee2e2' : 'transparent',
+                                  color: isLoss ? '#0f172a' : '#0f172a',
+                                  background: isLoss ? '#f1f5f9' : 'transparent',
                                   padding: isLoss ? '1px 5px' : '0',
                                   borderRadius: 4,
                                   display: 'inline-block',
@@ -4222,7 +4222,7 @@ function BillingContent() {
                                     display: 'block',
                                     fontSize: 8.5,
                                     fontWeight: 800,
-                                    color: '#b91c1c',
+                                    color: '#0f172a',
                                     lineHeight: 1.1,
                                     marginTop: 1,
                                     letterSpacing: -0.2,
@@ -4274,14 +4274,14 @@ function BillingContent() {
                       <div
                         key={idx}
                         style={{
-                          background: isBelowBuy ? '#fff7f7' : '#ffffff',
-                          border: isBelowBuy ? '1.5px solid #ef4444' : '1px solid #e2e8f0',
+                          background: isBelowBuy ? '#f8fafc' : '#ffffff',
+                          border: isBelowBuy ? '1.5px solid #0f172a' : '1px solid #e2e8f0',
                           borderRadius: 7,
                           padding: '5px 7px',
                           display: 'flex',
                           flexDirection: 'column',
                           gap: 4,
-                          boxShadow: isBelowBuy ? '0 1px 4px rgba(239, 68, 68, 0.15)' : '0 1px 2px rgba(0,0,0,0.02)',
+                          boxShadow: isBelowBuy ? '0 1px 4px rgba(15, 23, 42, 0.15)' : '0 1px 2px rgba(0,0,0,0.02)',
                         }}
                       >
                       <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
@@ -4350,9 +4350,9 @@ function BillingContent() {
                                 padding: '1px 4px',
                                 borderRadius: 4,
                                 fontWeight: 700,
-                                background: isOutOfStock ? '#fef2f2' : isLowStock ? '#fff7ed' : '#f0fdf4',
-                                color: isOutOfStock ? '#dc2626' : isLowStock ? '#c2410c' : '#15803d',
-                                border: `1px solid ${isOutOfStock ? '#fca5a5' : isLowStock ? '#fed7aa' : '#bbf7d0'}`,
+                                background: isOutOfStock ? '#f1f5f9' : isLowStock ? '#eef5f6' : '#eef5f6',
+                                color: isOutOfStock ? '#0f172a' : isLowStock ? '#05424A' : '#05424A',
+                                border: `1px solid ${isOutOfStock ? '#cbd5e1' : isLowStock ? '#c2d7da' : '#c2d7da'}`,
                               }}
                             >
                               📦 Stock: {stock}
@@ -4365,9 +4365,9 @@ function BillingContent() {
                                   padding: '1px 4px',
                                   borderRadius: 4,
                                   fontWeight: 700,
-                                  background: isExpired ? '#fef2f2' : '#f8fafc',
-                                  color: isExpired ? '#dc2626' : '#05424A',
-                                  border: `1px solid ${isExpired ? '#fca5a5' : '#cbd5e1'}`,
+                                  background: isExpired ? '#f1f5f9' : '#f8fafc',
+                                  color: isExpired ? '#0f172a' : '#05424A',
+                                  border: `1px solid ${isExpired ? '#cbd5e1' : '#cbd5e1'}`,
                                 }}
                               >
                                 ⏳ Exp: {fmtExpiry(expDate)}
@@ -4389,9 +4389,9 @@ function BillingContent() {
                                   fontSize: 9.5,
                                   padding: '0 4px',
                                   borderRadius: 4,
-                                  border: '1px solid #93c5fd',
-                                  background: '#eff6ff',
-                                  color: '#1d4ed8',
+                                  border: '1px solid #c2d7da',
+                                  background: '#eef5f6',
+                                  color: '#05424A',
                                   fontWeight: 700,
                                 }}
                               >
@@ -4414,9 +4414,9 @@ function BillingContent() {
                                   padding: '1px 5px',
                                   borderRadius: 4,
                                   fontWeight: 800,
-                                  background: '#fee2e2',
-                                  color: '#b91c1c',
-                                  border: '1.5px solid #ef4444',
+                                  background: '#f1f5f9',
+                                  color: '#0f172a',
+                                  border: '1.5px solid #0f172a',
                                   display: 'inline-flex',
                                   alignItems: 'center',
                                   gap: 2,
@@ -4532,7 +4532,7 @@ function BillingContent() {
                           return (
                             <>
                               <div>
-                                <span style={{ fontSize: 11, color: isLoss ? '#dc2626' : '#64748b', display: 'block', fontWeight: 700, marginBottom: 2 }}>
+                                <span style={{ fontSize: 11, color: isLoss ? '#0f172a' : '#64748b', display: 'block', fontWeight: 700, marginBottom: 2 }}>
                                   RATE (₹)
                                 </span>
                                 <input
@@ -4549,15 +4549,15 @@ function BillingContent() {
                                     height: 36,
                                     fontSize: 17,
                                     padding: '0 6px',
-                                    border: isLoss ? '1.5px solid #ef4444' : '1px solid #cbd5e1',
-                                    background: isLoss ? '#fef2f2' : '#ffffff',
-                                    color: isLoss ? '#dc2626' : 'inherit',
+                                    border: isLoss ? '1.5px solid #0f172a' : '1px solid #cbd5e1',
+                                    background: isLoss ? '#f1f5f9' : '#ffffff',
+                                    color: isLoss ? '#0f172a' : 'inherit',
                                     fontWeight: isLoss ? 800 : 600,
                                   }}
                                 />
                               </div>
                               <div>
-                                <span style={{ fontSize: 11, color: isLoss ? '#dc2626' : '#64748b', display: 'block', fontWeight: 700, marginBottom: 2 }}>
+                                <span style={{ fontSize: 11, color: isLoss ? '#0f172a' : '#64748b', display: 'block', fontWeight: 700, marginBottom: 2 }}>
                                   DISCOUNT
                                 </span>
                                 <div style={{ display: 'flex', gap: 2 }}>
@@ -4579,9 +4579,9 @@ function BillingContent() {
                                       padding: '0 6px',
                                       flex: 1,
                                       minWidth: 0,
-                                      border: isLoss ? '1.5px solid #ef4444' : '1px solid #cbd5e1',
-                                      background: isLoss ? '#fef2f2' : '#ffffff',
-                                      color: isLoss ? '#dc2626' : (Number(line.discount || 0) > 0 ? '#16a34a' : 'inherit'),
+                                      border: isLoss ? '1.5px solid #0f172a' : '1px solid #cbd5e1',
+                                      background: isLoss ? '#f1f5f9' : '#ffffff',
+                                      color: isLoss ? '#0f172a' : (Number(line.discount || 0) > 0 ? '#05424A' : 'inherit'),
                                       fontWeight: 700,
                                     }}
                                   />
@@ -4595,9 +4595,9 @@ function BillingContent() {
                                       fontSize: 15,
                                       fontWeight: 800,
                                       borderRadius: 4,
-                                      color: isLoss ? '#dc2626' : ((line.discountType || '%') === '%' ? '#2563eb' : '#05424A'),
-                                      background: isLoss ? '#fee2e2' : ((line.discountType || '%') === '%' ? '#eff6ff' : '#f0fdf4'),
-                                      border: isLoss ? '1px solid #fca5a5' : '1px solid #cbd5e1',
+                                      color: isLoss ? '#0f172a' : ((line.discountType || '%') === '%' ? '#05424A' : '#05424A'),
+                                      background: isLoss ? '#f1f5f9' : ((line.discountType || '%') === '%' ? '#eef5f6' : '#eef5f6'),
+                                      border: isLoss ? '1px solid #cbd5e1' : '1px solid #cbd5e1',
                                     }}
                                     onClick={() =>
                                       setLine(idx, {
@@ -4610,15 +4610,15 @@ function BillingContent() {
                                 </div>
                               </div>
                               <div style={{ textAlign: 'right', minWidth: 60 }}>
-                                <span style={{ fontSize: 11, color: isLoss ? '#dc2626' : '#64748b', display: 'block', fontWeight: 700, marginBottom: 2 }}>
+                                <span style={{ fontSize: 11, color: isLoss ? '#0f172a' : '#64748b', display: 'block', fontWeight: 700, marginBottom: 2 }}>
                                   TOTAL
                                 </span>
                                 <span
                                   style={{
                                     fontSize: 17.5,
                                     fontWeight: 900,
-                                    color: isLoss ? '#dc2626' : '#0f172a',
-                                    background: isLoss ? '#fee2e2' : 'transparent',
+                                    color: isLoss ? '#0f172a' : '#0f172a',
+                                    background: isLoss ? '#f1f5f9' : 'transparent',
                                     padding: isLoss ? '1px 4px' : '0',
                                     borderRadius: 4,
                                     display: 'inline-block',
@@ -4632,7 +4632,7 @@ function BillingContent() {
                                       display: 'block',
                                       fontSize: 8.5,
                                       fontWeight: 800,
-                                      color: '#b91c1c',
+                                      color: '#0f172a',
                                       lineHeight: 1.1,
                                       marginTop: 1,
                                     }}
@@ -4670,7 +4670,7 @@ function BillingContent() {
                       display: 'flex',
                       gap: 8,
                       flexWrap: 'wrap',
-                      background: 'linear-gradient(135deg, #05424a10, #eaba3815)',
+                      background: 'linear-gradient(135deg, rgba(5, 66, 74, 0.06), rgba(5, 66, 74, 0.08))',
                       border: '1px solid #05424A',
                       borderRadius: 8,
                       padding: '5px 8px',
@@ -4686,11 +4686,11 @@ function BillingContent() {
                       <span
                         style={{
                           fontSize: 10.5,
-                          background: '#eaba3825',
+                          background: 'rgba(5, 66, 74, 0.14)',
                           borderRadius: 5,
                           padding: '1.5px 5px',
                           fontWeight: 700,
-                          color: '#92741a',
+                          color: '#05424A',
                         }}
                       >
                         ⭐ {selectedCustomerObj.loyaltyPoints || 0} pts
@@ -4700,7 +4700,7 @@ function BillingContent() {
                       <span
                         style={{
                           fontSize: 10.5,
-                          background: '#05424a15',
+                          background: 'rgba(5, 66, 74, 0.09)',
                           borderRadius: 5,
                           padding: '1.5px 5px',
                           fontWeight: 700,
@@ -4727,19 +4727,19 @@ function BillingContent() {
                 >
                   {/* Conditional Discounts/Advance/Loyalty/Wallet badges if active */}
                   {totalAllDiscount > 0 && (
-                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, color: '#16a34a', fontWeight: 600 }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, color: '#05424A', fontWeight: 600 }}>
                       <span>Discounts:</span>
                       <span>−{money(totalAllDiscount)}</span>
                     </div>
                   )}
                   {pointsDiscountAmount > 0 && (
-                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, color: '#16a34a', fontWeight: 600 }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, color: '#05424A', fontWeight: 600 }}>
                       <span>Redeemed Points:</span>
                       <span>−{money(pointsDiscountAmount)}</span>
                     </div>
                   )}
                   {Number(useWallet || 0) > 0 && (
-                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, color: '#15803d', fontWeight: 600 }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, color: '#05424A', fontWeight: 600 }}>
                       <span>Paid from Wallet:</span>
                       <span>−{money(Number(useWallet || 0))}</span>
                     </div>
@@ -4799,7 +4799,7 @@ function BillingContent() {
                             border: '2px solid #05424A',
                             borderRadius: 7,
                             padding: '0 6px',
-                            background: '#f0fdfa',
+                            background: '#eef5f6',
                           }}
                         />
                       </div>
@@ -4846,9 +4846,9 @@ function BillingContent() {
                         style={{
                           fontSize: 14.5,
                           fontWeight: 700,
-                          color: balance > 0 ? '#dc2626' : '#16a34a',
-                          background: balance > 0 ? '#fee2e2' : '#f0fdf4',
-                          border: balance > 0 ? '1px solid #fca5a5' : '1px solid #bbf7d0',
+                          color: balance > 0 ? '#0f172a' : '#05424A',
+                          background: balance > 0 ? '#f1f5f9' : '#eef5f6',
+                          border: balance > 0 ? '1px solid #cbd5e1' : '1px solid #c2d7da',
                           padding: '2px 8px',
                           borderRadius: 5,
                         }}
@@ -4867,7 +4867,7 @@ function BillingContent() {
                           userSelect: 'none',
                           fontSize: 14.5,
                           fontWeight: 700,
-                          color: balance === 0 ? '#16a34a' : '#05424A',
+                          color: balance === 0 ? '#05424A' : '#05424A',
                         }}
                       >
                         <input
@@ -4886,7 +4886,7 @@ function BillingContent() {
                               }
                             }
                           }}
-                          style={{ accentColor: '#16a34a', cursor: 'pointer', width: 17, height: 17 }}
+                          style={{ accentColor: '#05424A', cursor: 'pointer', width: 17, height: 17 }}
                         />
                         <span>Fully Paid</span>
                       </label>
@@ -5101,9 +5101,9 @@ function BillingContent() {
                     marginBottom: 4,
                     padding: '8px 12px',
                     borderRadius: 8,
-                    background: '#fef2f2',
-                    border: '1.5px solid #ef4444',
-                    color: '#991b1b',
+                    background: '#f1f5f9',
+                    border: '1.5px solid #0f172a',
+                    color: '#0f172a',
                     fontSize: 11.5,
                     fontWeight: 700,
                     display: 'flex',
@@ -5113,10 +5113,10 @@ function BillingContent() {
                 >
                   <span style={{ fontSize: 18 }}>⛔</span>
                   <div style={{ flex: 1 }}>
-                    <div style={{ color: '#b91c1c', fontWeight: 800 }}>
+                    <div style={{ color: '#0f172a', fontWeight: 800 }}>
                       PRODUCT NOT SELL — BELOW BUY PRICE
                     </div>
-                    <div style={{ fontSize: 10, fontWeight: 500, color: '#991b1b', marginTop: 2 }}>
+                    <div style={{ fontSize: 10, fontWeight: 500, color: '#0f172a', marginTop: 2 }}>
                       {belowBuyLinesList.length} item(s) are selling below purchase cost. Adjust discount or rate to proceed.
                     </div>
                   </div>
@@ -5134,9 +5134,9 @@ function BillingContent() {
                     fontSize: 17,
                     fontWeight: 700,
                     borderRadius: 8,
-                    color: '#e11d48',
-                    borderColor: '#fecdd3',
-                    background: '#fff1f2',
+                    color: '#05424A',
+                    borderColor: '#cbd5e1',
+                    background: '#f1f5f9',
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: 6,
@@ -5160,8 +5160,8 @@ function BillingContent() {
                     fontWeight: 800,
                     borderRadius: 8,
                     cursor: 'pointer',
-                    background: hasBelowBuyLines ? '#dc2626' : 'linear-gradient(135deg, #05424A 0%, #0a6572 100%)',
-                    boxShadow: hasBelowBuyLines ? '0 2px 8px rgba(220, 38, 38, 0.3)' : '0 2px 8px rgba(5, 66, 74, 0.25)',
+                    background: hasBelowBuyLines ? '#0f172a' : 'linear-gradient(135deg, #05424A 0%, #0a5a65 100%)',
+                    boxShadow: hasBelowBuyLines ? '0 2px 8px rgba(15, 23, 42, 0.3)' : '0 2px 8px rgba(5, 66, 74, 0.25)',
                   }}
                   onClick={handleSave}
                   title={hasBelowBuyLines ? 'Cannot sell: Item marked in red is below purchase price!' : 'Save invoice and print receipt (Ctrl+Enter)'}
@@ -5248,33 +5248,33 @@ function BillingContent() {
               </div>
               <div
                 style={{
-                  background: '#f0fdf4',
+                  background: '#eef5f6',
                   padding: '8px 10px',
                   borderRadius: 8,
-                  border: '1px solid #bbf7d0',
+                  border: '1px solid #c2d7da',
                   textAlign: 'center',
                 }}
               >
-                <div style={{ fontSize: 10, color: '#15803d', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                <div style={{ fontSize: 10, color: '#05424A', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                   Collected
                 </div>
-                <div style={{ fontSize: 15, fontWeight: 800, color: '#16a34a', marginTop: 2, lineHeight: 1.2 }}>
+                <div style={{ fontSize: 15, fontWeight: 800, color: '#05424A', marginTop: 2, lineHeight: 1.2 }}>
                   {money(invoiceStats.totalCollected)}
                 </div>
               </div>
               <div
                 style={{
-                  background: invoiceStats.totalDue > 0 ? '#fef2f2' : '#f8fafc',
+                  background: invoiceStats.totalDue > 0 ? '#f1f5f9' : '#f8fafc',
                   padding: '8px 10px',
                   borderRadius: 8,
-                  border: invoiceStats.totalDue > 0 ? '1px solid #fecaca' : '1px solid #e2e8f0',
+                  border: invoiceStats.totalDue > 0 ? '1px solid #cbd5e1' : '1px solid #e2e8f0',
                   textAlign: 'center',
                 }}
               >
-                <div style={{ fontSize: 10, color: invoiceStats.totalDue > 0 ? '#dc2626' : '#64748b', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                <div style={{ fontSize: 10, color: invoiceStats.totalDue > 0 ? '#0f172a' : '#64748b', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                   Due Balance
                 </div>
-                <div style={{ fontSize: 15, fontWeight: 800, color: invoiceStats.totalDue > 0 ? '#dc2626' : '#0f172a', marginTop: 2, lineHeight: 1.2 }}>
+                <div style={{ fontSize: 15, fontWeight: 800, color: invoiceStats.totalDue > 0 ? '#0f172a' : '#0f172a', marginTop: 2, lineHeight: 1.2 }}>
                   {money(invoiceStats.totalDue)}
                 </div>
               </div>
@@ -5311,7 +5311,7 @@ function BillingContent() {
                               key={inv.id}
                               style={{
                                 borderBottom: '1px solid #f1f5f9',
-                                background: bridalInfo.isBridal ? '#fffbfd' : 'transparent',
+                                background: bridalInfo.isBridal ? '#ffffff' : 'transparent',
                               }}
                             >
                               {/* 1. Invoice & Date */}
@@ -5335,11 +5335,11 @@ function BillingContent() {
                                     {formatEstimateNo(inv.no)}
                                   </button>
                                   {bridalInfo.isBridal ? (
-                                    <span style={{ fontSize: 9.5, fontWeight: 800, color: '#be185d', background: '#fdf2f8', border: '1px solid #fbcfe8', padding: '1px 5px', borderRadius: 4 }}>
+                                    <span style={{ fontSize: 9.5, fontWeight: 800, color: '#05424A', background: '#eef5f6', border: '1px solid #c2d7da', padding: '1px 5px', borderRadius: 4 }}>
                                       👑 Bridal
                                     </span>
                                   ) : (
-                                    <span style={{ fontSize: 9.5, fontWeight: 700, color: '#0369a1', background: '#f0f9ff', border: '1px solid #bae6fd', padding: '1px 5px', borderRadius: 4 }}>
+                                    <span style={{ fontSize: 9.5, fontWeight: 700, color: '#05424A', background: '#eef5f6', border: '1px solid #c2d7da', padding: '1px 5px', borderRadius: 4 }}>
                                       🛍️ POS
                                     </span>
                                   )}
@@ -5415,13 +5415,13 @@ function BillingContent() {
                               <td style={{ padding: '10px 10px', verticalAlign: 'top', whiteSpace: 'nowrap' }}>
                                 {bridalInfo.isBridal ? (
                                   <>
-                                    <div style={{ height: 20, display: 'flex', alignItems: 'center', fontSize: 11.5, color: '#16a34a', fontWeight: 600 }}>
+                                    <div style={{ height: 20, display: 'flex', alignItems: 'center', fontSize: 11.5, color: '#05424A', fontWeight: 600 }}>
                                       Adv: {money(bridalInfo.advancePaid)} {bridalInfo.advanceAccount ? `(${bridalInfo.advanceAccount})` : ''}
                                     </div>
                                     <div style={{ height: 18, display: 'flex', alignItems: 'center', marginTop: 2 }}>
                                       {bridalInfo.dueBalance > 0 ? (
                                         <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
-                                          <span style={{ color: '#dc2626', fontWeight: 700, fontSize: 11.5 }}>
+                                          <span style={{ color: '#0f172a', fontWeight: 700, fontSize: 11.5 }}>
                                             Due: {money(bridalInfo.dueBalance)}
                                           </span>
                                           <button
@@ -5432,9 +5432,9 @@ function BillingContent() {
                                               padding: '1px 5px',
                                               height: 18,
                                               borderRadius: 4,
-                                              background: '#f0fdf4',
-                                              color: '#15803d',
-                                              border: '1px solid #86efac',
+                                              background: '#eef5f6',
+                                              color: '#05424A',
+                                              border: '1px solid #c2d7da',
                                               fontWeight: 700,
                                               cursor: 'pointer',
                                               display: 'inline-flex',
@@ -5447,7 +5447,7 @@ function BillingContent() {
                                           </button>
                                         </div>
                                       ) : (
-                                        <span style={{ color: '#16a34a', fontSize: 11, fontWeight: 700 }}>
+                                        <span style={{ color: '#05424A', fontSize: 11, fontWeight: 700 }}>
                                           ✅ Fully Paid
                                         </span>
                                       )}
@@ -5461,7 +5461,7 @@ function BillingContent() {
                                     <div style={{ height: 18, display: 'flex', alignItems: 'center', marginTop: 2 }}>
                                       {Number(inv.balance) > 0 ? (
                                         <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-                                          <span style={{ color: '#dc2626', fontWeight: 700, fontSize: 10.5 }}>
+                                          <span style={{ color: '#0f172a', fontWeight: 700, fontSize: 10.5 }}>
                                             Due: {money(inv.balance)}
                                           </span>
                                           <button
@@ -5472,9 +5472,9 @@ function BillingContent() {
                                               padding: '1px 5px',
                                               height: 18,
                                               borderRadius: 4,
-                                              background: '#f0fdf4',
-                                              color: '#15803d',
-                                              border: '1px solid #86efac',
+                                              background: '#eef5f6',
+                                              color: '#05424A',
+                                              border: '1px solid #c2d7da',
                                               fontWeight: 700,
                                               cursor: 'pointer',
                                               display: 'inline-flex',
@@ -5487,7 +5487,7 @@ function BillingContent() {
                                           </button>
                                         </div>
                                       ) : (
-                                        <span style={{ color: '#16a34a', fontSize: 10.5, fontWeight: 600 }}>
+                                        <span style={{ color: '#05424A', fontSize: 10.5, fontWeight: 600 }}>
                                           Paid: {money(inv.paid || inv.total)} {inv.mode ? `(${inv.mode})` : ''}
                                         </span>
                                       )}
@@ -5506,16 +5506,16 @@ function BillingContent() {
                                     style={{
                                       fontSize: 11,
                                       padding: '3px 8px',
-                                      color: '#047857',
-                                      borderColor: '#a7f3d0',
-                                      background: '#ecfdf5',
+                                      color: '#05424A',
+                                      borderColor: '#c2d7da',
+                                      background: '#eef5f6',
                                       fontWeight: 700,
                                       display: 'inline-flex',
                                       alignItems: 'center',
                                       gap: 4,
                                       borderRadius: 6,
                                       height: 26,
-                                      boxShadow: '0 1px 2px rgba(4,120,87,0.06)',
+                                      boxShadow: '0 1px 2px rgba(5, 66, 74,0.06)',
                                       cursor: 'pointer',
                                     }}
                                     title="📄 View, Download or Print Official PDF Bill Receipt"
@@ -5531,16 +5531,16 @@ function BillingContent() {
                                     style={{
                                       fontSize: 11,
                                       padding: '3px 8px',
-                                      color: '#6d28d9',
-                                      borderColor: '#ddd6fe',
-                                      background: '#f5f3ff',
+                                      color: '#05424A',
+                                      borderColor: '#c2d7da',
+                                      background: '#eef5f6',
                                       fontWeight: 700,
                                       display: 'inline-flex',
                                       alignItems: 'center',
                                       gap: 4,
                                       borderRadius: 6,
                                       height: 26,
-                                      boxShadow: '0 1px 2px rgba(109,40,217,0.06)',
+                                      boxShadow: '0 1px 2px rgba(5, 66, 74,0.06)',
                                       cursor: 'pointer',
                                     }}
                                     title="✏️ Edit Bill / Booking Details"
@@ -5581,9 +5581,9 @@ function BillingContent() {
                                         : 'Send PDF Estimate via WhatsApp'
                                     }
                                     style={{
-                                      background: waPdfStatus[inv.id] === 'sent' ? '#dcfce7' : waPdfStatus[inv.id] === 'failed' ? '#fee2e2' : '#ecfdf5',
-                                      color: waPdfStatus[inv.id] === 'sent' ? '#16a34a' : waPdfStatus[inv.id] === 'failed' ? '#dc2626' : '#059669',
-                                      borderColor: waPdfStatus[inv.id] === 'sent' ? '#86efac' : waPdfStatus[inv.id] === 'failed' ? '#fecaca' : '#a7f3d0',
+                                      background: waPdfStatus[inv.id] === 'sent' ? '#eef5f6' : waPdfStatus[inv.id] === 'failed' ? '#f1f5f9' : '#eef5f6',
+                                      color: waPdfStatus[inv.id] === 'sent' ? '#05424A' : waPdfStatus[inv.id] === 'failed' ? '#0f172a' : '#05424A',
+                                      borderColor: waPdfStatus[inv.id] === 'sent' ? '#c2d7da' : waPdfStatus[inv.id] === 'failed' ? '#cbd5e1' : '#c2d7da',
                                       height: 26,
                                       width: 26,
                                       padding: 0,
@@ -5604,9 +5604,9 @@ function BillingContent() {
                                     className="pos-action-btn"
                                     title="Delete Estimate & Return Stock"
                                     style={{
-                                      background: '#fef2f2',
-                                      color: '#dc2626',
-                                      borderColor: '#fecaca',
+                                      background: '#f1f5f9',
+                                      color: '#0f172a',
+                                      borderColor: '#cbd5e1',
                                       height: 26,
                                       width: 26,
                                       padding: 0,
@@ -5635,7 +5635,7 @@ function BillingContent() {
                         key={inv.id}
                         style={{
                           background: '#ffffff',
-                          border: bridalInfo.isBridal ? '1px solid #fbcfe8' : '1px solid #e2e8f0',
+                          border: bridalInfo.isBridal ? '1px solid #c2d7da' : '1px solid #e2e8f0',
                           borderRadius: 9,
                           padding: '10px 12px',
                           boxShadow: '0 1px 3px rgba(0, 0, 0, 0.04)',
@@ -5664,11 +5664,11 @@ function BillingContent() {
                               {formatEstimateNo(inv.no)}
                             </button>
                             {bridalInfo.isBridal ? (
-                              <span style={{ fontSize: 9.5, fontWeight: 800, color: '#be185d', background: '#fdf2f8', border: '1px solid #fbcfe8', padding: '1px 5px', borderRadius: 4 }}>
+                              <span style={{ fontSize: 9.5, fontWeight: 800, color: '#05424A', background: '#eef5f6', border: '1px solid #c2d7da', padding: '1px 5px', borderRadius: 4 }}>
                                 👑 Bridal
                               </span>
                             ) : (
-                              <span style={{ fontSize: 9.5, fontWeight: 700, color: '#0369a1', background: '#f0f9ff', border: '1px solid #bae6fd', padding: '1px 5px', borderRadius: 4 }}>
+                              <span style={{ fontSize: 9.5, fontWeight: 700, color: '#05424A', background: '#eef5f6', border: '1px solid #c2d7da', padding: '1px 5px', borderRadius: 4 }}>
                                 🛍️ POS
                               </span>
                             )}
@@ -5690,10 +5690,10 @@ function BillingContent() {
                           <div style={{ textAlign: 'right' }}>
                             {bridalInfo.isBridal ? (
                               <>
-                                <div style={{ fontWeight: 700, fontSize: 11.5, color: '#16a34a' }}>
+                                <div style={{ fontWeight: 700, fontSize: 11.5, color: '#05424A' }}>
                                   Adv: {money(bridalInfo.advancePaid)}
                                 </div>
-                                <div style={{ fontWeight: 800, fontSize: 12.5, color: bridalInfo.dueBalance > 0 ? '#dc2626' : '#16a34a', marginTop: 1 }}>
+                                <div style={{ fontWeight: 800, fontSize: 12.5, color: bridalInfo.dueBalance > 0 ? '#0f172a' : '#05424A', marginTop: 1 }}>
                                   {bridalInfo.dueBalance > 0 ? `Due: ${money(bridalInfo.dueBalance)}` : '✅ Paid'}
                                 </div>
                               </>
@@ -5703,11 +5703,11 @@ function BillingContent() {
                                   {money(inv.total)}
                                 </div>
                                 {Number(inv.balance) > 0 ? (
-                                  <div style={{ color: '#dc2626', fontWeight: 700, fontSize: 10.5, marginTop: 1 }}>
+                                  <div style={{ color: '#0f172a', fontWeight: 700, fontSize: 10.5, marginTop: 1 }}>
                                     Due: {money(inv.balance)}
                                   </div>
                                 ) : (
-                                  <span style={{ color: '#16a34a', fontSize: 10.5, fontWeight: 600 }}>
+                                  <span style={{ color: '#05424A', fontSize: 10.5, fontWeight: 600 }}>
                                     ✅ Paid: {money(inv.paid)}
                                   </span>
                                 )}
@@ -5718,9 +5718,9 @@ function BillingContent() {
 
                         {/* Bridal Details Box if Bridal Booking */}
                         {bridalInfo.isBridal && (
-                          <div style={{ background: '#fdf4f8', border: '1px solid #fce7f3', borderRadius: 7, padding: '7px 10px', fontSize: 11, display: 'flex', flexDirection: 'column', gap: 3 }}>
+                          <div style={{ background: '#eef5f6', border: '1px solid #eef5f6', borderRadius: 7, padding: '7px 10px', fontSize: 11, display: 'flex', flexDirection: 'column', gap: 3 }}>
                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                              <span style={{ fontWeight: 700, color: '#9d174d' }}>
+                              <span style={{ fontWeight: 700, color: '#032B30' }}>
                                 💍 {fmtDate(bridalInfo.primaryDate)}
                               </span>
                               <span style={{ fontWeight: 700, color: '#05424A' }}>
@@ -5748,7 +5748,7 @@ function BillingContent() {
                             type="button"
                             className="btn btn-xs"
                             onClick={() => setReceiptModalInv(inv)}
-                            style={{ height: 26, fontSize: 10.5, borderRadius: 5, background: '#ecfdf5', color: '#047857', border: '1px solid #a7f3d0', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 3, padding: '0 8px' }}
+                            style={{ height: 26, fontSize: 10.5, borderRadius: 5, background: '#eef5f6', color: '#05424A', border: '1px solid #c2d7da', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 3, padding: '0 8px' }}
                           >
                             <FileText size={11} /> View PDF
                           </button>
@@ -5756,7 +5756,7 @@ function BillingContent() {
                             type="button"
                             className="btn btn-xs"
                             onClick={() => handleEditBill(inv)}
-                            style={{ height: 26, fontSize: 10.5, borderRadius: 5, background: '#f5f3ff', color: '#7c3aed', border: '1px solid #ddd6fe', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 3, padding: '0 8px' }}
+                            style={{ height: 26, fontSize: 10.5, borderRadius: 5, background: '#eef5f6', color: '#05424A', border: '1px solid #c2d7da', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 3, padding: '0 8px' }}
                             title="Edit Bill"
                           >
                             <Pencil size={11} /> Edit Bill
@@ -5774,7 +5774,7 @@ function BillingContent() {
                             className="btn btn-xs"
                             disabled={waPdfStatus[inv.id] === 'sending'}
                             onClick={() => handleSendInvoicePDF(inv)}
-                            style={{ height: 26, fontSize: 10.5, borderRadius: 5, background: '#ecfdf5', color: '#059669', border: '1px solid #86efac', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 3, padding: '0 8px' }}
+                            style={{ height: 26, fontSize: 10.5, borderRadius: 5, background: '#eef5f6', color: '#05424A', border: '1px solid #c2d7da', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 3, padding: '0 8px' }}
                           >
                             <MessageCircle size={11} /> WA
                           </button>
@@ -5783,7 +5783,7 @@ function BillingContent() {
                               type="button"
                               className="btn btn-xs"
                               onClick={() => openPaymentInModal(inv)}
-                              style={{ height: 26, fontSize: 10.5, borderRadius: 5, background: '#f0fdf4', color: '#15803d', border: '1px solid #86efac', fontWeight: 700, padding: '0 8px' }}
+                              style={{ height: 26, fontSize: 10.5, borderRadius: 5, background: '#eef5f6', color: '#05424A', border: '1px solid #c2d7da', fontWeight: 700, padding: '0 8px' }}
                             >
                               + Collect
                             </button>
@@ -5793,7 +5793,7 @@ function BillingContent() {
                             className="pos-action-btn"
                             title="Delete Estimate"
                             onClick={() => setDeleteInvoiceId(inv.id)}
-                            style={{ width: 26, height: 26, borderRadius: 5, background: '#fef2f2', color: '#dc2626', border: '1px solid #fecaca', marginLeft: 'auto' }}
+                            style={{ width: 26, height: 26, borderRadius: 5, background: '#f1f5f9', color: '#0f172a', border: '1px solid #cbd5e1', marginLeft: 'auto' }}
                           >
                             <Trash2 size={11} />
                           </button>
@@ -5816,7 +5816,7 @@ function BillingContent() {
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 8, color: '#05424A', fontWeight: 700, fontSize: 11.5 }}>
-                <Sparkles size={13} style={{ color: '#EABA38' }} /> Quick POS Tips &amp; Shortcuts
+                <Sparkles size={13} style={{ color: '#05424A' }} /> Quick POS Tips &amp; Shortcuts
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 6 }}>
                 <div
@@ -5865,7 +5865,7 @@ function BillingContent() {
                       width: 20,
                       height: 20,
                       borderRadius: 4,
-                      background: '#fdf2f8',
+                      background: '#eef5f6',
                       display: 'inline-flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -5895,7 +5895,7 @@ function BillingContent() {
                       width: 20,
                       height: 20,
                       borderRadius: 4,
-                      background: '#f0fdf4',
+                      background: '#eef5f6',
                       display: 'inline-flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -6059,7 +6059,7 @@ function BillingContent() {
                 fontWeight: 800,
                 borderRadius: 7,
                 border: 'none',
-                background: hasBelowBuyLines ? '#dc2626' : 'linear-gradient(135deg, #05424A 0%, #0a6572 100%)',
+                background: hasBelowBuyLines ? '#0f172a' : 'linear-gradient(135deg, #05424A 0%, #0a5a65 100%)',
                 color: '#ffffff',
                 cursor: 'pointer',
                 display: 'inline-flex',
@@ -6227,8 +6227,8 @@ function BillingContent() {
                     alignItems: 'center',
                     padding: '10px 12px',
                     borderRadius: 8,
-                    border: '1.5px solid #fed7aa',
-                    background: '#fffaf5',
+                    border: '1.5px solid #c2d7da',
+                    background: '#f8fafc',
                   }}
                 >
                   <div>
@@ -6239,7 +6239,7 @@ function BillingContent() {
                       {bill.mobile && (
                         <span style={{ fontSize: 11, color: '#64748b' }}>({bill.mobile})</span>
                       )}
-                      <span style={{ fontSize: 10, fontWeight: 700, color: '#c2410c', background: '#ffedd5', padding: '1px 5px', borderRadius: 4 }}>
+                      <span style={{ fontSize: 10, fontWeight: 700, color: '#05424A', background: '#eef5f6', padding: '1px 5px', borderRadius: 4 }}>
                         ⏱️ {timeStr}
                       </span>
                     </div>
@@ -6277,7 +6277,7 @@ function BillingContent() {
                       style={{
                         background: 'none',
                         border: 'none',
-                        color: '#dc2626',
+                        color: '#0f172a',
                         cursor: 'pointer',
                         padding: 4,
                       }}

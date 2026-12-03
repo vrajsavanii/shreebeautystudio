@@ -3612,3 +3612,282 @@ a, button, input, select, textarea {
   }
 }
 
+/* ═════════════════════════════════════════════════════════════════════
+   INSTAGRAM AUTO STUDIO RESPONSIVE LAYOUT (PHONE PREVIEW + WORKSTATION)
+   ═════════════════════════════════════════════════════════════════════ */
+.ig-studio-grid {
+  display: grid;
+  grid-template-columns: 356px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.ig-studio-grid.preview-right {
+  grid-template-columns: minmax(0, 1fr) 356px;
+}
+
+.ig-preview-column {
+  position: sticky;
+  top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+}
+
+.ig-phone-shell {
+  width: 100%;
+  max-width: 332px;
+  margin: 0 auto;
+}
+
+@media (max-width: 1040px) {
+  .ig-studio-grid,
+  .ig-studio-grid.preview-right {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .ig-preview-column {
+    position: static;
+  }
+}
+
+/* ═════════════════════════════════════════════════════════════════════
+   INTERNAL ADMIN SOFTWARE 2-COLOR PALETTE (SCOPED STRICTLY TO ADMIN UI)
+   1st Primary: Pure White (#ffffff + neutral grays/slates)
+   2nd Secondary: Deep Studio Emerald (#05424A + tints/shades)
+   ═════════════════════════════════════════════════════════════════════ */
+.app-shell,
+.modal-overlay {
+  --primary:      #ffffff;
+  --secondary:    #05424A;
+  --teal:         #05424A;
+  --teal-dark:    #032B30;
+  --teal-light:   #0a5a65;
+  --teal-subtle:  #eef5f6;
+
+  --gold:         #05424A;
+  --gold-dark:    #032B30;
+  --gold-light:   #eef5f6;
+  --gold-gradient: linear-gradient(135deg, #05424A 0%, #032B30 100%);
+
+  --green:        #05424A;
+  --green-bg:     #eef5f6;
+  --red:          #0f172a;
+  --red-bg:       #f1f5f9;
+  --orange:       #05424A;
+  --orange-bg:    #eef5f6;
+  --blue:         #05424A;
+  --blue-bg:      #eef5f6;
+
+  --bg:           #f8fafc;
+  --card:         #ffffff;
+  --card-subtle:  #ffffff;
+  --text:         #0f172a;
+
+  --shadow-sm:    0 1px 2px 0 rgba(15, 23, 42, 0.04);
+  --shadow:       0 4px 20px -2px rgba(15, 23, 42, 0.05);
+  --shadow-md:    0 10px 30px -4px rgba(15, 23, 42, 0.07);
+  --shadow-lg:    0 20px 40px -6px rgba(15, 23, 42, 0.10);
+
+  --gold-glow:    0 0 20px rgba(5, 66, 74, 0.25);
+  --gold-glow-sm: 0 0 12px rgba(5, 66, 74, 0.18);
+  --teal-glow:    0 0 24px rgba(5, 66, 74, 0.25);
+  --teal-glow-sm: 0 0 12px rgba(5, 66, 74, 0.18);
+}
+
+/* Admin Sidebar (White Primary + #05424A Active Pills) */
+.app-shell .sidebar {
+  background: #ffffff;
+  box-shadow: 2px 0 18px rgba(15, 23, 42, 0.04);
+  border-right: 1px solid #e2e8f0;
+}
+
+.app-shell .sidebar-logo {
+  padding: 20px 18px 14px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.app-shell .sidebar-brand {
+  color: #05424A;
+  background: none;
+  -webkit-text-fill-color: #05424A;
+}
+
+.app-shell .sidebar-sub {
+  color: #64748b;
+}
+
+.app-shell .sidebar-nav {
+  padding: 6px 8px;
+  gap: 2px;
+}
+
+.app-shell .sidebar-link {
+  padding: 8px 12px;
+  font-weight: 600;
+  color: #334155;
+  border-radius: 9px;
+  margin-right: 0;
+}
+
+.app-shell .sidebar-link::after,
+.app-shell .sidebar-link.active::before {
+  display: none;
+}
+
+.app-shell .sidebar-link:hover {
+  color: #05424A;
+  background: #eef5f6;
+  transform: none;
+}
+
+.app-shell .sidebar-link.active {
+  color: #ffffff;
+  background: #05424A;
+  font-weight: 700;
+  box-shadow: 0 3px 10px rgba(5, 66, 74, 0.2);
+}
+
+.app-shell .sidebar-link .icon {
+  color: #64748b;
+  transition: color 0.16s ease;
+}
+
+.app-shell .sidebar-link:hover .icon {
+  color: #05424A;
+  filter: none;
+}
+
+.app-shell .sidebar-link.active .icon {
+  color: #ffffff;
+  filter: none;
+}
+
+/* Admin Badges & Cloud Sync */
+.app-shell .badge-teal   { background: #eef5f6; color: #05424A; border: 1px solid #c2d7da; }
+.app-shell .badge-green  { background: #05424A; color: #ffffff; border: 1px solid #05424A; }
+.app-shell .badge-red    { background: #ffffff; color: #0f172a; border: 1px solid #0f172a; }
+.app-shell .badge-blue   { background: #eef5f6; color: #05424A; border: 1px solid #c2d7da; }
+.app-shell .badge-gold   { background: #eef5f6; color: #05424A; border: 1px solid #05424A; }
+.app-shell .badge-orange { background: #ffffff; color: #05424A; border: 1px solid #05424A; }
+.app-shell .badge-gray   { background: #f8fafc; color: var(--muted); border: 1px solid #e2e8f0; }
+
+.app-shell .cloud-badge.saved   { background: #eef5f6; color: #05424A; border-color: #c2d7da; }
+.app-shell .cloud-badge.syncing { background: #eef5f6; color: #05424A; border-color: #05424A; }
+.app-shell .cloud-badge.error   { background: #ffffff; color: #0f172a; border-color: #0f172a; }
+
+/* Admin Stat Cards */
+.app-shell .stat-card { background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%); }
+.app-shell .stat-card.gold::before,
+.app-shell .stat-card.green::before,
+.app-shell .stat-card.blue::before { background: linear-gradient(180deg, #05424A 0%, #032B30 100%); }
+.app-shell .stat-card.red::before  { background: linear-gradient(180deg, #0f172a 0%, #334155 100%); }
+.app-shell .stat-card.gold:hover,
+.app-shell .stat-card.green:hover  { box-shadow: 0 24px 48px -8px rgba(5, 66, 74, 0.14), 0 4px 16px rgba(5, 66, 74, 0.06); border-color: rgba(5, 66, 74, 0.28); }
+.app-shell .stat-card.red:hover    { box-shadow: 0 24px 48px -8px rgba(15, 23, 42, 0.12); border-color: rgba(15, 23, 42, 0.25); }
+
+/* Admin Buttons (Scoped so public .btn-gold / .btn-primary stay untouched) */
+.app-shell .btn-primary,
+.modal-overlay .btn-primary {
+  background: linear-gradient(135deg, #05424A 0%, #0a5a65 100%);
+  color: #ffffff;
+}
+.app-shell .btn-primary:hover,
+.modal-overlay .btn-primary:hover {
+  background: linear-gradient(135deg, #0a5a65 0%, #05424A 100%);
+  box-shadow: 0 6px 20px rgba(5, 66, 74, 0.35);
+}
+
+.app-shell .btn-gold,
+.modal-overlay .btn-gold {
+  background: #05424A;
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(5, 66, 74, 0.25);
+  border: 1px solid #05424A;
+}
+.app-shell .btn-gold:hover,
+.modal-overlay .btn-gold:hover {
+  background: #032B30;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(5, 66, 74, 0.3);
+}
+
+.app-shell .btn-ghost,
+.modal-overlay .btn-ghost {
+  background: #ffffff;
+  color: #05424A;
+}
+.app-shell .btn-ghost:hover,
+.modal-overlay .btn-ghost:hover {
+  background: #eef5f6;
+  color: #05424A;
+  border-color: #c2d7da;
+}
+
+.app-shell .btn-danger,
+.modal-overlay .btn-danger {
+  background: #ffffff;
+  color: #0f172a;
+  border: 1.5px solid #0f172a;
+}
+.app-shell .btn-danger:hover,
+.modal-overlay .btn-danger:hover {
+  background: #0f172a;
+  color: #ffffff;
+}
+
+.app-shell .btn-icon:hover,
+.app-shell .btn-icon.wa:hover,
+.app-shell .btn-icon.edit:hover {
+  background: #eef5f6;
+  color: #05424A;
+  border-color: #05424A;
+}
+.app-shell .btn-icon.danger:hover {
+  background: #0f172a;
+  color: #ffffff;
+  border-color: #0f172a;
+}
+
+/* Admin Tables, Modals, Tabs, Inventory & Petpooja POS */
+.app-shell tbody tr:hover { background: #f8fafc; }
+.modal-overlay { background: rgba(3, 43, 48, 0.72); }
+.modal { box-shadow: 0 32px 64px -12px rgba(3, 43, 48, 0.4), 0 0 0 1px rgba(255,255,255,0.1); }
+.modal-close:hover { background: #eef5f6; color: #05424A; border-color: #05424A; }
+
+.app-shell .tab-badge.gold,
+.app-shell .tab-btn.active .tab-badge.gold {
+  background: #eef5f6;
+  color: #05424A;
+  border: 1px solid #c2d7da;
+}
+.app-shell .tab-btn.active .tab-badge.danger {
+  background: #0f172a;
+  color: #ffffff;
+}
+
+.app-shell .inv-card.low-stock { border-color: #05424A; background: #eef5f6; }
+.app-shell .petpooja-svc-card.active { border-color: #05424A; background: #eef5f6; box-shadow: 0 0 0 1px #05424A; }
+.app-shell .petpooja-currency-chip { border: 1px solid #c2d7da; background: #eef5f6; color: #05424A; }
+.app-shell .petpooja-currency-chip:hover { background: #05424A; color: #ffffff; border-color: #05424A; }
+.app-shell .petpooja-return-change-banner { background: #05424A; color: #ffffff; box-shadow: 0 2px 8px rgba(5, 66, 74, 0.22); }
+.app-shell .mobile-tab-swipe-bar { background: #eef5f6; border-color: #c2d7da; }
+.app-shell .reminder-date-box { background: #eef5f6; border-color: #c2d7da; }
+
+/* Admin Toasts */
+.toast.success { border-left-color: #05424A; }
+.toast.error   { border-left-color: #0f172a; }
+.toast.info    { border-left-color: #05424A; }
+
+/* Admin AI Copilot (floating widget rendered inside AdminShell) */
+.app-shell .copilot-drawer { box-shadow: 0 16px 40px -8px rgba(5, 66, 74, 0.25), 0 0 0 1px rgba(5, 66, 74, 0.18) !important; }
+.app-shell .copilot-voice-pill { background: #05424A; color: #ffffff; border: 1.5px solid rgba(255, 255, 255, 0.35); box-shadow: 0 10px 30px rgba(5, 66, 74, 0.35); }
+.app-shell .copilot-voice-pill.pulse-active { box-shadow: 0 0 0 4px rgba(5, 66, 74, 0.2), 0 10px 30px rgba(5, 66, 74, 0.4); }
+.app-shell .voice-wave-bar { background: #ffffff; }
+.app-shell .gradient-text { background: linear-gradient(135deg, #05424A 0%, #0a5a65 50%, #05424A 100%); -webkit-background-clip: text; background-clip: text; }
+
+

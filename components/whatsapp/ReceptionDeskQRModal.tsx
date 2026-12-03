@@ -148,7 +148,7 @@ export default function ReceptionDeskQRModal({
               display: inline-flex;
               align-items: center;
               gap: 6px;
-              background: #05424A10;
+              background: rgba(5, 66, 74, 0.06);
               color: #05424A;
               font-size: 11.5px;
               font-weight: 600;
@@ -159,7 +159,7 @@ export default function ReceptionDeskQRModal({
             .wa-number {
               font-size: 15px;
               font-weight: 800;
-              color: #25D366;
+              color: #05424A;
               margin-top: 14px;
               display: block;
             }
@@ -286,7 +286,7 @@ export default function ReceptionDeskQRModal({
           {/* Header */}
           <div
             style={{
-              background: 'linear-gradient(135deg, #05424A 0%, #0a6572 100%)',
+              background: 'linear-gradient(135deg, #05424A 0%, #0a5a65 100%)',
               color: '#ffffff',
               padding: '16px 20px',
               display: 'flex',
@@ -306,7 +306,7 @@ export default function ReceptionDeskQRModal({
                   justifyContent: 'center',
                 }}
               >
-                <QrCode size={20} color="#EABA38" />
+                <QrCode size={20} color="#05424A" />
               </div>
               <div>
                 <div style={{ fontWeight: 800, fontSize: 15, letterSpacing: '0.02em' }}>
@@ -400,7 +400,7 @@ export default function ReceptionDeskQRModal({
                   alignItems: 'center',
                   justifyContent: 'center',
                   gap: 6,
-                  color: '#15803d',
+                  color: '#05424A',
                   fontSize: 13,
                   fontWeight: 800,
                 }}
@@ -433,29 +433,29 @@ export default function ReceptionDeskQRModal({
               </div>
               <div
                 style={{
-                  background: '#f0fdf4',
+                  background: '#eef5f6',
                   padding: '10px 8px',
                   borderRadius: 10,
-                  border: '1px solid #bbf7d0',
+                  border: '1px solid #c2d7da',
                   textAlign: 'center',
                 }}
               >
                 <div style={{ fontSize: 15, marginBottom: 2 }}>✉️</div>
-                <div style={{ fontSize: 11, fontWeight: 800, color: '#15803d' }}>2. Sends &quot;Hi&quot;</div>
-                <div style={{ fontSize: 10, color: '#166534' }}>Incoming message</div>
+                <div style={{ fontSize: 11, fontWeight: 800, color: '#05424A' }}>2. Sends &quot;Hi&quot;</div>
+                <div style={{ fontSize: 10, color: '#032B30' }}>Incoming message</div>
               </div>
               <div
                 style={{
-                  background: '#fefce8',
+                  background: '#eef5f6',
                   padding: '10px 8px',
                   borderRadius: 10,
-                  border: '1px solid #fef08a',
+                  border: '1px solid #c2d7da',
                   textAlign: 'center',
                 }}
               >
                 <div style={{ fontSize: 15, marginBottom: 2 }}>🟢</div>
-                <div style={{ fontSize: 11, fontWeight: 800, color: '#854d0e' }}>3. 24h ₹0 Window</div>
-                <div style={{ fontSize: 10, color: '#a16207' }}>Free API Delivery</div>
+                <div style={{ fontSize: 11, fontWeight: 800, color: '#032B30' }}>3. 24h ₹0 Window</div>
+                <div style={{ fontSize: 10, color: '#05424A' }}>Free API Delivery</div>
               </div>
             </div>
 
@@ -501,7 +501,7 @@ export default function ReceptionDeskQRModal({
                     whiteSpace: 'nowrap',
                   }}
                 >
-                  <Zap size={13} color="#EABA38" />
+                  <Zap size={13} color="#05424A" />
                   <span>{simulating ? 'Activating…' : 'Activate 24h'}</span>
                 </button>
               </div>
@@ -543,7 +543,7 @@ export default function ReceptionDeskQRModal({
                   gap: 6,
                 }}
               >
-                {copied ? <Check size={15} color="#16a34a" /> : <Copy size={15} />}
+                {copied ? <Check size={15} color="#05424A" /> : <Copy size={15} />}
                 <span>{copied ? 'Link Copied!' : 'Copy WA Link'}</span>
               </button>
             </div>
@@ -560,7 +560,7 @@ export default function ReceptionDeskQRModal({
                   fontSize: 12.5,
                   fontWeight: 700,
                   borderRadius: 8,
-                  background: '#25D366',
+                  background: '#05424A',
                   color: '#ffffff',
                   display: 'flex',
                   alignItems: 'center',

@@ -309,7 +309,7 @@ export default function StaffView() {
                         <div style={{ fontSize: 12 }}>
                           <span style={{ color: 'var(--teal)', fontWeight: 700 }}>Svc: {s.serviceCommission || 0}%</span>
                           <span style={{ color: 'var(--muted)', margin: '0 4px' }}>|</span>
-                          <span style={{ color: '#3b6ff5', fontWeight: 700 }}>Prd: {s.productCommission || 0}%</span>
+                          <span style={{ color: '#05424A', fontWeight: 700 }}>Prd: {s.productCommission || 0}%</span>
                         </div>
                       </td>
                       <td>
@@ -327,7 +327,7 @@ export default function StaffView() {
                             </button>
                           )}
                           <button className="btn-icon edit" onClick={() => openEdit(s)} title="Edit"><Pencil size={13} /></button>
-                          <button className="btn-icon" title="Mark Attendance" style={{ background: '#e0f2fe', color: '#0369a1', border: 'none', borderRadius: 6, width: 28, height: 28, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }} onClick={() => openAttendance(s)}><Calendar size={13} /></button>
+                          <button className="btn-icon" title="Mark Attendance" style={{ background: '#eef5f6', color: '#05424A', border: 'none', borderRadius: 6, width: 28, height: 28, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }} onClick={() => openAttendance(s)}><Calendar size={13} /></button>
                           <button className="btn-icon danger" onClick={() => setDeleteId(s.id)} title="Delete"><Trash2 size={13} /></button>
                         </div>
                       </td>
@@ -366,7 +366,7 @@ export default function StaffView() {
                     </td>
                     <td style={{ textAlign: 'center', fontWeight: 700, color: 'var(--teal)' }}>{s.serviceCount}</td>
                     <td style={{ color: 'var(--green)', fontWeight: 700 }}>{money(s.serviceRevenue)}</td>
-                    <td style={{ color: '#3b6ff5', fontWeight: 700 }}>{money(s.productRevenue)}</td>
+                    <td style={{ color: '#05424A', fontWeight: 700 }}>{money(s.productRevenue)}</td>
                     <td style={{ fontWeight: 800, fontSize: 14 }}>{money(s.totalRevenue)}</td>
                     <td style={{ textAlign: 'center' }}>{s.clientCount}</td>
                   </tr>
@@ -416,8 +416,8 @@ export default function StaffView() {
                       <td>
                         <span style={{
                           fontSize: 11.5, fontWeight: 700, padding: '2px 8px', borderRadius: 6,
-                          background: a.status === 'Present' ? '#dcfce7' : a.status === 'Half Day' ? '#fef9c3' : a.status === 'Leave' ? '#e0f2fe' : '#fee2e2',
-                          color: a.status === 'Present' ? '#15803d' : a.status === 'Half Day' ? '#92741a' : a.status === 'Leave' ? '#0369a1' : '#dc2626',
+                          background: a.status === 'Present' ? '#eef5f6' : a.status === 'Half Day' ? '#eef5f6' : a.status === 'Leave' ? '#eef5f6' : '#f1f5f9',
+                          color: a.status === 'Present' ? '#05424A' : a.status === 'Half Day' ? '#05424A' : a.status === 'Leave' ? '#05424A' : '#0f172a',
                         }}>
                           {a.status}
                         </span>
@@ -463,7 +463,7 @@ export default function StaffView() {
                     <td style={{ color: 'var(--green)', fontWeight: 700 }}>{money(s.serviceRevenue * ((s.serviceCommission || 0) / 100))}</td>
                     <td>{money(s.productRevenue)}</td>
                     <td style={{ textAlign: 'center' }}>{s.productCommission || 0}%</td>
-                    <td style={{ color: '#3b6ff5', fontWeight: 700 }}>{money(s.productRevenue * ((s.productCommission || 0) / 100))}</td>
+                    <td style={{ color: '#05424A', fontWeight: 700 }}>{money(s.productRevenue * ((s.productCommission || 0) / 100))}</td>
                     <td style={{ fontWeight: 800, fontSize: 14, color: 'var(--teal)' }}>{money(s.commission)}</td>
                     <td style={{ textAlign: 'center', fontWeight: 700 }}>{s.daysPresent}</td>
                   </tr>
@@ -475,7 +475,7 @@ export default function StaffView() {
                   <td style={{ color: 'var(--green)' }}>{money(staffPerformance.reduce((s, x) => s + x.serviceRevenue * ((x.serviceCommission || 0) / 100), 0))}</td>
                   <td>{money(staffPerformance.reduce((s, x) => s + x.productRevenue, 0))}</td>
                   <td></td>
-                  <td style={{ color: '#3b6ff5' }}>{money(staffPerformance.reduce((s, x) => s + x.productRevenue * ((x.productCommission || 0) / 100), 0))}</td>
+                  <td style={{ color: '#05424A' }}>{money(staffPerformance.reduce((s, x) => s + x.productRevenue * ((x.productCommission || 0) / 100), 0))}</td>
                   <td style={{ color: 'var(--teal)', fontSize: 15 }}>{money(staffPerformance.reduce((s, x) => s + x.commission, 0))}</td>
                   <td></td>
                 </tr>
@@ -522,15 +522,15 @@ export default function StaffView() {
                       <div style={{ fontSize: 10.5, color: '#94a3b8' }}>ID: {user.id}</div>
                     </td>
                     <td>
-                      <span style={{ fontWeight: 600, color: '#0369a1' }}>{user.email}</span>
+                      <span style={{ fontWeight: 600, color: '#05424A' }}>{user.email}</span>
                     </td>
                     <td>
                       {user.role === 'Salesperson' ? (
-                        <span className="badge" style={{ background: '#dcfce7', color: '#15803d', border: '1px solid #86efac', fontWeight: 800 }}>
+                        <span className="badge" style={{ background: '#eef5f6', color: '#05424A', border: '1px solid #c2d7da', fontWeight: 800 }}>
                           👤 Salesperson
                         </span>
                       ) : (
-                        <span className="badge" style={{ background: '#fef08a', color: '#854d0e', border: '1px solid #fde047', fontWeight: 800 }}>
+                        <span className="badge" style={{ background: '#c2d7da', color: '#032B30', border: '1px solid #05424A', fontWeight: 800 }}>
                           👑 Admin / Owner
                         </span>
                       )}
@@ -642,7 +642,7 @@ export default function StaffView() {
                   type="button"
                   style={{
                     fontSize: 11,
-                    color: '#0369a1',
+                    color: '#05424A',
                     background: 'none',
                     border: 'none',
                     cursor: 'pointer',
@@ -678,9 +678,9 @@ export default function StaffView() {
                 className="badge"
                 style={{
                   cursor: 'pointer',
-                  background: (currentServices || '').includes(svc) ? '#e0f2fe' : '#f1f5f9',
-                  color: (currentServices || '').includes(svc) ? '#0369a1' : '#475569',
-                  border: (currentServices || '').includes(svc) ? '1px solid #7dd3fc' : '1px solid #e2e8f0',
+                  background: (currentServices || '').includes(svc) ? '#eef5f6' : '#f1f5f9',
+                  color: (currentServices || '').includes(svc) ? '#05424A' : '#475569',
+                  border: (currentServices || '').includes(svc) ? '1px solid #c2d7da' : '1px solid #e2e8f0',
                   fontSize: 11,
                   padding: '2px 8px',
                   borderRadius: 12,

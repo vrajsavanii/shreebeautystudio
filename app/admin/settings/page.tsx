@@ -722,8 +722,8 @@ export default function SettingsPage() {
                 style={{
                   marginTop: 14,
                   padding: '12px 16px',
-                  background: 'linear-gradient(135deg, rgba(234, 186, 56, 0.12) 0%, rgba(5, 66, 74, 0.08) 100%)',
-                  border: '1px solid rgba(234, 186, 56, 0.3)',
+                  background: 'linear-gradient(135deg, rgba(5, 66, 74, 0.12) 0%, rgba(5, 66, 74, 0.08) 100%)',
+                  border: '1px solid rgba(5, 66, 74, 0.3)',
                   borderRadius: 12,
                   display: 'flex',
                   alignItems: 'center',
@@ -771,13 +771,13 @@ export default function SettingsPage() {
                   style={{
                     width: 140,
                     height: 100,
-                    background: '#021e22',
+                    background: '#032B30',
                     borderRadius: 12,
                     padding: 8,
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    border: '1px solid rgba(234, 186, 56, 0.3)',
+                    border: '1px solid rgba(5, 66, 74, 0.3)',
                     boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
                     flexShrink: 0,
                   }}
@@ -923,8 +923,8 @@ export default function SettingsPage() {
                   marginTop: 8,
                   padding: 16,
                   borderRadius: 12,
-                  background: 'linear-gradient(135deg, rgba(234,186,56,0.06), rgba(188,24,136,0.06))',
-                  border: '1px solid rgba(220,39,67,0.2)',
+                  background: 'linear-gradient(135deg, rgba(5, 66, 74,0.06), rgba(5, 66, 74,0.06))',
+                  border: '1px solid rgba(5, 66, 74,0.2)',
                 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -935,8 +935,8 @@ export default function SettingsPage() {
                       fontSize: 11,
                       padding: '2px 8px',
                       borderRadius: 99,
-                      background: s.instagramWidgetId ? 'rgba(34,197,94,0.15)' : 'rgba(100,116,139,0.15)',
-                      color: s.instagramWidgetId ? '#22c55e' : 'var(--muted)',
+                      background: s.instagramWidgetId ? 'rgba(5, 66, 74,0.15)' : 'rgba(100,116,139,0.15)',
+                      color: s.instagramWidgetId ? '#05424A' : 'var(--muted)',
                       fontWeight: 700,
                     }}>
                       {s.instagramWidgetId ? '● Live Connected' : '○ Curated Default'}
@@ -1045,8 +1045,8 @@ export default function SettingsPage() {
                   marginTop: 12,
                   padding: 16,
                   borderRadius: 12,
-                  background: 'linear-gradient(135deg, rgba(5,66,74,0.04), rgba(212,175,55,0.08))',
-                  border: '1px solid rgba(212,175,55,0.3)',
+                  background: 'linear-gradient(135deg, rgba(5,66,74,0.04), rgba(5, 66, 74,0.08))',
+                  border: '1px solid rgba(5, 66, 74,0.3)',
                 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -1057,8 +1057,8 @@ export default function SettingsPage() {
                       fontSize: 11,
                       padding: '2px 8px',
                       borderRadius: 99,
-                      background: s.googlePlacesApiKey ? 'rgba(34,197,94,0.15)' : 'rgba(212,175,55,0.15)',
-                      color: s.googlePlacesApiKey ? '#22c55e' : '#b48608',
+                      background: s.googlePlacesApiKey ? 'rgba(5, 66, 74,0.15)' : 'rgba(5, 66, 74,0.15)',
+                      color: s.googlePlacesApiKey ? '#05424A' : '#05424A',
                       fontWeight: 700,
                     }}>
                       {s.googlePlacesApiKey ? '● Google Places API Connected' : '⭐ Verified Curated Cache Active'}
@@ -1162,10 +1162,10 @@ export default function SettingsPage() {
                       marginTop: 10,
                       padding: '10px 14px',
                       borderRadius: 8,
-                      background: testReviewsResult.success ? 'rgba(34,197,94,0.08)' : 'rgba(239,68,68,0.08)',
-                      border: `1px solid ${testReviewsResult.success ? 'rgba(34,197,94,0.3)' : 'rgba(239,68,68,0.3)'}`,
+                      background: testReviewsResult.success ? 'rgba(5, 66, 74,0.08)' : 'rgba(15, 23, 42,0.08)',
+                      border: `1px solid ${testReviewsResult.success ? 'rgba(5, 66, 74,0.3)' : 'rgba(15, 23, 42,0.3)'}`,
                       fontSize: 12,
-                      color: testReviewsResult.success ? '#15803d' : '#b91c1c',
+                      color: testReviewsResult.success ? '#05424A' : '#0f172a',
                       fontWeight: 600,
                     }}>
                       {testReviewsResult.msg}
@@ -1216,7 +1216,7 @@ export default function SettingsPage() {
               marginBottom: 18,
             }}>
               <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--primary)', marginBottom: 8, display: 'flex', alignItems: 'center', gap: 6 }}>
-                <Sparkles size={14} color="#EABA38" />
+                <Sparkles size={14} color="#05424A" />
                 <span>Quick Arrangement Presets (ઝડપી રેડીમેડ ગોઠવણી):</span>
               </div>
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
@@ -1246,11 +1246,11 @@ export default function SettingsPage() {
                     padding: '6px 12px',
                     borderRadius: 8,
                     background: '#ffffff',
-                    border: '1px solid rgba(16, 185, 129, 0.3)',
+                    border: '1px solid rgba(5, 66, 74, 0.3)',
                     fontSize: 11.5,
                     fontWeight: 600,
                     cursor: 'pointer',
-                    color: '#059669',
+                    color: '#05424A',
                   }}
                 >
                   ⚡ Fast POS & Counter Billing First
@@ -1265,11 +1265,11 @@ export default function SettingsPage() {
                     padding: '6px 12px',
                     borderRadius: 8,
                     background: '#ffffff',
-                    border: '1px solid rgba(217, 119, 6, 0.3)',
+                    border: '1px solid rgba(5, 66, 74, 0.3)',
                     fontSize: 11.5,
                     fontWeight: 600,
                     cursor: 'pointer',
-                    color: '#d97706',
+                    color: '#05424A',
                   }}
                 >
                   💰 Owner Rojmel & Finance First
@@ -1284,11 +1284,11 @@ export default function SettingsPage() {
                     padding: '6px 12px',
                     borderRadius: 8,
                     background: '#ffffff',
-                    border: '1px solid rgba(124, 58, 237, 0.3)',
+                    border: '1px solid rgba(5, 66, 74, 0.3)',
                     fontSize: 11.5,
                     fontWeight: 600,
                     cursor: 'pointer',
-                    color: '#7c3aed',
+                    color: '#05424A',
                   }}
                 >
                   🚀 WhatsApp & Instagram Growth First
@@ -1321,10 +1321,10 @@ export default function SettingsPage() {
                         padding: '10px 14px',
                         borderRadius: 10,
                         background: isOver
-                          ? 'rgba(234, 186, 56, 0.12)'
+                          ? 'rgba(5, 66, 74, 0.12)'
                           : '#ffffff',
                         border: isOver
-                          ? '2px dashed #EABA38'
+                          ? '2px dashed #05424A'
                           : '1px solid var(--border)',
                         opacity: isDragging ? 0.35 : 1,
                         boxShadow: '0 1px 3px rgba(0,0,0,0.04)',
@@ -1387,8 +1387,8 @@ export default function SettingsPage() {
                                 fontWeight: 700,
                                 padding: '2px 6px',
                                 borderRadius: 4,
-                                background: item.role === 'admin' ? 'rgba(239, 68, 68, 0.1)' : 'rgba(16, 185, 129, 0.1)',
-                                color: item.role === 'admin' ? '#ef4444' : '#10b981',
+                                background: item.role === 'admin' ? 'rgba(15, 23, 42, 0.1)' : 'rgba(5, 66, 74, 0.1)',
+                                color: item.role === 'admin' ? '#0f172a' : '#05424A',
                               }}
                             >
                               {item.role === 'admin' ? 'Admin Only' : 'All Staff'}
@@ -1488,8 +1488,8 @@ export default function SettingsPage() {
               >
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingBottom: 8, marginBottom: 8, borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                    <Eye size={13} color="#EABA38" />
-                    <span style={{ fontSize: 11, fontWeight: 700, color: '#EABA38', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
+                    <Eye size={13} color="#05424A" />
+                    <span style={{ fontSize: 11, fontWeight: 700, color: '#05424A', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
                       Live Sidebar Preview
                     </span>
                   </div>
@@ -1511,14 +1511,14 @@ export default function SettingsPage() {
                           gap: 8,
                           padding: '5px 10px',
                           borderRadius: '0 6px 6px 0',
-                          background: isPreviewActive ? 'rgba(234, 186, 56, 0.18)' : 'transparent',
-                          borderLeft: isPreviewActive ? '3px solid #EABA38' : '3px solid transparent',
+                          background: isPreviewActive ? 'rgba(5, 66, 74, 0.18)' : 'transparent',
+                          borderLeft: isPreviewActive ? '3px solid #05424A' : '3px solid transparent',
                           color: isPreviewActive ? '#ffffff' : 'rgba(255,255,255,0.7)',
                           fontSize: 11,
                           fontWeight: isPreviewActive ? 700 : 500,
                         }}
                       >
-                        <Icon size={12} color={isPreviewActive ? '#EABA38' : 'rgba(255,255,255,0.5)'} />
+                        <Icon size={12} color={isPreviewActive ? '#05424A' : 'rgba(255,255,255,0.5)'} />
                         <span style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                           {item.label}
                         </span>
@@ -1539,13 +1539,13 @@ export default function SettingsPage() {
                       gap: 6,
                       padding: '8px 12px',
                       borderRadius: 8,
-                      background: '#10b981',
+                      background: '#05424A',
                       color: '#ffffff',
                       border: 'none',
                       fontSize: 12,
                       fontWeight: 700,
                       cursor: 'pointer',
-                      boxShadow: '0 2px 8px rgba(16, 185, 129, 0.35)',
+                      boxShadow: '0 2px 8px rgba(5, 66, 74, 0.35)',
                     }}
                   >
                     <Save size={13} /> Save Order Now
@@ -1648,9 +1648,9 @@ export default function SettingsPage() {
                     fontWeight: 800,
                     padding: '4px 12px',
                     borderRadius: 999,
-                    background: Number(s.defaultGstRate || 0) > 0 ? '#e6f7ef' : '#f1f5f9',
-                    color: Number(s.defaultGstRate || 0) > 0 ? '#19734b' : '#475569',
-                    border: `1px solid ${Number(s.defaultGstRate || 0) > 0 ? '#a3e635' : '#cbd5e1'}`,
+                    background: Number(s.defaultGstRate || 0) > 0 ? '#eef5f6' : '#f1f5f9',
+                    color: Number(s.defaultGstRate || 0) > 0 ? '#05424A' : '#475569',
+                    border: `1px solid ${Number(s.defaultGstRate || 0) > 0 ? '#0a5a65' : '#cbd5e1'}`,
                   }}>
                     {Number(s.defaultGstRate || 0) > 0
                       ? `🟢 Default GST: ${Number(s.defaultGstRate)}% Active`
@@ -1685,7 +1685,7 @@ export default function SettingsPage() {
                           padding: '12px 14px',
                           borderRadius: 10,
                           border: isSelected ? '2px solid var(--primary)' : '1px solid var(--border)',
-                          background: isSelected ? 'var(--primary-subtle, rgba(235, 78, 142, 0.08))' : '#ffffff',
+                          background: isSelected ? 'var(--primary-subtle, rgba(5, 66, 74, 0.08))' : '#ffffff',
                           cursor: 'pointer',
                           textAlign: 'left',
                           transition: 'all 0.15s ease',
@@ -1781,9 +1781,9 @@ export default function SettingsPage() {
                     fontWeight: 800,
                     padding: '4px 12px',
                     borderRadius: 999,
-                    background: '#ecfdf5',
-                    color: '#047857',
-                    border: '1px solid #a7f3d0',
+                    background: '#eef5f6',
+                    color: '#05424A',
+                    border: '1px solid #c2d7da',
                   }}
                 >
                   {activePayments.length} Payment Option{activePayments.length === 1 ? '' : 's'} Active
@@ -1929,8 +1929,8 @@ export default function SettingsPage() {
                             height: 24,
                             borderRadius: 6,
                             border: 'none',
-                            background: canRemove ? '#fef2f2' : '#f1f5f9',
-                            color: canRemove ? '#dc2626' : '#cbd5e1',
+                            background: canRemove ? '#f1f5f9' : '#f1f5f9',
+                            color: canRemove ? '#0f172a' : '#cbd5e1',
                             cursor: canRemove ? 'pointer' : 'not-allowed',
                             padding: 0,
                           }}
@@ -1999,9 +1999,9 @@ export default function SettingsPage() {
                   fontWeight: 800,
                   padding: '4px 12px',
                   borderRadius: 999,
-                  background: s.loyaltyEnabled !== false ? '#dcfce7' : '#fee2e2',
-                  color: s.loyaltyEnabled !== false ? '#15803d' : '#b91c1c',
-                  border: `1px solid ${s.loyaltyEnabled !== false ? '#86efac' : '#fecaca'}`,
+                  background: s.loyaltyEnabled !== false ? '#eef5f6' : '#f1f5f9',
+                  color: s.loyaltyEnabled !== false ? '#05424A' : '#0f172a',
+                  border: `1px solid ${s.loyaltyEnabled !== false ? '#c2d7da' : '#cbd5e1'}`,
                 }}>
                   {s.loyaltyEnabled !== false ? '🟢 LOYALTY SCHEME ACTIVE (ON)' : '🔴 LOYALTY SCHEME DISABLED (OFF)'}
                 </span>
@@ -2011,9 +2011,9 @@ export default function SettingsPage() {
             {/* Master ON / OFF Switch Banner */}
             <div style={{
               background: s.loyaltyEnabled !== false
-                ? 'linear-gradient(135deg, #fefce8, #fffbeb)'
+                ? 'linear-gradient(135deg, #eef5f6, #eef5f6)'
                 : '#f8fafc',
-              border: `2px solid ${s.loyaltyEnabled !== false ? '#fde047' : 'var(--border)'}`,
+              border: `2px solid ${s.loyaltyEnabled !== false ? '#05424A' : 'var(--border)'}`,
               borderRadius: 14,
               padding: 20,
               marginBottom: 20,
@@ -2022,16 +2022,16 @@ export default function SettingsPage() {
               justifyContent: 'space-between',
               flexWrap: 'wrap',
               gap: 16,
-              boxShadow: s.loyaltyEnabled !== false ? '0 4px 20px rgba(234, 179, 8, 0.12)' : 'none',
+              boxShadow: s.loyaltyEnabled !== false ? '0 4px 20px rgba(5, 66, 74, 0.12)' : 'none',
             }}>
               <div style={{ flex: 1, minWidth: 260 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
-                  <Sparkles size={22} color={s.loyaltyEnabled !== false ? '#ca8a04' : 'var(--muted)'} />
-                  <span style={{ fontSize: 16, fontWeight: 800, color: s.loyaltyEnabled !== false ? '#854d0e' : 'var(--text)' }}>
+                  <Sparkles size={22} color={s.loyaltyEnabled !== false ? '#05424A' : 'var(--muted)'} />
+                  <span style={{ fontSize: 16, fontWeight: 800, color: s.loyaltyEnabled !== false ? '#032B30' : 'var(--text)' }}>
                     Master Loyalty Scheme Switch
                   </span>
                 </div>
-                <p style={{ fontSize: 12.5, color: s.loyaltyEnabled !== false ? '#a16207' : 'var(--muted)', margin: 0 }}>
+                <p style={{ fontSize: 12.5, color: s.loyaltyEnabled !== false ? '#05424A' : 'var(--muted)', margin: 0 }}>
                   {s.loyaltyEnabled !== false
                     ? 'Loyalty Points calculation, earning on POS bills, customer points ledger, and bill discounts are currently ACTIVE.'
                     : 'Loyalty Points system is turned OFF. Customers will not earn or redeem points during billing.'}
@@ -2057,9 +2057,9 @@ export default function SettingsPage() {
                     cursor: 'pointer',
                     fontSize: 14,
                     fontWeight: 800,
-                    background: s.loyaltyEnabled !== false ? 'linear-gradient(135deg, #16a34a, #15803d)' : '#64748b',
+                    background: s.loyaltyEnabled !== false ? 'linear-gradient(135deg, #05424A, #05424A)' : '#64748b',
                     color: '#ffffff',
-                    boxShadow: s.loyaltyEnabled !== false ? '0 4px 14px rgba(22, 163, 74, 0.35)' : 'none',
+                    boxShadow: s.loyaltyEnabled !== false ? '0 4px 14px rgba(5, 66, 74, 0.35)' : 'none',
                     transition: 'all 0.2s ease',
                   }}
                 >
@@ -2184,7 +2184,7 @@ export default function SettingsPage() {
           <motion.div key="whatsapp" variants={fadeSlideUp} initial="hidden" animate="visible" exit="exit" className="card" style={{ padding: 24 }}>
             <div className="card-head" style={{ padding: '0 0 16px', marginBottom: 18, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <h2>📱 WhatsApp Web, Client Messaging & Webhook</h2>
-              <Link href="/admin/whatsapp" className="btn btn-primary btn-sm" style={{ textDecoration: 'none', background: '#25D366', color: '#053320', border: 'none', fontWeight: 800 }}>
+              <Link href="/admin/whatsapp" className="btn btn-primary btn-sm" style={{ textDecoration: 'none', background: '#05424A', color: '#ffffff', border: 'none', fontWeight: 800 }}>
                 Open WhatsApp Hub 🚀
               </Link>
             </div>
@@ -2196,7 +2196,7 @@ export default function SettingsPage() {
               <div className="form-grid">
                 <div className="form-group">
                   <label className="label">Default WhatsApp Dispatch Engine</label>
-                  <div style={{ padding: '9px 12px', background: '#f0fdf4', border: '1.5px solid #86efac', borderRadius: 8, fontSize: 13, fontWeight: 800, color: '#166534' }}>
+                  <div style={{ padding: '9px 12px', background: '#eef5f6', border: '1.5px solid #c2d7da', borderRadius: 8, fontSize: 13, fontWeight: 800, color: '#032B30' }}>
                     🟢 Meta WhatsApp Cloud API — Direct Background Dispatch (No Popups / No WA Web)
                   </div>
                 </div>
@@ -2213,9 +2213,9 @@ export default function SettingsPage() {
               </div>
 
               {/* Meta WhatsApp Cloud API Section for Auto PDF Send */}
-              <div style={{ background: '#f0fdf4', border: '1.5px solid #86efac', borderRadius: 10, padding: 18 }}>
+              <div style={{ background: '#eef5f6', border: '1.5px solid #c2d7da', borderRadius: 10, padding: 18 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
-                  <div style={{ fontWeight: 800, fontSize: 14, color: '#166534' }}>
+                  <div style={{ fontWeight: 800, fontSize: 14, color: '#032B30' }}>
                     ⚡ Meta WhatsApp Cloud API (Automatic PDF Dispatch)
                   </div>
                   <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12.5, fontWeight: 700, cursor: 'pointer' }}>
@@ -2227,7 +2227,7 @@ export default function SettingsPage() {
                     Auto-Send PDF on Bill Save
                   </label>
                 </div>
-                <p style={{ fontSize: 12, color: '#15803d', margin: '0 0 14px' }}>
+                <p style={{ fontSize: 12, color: '#05424A', margin: '0 0 14px' }}>
                   Enter your Meta WhatsApp Cloud API credentials to automatically send official PDF bills directly to customers on WhatsApp with zero clicks.
                 </p>
                 <div className="form-grid">
@@ -2254,13 +2254,13 @@ export default function SettingsPage() {
                 </div>
 
                 {/* Connection Status Checker */}
-                <div style={{ marginTop: 14, paddingTop: 14, borderTop: '1px solid #bbf7d0', display: 'flex', flexDirection: 'column', gap: 8 }}>
+                <div style={{ marginTop: 14, paddingTop: 14, borderTop: '1px solid #c2d7da', display: 'flex', flexDirection: 'column', gap: 8 }}>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10 }}>
                     <div>
-                      <label className="label" style={{ color: '#166534', margin: 0, fontWeight: 800 }}>
+                      <label className="label" style={{ color: '#032B30', margin: 0, fontWeight: 800 }}>
                         🔍 Check Meta Cloud API Connection
                       </label>
-                      <p style={{ fontSize: 11.5, color: '#15803d', margin: '2px 0 0' }}>
+                      <p style={{ fontSize: 11.5, color: '#05424A', margin: '2px 0 0' }}>
                         Verifies your Phone Number ID and Permanent Access Token with Meta Graph API in real-time.
                       </p>
                     </div>
@@ -2270,7 +2270,7 @@ export default function SettingsPage() {
                       onClick={handleCheckStatus}
                       disabled={checkingStatus}
                       whileTap={{ scale: 0.97 }}
-                      style={{ background: '#ffffff', borderColor: '#16a34a', color: '#166534', fontWeight: 700 }}
+                      style={{ background: '#ffffff', borderColor: '#05424A', color: '#032B30', fontWeight: 700 }}
                     >
                       {checkingStatus ? (
                         <>
@@ -2292,9 +2292,9 @@ export default function SettingsPage() {
                         borderRadius: 8,
                         fontSize: 12.5,
                         fontWeight: 600,
-                        background: statusResult.connected ? '#dcfce7' : '#fef2f2',
-                        color: statusResult.connected ? '#166534' : '#b91c1c',
-                        border: `1px solid ${statusResult.connected ? '#86efac' : '#fecaca'}`,
+                        background: statusResult.connected ? '#eef5f6' : '#f1f5f9',
+                        color: statusResult.connected ? '#032B30' : '#0f172a',
+                        border: `1px solid ${statusResult.connected ? '#c2d7da' : '#cbd5e1'}`,
                       }}
                     >
                       {statusResult.msg}
@@ -2303,11 +2303,11 @@ export default function SettingsPage() {
                 </div>
 
                 {/* Live Test WhatsApp Message Dispatcher */}
-                <div style={{ marginTop: 14, paddingTop: 14, borderTop: '1px solid #bbf7d0' }}>
-                  <label className="label" style={{ color: '#166534', marginBottom: 4 }}>
+                <div style={{ marginTop: 14, paddingTop: 14, borderTop: '1px solid #c2d7da' }}>
+                  <label className="label" style={{ color: '#032B30', marginBottom: 4 }}>
                     📱 Test WhatsApp API Dispatch (Send Live Test Message)
                   </label>
-                  <p style={{ fontSize: 11.5, color: '#15803d', margin: '0 0 8px' }}>
+                  <p style={{ fontSize: 11.5, color: '#05424A', margin: '0 0 8px' }}>
                     Send a real test message to your personal WhatsApp number to verify API connectivity.
                   </p>
                   <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
@@ -2325,7 +2325,7 @@ export default function SettingsPage() {
                       onClick={handleTestWhatsApp}
                       disabled={testingWa}
                       whileTap={{ scale: 0.97 }}
-                      style={{ background: '#16a34a', borderColor: '#16a34a' }}
+                      style={{ background: '#05424A', borderColor: '#05424A' }}
                     >
                       {testingWa ? (
                         <>
@@ -2348,9 +2348,9 @@ export default function SettingsPage() {
                         borderRadius: 8,
                         fontSize: 12,
                         fontWeight: 600,
-                        background: testWaResult.success ? '#dcfce7' : '#fef2f2',
-                        color: testWaResult.success ? '#166534' : '#b91c1c',
-                        border: `1px solid ${testWaResult.success ? '#86efac' : '#fecaca'}`,
+                        background: testWaResult.success ? '#eef5f6' : '#f1f5f9',
+                        color: testWaResult.success ? '#032B30' : '#0f172a',
+                        border: `1px solid ${testWaResult.success ? '#c2d7da' : '#cbd5e1'}`,
                       }}
                     >
                       {testWaResult.msg}
@@ -2360,12 +2360,12 @@ export default function SettingsPage() {
               </div>
 
               {/* Automated Customer Milestone Wishes (Birthday, Sagai, Wedding) */}
-              <div style={{ background: '#fffbeb', border: '1.5px solid #fde68a', borderRadius: 10, padding: 18 }}>
+              <div style={{ background: '#eef5f6', border: '1.5px solid #c2d7da', borderRadius: 10, padding: 18 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8, flexWrap: 'wrap', gap: 8 }}>
-                  <div style={{ fontWeight: 800, fontSize: 14, color: '#92400e', display: 'flex', alignItems: 'center', gap: 6 }}>
+                  <div style={{ fontWeight: 800, fontSize: 14, color: '#032B30', display: 'flex', alignItems: 'center', gap: 6 }}>
                     🎉 Automated Customer Milestone Wishes (Auto-Wish on Exact Date)
                   </div>
-                  <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12.5, fontWeight: 700, cursor: 'pointer', color: '#92400e' }}>
+                  <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12.5, fontWeight: 700, cursor: 'pointer', color: '#032B30' }}>
                     <input
                       type="checkbox"
                       checked={s.autoWishMilestones !== false}
@@ -2374,7 +2374,7 @@ export default function SettingsPage() {
                     Enable Auto-Wishing System
                   </label>
                 </div>
-                <p style={{ fontSize: 12, color: '#b45309', margin: '0 0 14px' }}>
+                <p style={{ fontSize: 12, color: '#05424A', margin: '0 0 14px' }}>
                   Automatically wish your customers on their 🎂 <b>Birthday</b>, 💍 <b>Sagai / Engagement Anniversary</b>, and 👰 <b>Wedding Anniversary</b> via WhatsApp.
                 </p>
 
@@ -2393,7 +2393,7 @@ export default function SettingsPage() {
                   </div>
                   <div className="form-group" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'flex-end' }}>
                     <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', paddingBottom: 8 }}>
-                      <label style={{ display: 'flex', alignItems: 'center', gap: 5, fontSize: 12, fontWeight: 700, cursor: 'pointer', color: '#92400e' }}>
+                      <label style={{ display: 'flex', alignItems: 'center', gap: 5, fontSize: 12, fontWeight: 700, cursor: 'pointer', color: '#032B30' }}>
                         <input
                           type="checkbox"
                           checked={s.autoWishBirthdays !== false}
@@ -2401,7 +2401,7 @@ export default function SettingsPage() {
                         />
                         🎂 Wish Birthdays
                       </label>
-                      <label style={{ display: 'flex', alignItems: 'center', gap: 5, fontSize: 12, fontWeight: 700, cursor: 'pointer', color: '#0369a1' }}>
+                      <label style={{ display: 'flex', alignItems: 'center', gap: 5, fontSize: 12, fontWeight: 700, cursor: 'pointer', color: '#05424A' }}>
                         <input
                           type="checkbox"
                           checked={s.autoWishSagai !== false}
@@ -2409,7 +2409,7 @@ export default function SettingsPage() {
                         />
                         💍 Wish Sagai
                       </label>
-                      <label style={{ display: 'flex', alignItems: 'center', gap: 5, fontSize: 12, fontWeight: 700, cursor: 'pointer', color: '#9d174d' }}>
+                      <label style={{ display: 'flex', alignItems: 'center', gap: 5, fontSize: 12, fontWeight: 700, cursor: 'pointer', color: '#032B30' }}>
                         <input
                           type="checkbox"
                           checked={s.autoWishAnniversaries !== false}
@@ -2486,9 +2486,9 @@ export default function SettingsPage() {
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                   <span
                     style={{
-                      background: '#dcfce7',
-                      color: '#166534',
-                      border: '1px solid #86efac',
+                      background: '#eef5f6',
+                      color: '#032B30',
+                      border: '1px solid #c2d7da',
                       borderRadius: 99,
                       padding: '4px 12px',
                       fontSize: 12,
@@ -2498,7 +2498,7 @@ export default function SettingsPage() {
                       gap: 6,
                     }}
                   >
-                    <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#16a34a', display: 'inline-block' }} />
+                    <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#05424A', display: 'inline-block' }} />
                     Live Domain: shreebeauty.studio
                   </span>
                 </div>
@@ -2506,7 +2506,7 @@ export default function SettingsPage() {
             </div>
 
             {/* Role-based Senders Grid */}
-            <div style={{ background: '#FAF9F6', border: '1.5px solid #E2E8F0', borderRadius: 14, padding: 20, marginBottom: 22 }}>
+            <div style={{ background: '#f8fafc', border: '1.5px solid #E2E8F0', borderRadius: 14, padding: 20, marginBottom: 22 }}>
               <h3 style={{ margin: '0 0 6px', fontSize: 15, fontWeight: 700, color: '#05424A' }}>
                 🏷️ Official Role-Based Sender Addresses
               </h3>
@@ -2516,7 +2516,7 @@ export default function SettingsPage() {
 
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 14 }}>
                 <div style={{ background: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: 10, padding: 14 }}>
-                  <div style={{ fontSize: 11, fontWeight: 700, color: '#D4AF37', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                  <div style={{ fontSize: 11, fontWeight: 700, color: '#05424A', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                     Appointments &amp; Bookings
                   </div>
                   <div style={{ fontSize: 13.5, fontWeight: 700, color: '#05424A', marginTop: 4 }}>
@@ -2528,7 +2528,7 @@ export default function SettingsPage() {
                 </div>
 
                 <div style={{ background: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: 10, padding: 14 }}>
-                  <div style={{ fontSize: 11, fontWeight: 700, color: '#D4AF37', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                  <div style={{ fontSize: 11, fontWeight: 700, color: '#05424A', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                     Billing &amp; Estimates
                   </div>
                   <div style={{ fontSize: 13.5, fontWeight: 700, color: '#05424A', marginTop: 4 }}>
@@ -2540,7 +2540,7 @@ export default function SettingsPage() {
                 </div>
 
                 <div style={{ background: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: 10, padding: 14 }}>
-                  <div style={{ fontSize: 11, fontWeight: 700, color: '#D4AF37', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                  <div style={{ fontSize: 11, fontWeight: 700, color: '#05424A', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                     Client Inquiries &amp; Offers
                   </div>
                   <div style={{ fontSize: 13.5, fontWeight: 700, color: '#05424A', marginTop: 4 }}>
@@ -2552,7 +2552,7 @@ export default function SettingsPage() {
                 </div>
 
                 <div style={{ background: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: 10, padding: 14 }}>
-                  <div style={{ fontSize: 11, fontWeight: 700, color: '#16a34a', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                  <div style={{ fontSize: 11, fontWeight: 700, color: '#05424A', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                     Central Reply-To Mailbox
                   </div>
                   <div style={{ fontSize: 13.5, fontWeight: 700, color: '#05424A', marginTop: 4 }}>
@@ -2608,9 +2608,9 @@ export default function SettingsPage() {
             </div>
 
             {/* Live Test Email Dispatcher */}
-            <div style={{ background: '#FAF9F6', border: '1.5px solid #D4AF37', borderRadius: 14, padding: 20 }}>
+            <div style={{ background: '#f8fafc', border: '1.5px solid #05424A', borderRadius: 14, padding: 20 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
-                <Sparkles size={18} color="#D4AF37" />
+                <Sparkles size={18} color="#05424A" />
                 <h3 style={{ margin: 0, fontSize: 15, fontWeight: 700, color: '#05424A' }}>
                   🧪 Test Live Email Dispatch (Send Test to Any Inbox)
                 </h3>
@@ -2669,9 +2669,9 @@ export default function SettingsPage() {
                     borderRadius: 8,
                     fontSize: 12.5,
                     fontWeight: 600,
-                    background: testEmailResult.success ? '#dcfce7' : '#fef2f2',
-                    color: testEmailResult.success ? '#166534' : '#b91c1c',
-                    border: `1px solid ${testEmailResult.success ? '#86efac' : '#fecaca'}`,
+                    background: testEmailResult.success ? '#eef5f6' : '#f1f5f9',
+                    color: testEmailResult.success ? '#032B30' : '#0f172a',
+                    border: `1px solid ${testEmailResult.success ? '#c2d7da' : '#cbd5e1'}`,
                   }}
                 >
                   {testEmailResult.msg}
@@ -2689,7 +2689,7 @@ export default function SettingsPage() {
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', flexWrap: 'wrap', gap: 10 }}>
                 <div>
                   <h2 style={{ display: 'flex', alignItems: 'center', gap: 8, margin: 0 }}>
-                    <Calendar size={22} color="#0284c7" /> 📅 Google Calendar API &amp; Cloud Auto-Sync
+                    <Calendar size={22} color="#05424A" /> 📅 Google Calendar API &amp; Cloud Auto-Sync
                   </h2>
                   <div style={{ fontSize: 13, color: 'var(--muted)', marginTop: 4 }}>
                     ગુગલ કેલેન્ડરમાં બધી નવી અપોઇન્ટમેન્ટ્સ અને બ્રાઇડલ બુકિંગ ઓટોમેટિક સેવ કરો (Direct Cloud API / Webhook Integration)
@@ -2707,17 +2707,17 @@ export default function SettingsPage() {
             </div>
 
             {/* Unified Google Calendar Card */}
-            <div style={{ background: '#f0f9ff', border: '1.5px solid #bae6fd', borderRadius: 14, padding: 20, marginBottom: 20 }}>
+            <div style={{ background: '#eef5f6', border: '1.5px solid #c2d7da', borderRadius: 14, padding: 20, marginBottom: 20 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14, flexWrap: 'wrap', gap: 8 }}>
                 <div>
-                  <h3 style={{ margin: 0, fontSize: 15, fontWeight: 800, color: '#0369a1', display: 'flex', alignItems: 'center', gap: 7 }}>
-                    <Calendar size={18} color="#0284c7" /> 📅 Google Calendar Auto-Save &amp; Reminders (એક જ સરળ સેટિંગ)
+                  <h3 style={{ margin: 0, fontSize: 15, fontWeight: 800, color: '#05424A', display: 'flex', alignItems: 'center', gap: 7 }}>
+                    <Calendar size={18} color="#05424A" /> 📅 Google Calendar Auto-Save &amp; Reminders (એક જ સરળ સેટિંગ)
                   </h3>
-                  <div style={{ fontSize: 12.5, color: '#0369a1', marginTop: 4 }}>
+                  <div style={{ fontSize: 12.5, color: '#05424A', marginTop: 4 }}>
                     બધી નવી અપોઇન્ટમેન્ટ્સ અને બ્રાઇડલ બુકિંગ્સ ૧-ક્લિકમાં ગૂગલ કેલેન્ડરમાં સેવ કરો અને ઓટોમેટિક રિમાઇન્ડર મેળવો
                   </div>
                 </div>
-                <span style={{ fontSize: 11, fontWeight: 800, color: '#0369a1', background: '#e0f2fe', padding: '4px 10px', borderRadius: 99, border: '1px solid #bae6fd' }}>
+                <span style={{ fontSize: 11, fontWeight: 800, color: '#05424A', background: '#eef5f6', padding: '4px 10px', borderRadius: 99, border: '1px solid #c2d7da' }}>
                   ⚡ 100% Direct Google Calendar Sync
                 </span>
               </div>
@@ -2726,7 +2726,7 @@ export default function SettingsPage() {
               <div className="form-group" style={{ marginBottom: 14 }}>
                 <label className="label" style={{ fontWeight: 700, fontSize: 12.5, color: '#0f172a', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                   <span>Google Account / Gmail Addresses (Multi-Account Supported) *</span>
-                  <span style={{ fontSize: 11, color: '#0284c7', fontWeight: 600 }}>Comma (,) થી અલગ કરો</span>
+                  <span style={{ fontSize: 11, color: '#05424A', fontWeight: 600 }}>Comma (,) થી અલગ કરો</span>
                 </label>
                 <input
                   type="text"
@@ -2748,7 +2748,7 @@ export default function SettingsPage() {
                     disabled={savingSettings}
                     whileTap={{ scale: 0.96 }}
                     style={{
-                      background: 'linear-gradient(135deg, #0284c7 0%, #0369a1 100%)',
+                      background: 'linear-gradient(135deg, #05424A 0%, #05424A 100%)',
                       color: '#ffffff',
                       border: 'none',
                       padding: '11px 22px',
@@ -2759,7 +2759,7 @@ export default function SettingsPage() {
                       display: 'flex',
                       alignItems: 'center',
                       gap: 8,
-                      boxShadow: '0 4px 14px rgba(2,132,199,0.35)',
+                      boxShadow: '0 4px 14px rgba(5, 66, 74,0.35)',
                     }}
                   >
                     {savingSettings ? (
@@ -2779,9 +2779,9 @@ export default function SettingsPage() {
                       animate={{ opacity: 1, scale: 1 }}
                       exit={{ opacity: 0 }}
                       style={{
-                        background: '#dcfce7',
-                        color: '#15803d',
-                        border: '1.5px solid #86efac',
+                        background: '#eef5f6',
+                        color: '#05424A',
+                        border: '1.5px solid #c2d7da',
                         padding: '8px 14px',
                         borderRadius: 8,
                         fontSize: 12.5,
@@ -2789,18 +2789,18 @@ export default function SettingsPage() {
                         display: 'flex',
                         alignItems: 'center',
                         gap: 6,
-                        boxShadow: '0 2px 8px rgba(34,197,94,0.15)',
+                        boxShadow: '0 2px 8px rgba(5, 66, 74,0.15)',
                       }}
                     >
-                      <CheckCircle2 size={16} color="#16a34a" /> સેવ થઈ ગયું! (Saved Permanently)
+                      <CheckCircle2 size={16} color="#05424A" /> સેવ થઈ ગયું! (Saved Permanently)
                     </motion.span>
                   )}
                 </div>
               </div>
 
               {/* Features List */}
-              <div style={{ background: '#ffffff', border: '1px solid #bae6fd', borderRadius: 10, padding: 14, marginBottom: 16 }}>
-                <div style={{ fontSize: 12.5, fontWeight: 700, color: '#0369a1', marginBottom: 8 }}>
+              <div style={{ background: '#ffffff', border: '1px solid #c2d7da', borderRadius: 10, padding: 14, marginBottom: 16 }}>
+                <div style={{ fontSize: 12.5, fontWeight: 700, color: '#05424A', marginBottom: 8 }}>
                   ✨ આ સેટિંગથી શું સુવિધા મળશે:
                 </div>
                 <ul style={{ margin: 0, paddingLeft: 18, fontSize: 12, color: '#334155', lineHeight: 1.7 }}>
@@ -2811,7 +2811,7 @@ export default function SettingsPage() {
               </div>
 
               {/* Notification & Auto-Reminder Timing Customization */}
-              <div style={{ background: '#ffffff', border: '1.5px solid #bae6fd', borderRadius: 12, padding: 16, marginBottom: 16 }}>
+              <div style={{ background: '#ffffff', border: '1.5px solid #c2d7da', borderRadius: 12, padding: 16, marginBottom: 16 }}>
                 {(() => {
                   const r1 = s.calendarApptReminderMinutes1 !== undefined ? s.calendarApptReminderMinutes1 : 60;
                   const r2 = s.calendarApptReminderMinutes2 !== undefined ? s.calendarApptReminderMinutes2 : 1440;
@@ -2842,19 +2842,19 @@ export default function SettingsPage() {
                   return (
                     <>
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10, flexWrap: 'wrap', gap: 8 }}>
-                        <div style={{ fontSize: 13.5, fontWeight: 800, color: '#0369a1', display: 'flex', alignItems: 'center', gap: 7 }}>
-                          <Bell size={16} color="#0284c7" /> 🔔 Notification &amp; Auto-Reminder Timings (રિમાઇન્ડર કંટ્રોલ)
+                        <div style={{ fontSize: 13.5, fontWeight: 800, color: '#05424A', display: 'flex', alignItems: 'center', gap: 7 }}>
+                          <Bell size={16} color="#05424A" /> 🔔 Notification &amp; Auto-Reminder Timings (રિમાઇન્ડર કંટ્રોલ)
                         </div>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
                           <span
                             style={{
                               fontSize: 11,
                               fontWeight: 800,
-                              color: areAllRemindersOff ? '#991b1b' : '#0369a1',
-                              background: areAllRemindersOff ? '#fee2e2' : '#e0f2fe',
+                              color: areAllRemindersOff ? '#0f172a' : '#05424A',
+                              background: areAllRemindersOff ? '#f1f5f9' : '#eef5f6',
                               padding: '3px 8px',
                               borderRadius: 6,
-                              border: `1px solid ${areAllRemindersOff ? '#fca5a5' : '#bae6fd'}`,
+                              border: `1px solid ${areAllRemindersOff ? '#cbd5e1' : '#c2d7da'}`,
                             }}
                           >
                             {areAllRemindersOff ? '🔕 રિમાઇન્ડર બંધ છે (OFF)' : '🔔 રિમાઇન્ડર ચાલુ છે (Active)'}
@@ -2868,9 +2868,9 @@ export default function SettingsPage() {
                               fontWeight: 800,
                               padding: '5px 12px',
                               borderRadius: 8,
-                              border: areAllRemindersOff ? '1.5px solid #16a34a' : '1.5px solid #ef4444',
-                              background: areAllRemindersOff ? '#dcfce7' : '#fef2f2',
-                              color: areAllRemindersOff ? '#15803d' : '#dc2626',
+                              border: areAllRemindersOff ? '1.5px solid #05424A' : '1.5px solid #0f172a',
+                              background: areAllRemindersOff ? '#eef5f6' : '#f1f5f9',
+                              color: areAllRemindersOff ? '#05424A' : '#0f172a',
                               cursor: 'pointer',
                               display: 'flex',
                               alignItems: 'center',
@@ -2880,7 +2880,7 @@ export default function SettingsPage() {
                           >
                             {areAllRemindersOff ? (
                               <>
-                                <Bell size={13} color="#15803d" /> 🔔 બધા રિમાઇન્ડર ચાલુ કરો (Turn ON)
+                                <Bell size={13} color="#05424A" /> 🔔 બધા રિમાઇન્ડર ચાલુ કરો (Turn ON)
                               </>
                             ) : (
                               <>
@@ -2908,7 +2908,7 @@ export default function SettingsPage() {
                               className="input"
                               value={s.calendarApptReminderMinutes1 !== undefined ? s.calendarApptReminderMinutes1 : 60}
                               onChange={(e) => update('calendarApptReminderMinutes1', Number(e.target.value))}
-                              style={{ fontSize: 12, background: '#fff', fontWeight: 600, color: (s.calendarApptReminderMinutes1 === 0) ? '#dc2626' : '#0f172a' }}
+                              style={{ fontSize: 12, background: '#fff', fontWeight: 600, color: (s.calendarApptReminderMinutes1 === 0) ? '#0f172a' : '#0f172a' }}
                             >
                               <option value={0}>❌ બંધ / કોઈ રિમાઇન્ડર નહીં (Off / None)</option>
                               <option value={15}>⏱️ 15 મિનિટ પહેલા (15 mins before)</option>
@@ -2927,7 +2927,7 @@ export default function SettingsPage() {
                               className="input"
                               value={s.calendarApptReminderMinutes2 !== undefined ? s.calendarApptReminderMinutes2 : 1440}
                               onChange={(e) => update('calendarApptReminderMinutes2', Number(e.target.value))}
-                              style={{ fontSize: 12, background: '#fff', fontWeight: 600, color: (s.calendarApptReminderMinutes2 === 0) ? '#dc2626' : '#0f172a' }}
+                              style={{ fontSize: 12, background: '#fff', fontWeight: 600, color: (s.calendarApptReminderMinutes2 === 0) ? '#0f172a' : '#0f172a' }}
                             >
                               <option value={0}>❌ બંધ / કોઈ રિમાઇન્ડર નહીં (Off / None)</option>
                               <option value={30}>⏱️ 30 મિનિટ પહેલા (30 mins before)</option>
@@ -2940,18 +2940,18 @@ export default function SettingsPage() {
                         </div>
 
                         {/* Bridal Reminders */}
-                        <div style={{ background: '#fdf4ff', border: '1.5px solid #f5d0fe', borderRadius: 10, padding: 14 }}>
-                          <div style={{ fontWeight: 800, fontSize: 13, color: '#86198f', marginBottom: 10, display: 'flex', alignItems: 'center', gap: 6 }}>
+                        <div style={{ background: '#eef5f6', border: '1.5px solid #eef5f6', borderRadius: 10, padding: 14 }}>
+                          <div style={{ fontWeight: 800, fontSize: 13, color: '#032B30', marginBottom: 10, display: 'flex', alignItems: 'center', gap: 6 }}>
                             👑 Bridal Booking Reminders
                           </div>
                           
                           <div className="form-group" style={{ marginBottom: 10 }}>
-                            <label className="label" style={{ fontSize: 11.5, fontWeight: 700, color: '#701a75' }}>૧. અગાઉનું રિમાઇન્ડર (Early Reminder)</label>
+                            <label className="label" style={{ fontSize: 11.5, fontWeight: 700, color: '#032B30' }}>૧. અગાઉનું રિમાઇન્ડર (Early Reminder)</label>
                             <select
                               className="input"
                               value={s.calendarBridalReminderMinutes1 !== undefined ? s.calendarBridalReminderMinutes1 : 1440}
                               onChange={(e) => update('calendarBridalReminderMinutes1', Number(e.target.value))}
-                              style={{ fontSize: 12, background: '#fff', fontWeight: 600, color: (s.calendarBridalReminderMinutes1 === 0) ? '#dc2626' : '#0f172a' }}
+                              style={{ fontSize: 12, background: '#fff', fontWeight: 600, color: (s.calendarBridalReminderMinutes1 === 0) ? '#0f172a' : '#0f172a' }}
                             >
                               <option value={0}>❌ બંધ / કોઈ રિમાઇન્ડર નહીં (Off / None)</option>
                               <option value={1440}>📅 1 દિવસ પહેલા (1 day before - Default)</option>
@@ -2962,12 +2962,12 @@ export default function SettingsPage() {
                           </div>
 
                           <div className="form-group" style={{ marginBottom: 0 }}>
-                            <label className="label" style={{ fontSize: 11.5, fontWeight: 700, color: '#701a75' }}>૨. ઇવેન્ટના દિવસે રિમાઇન્ડર (Event Day Reminder)</label>
+                            <label className="label" style={{ fontSize: 11.5, fontWeight: 700, color: '#032B30' }}>૨. ઇવેન્ટના દિવસે રિમાઇન્ડર (Event Day Reminder)</label>
                             <select
                               className="input"
                               value={s.calendarBridalReminderMinutes2 !== undefined ? s.calendarBridalReminderMinutes2 : 120}
                               onChange={(e) => update('calendarBridalReminderMinutes2', Number(e.target.value))}
-                              style={{ fontSize: 12, background: '#fff', fontWeight: 600, color: (s.calendarBridalReminderMinutes2 === 0) ? '#dc2626' : '#0f172a' }}
+                              style={{ fontSize: 12, background: '#fff', fontWeight: 600, color: (s.calendarBridalReminderMinutes2 === 0) ? '#0f172a' : '#0f172a' }}
                             >
                               <option value={0}>❌ બંધ / કોઈ રિમાઇન્ડર નહીં (Off / None)</option>
                               <option value={60}>⏰ 1 કલાક પહેલા (1 hour before)</option>
@@ -2993,16 +2993,16 @@ export default function SettingsPage() {
                 </label>
 
                 {/* Auto-Delete Past Calendar Events (Delete after 2 days) */}
-                <div style={{ paddingTop: 12, borderTop: '1px dashed #bae6fd' }}>
+                <div style={{ paddingTop: 12, borderTop: '1px dashed #c2d7da' }}>
                   <div className="form-group" style={{ marginBottom: 0 }}>
-                    <label className="label" style={{ fontSize: 12, fontWeight: 800, color: '#0369a1', display: 'flex', alignItems: 'center', gap: 6 }}>
+                    <label className="label" style={{ fontSize: 12, fontWeight: 800, color: '#05424A', display: 'flex', alignItems: 'center', gap: 6 }}>
                       <span>🧹 Auto-Delete Past Calendar Events (પાછલી ઇવેન્ટ ઓટો-ડિલીટ)</span>
                     </label>
                     <select
                       className="input"
                       value={s.calendarDeletePastDays !== undefined ? s.calendarDeletePastDays : 2}
                       onChange={(e) => update('calendarDeletePastDays', Number(e.target.value))}
-                      style={{ fontSize: 12.5, background: '#fff', fontWeight: 700, borderColor: '#38bdf8' }}
+                      style={{ fontSize: 12.5, background: '#fff', fontWeight: 700, borderColor: '#0a5a65' }}
                     >
                       <option value={2}>🗑️ 2 દિવસ પછી આપમેળે ડીલીટ કરો (Auto-delete 2 days after event date - Default)</option>
                       <option value={1}>🗑️ 1 દિવસ પછી આપમેળે ડીલીટ કરો (Auto-delete after 1 day)</option>
@@ -3072,7 +3072,7 @@ export default function SettingsPage() {
                   onClick={handleTestCalendar}
                   disabled={testingCalendar}
                   whileTap={{ scale: 0.97 }}
-                  style={{ background: '#0284c7', borderColor: '#0284c7' }}
+                  style={{ background: '#05424A', borderColor: '#05424A' }}
                 >
                   {testingCalendar ? (
                     <>
@@ -3091,7 +3091,7 @@ export default function SettingsPage() {
                     style={{
                       fontSize: 12.5,
                       fontWeight: 700,
-                      color: calendarTestResult.success ? '#166534' : '#991b1b',
+                      color: calendarTestResult.success ? '#032B30' : '#0f172a',
                     }}
                   >
                     {calendarTestResult.msg}
@@ -3101,11 +3101,11 @@ export default function SettingsPage() {
             </div>
 
             {/* 🧹 Instant Purge / Delete Events from Google Calendar */}
-            <div style={{ background: '#fff', border: '1.5px solid #fecaca', borderRadius: 14, padding: 18, marginTop: 14 }}>
-              <h3 style={{ margin: '0 0 6px', fontSize: 14, fontWeight: 800, color: '#991b1b', display: 'flex', alignItems: 'center', gap: 6 }}>
-                <Trash2 size={16} color="#dc2626" /> 🧹 Google Calendar માંથી ઇવેન્ટ હટાવો (Delete / Purge Tool)
+            <div style={{ background: '#fff', border: '1.5px solid #cbd5e1', borderRadius: 14, padding: 18, marginTop: 14 }}>
+              <h3 style={{ margin: '0 0 6px', fontSize: 14, fontWeight: 800, color: '#0f172a', display: 'flex', alignItems: 'center', gap: 6 }}>
+                <Trash2 size={16} color="#0f172a" /> 🧹 Google Calendar માંથી ઇવેન્ટ હટાવો (Delete / Purge Tool)
               </h3>
-              <div style={{ fontSize: 12.5, color: '#7f1d1d', marginBottom: 12 }}>
+              <div style={{ fontSize: 12.5, color: '#0f172a', marginBottom: 12 }}>
                 કોઈપણ ગ્રાહકનું નામ (જેમ કે <strong>SANDIP</strong> અથવા <strong>pk</strong>) અથવા મોબાઇલ નંબર લખીને Google Calendar માંથી બધી જ ઇવેન્ટ એક ક્લિકમાં ડિલીટ કરો.
               </div>
 
@@ -3125,8 +3125,8 @@ export default function SettingsPage() {
                   disabled={purgingCalendar || !purgeName.trim()}
                   whileTap={{ scale: 0.97 }}
                   style={{
-                    background: '#dc2626',
-                    borderColor: '#b91c1c',
+                    background: '#0f172a',
+                    borderColor: '#0f172a',
                     color: '#fff',
                     fontWeight: 700,
                     display: 'inline-flex',
@@ -3153,7 +3153,7 @@ export default function SettingsPage() {
                     marginTop: 10,
                     fontSize: 12.5,
                     fontWeight: 700,
-                    color: purgeResult.success ? '#166534' : '#991b1b',
+                    color: purgeResult.success ? '#032B30' : '#0f172a',
                   }}
                 >
                   {purgeResult.msg}
@@ -3164,12 +3164,12 @@ export default function SettingsPage() {
               <div
                 style={{
                   marginTop: 12,
-                  background: '#fef2f2',
-                  border: '1px solid #fecaca',
+                  background: '#f1f5f9',
+                  border: '1px solid #cbd5e1',
                   borderRadius: 8,
                   padding: '10px 12px',
                   fontSize: 12,
-                  color: '#991b1b',
+                  color: '#0f172a',
                   lineHeight: 1.5,
                 }}
               >
@@ -3200,9 +3200,9 @@ export default function SettingsPage() {
                       fontWeight: 800,
                       padding: '4px 10px',
                       borderRadius: 99,
-                      background: s.aiCopilotEnabled !== false ? '#dcfce7' : '#f1f5f9',
-                      color: s.aiCopilotEnabled !== false ? '#15803d' : '#64748b',
-                      border: `1px solid ${s.aiCopilotEnabled !== false ? '#86efac' : '#cbd5e1'}`,
+                      background: s.aiCopilotEnabled !== false ? '#eef5f6' : '#f1f5f9',
+                      color: s.aiCopilotEnabled !== false ? '#05424A' : '#64748b',
+                      border: `1px solid ${s.aiCopilotEnabled !== false ? '#c2d7da' : '#cbd5e1'}`,
                       display: 'flex',
                       alignItems: 'center',
                       gap: 5,
@@ -3213,7 +3213,7 @@ export default function SettingsPage() {
                         width: 7,
                         height: 7,
                         borderRadius: '50%',
-                        background: s.aiCopilotEnabled !== false ? '#22c55e' : '#94a3b8',
+                        background: s.aiCopilotEnabled !== false ? '#05424A' : '#94a3b8',
                       }}
                     />
                     {s.aiCopilotEnabled !== false ? 'AI Copilot Active' : 'Copilot Disabled'}
@@ -3227,7 +3227,7 @@ export default function SettingsPage() {
               style={{
                 background: s.aiCopilotEnabled !== false ? 'linear-gradient(135deg, #032B30 0%, #05424A 100%)' : '#f8fafc',
                 color: s.aiCopilotEnabled !== false ? '#ffffff' : '#1e293b',
-                border: s.aiCopilotEnabled !== false ? '1.5px solid #EABA38' : '1.5px solid #e2e8f0',
+                border: s.aiCopilotEnabled !== false ? '1.5px solid #05424A' : '1.5px solid #e2e8f0',
                 borderRadius: 14,
                 padding: '20px 22px',
                 marginBottom: 20,
@@ -3245,14 +3245,14 @@ export default function SettingsPage() {
                     width: 44,
                     height: 44,
                     borderRadius: 12,
-                    background: s.aiCopilotEnabled !== false ? 'rgba(234, 186, 56, 0.22)' : '#e2e8f0',
+                    background: s.aiCopilotEnabled !== false ? 'rgba(5, 66, 74, 0.22)' : '#e2e8f0',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
                     flexShrink: 0,
                   }}
                 >
-                  <Sparkles size={22} color={s.aiCopilotEnabled !== false ? '#EABA38' : '#64748b'} />
+                  <Sparkles size={22} color={s.aiCopilotEnabled !== false ? '#05424A' : '#64748b'} />
                 </div>
                 <div>
                   <div style={{ fontSize: 16, fontWeight: 800, letterSpacing: -0.2 }}>
@@ -3282,7 +3282,7 @@ export default function SettingsPage() {
                   type="checkbox"
                   checked={s.aiCopilotEnabled !== false}
                   onChange={(e) => update('aiCopilotEnabled', e.target.checked)}
-                  style={{ width: 18, height: 18, cursor: 'pointer', accentColor: '#EABA38' }}
+                  style={{ width: 18, height: 18, cursor: 'pointer', accentColor: '#05424A' }}
                 />
                 <span>{s.aiCopilotEnabled !== false ? 'ચાલુ છે (ENABLED)' : 'બંધ છે (DISABLED)'}</span>
               </label>
@@ -3318,7 +3318,7 @@ export default function SettingsPage() {
                 </div>
                 <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: '#e2e8f0', padding: '3px 8px', borderRadius: 6, fontSize: 11, fontWeight: 700, color: '#334155' }}>
                   <span>શોર્ટકટ:</span>
-                  <kbd style={{ background: '#0f172a', color: '#fef08a', padding: '1px 6px', borderRadius: 4, fontFamily: 'monospace' }}>Ctrl</kbd> + <kbd style={{ background: '#0f172a', color: '#fef08a', padding: '1px 6px', borderRadius: 4, fontFamily: 'monospace' }}>K</kbd>
+                  <kbd style={{ background: '#0f172a', color: '#c2d7da', padding: '1px 6px', borderRadius: 4, fontFamily: 'monospace' }}>Ctrl</kbd> + <kbd style={{ background: '#0f172a', color: '#c2d7da', padding: '1px 6px', borderRadius: 4, fontFamily: 'monospace' }}>K</kbd>
                 </div>
               </div>
 
@@ -3335,7 +3335,7 @@ export default function SettingsPage() {
               >
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>
                   <div style={{ fontWeight: 800, fontSize: 14, color: '#0f172a', display: 'flex', alignItems: 'center', gap: 7 }}>
-                    <Sparkles size={17} color="#EABA38" /> ✨ Floating Screen Button
+                    <Sparkles size={17} color="#05424A" /> ✨ Floating Screen Button
                   </div>
                   <input
                     type="checkbox"
@@ -3351,8 +3351,8 @@ export default function SettingsPage() {
                   style={{
                     fontSize: 11,
                     fontWeight: 700,
-                    color: s.aiCopilotFloatingBtn !== false ? '#15803d' : '#94a3b8',
-                    background: s.aiCopilotFloatingBtn !== false ? '#dcfce7' : '#f1f5f9',
+                    color: s.aiCopilotFloatingBtn !== false ? '#05424A' : '#94a3b8',
+                    background: s.aiCopilotFloatingBtn !== false ? '#eef5f6' : '#f1f5f9',
                     padding: '2px 8px',
                     borderRadius: 4,
                   }}
@@ -3374,7 +3374,7 @@ export default function SettingsPage() {
               >
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>
                   <div style={{ fontWeight: 800, fontSize: 14, color: '#0f172a', display: 'flex', alignItems: 'center', gap: 7 }}>
-                    <Mic size={17} color="#dc2626" /> 🎙️ Auto-Listen on Open
+                    <Mic size={17} color="#0f172a" /> 🎙️ Auto-Listen on Open
                   </div>
                   <input
                     type="checkbox"
@@ -3390,8 +3390,8 @@ export default function SettingsPage() {
                   style={{
                     fontSize: 11,
                     fontWeight: 700,
-                    color: s.aiCopilotAutoVoice ? '#15803d' : '#64748b',
-                    background: s.aiCopilotAutoVoice ? '#dcfce7' : '#f1f5f9',
+                    color: s.aiCopilotAutoVoice ? '#05424A' : '#64748b',
+                    background: s.aiCopilotAutoVoice ? '#eef5f6' : '#f1f5f9',
                     padding: '2px 8px',
                     borderRadius: 4,
                   }}
@@ -3413,7 +3413,7 @@ export default function SettingsPage() {
               >
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>
                   <div style={{ fontWeight: 800, fontSize: 14, color: '#0f172a', display: 'flex', alignItems: 'center', gap: 7 }}>
-                    <Volume2 size={17} color="#2563eb" /> 🔊 Spoken Voice Replies
+                    <Volume2 size={17} color="#05424A" /> 🔊 Spoken Voice Replies
                   </div>
                   <input
                     type="checkbox"
@@ -3429,8 +3429,8 @@ export default function SettingsPage() {
                   style={{
                     fontSize: 11,
                     fontWeight: 700,
-                    color: s.aiCopilotVoiceReplies !== false ? '#1d4ed8' : '#64748b',
-                    background: s.aiCopilotVoiceReplies !== false ? '#dbeafe' : '#f1f5f9',
+                    color: s.aiCopilotVoiceReplies !== false ? '#05424A' : '#64748b',
+                    background: s.aiCopilotVoiceReplies !== false ? '#eef5f6' : '#f1f5f9',
                     padding: '2px 8px',
                     borderRadius: 4,
                   }}
@@ -3441,24 +3441,24 @@ export default function SettingsPage() {
             </div>
 
             {/* 3. Voice Commands & Capabilities Cheat Sheet */}
-            <div style={{ background: '#f0fdf4', border: '1.5px solid #bbf7d0', borderRadius: 14, padding: 18, marginBottom: 16 }}>
-              <div style={{ fontSize: 13.5, fontWeight: 800, color: '#166534', marginBottom: 10, display: 'flex', alignItems: 'center', gap: 6 }}>
+            <div style={{ background: '#eef5f6', border: '1.5px solid #c2d7da', borderRadius: 14, padding: 18, marginBottom: 16 }}>
+              <div style={{ fontSize: 13.5, fontWeight: 800, color: '#032B30', marginBottom: 10, display: 'flex', alignItems: 'center', gap: 6 }}>
                 🗣️ તમે Copilot માં શું શું બોલીને કામ કરાવી શકો છો (Voice Commands Cheat Sheet):
               </div>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 10, fontSize: 12, color: '#14532d' }}>
-                <div style={{ background: '#ffffff', padding: '10px 12px', borderRadius: 8, border: '1px solid #86efac' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 10, fontSize: 12, color: '#032B30' }}>
+                <div style={{ background: '#ffffff', padding: '10px 12px', borderRadius: 8, border: '1px solid #c2d7da' }}>
                   <b>💅 Appointment બુક કરો:</b><br />
                   &quot;સંદીપ ની કાલે બપોરે 2 વાગ્યે હેર કટ ની અપોઇન્ટમેન્ટ બુક કરો&quot;
                 </div>
-                <div style={{ background: '#ffffff', padding: '10px 12px', borderRadius: 8, border: '1px solid #86efac' }}>
+                <div style={{ background: '#ffffff', padding: '10px 12px', borderRadius: 8, border: '1px solid #c2d7da' }}>
                   <b>💸 રોજમેળ / ખર્ચ લખો:</b><br />
                   &quot;ચા-નાસ્તા ના 250 રૂપિયા રોજમેળ માં લખો&quot;
                 </div>
-                <div style={{ background: '#ffffff', padding: '10px 12px', borderRadius: 8, border: '1px solid #86efac' }}>
+                <div style={{ background: '#ffffff', padding: '10px 12px', borderRadius: 8, border: '1px solid #c2d7da' }}>
                   <b>💍 Bridal Booking:</b><br />
                   &quot;પૂજા નું 25 ઓક્ટોબર ના રોજ એન્ગેજમેન્ટ મેકઅપ પેકેજ બુક કરો&quot;
                 </div>
-                <div style={{ background: '#ffffff', padding: '10px 12px', borderRadius: 8, border: '1px solid #86efac' }}>
+                <div style={{ background: '#ffffff', padding: '10px 12px', borderRadius: 8, border: '1px solid #c2d7da' }}>
                   <b>📲 WhatsApp &amp; PDF:</b><br />
                   &quot;બ્રાઇડલ રેટ કાર્ડ મોકલો 9824183769 પર&quot;
                 </div>
@@ -3521,7 +3521,7 @@ export default function SettingsPage() {
               <div style={{ fontSize: 13, color: 'var(--text)', marginBottom: 8, fontWeight: 700 }}>
                 Active Supabase Connection
               </div>
-              <div style={{ fontFamily: 'monospace', fontSize: 12, background: '#0f172a', color: '#a8d8e8', padding: '12px 16px', borderRadius: 8, lineHeight: 1.8 }}>
+              <div style={{ fontFamily: 'monospace', fontSize: 12, background: '#0f172a', color: '#c2d7da', padding: '12px 16px', borderRadius: 8, lineHeight: 1.8 }}>
                 <div>NEXT_PUBLIC_SUPABASE_URL=<span style={{ color: 'var(--gold)' }}>https://eqwfbcouxozwfwkzqano.supabase.co</span></div>
                 <div>NEXT_PUBLIC_SUPABASE_ANON_KEY=<span style={{ color: 'var(--gold)' }}>eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...</span></div>
               </div>
@@ -3534,8 +3534,8 @@ export default function SettingsPage() {
           <motion.div key="reset" variants={fadeSlideUp} initial="hidden" animate="visible" exit="exit" className="card" style={{ padding: 24 }}>
             <div className="card-head" style={{ padding: '0 0 16px', marginBottom: 18, borderBottom: '1px solid var(--border)' }}>
               <div>
-                <h2 style={{ display: 'flex', alignItems: 'center', gap: 8, color: '#e11d48' }}>
-                  <Trash2 size={22} color="#e11d48" /> 🗑️ Salon Data Reset & Start Fresh (નવી શરૂઆત)
+                <h2 style={{ display: 'flex', alignItems: 'center', gap: 8, color: '#05424A' }}>
+                  <Trash2 size={22} color="#05424A" /> 🗑️ Salon Data Reset & Start Fresh (નવી શરૂઆત)
                 </h2>
                 <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 4 }}>
                   ટેસ્ટિંગ / ટ્રાયલ પૂર્ણ થઈ ગયા પછી રિયલ બિઝનેસ શરૂ કરવા માટે બધા ટેસ્ટ બિલો & ગ્રાહકો સાફ કરો, અથવા સંપૂર્ણ ફેક્ટરી રીસેટ કરો.
@@ -3549,37 +3549,37 @@ export default function SettingsPage() {
                 📊 Current Stored Data Summary (હાલમાં એપમાં રહેલો ડેટા):
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: 10 }}>
-                <div style={{ background: '#fff1f2', border: '1px solid #fecdd3', borderRadius: 10, padding: '12px 14px' }}>
-                  <div style={{ fontSize: 11, fontWeight: 600, color: '#9f1239' }}>🧾 Estimates (બિલો)</div>
-                  <div style={{ fontSize: 20, fontWeight: 800, color: '#e11d48' }}>{data?.invoices?.length || 0}</div>
+                <div style={{ background: '#f1f5f9', border: '1px solid #cbd5e1', borderRadius: 10, padding: '12px 14px' }}>
+                  <div style={{ fontSize: 11, fontWeight: 600, color: '#0f172a' }}>🧾 Estimates (બિલો)</div>
+                  <div style={{ fontSize: 20, fontWeight: 800, color: '#05424A' }}>{data?.invoices?.length || 0}</div>
                 </div>
-                <div style={{ background: '#fff1f2', border: '1px solid #fecdd3', borderRadius: 10, padding: '12px 14px' }}>
-                  <div style={{ fontSize: 11, fontWeight: 600, color: '#9f1239' }}>👥 Customers (ગ્રાહકો)</div>
-                  <div style={{ fontSize: 20, fontWeight: 800, color: '#e11d48' }}>{data?.customers?.length || 0}</div>
+                <div style={{ background: '#f1f5f9', border: '1px solid #cbd5e1', borderRadius: 10, padding: '12px 14px' }}>
+                  <div style={{ fontSize: 11, fontWeight: 600, color: '#0f172a' }}>👥 Customers (ગ્રાહકો)</div>
+                  <div style={{ fontSize: 20, fontWeight: 800, color: '#05424A' }}>{data?.customers?.length || 0}</div>
                 </div>
-                <div style={{ background: '#fff1f2', border: '1px solid #fecdd3', borderRadius: 10, padding: '12px 14px' }}>
-                  <div style={{ fontSize: 11, fontWeight: 600, color: '#9f1239' }}>📅 Appointments</div>
-                  <div style={{ fontSize: 20, fontWeight: 800, color: '#e11d48' }}>{data?.appointments?.length || 0}</div>
+                <div style={{ background: '#f1f5f9', border: '1px solid #cbd5e1', borderRadius: 10, padding: '12px 14px' }}>
+                  <div style={{ fontSize: 11, fontWeight: 600, color: '#0f172a' }}>📅 Appointments</div>
+                  <div style={{ fontSize: 20, fontWeight: 800, color: '#05424A' }}>{data?.appointments?.length || 0}</div>
                 </div>
-                <div style={{ background: '#fff1f2', border: '1px solid #fecdd3', borderRadius: 10, padding: '12px 14px' }}>
-                  <div style={{ fontSize: 11, fontWeight: 600, color: '#9f1239' }}>💸 Expenses / રોજમેળ</div>
-                  <div style={{ fontSize: 20, fontWeight: 800, color: '#e11d48' }}>{data?.expenses?.length || 0}</div>
+                <div style={{ background: '#f1f5f9', border: '1px solid #cbd5e1', borderRadius: 10, padding: '12px 14px' }}>
+                  <div style={{ fontSize: 11, fontWeight: 600, color: '#0f172a' }}>💸 Expenses / રોજમેળ</div>
+                  <div style={{ fontSize: 20, fontWeight: 800, color: '#05424A' }}>{data?.expenses?.length || 0}</div>
                 </div>
-                <div style={{ background: '#fff1f2', border: '1px solid #fecdd3', borderRadius: 10, padding: '12px 14px' }}>
-                  <div style={{ fontSize: 11, fontWeight: 600, color: '#9f1239' }}>🛍️ Purchases</div>
-                  <div style={{ fontSize: 20, fontWeight: 800, color: '#e11d48' }}>{data?.purchases?.length || 0}</div>
+                <div style={{ background: '#f1f5f9', border: '1px solid #cbd5e1', borderRadius: 10, padding: '12px 14px' }}>
+                  <div style={{ fontSize: 11, fontWeight: 600, color: '#0f172a' }}>🛍️ Purchases</div>
+                  <div style={{ fontSize: 20, fontWeight: 800, color: '#05424A' }}>{data?.purchases?.length || 0}</div>
                 </div>
-                <div style={{ background: '#fff1f2', border: '1px solid #fecdd3', borderRadius: 10, padding: '12px 14px' }}>
-                  <div style={{ fontSize: 11, fontWeight: 600, color: '#9f1239' }}>💍 Bridal Bookings</div>
-                  <div style={{ fontSize: 20, fontWeight: 800, color: '#e11d48' }}>{data?.bridal?.length || 0}</div>
+                <div style={{ background: '#f1f5f9', border: '1px solid #cbd5e1', borderRadius: 10, padding: '12px 14px' }}>
+                  <div style={{ fontSize: 11, fontWeight: 600, color: '#0f172a' }}>💍 Bridal Bookings</div>
+                  <div style={{ fontSize: 20, fontWeight: 800, color: '#05424A' }}>{data?.bridal?.length || 0}</div>
                 </div>
-                <div style={{ background: '#ecfdf5', border: '1px solid #a7f3d0', borderRadius: 10, padding: '12px 14px' }}>
-                  <div style={{ fontSize: 11, fontWeight: 600, color: '#065f46' }}>🛡️ Safe Products</div>
-                  <div style={{ fontSize: 20, fontWeight: 800, color: '#059669' }}>{data?.inventory?.length || 56}</div>
+                <div style={{ background: '#eef5f6', border: '1px solid #c2d7da', borderRadius: 10, padding: '12px 14px' }}>
+                  <div style={{ fontSize: 11, fontWeight: 600, color: '#032B30' }}>🛡️ Safe Products</div>
+                  <div style={{ fontSize: 20, fontWeight: 800, color: '#05424A' }}>{data?.inventory?.length || 56}</div>
                 </div>
-                <div style={{ background: '#ecfdf5', border: '1px solid #a7f3d0', borderRadius: 10, padding: '12px 14px' }}>
-                  <div style={{ fontSize: 11, fontWeight: 600, color: '#065f46' }}>🛡️ Safe Services</div>
-                  <div style={{ fontSize: 20, fontWeight: 800, color: '#059669' }}>{data?.services?.length || 10}</div>
+                <div style={{ background: '#eef5f6', border: '1px solid #c2d7da', borderRadius: 10, padding: '12px 14px' }}>
+                  <div style={{ fontSize: 11, fontWeight: 600, color: '#032B30' }}>🛡️ Safe Services</div>
+                  <div style={{ fontSize: 20, fontWeight: 800, color: '#05424A' }}>{data?.services?.length || 10}</div>
                 </div>
               </div>
             </div>
@@ -3589,8 +3589,8 @@ export default function SettingsPage() {
 
               {/* Card 1: Clear Trial Data (Recommended) */}
               <div style={{
-                background: 'linear-gradient(135deg, rgba(254, 242, 242, 0.7) 0%, rgba(255, 241, 242, 0.95) 100%)',
-                border: '2px solid #f87171',
+                background: 'linear-gradient(135deg, rgba(241, 245, 249, 0.7) 0%, rgba(241, 245, 249, 0.95) 100%)',
+                border: '2px solid #334155',
                 borderRadius: 14,
                 padding: '20px 22px',
                 position: 'relative'
@@ -3599,22 +3599,22 @@ export default function SettingsPage() {
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                     <span style={{ fontSize: 22 }}>🧹</span>
                     <div>
-                      <div style={{ fontSize: 16, fontWeight: 800, color: '#991b1b' }}>
+                      <div style={{ fontSize: 16, fontWeight: 800, color: '#0f172a' }}>
                         ઓપ્શન ૧: બધા ટેસ્ટ બિલો & ગ્રાહકો સાફ કરો (Clear Trial Data & Start Real Salon)
                       </div>
-                      <div style={{ fontSize: 12.5, color: '#7f1d1d', fontWeight: 500 }}>
+                      <div style={{ fontSize: 12.5, color: '#0f172a', fontWeight: 500 }}>
                         નવી શરૂઆત કરવા માટે સૌથી ઉત્તમ (Recommended) - કેટલોગ & પ્રોડક્ટ્સ સુરક્ષિત રહેશે!
                       </div>
                     </div>
                   </div>
-                  <span style={{ background: '#fee2e2', color: '#b91c1c', fontSize: 11.5, fontWeight: 800, padding: '4px 10px', borderRadius: 20, border: '1px solid #fca5a5' }}>
+                  <span style={{ background: '#f1f5f9', color: '#0f172a', fontSize: 11.5, fontWeight: 800, padding: '4px 10px', borderRadius: 20, border: '1px solid #cbd5e1' }}>
                     RECOMMENDED
                   </span>
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 16, fontSize: 12.5, background: '#fff', padding: 14, borderRadius: 10, border: '1px solid #fecdd3' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 16, fontSize: 12.5, background: '#fff', padding: 14, borderRadius: 10, border: '1px solid #cbd5e1' }}>
                   <div>
-                    <div style={{ fontWeight: 700, color: '#dc2626', marginBottom: 6 }}>❌ નીચેનો તમામ ટેસ્ટ ડેટા સાફ થઈ જશે:</div>
+                    <div style={{ fontWeight: 700, color: '#0f172a', marginBottom: 6 }}>❌ નીચેનો તમામ ટેસ્ટ ડેટા સાફ થઈ જશે:</div>
                     <ul style={{ margin: 0, paddingLeft: 18, lineHeight: 1.7, color: '#4b5563' }}>
                       <li>બધા ઇન્વોઇસ & સેલ્સ બિલો (નંબર ફરી <b>#1001</b> થી શરૂ થશે)</li>
                       <li>બધા ટેસ્ટ કસ્ટમર્સ & મોબાઈલ નંબરો</li>
@@ -3627,7 +3627,7 @@ export default function SettingsPage() {
                     </ul>
                   </div>
                   <div>
-                    <div style={{ fontWeight: 700, color: '#16a34a', marginBottom: 6 }}>✅ નીચેની તમામ વિગતો 100% સુરક્ષિત રહેશે:</div>
+                    <div style={{ fontWeight: 700, color: '#05424A', marginBottom: 6 }}>✅ નીચેની તમામ વિગતો 100% સુરક્ષિત રહેશે:</div>
                     <ul style={{ margin: 0, paddingLeft: 18, lineHeight: 1.7, color: '#4b5563' }}>
                       <li>બધી <b>56 બ્રાન્ડેડ પ્રોડક્ટ્સ</b> (સ્ટોક રીસેટ થઈને 10 થશે)</li>
                       <li>બધા <b>સલૂન સર્વિસ રેટ કાર્ડ</b> (Layer Cut, Facial, વગેરે)</li>
@@ -3641,7 +3641,7 @@ export default function SettingsPage() {
                 <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
                   <motion.button
                     className="btn"
-                    style={{ background: '#e11d48', color: '#fff', fontWeight: 700, padding: '10px 20px', borderRadius: 8, boxShadow: '0 4px 12px rgba(225,29,72,0.3)' }}
+                    style={{ background: '#05424A', color: '#fff', fontWeight: 700, padding: '10px 20px', borderRadius: 8, boxShadow: '0 4px 12px rgba(15, 23, 42,0.3)' }}
                     onClick={() => handleTriggerReset('transactions_only')}
                     whileTap={{ scale: 0.97 }}
                   >
@@ -3679,7 +3679,7 @@ export default function SettingsPage() {
                 <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
                   <motion.button
                     className="btn btn-ghost"
-                    style={{ color: '#b91c1c', border: '1px solid #fca5a5', fontWeight: 600 }}
+                    style={{ color: '#0f172a', border: '1px solid #cbd5e1', fontWeight: 600 }}
                     onClick={() => handleTriggerReset('factory_reset')}
                     whileTap={{ scale: 0.97 }}
                   >
@@ -3752,7 +3752,7 @@ export default function SettingsPage() {
               width: 10,
               height: 10,
               borderRadius: '50%',
-              background: cloudStatus === 'saved' ? '#16a34a' : cloudStatus === 'syncing' ? '#0284c7' : '#94a3b8',
+              background: cloudStatus === 'saved' ? '#05424A' : cloudStatus === 'syncing' ? '#05424A' : '#94a3b8',
             }}
           />
           <div>
@@ -3771,9 +3771,9 @@ export default function SettingsPage() {
               initial={{ opacity: 0, x: 10 }}
               animate={{ opacity: 1, x: 0 }}
               style={{
-                background: '#dcfce7',
-                color: '#15803d',
-                border: '1px solid #86efac',
+                background: '#eef5f6',
+                color: '#05424A',
+                border: '1px solid #c2d7da',
                 padding: '6px 12px',
                 borderRadius: 8,
                 fontSize: 12,
@@ -3783,7 +3783,7 @@ export default function SettingsPage() {
                 gap: 5,
               }}
             >
-              <CheckCircle2 size={14} color="#16a34a" /> Saved &amp; Synced!
+              <CheckCircle2 size={14} color="#05424A" /> Saved &amp; Synced!
             </motion.span>
           )}
 
@@ -3794,7 +3794,7 @@ export default function SettingsPage() {
             disabled={savingSettings}
             whileTap={{ scale: 0.96 }}
             style={{
-              background: 'linear-gradient(135deg, #05424A 0%, #075e54 100%)',
+              background: 'linear-gradient(135deg, #05424A 0%, #032B30 100%)',
               color: '#ffffff',
               border: 'none',
               padding: '10px 22px',
@@ -3881,7 +3881,7 @@ export default function SettingsPage() {
             <motion.button
               className="btn"
               style={{
-                background: resetMode === 'factory_reset' ? '#7f1d1d' : '#e11d48',
+                background: resetMode === 'factory_reset' ? '#0f172a' : '#05424A',
                 color: '#fff',
                 fontWeight: 800,
                 minWidth: 160
@@ -3905,8 +3905,8 @@ export default function SettingsPage() {
       >
         <div style={{ padding: '8px 0' }}>
           <div style={{
-            background: '#fee2e2',
-            border: '1px solid #f87171',
+            background: '#f1f5f9',
+            border: '1px solid #334155',
             borderRadius: 10,
             padding: '14px 16px',
             marginBottom: 16,
@@ -3914,14 +3914,14 @@ export default function SettingsPage() {
             gap: 12,
             alignItems: 'flex-start'
           }}>
-            <AlertTriangle size={24} color="#dc2626" style={{ flexShrink: 0, marginTop: 2 }} />
+            <AlertTriangle size={24} color="#0f172a" style={{ flexShrink: 0, marginTop: 2 }} />
             <div>
-              <div style={{ fontWeight: 800, color: '#991b1b', fontSize: 14 }}>
+              <div style={{ fontWeight: 800, color: '#0f172a', fontSize: 14 }}>
                 {resetMode === 'factory_reset'
                   ? 'ચેતવણી: આનાથી તમામ કસ્ટમ સેટિંગ્સ અને ડેટા ફેક્ટરી ડીફોલ્ટ પર રીસેટ થશે!'
                   : 'ચેતવણી: તમામ ટેસ્ટિંગ એસ્ટિમેટ્સ, કસ્ટમર્સ અને રોજમેળ કાયમ માટે સાફ થઈ જશે!'}
               </div>
-              <div style={{ fontSize: 12.5, color: '#7f1d1d', marginTop: 4, lineHeight: 1.5 }}>
+              <div style={{ fontSize: 12.5, color: '#0f172a', marginTop: 4, lineHeight: 1.5 }}>
                 આ પ્રક્રિયા પછી તમે નવેસરથી તમારા રિયલ ગ્રાહકો અને બિલો (Estimate #1001 થી) બનાવી શકશો.
               </div>
             </div>

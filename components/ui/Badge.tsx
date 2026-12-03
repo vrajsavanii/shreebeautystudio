@@ -7,22 +7,22 @@ interface BadgeProps {
 }
 
 const colorMap: Record<string, { bg: string; text: string; dot: string; border: string }> = {
-  confirmed:   { bg: '#e1f6ea', text: '#166534', dot: '#22c55e', border: '#bbf7d0' },
-  completed:   { bg: '#e1f6ea', text: '#166534', dot: '#22c55e', border: '#bbf7d0' },
-  paid:        { bg: '#e1f6ea', text: '#166534', dot: '#22c55e', border: '#bbf7d0' },
-  'in service':{ bg: '#eff6ff', text: '#1e40af', dot: '#3b82f6', border: '#bfdbfe' },
-  billed:      { bg: '#f0fdf4', text: '#15803d', dot: '#16a34a', border: '#bbf7d0' },
-  booked:      { bg: '#fffbeb', text: '#92400e', dot: '#f59e0b', border: '#fde68a' },
-  pending:     { bg: '#fffbeb', text: '#92400e', dot: '#f59e0b', border: '#fde68a' },
-  cancelled:   { bg: '#fef2f2', text: '#991b1b', dot: '#ef4444', border: '#fecaca' },
-  buy:         { bg: '#eff6ff', text: '#1e40af', dot: '#3b82f6', border: '#bfdbfe' },
-  sell:        { bg: '#f0fdf4', text: '#15803d', dot: '#16a34a', border: '#bbf7d0' },
-  low:         { bg: '#fff7ed', text: '#9a3412', dot: '#f97316', border: '#fed7aa' },
+  confirmed:   { bg: '#eef5f6', text: '#05424A', dot: '#05424A', border: '#c2d7da' },
+  completed:   { bg: '#05424A', text: '#ffffff', dot: '#ffffff', border: '#05424A' },
+  paid:        { bg: '#05424A', text: '#ffffff', dot: '#ffffff', border: '#05424A' },
+  'in service':{ bg: '#ffffff', text: '#05424A', dot: '#05424A', border: '#05424A' },
+  billed:      { bg: '#05424A', text: '#ffffff', dot: '#ffffff', border: '#05424A' },
+  booked:      { bg: '#eef5f6', text: '#05424A', dot: '#05424A', border: '#c2d7da' },
+  pending:     { bg: '#ffffff', text: '#05424A', dot: '#05424A', border: '#c2d7da' },
+  cancelled:   { bg: '#ffffff', text: '#0f172a', dot: '#0f172a', border: '#0f172a' },
+  buy:         { bg: '#ffffff', text: '#05424A', dot: '#05424A', border: '#c2d7da' },
+  sell:        { bg: '#eef5f6', text: '#05424A', dot: '#05424A', border: '#05424A' },
+  low:         { bg: '#f1f5f9', text: '#0f172a', dot: '#0f172a', border: '#0f172a' },
 };
 
 export default function Badge({ status, children }: BadgeProps) {
   const key = (status || '').toLowerCase().trim();
-  const style = colorMap[key] || { bg: '#f1f5f9', text: '#475569', dot: '#94a3b8', border: '#e2e8f0' };
+  const style = colorMap[key] || { bg: '#f8fafc', text: '#334155', dot: '#64748b', border: '#e2e8f0' };
 
   return (
     <span

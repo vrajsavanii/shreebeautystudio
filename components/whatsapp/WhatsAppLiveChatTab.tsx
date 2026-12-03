@@ -125,8 +125,8 @@ function renderFormattedText(text: string, highlightQuery = '') {
             <mark
               key={pIdx}
               style={{
-                background: '#fef08a',
-                color: '#854d0e',
+                background: '#c2d7da',
+                color: '#032B30',
                 borderRadius: 2,
                 padding: '0 2px',
               }}
@@ -164,13 +164,13 @@ function WhatsAppAvatar({ name = '', size = 44 }: { name?: string; size?: number
         width: size,
         height: size,
         borderRadius: '50%',
-        background: '#dfe5e7',
+        background: '#e2e8f0',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
         flexShrink: 0,
         overflow: 'hidden',
-        color: '#54656f',
+        color: '#475569',
         fontWeight: 700,
         fontSize: size * 0.38,
       }}
@@ -1045,7 +1045,7 @@ export default function WhatsAppLiveChatTab({
     background: 'none',
     fontSize: 13.5,
     fontWeight: 400,
-    color: '#3b4a54',
+    color: '#334155',
     cursor: 'pointer',
     display: 'flex',
     alignItems: 'center',
@@ -1081,7 +1081,7 @@ export default function WhatsAppLiveChatTab({
             top: 20,
             left: '50%',
             transform: 'translateX(-50%)',
-            background: 'rgba(17,27,33,0.9)',
+            background: 'rgba(15, 23, 42,0.9)',
             color: '#ffffff',
             padding: '8px 18px',
             borderRadius: 20,
@@ -1118,7 +1118,7 @@ export default function WhatsAppLiveChatTab({
             justifyContent: 'space-between',
           }}
         >
-          <span style={{ fontSize: 17, fontWeight: 700, color: '#111b21' }}>Chats</span>
+          <span style={{ fontSize: 17, fontWeight: 700, color: '#0f172a' }}>Chats</span>
           <button
             type="button"
             onClick={() => setNewChatModalOpen(true)}
@@ -1148,14 +1148,14 @@ export default function WhatsAppLiveChatTab({
             style={{
               display: 'flex',
               alignItems: 'center',
-              background: '#f0f2f5',
+              background: '#f1f5f9',
               borderRadius: 20,
               padding: '5px 12px',
               gap: 8,
               height: 35,
             }}
           >
-            <Search size={14} color="#667781" />
+            <Search size={14} color="#64748b" />
             <input
               type="text"
               placeholder="Search or start new chat"
@@ -1167,7 +1167,7 @@ export default function WhatsAppLiveChatTab({
                 background: 'transparent',
                 fontSize: 12.5,
                 width: '100%',
-                color: '#111b21',
+                color: '#0f172a',
               }}
             />
             {searchQuery && (
@@ -1188,7 +1188,7 @@ export default function WhatsAppLiveChatTab({
             display: 'flex',
             gap: 6,
             padding: '0 12px 8px',
-            borderBottom: '1px solid #f0f2f5',
+            borderBottom: '1px solid #f1f5f9',
             overflowX: 'auto',
           }}
         >
@@ -1210,9 +1210,9 @@ export default function WhatsAppLiveChatTab({
                 type="button"
                 onClick={() => setChatFilter(tab.id)}
                 style={{
-                  background: isActive ? '#e7fce3' : '#f0f2f5',
-                  color: isActive ? '#008069' : '#54656f',
-                  border: isActive ? '1px solid #00a884' : '1px solid transparent',
+                  background: isActive ? '#eef5f6' : '#f1f5f9',
+                  color: isActive ? '#05424A' : '#475569',
+                  border: isActive ? '1px solid #05424A' : '1px solid transparent',
                   borderRadius: 16,
                   padding: '3px 12px',
                   fontSize: 12,
@@ -1228,7 +1228,7 @@ export default function WhatsAppLiveChatTab({
                 {unreadTotal > 0 && (
                   <span
                     style={{
-                      background: '#25D366',
+                      background: '#05424A',
                       color: '#fff',
                       fontSize: 10,
                       borderRadius: 10,
@@ -1300,8 +1300,8 @@ export default function WhatsAppLiveChatTab({
                     padding: '10px 14px',
                     cursor: 'pointer',
                     borderBottom: '1px solid #f8fafc',
-                    background: isSelected ? '#f0f2f5' : '#ffffff',
-                    borderLeft: isSelected ? '4px solid #00a884' : '4px solid transparent',
+                    background: isSelected ? '#f1f5f9' : '#ffffff',
+                    borderLeft: isSelected ? '4px solid #05424A' : '4px solid transparent',
                     transition: 'background 0.15s ease',
                     position: 'relative',
                   }}
@@ -1322,7 +1322,7 @@ export default function WhatsAppLiveChatTab({
                           style={{
                             fontSize: 14,
                             fontWeight: 600,
-                            color: '#111b21',
+                            color: '#0f172a',
                             whiteSpace: 'nowrap',
                             overflow: 'hidden',
                             textOverflow: 'ellipsis',
@@ -1330,11 +1330,11 @@ export default function WhatsAppLiveChatTab({
                         >
                           {c.name || c.phone}
                         </span>
-                        {c.isPinned && <Pin size={11} color="#00a884" style={{ flexShrink: 0 }} />}
+                        {c.isPinned && <Pin size={11} color="#05424A" style={{ flexShrink: 0 }} />}
                       </div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-                        {c.isMuted && <VolumeX size={12} color="#8696a0" />}
-                        <span style={{ fontSize: 11, color: c.unreadCount > 0 ? '#00a884' : '#667781' }}>
+                        {c.isMuted && <VolumeX size={12} color="#64748b" />}
+                        <span style={{ fontSize: 11, color: c.unreadCount > 0 ? '#05424A' : '#64748b' }}>
                           {formattedTime}
                         </span>
                       </div>
@@ -1344,7 +1344,7 @@ export default function WhatsAppLiveChatTab({
                       <div
                         style={{
                           fontSize: 12.5,
-                          color: '#667781',
+                          color: '#64748b',
                           display: 'flex',
                           alignItems: 'center',
                           gap: 4,
@@ -1354,7 +1354,7 @@ export default function WhatsAppLiveChatTab({
                           flex: 1,
                         }}
                       >
-                        <CheckCheck size={14} color="#53bdeb" style={{ flexShrink: 0 }} />
+                        <CheckCheck size={14} color="#0a5a65" style={{ flexShrink: 0 }} />
                         <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>
                           {c.lastMessage && c.lastMessage !== 'Message' ? c.lastMessage : 'Messages are end-to-end encrypted.'}
                         </span>
@@ -1363,7 +1363,7 @@ export default function WhatsAppLiveChatTab({
                       {c.unreadCount > 0 && (
                         <span
                           style={{
-                            background: '#25D366',
+                            background: '#05424A',
                             color: '#ffffff',
                             fontSize: 10,
                             fontWeight: 800,
@@ -1397,7 +1397,7 @@ export default function WhatsAppLiveChatTab({
             alignItems: 'center',
             justifyContent: 'center',
             height: '100%',
-            background: '#f0f2f5',
+            background: '#f1f5f9',
             padding: 32,
             textAlign: 'center',
           }}
@@ -1407,20 +1407,20 @@ export default function WhatsAppLiveChatTab({
               width: 84,
               height: 84,
               borderRadius: '50%',
-              background: '#25D366',
+              background: '#05424A',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              boxShadow: '0 8px 24px rgba(37,211,102,0.25)',
+              boxShadow: '0 8px 24px rgba(5, 66, 74,0.25)',
               marginBottom: 20,
             }}
           >
             <MessageCircle size={44} color="#ffffff" />
           </div>
-          <h2 style={{ fontSize: 26, fontWeight: 300, color: '#41525d', margin: '0 0 10px' }}>
+          <h2 style={{ fontSize: 26, fontWeight: 300, color: '#334155', margin: '0 0 10px' }}>
             WhatsApp Web
           </h2>
-          <p style={{ fontSize: 13.5, color: '#667781', maxWidth: 440, lineHeight: 1.6, margin: '0 0 32px' }}>
+          <p style={{ fontSize: 13.5, color: '#64748b', maxWidth: 440, lineHeight: 1.6, margin: '0 0 32px' }}>
             Send and receive messages without keeping your phone online.
             <br />
             Select a chat from the left or click <strong>+ New Chat</strong> to begin.
@@ -1431,11 +1431,11 @@ export default function WhatsAppLiveChatTab({
               alignItems: 'center',
               gap: 6,
               fontSize: 12.5,
-              color: '#8696a0',
+              color: '#64748b',
               marginTop: 'auto',
             }}
           >
-            <Lock size={12} color="#8696a0" />
+            <Lock size={12} color="#64748b" />
             <span>End-to-end encrypted</span>
           </div>
         </div>
@@ -1447,7 +1447,7 @@ export default function WhatsAppLiveChatTab({
             display: 'flex',
             flexDirection: 'column',
             height: '100%',
-            background: '#efeae2 url(/images/whatsapp-doodle-bg.svg) repeat',
+            background: '#f8fafc url(/images/whatsapp-doodle-bg.svg) repeat',
             backgroundSize: '412px 412px',
             overflow: 'hidden',
           }}
@@ -1456,8 +1456,8 @@ export default function WhatsAppLiveChatTab({
           <div
             style={{
               height: 56,
-              background: '#f0f2f5',
-              borderBottom: '1px solid #d1d7db',
+              background: '#f1f5f9',
+              borderBottom: '1px solid #cbd5e1',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
@@ -1479,7 +1479,7 @@ export default function WhatsAppLiveChatTab({
                   style={{
                     fontSize: 15,
                     fontWeight: 600,
-                    color: '#111b21',
+                    color: '#0f172a',
                     overflow: 'hidden',
                     textOverflow: 'ellipsis',
                     whiteSpace: 'nowrap',
@@ -1487,7 +1487,7 @@ export default function WhatsAppLiveChatTab({
                 >
                   {activeChat.name || activeChat.phone}
                 </div>
-                <div style={{ fontSize: 11.5, color: '#667781' }}>
+                <div style={{ fontSize: 11.5, color: '#64748b' }}>
                   {activeChat.phone ? `+91 ${activeChat.phone}` : 'online'}
                 </div>
               </div>
@@ -1500,12 +1500,12 @@ export default function WhatsAppLiveChatTab({
                 type="button"
                 onClick={() => setInChatSearchOpen((o) => !o)}
                 style={{
-                  background: inChatSearchOpen ? '#d1d7db' : 'none',
+                  background: inChatSearchOpen ? '#cbd5e1' : 'none',
                   border: 'none',
                   padding: 8,
                   borderRadius: '50%',
                   cursor: 'pointer',
-                  color: '#54656f',
+                  color: '#475569',
                 }}
                 title="Search messages in chat"
               >
@@ -1522,7 +1522,7 @@ export default function WhatsAppLiveChatTab({
                   padding: 8,
                   borderRadius: '50%',
                   cursor: 'pointer',
-                  color: activeChat.isPinned ? '#00a884' : '#54656f',
+                  color: activeChat.isPinned ? '#05424A' : '#475569',
                 }}
                 title={activeChat.isPinned ? 'Unpin chat' : 'Pin chat'}
               >
@@ -1544,7 +1544,7 @@ export default function WhatsAppLiveChatTab({
                   padding: 8,
                   borderRadius: '50%',
                   cursor: 'pointer',
-                  color: '#54656f',
+                  color: '#475569',
                 }}
                 title="Open in Official WhatsApp Web (External)"
               >
@@ -1562,7 +1562,7 @@ export default function WhatsAppLiveChatTab({
                     padding: 8,
                     borderRadius: '50%',
                     cursor: 'pointer',
-                    color: '#54656f',
+                    color: '#475569',
                   }}
                   title="More options"
                 >
@@ -1627,7 +1627,7 @@ export default function WhatsAppLiveChatTab({
                       }}
                       style={menuItemStyle}
                     >
-                      <Trash2 size={14} color="#ea0038" /> <span style={{ color: '#ea0038' }}>Clear chat</span>
+                      <Trash2 size={14} color="#0f172a" /> <span style={{ color: '#0f172a' }}>Clear chat</span>
                     </button>
                     <button
                       type="button"
@@ -1637,7 +1637,7 @@ export default function WhatsAppLiveChatTab({
                       }}
                       style={menuItemStyle}
                     >
-                      <Trash2 size={14} color="#ea0038" /> <span style={{ color: '#ea0038' }}>Delete chat</span>
+                      <Trash2 size={14} color="#0f172a" /> <span style={{ color: '#0f172a' }}>Delete chat</span>
                     </button>
                   </div>
                 )}
@@ -1659,7 +1659,7 @@ export default function WhatsAppLiveChatTab({
                 zIndex: 15,
               }}
             >
-              <Search size={16} color="#667781" />
+              <Search size={16} color="#64748b" />
               <input
                 type="text"
                 placeholder="Search messages..."
@@ -1674,11 +1674,11 @@ export default function WhatsAppLiveChatTab({
                   border: 'none',
                   outline: 'none',
                   fontSize: 13,
-                  color: '#111b21',
+                  color: '#0f172a',
                 }}
               />
               {inChatSearchQuery && (
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12, color: '#667781' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12, color: '#64748b' }}>
                   <span>
                     {inChatMatchingMessageIds.length > 0
                       ? `${(currentSearchIndex % inChatMatchingMessageIds.length) + 1} of ${
@@ -1716,7 +1716,7 @@ export default function WhatsAppLiveChatTab({
                   setInChatSearchOpen(false);
                   setInChatSearchQuery('');
                 }}
-                style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 2, color: '#667781' }}
+                style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 2, color: '#64748b' }}
               >
                 <X size={16} />
               </button>
@@ -1755,15 +1755,15 @@ export default function WhatsAppLiveChatTab({
                   padding: '6px 16px',
                   fontSize: 11,
                   fontWeight: 600,
-                  color: '#54656f',
+                  color: '#475569',
                   cursor: isSyncingOlder ? 'not-allowed' : 'pointer',
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: 6,
-                  boxShadow: '0 1px 2px rgba(11,20,26,0.1)',
+                  boxShadow: '0 1px 2px rgba(15, 23, 42,0.1)',
                 }}
               >
-                <RefreshCw size={11} className={isSyncingOlder ? 'animate-spin' : ''} color="#54656f" />
+                <RefreshCw size={11} className={isSyncingOlder ? 'animate-spin' : ''} color="#475569" />
                 <span>Click here to sync older messages from your phone</span>
               </button>
             </div>
@@ -1775,12 +1775,12 @@ export default function WhatsAppLiveChatTab({
                   <span
                     style={{
                       background: '#ffffff',
-                      color: '#54656f',
+                      color: '#475569',
                       fontSize: 11,
                       fontWeight: 600,
                       padding: '4px 12px',
                       borderRadius: 6,
-                      boxShadow: '0 1px 2px rgba(11,20,26,0.1)',
+                      boxShadow: '0 1px 2px rgba(15, 23, 42,0.1)',
                     }}
                   >
                     {group.date}
@@ -1792,21 +1792,21 @@ export default function WhatsAppLiveChatTab({
                   <div style={{ display: 'flex', justifyContent: 'center', margin: '2px 0 8px' }}>
                     <div
                       style={{
-                        background: '#ffeecd',
-                        color: '#54656f',
+                        background: '#eef5f6',
+                        color: '#475569',
                         fontSize: 11,
                         padding: '6px 14px',
                         borderRadius: 8,
                         maxWidth: 480,
                         textAlign: 'center',
                         lineHeight: 1.45,
-                        boxShadow: '0 1px 2px rgba(11,20,26,0.06)',
+                        boxShadow: '0 1px 2px rgba(15, 23, 42,0.06)',
                         display: 'flex',
                         alignItems: 'center',
                         gap: 6,
                       }}
                     >
-                      <Lock size={12} color="#b45309" style={{ flexShrink: 0 }} />
+                      <Lock size={12} color="#05424A" style={{ flexShrink: 0 }} />
                       <span>
                         Messages are end-to-end encrypted. No one outside of this chat, not even WhatsApp, can read or listen to them.
                       </span>
@@ -1880,13 +1880,13 @@ export default function WhatsAppLiveChatTab({
                       {/* Main Message Bubble */}
                       <div
                         style={{
-                          background: isDeleted ? '#f1f5f9' : isOut ? '#d9fdd3' : '#ffffff',
-                          color: '#111b21',
+                          background: isDeleted ? '#f1f5f9' : isOut ? '#eef5f6' : '#ffffff',
+                          color: '#0f172a',
                           borderRadius: isOut ? '8px 8px 0 8px' : '8px 8px 8px 0',
                           padding: '6px 10px',
                           fontSize: 13,
                           lineHeight: 1.45,
-                          boxShadow: '0 1px 1.5px rgba(11,20,26,0.13)',
+                          boxShadow: '0 1px 1.5px rgba(15, 23, 42,0.13)',
                           wordBreak: 'break-word',
                           position: 'relative',
                         }}
@@ -1912,7 +1912,7 @@ export default function WhatsAppLiveChatTab({
                               alignItems: 'center',
                               justifyContent: 'center',
                               cursor: 'pointer',
-                              color: '#54656f',
+                              color: '#475569',
                               zIndex: 10,
                             }}
                             title="Message actions"
@@ -1968,9 +1968,9 @@ export default function WhatsAppLiveChatTab({
                             <button
                               type="button"
                               onClick={() => triggerDeleteMessage(msg)}
-                              style={{ ...menuItemStyle, color: '#dc2626' }}
+                              style={{ ...menuItemStyle, color: '#0f172a' }}
                             >
-                              <Trash2 size={14} color="#dc2626" /> <span>Delete message</span>
+                              <Trash2 size={14} color="#0f172a" /> <span>Delete message</span>
                             </button>
                           </div>
                         )}
@@ -1979,8 +1979,8 @@ export default function WhatsAppLiveChatTab({
                         {msg.quotedMessage && (
                           <div
                             style={{
-                              background: isOut ? '#cbf7c3' : '#f0f2f5',
-                              borderLeft: '4px solid #00a884',
+                              background: isOut ? '#c2d7da' : '#f1f5f9',
+                              borderLeft: '4px solid #05424A',
                               borderRadius: 4,
                               padding: '4px 8px',
                               marginBottom: 6,
@@ -1992,12 +1992,12 @@ export default function WhatsAppLiveChatTab({
                               if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
                             }}
                           >
-                            <div style={{ fontWeight: 700, color: '#008069', marginBottom: 2 }}>
+                            <div style={{ fontWeight: 700, color: '#05424A', marginBottom: 2 }}>
                               {msg.quotedMessage.senderName || 'Original Message'}
                             </div>
                             <div
                               style={{
-                                color: '#54656f',
+                                color: '#475569',
                                 overflow: 'hidden',
                                 textOverflow: 'ellipsis',
                                 whiteSpace: 'nowrap',
@@ -2058,7 +2058,7 @@ export default function WhatsAppLiveChatTab({
                                 download={msg.fileName || 'document.pdf'}
                                 target="_blank"
                                 rel="noreferrer"
-                                style={{ fontSize: 11, color: '#0369a1', textDecoration: 'underline' }}
+                                style={{ fontSize: 11, color: '#05424A', textDecoration: 'underline' }}
                               >
                                 Download Document
                               </a>
@@ -2080,12 +2080,12 @@ export default function WhatsAppLiveChatTab({
                               display: 'flex',
                               alignItems: 'center',
                               gap: 6,
-                              color: '#8696a0',
+                              color: '#64748b',
                               fontStyle: 'italic',
                               fontSize: 12.5,
                             }}
                           >
-                            <Ban size={14} color="#8696a0" />
+                            <Ban size={14} color="#64748b" />
                             <span>{msg.body || 'This message was deleted'}</span>
                           </div>
                         ) : (
@@ -2100,7 +2100,7 @@ export default function WhatsAppLiveChatTab({
                             justifyContent: 'flex-end',
                             gap: 3,
                             fontSize: 10,
-                            color: '#667781',
+                            color: '#64748b',
                             marginTop: 2,
                             marginLeft: 8,
                           }}
@@ -2116,18 +2116,18 @@ export default function WhatsAppLiveChatTab({
                                   border: 'none',
                                   padding: 0,
                                   cursor: 'pointer',
-                                  color: '#dc2626',
+                                  color: '#0f172a',
                                 }}
                                 title="Failed - click to retry"
                               >
-                                <AlertCircle size={12} color="#dc2626" />
+                                <AlertCircle size={12} color="#0f172a" />
                               </button>
                             ) : msg.status === 'read' ? (
-                              <CheckCheck size={14} color="#53bdeb" />
+                              <CheckCheck size={14} color="#0a5a65" />
                             ) : msg.status === 'delivered' ? (
-                              <CheckCheck size={14} color="#8696a0" />
+                              <CheckCheck size={14} color="#64748b" />
                             ) : (
-                              <Check size={13} color="#8696a0" />
+                              <Check size={13} color="#64748b" />
                             )
                           )}
                         </div>
@@ -2196,7 +2196,7 @@ export default function WhatsAppLiveChatTab({
                 alignItems: 'center',
                 justifyContent: 'center',
                 cursor: 'pointer',
-                color: '#54656f',
+                color: '#475569',
                 zIndex: 30,
               }}
               title="Scroll to bottom"
@@ -2209,8 +2209,8 @@ export default function WhatsAppLiveChatTab({
           {replyingToMessage && (
             <div
               style={{
-                background: '#f0f2f5',
-                borderLeft: '4px solid #00a884',
+                background: '#f1f5f9',
+                borderLeft: '4px solid #05424A',
                 padding: '6px 14px',
                 display: 'flex',
                 alignItems: 'center',
@@ -2219,13 +2219,13 @@ export default function WhatsAppLiveChatTab({
               }}
             >
               <div style={{ minWidth: 0, flex: 1 }}>
-                <div style={{ fontSize: 11, fontWeight: 700, color: '#008069' }}>
+                <div style={{ fontSize: 11, fontWeight: 700, color: '#05424A' }}>
                   Replying to {replyingToMessage.senderName || (replyingToMessage.fromMe ? 'You' : 'Client')}
                 </div>
                 <div
                   style={{
                     fontSize: 12,
-                    color: '#54656f',
+                    color: '#475569',
                     overflow: 'hidden',
                     textOverflow: 'ellipsis',
                     whiteSpace: 'nowrap',
@@ -2266,21 +2266,21 @@ export default function WhatsAppLiveChatTab({
                   setShowAttachMenu(false);
                 }}
                 style={{
-                  background: '#fffdfa',
-                  border: '1.5px solid #d97706',
+                  background: '#ffffff',
+                  border: '1.5px solid #05424A',
                   borderRadius: 20,
                   padding: '4px 12px',
                   fontSize: 12,
                   fontWeight: 700,
-                  color: '#92400e',
+                  color: '#032B30',
                   display: 'flex',
                   alignItems: 'center',
                   gap: 5,
                   cursor: 'pointer',
-                  boxShadow: '0 1px 3px rgba(217,119,6,0.15)',
+                  boxShadow: '0 1px 3px rgba(5, 66, 74,0.15)',
                 }}
               >
-                <Sparkles size={13} color="#d97706" />
+                <Sparkles size={13} color="#05424A" />
                 <span>Smart Messaging</span>
                 {showSmartMenu ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
               </button>
@@ -2446,7 +2446,7 @@ export default function WhatsAppLiveChatTab({
                     width: 18,
                     height: 18,
                     borderRadius: 3,
-                    background: '#e11d48',
+                    background: '#05424A',
                     color: '#ffffff',
                     fontSize: 8.5,
                     fontWeight: 900,
@@ -2551,7 +2551,7 @@ export default function WhatsAppLiveChatTab({
                 boxShadow: '0 1px 3px rgba(0,0,0,0.04)',
               }}
             >
-              <Store size={14} color="#0284c7" />
+              <Store size={14} color="#05424A" />
               <span>Share Online Store</span>
             </button>
           </div>
@@ -2559,7 +2559,7 @@ export default function WhatsAppLiveChatTab({
           {/* ── INPUT BAR: EMOJIS, ATTACH, TEXT INPUT, VOICE NOTE / SEND ── */}
           <div
             style={{
-              background: '#f0f2f5',
+              background: '#f1f5f9',
               padding: '8px 16px',
               display: 'flex',
               alignItems: 'center',
@@ -2589,11 +2589,11 @@ export default function WhatsAppLiveChatTab({
                       width: 10,
                       height: 10,
                       borderRadius: '50%',
-                      background: '#ef4444',
+                      background: '#0f172a',
                       animation: 'pulse 1s infinite',
                     }}
                   />
-                  <span style={{ fontSize: 13, fontWeight: 700, color: '#dc2626' }}>
+                  <span style={{ fontSize: 13, fontWeight: 700, color: '#0f172a' }}>
                     Recording... {Math.floor(recordingSeconds / 60)}:
                     {(recordingSeconds % 60).toString().padStart(2, '0')}
                   </span>
@@ -2617,7 +2617,7 @@ export default function WhatsAppLiveChatTab({
                     type="button"
                     onClick={stopAndSendVoiceRecording}
                     style={{
-                      background: '#00a884',
+                      background: '#05424A',
                       border: 'none',
                       borderRadius: '50%',
                       width: 32,
@@ -2646,7 +2646,7 @@ export default function WhatsAppLiveChatTab({
                       border: 'none',
                       padding: 6,
                       cursor: 'pointer',
-                      color: showEmojiPicker ? '#00a884' : '#54656f',
+                      color: showEmojiPicker ? '#05424A' : '#475569',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -2718,7 +2718,7 @@ export default function WhatsAppLiveChatTab({
                       border: 'none',
                       padding: 6,
                       cursor: 'pointer',
-                      color: '#54656f',
+                      color: '#475569',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -2763,7 +2763,7 @@ export default function WhatsAppLiveChatTab({
                           gap: 6,
                         }}
                       >
-                        <ImageIcon size={14} color="#0284c7" /> <span>Photos & Videos</span>
+                        <ImageIcon size={14} color="#05424A" /> <span>Photos & Videos</span>
                       </button>
                       <button
                         type="button"
@@ -2784,7 +2784,7 @@ export default function WhatsAppLiveChatTab({
                           gap: 6,
                         }}
                       >
-                        <FileText size={14} color="#dc2626" /> <span>Document (PDF)</span>
+                        <FileText size={14} color="#0f172a" /> <span>Document (PDF)</span>
                       </button>
                       <button
                         type="button"
@@ -2805,7 +2805,7 @@ export default function WhatsAppLiveChatTab({
                           gap: 6,
                         }}
                       >
-                        <Volume2 size={14} color="#7c3aed" /> <span>Audio File</span>
+                        <Volume2 size={14} color="#05424A" /> <span>Audio File</span>
                       </button>
                       <div style={{ height: 1, background: '#f1f5f9', margin: '4px 0' }} />
                       <button
@@ -2832,7 +2832,7 @@ export default function WhatsAppLiveChatTab({
                           gap: 6,
                         }}
                       >
-                        <Receipt size={14} color="#16a34a" /> <span>Estimate Bill</span>
+                        <Receipt size={14} color="#05424A" /> <span>Estimate Bill</span>
                       </button>
                       <button
                         type="button"
@@ -2858,7 +2858,7 @@ export default function WhatsAppLiveChatTab({
                           gap: 6,
                         }}
                       >
-                        <Sparkles size={14} color="#d97706" /> <span>Bridal Rate Card</span>
+                        <Sparkles size={14} color="#05424A" /> <span>Bridal Rate Card</span>
                       </button>
                       <button
                         type="button"
@@ -2884,7 +2884,7 @@ export default function WhatsAppLiveChatTab({
                           gap: 6,
                         }}
                       >
-                        <QrCode size={14} color="#0284c7" /> <span>Payment UPI QR</span>
+                        <QrCode size={14} color="#05424A" /> <span>Payment UPI QR</span>
                       </button>
                     </div>
                   )}
@@ -2911,7 +2911,7 @@ export default function WhatsAppLiveChatTab({
                     padding: '9px 14px',
                     fontSize: 13,
                     outline: 'none',
-                    color: '#111b21',
+                    color: '#0f172a',
                   }}
                 />
 
@@ -2925,7 +2925,7 @@ export default function WhatsAppLiveChatTab({
                       border: 'none',
                       padding: 6,
                       cursor: 'pointer',
-                      color: '#00a884',
+                      color: '#05424A',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -2943,7 +2943,7 @@ export default function WhatsAppLiveChatTab({
                       border: 'none',
                       padding: 6,
                       cursor: 'pointer',
-                      color: '#54656f',
+                      color: '#475569',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -2965,7 +2965,7 @@ export default function WhatsAppLiveChatTab({
           style={{
             position: 'fixed',
             inset: 0,
-            background: 'rgba(11,20,26,0.6)',
+            background: 'rgba(15, 23, 42,0.6)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -2979,14 +2979,14 @@ export default function WhatsAppLiveChatTab({
               borderRadius: 8,
               padding: 24,
               width: 380,
-              boxShadow: '0 12px 36px rgba(11,20,26,0.25)',
+              boxShadow: '0 12px 36px rgba(15, 23, 42,0.25)',
             }}
             onClick={(e) => e.stopPropagation()}
           >
-            <div style={{ fontSize: 17, fontWeight: 600, color: '#111b21', marginBottom: 12 }}>
+            <div style={{ fontSize: 17, fontWeight: 600, color: '#0f172a', marginBottom: 12 }}>
               Delete message?
             </div>
-            <p style={{ fontSize: 13.5, color: '#667781', lineHeight: 1.5, margin: '0 0 20px' }}>
+            <p style={{ fontSize: 13.5, color: '#64748b', lineHeight: 1.5, margin: '0 0 20px' }}>
               {targetDeleteMessage.fromMe
                 ? 'You can delete this message for everyone or delete it for yourself only.'
                 : 'Delete this message from your device?'}
@@ -2998,7 +2998,7 @@ export default function WhatsAppLiveChatTab({
                   type="button"
                   onClick={() => executeDeleteMessage(true)}
                   style={{
-                    background: '#ea0038',
+                    background: '#0f172a',
                     color: '#ffffff',
                     border: 'none',
                     borderRadius: 20,
@@ -3015,8 +3015,8 @@ export default function WhatsAppLiveChatTab({
                 type="button"
                 onClick={() => executeDeleteMessage(false)}
                 style={{
-                  background: '#f0f2f5',
-                  color: '#111b21',
+                  background: '#f1f5f9',
+                  color: '#0f172a',
                   border: '1px solid #cbd5e1',
                   borderRadius: 20,
                   padding: '8px 16px',
@@ -3032,7 +3032,7 @@ export default function WhatsAppLiveChatTab({
                 onClick={() => setDeleteModalOpen(false)}
                 style={{
                   background: 'none',
-                  color: '#00a884',
+                  color: '#05424A',
                   border: 'none',
                   padding: '6px 16px',
                   fontSize: 13,
@@ -3053,7 +3053,7 @@ export default function WhatsAppLiveChatTab({
           style={{
             position: 'fixed',
             inset: 0,
-            background: 'rgba(11,20,26,0.6)',
+            background: 'rgba(15, 23, 42,0.6)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -3070,7 +3070,7 @@ export default function WhatsAppLiveChatTab({
               maxHeight: '85vh',
               display: 'flex',
               flexDirection: 'column',
-              boxShadow: '0 12px 36px rgba(11,20,26,0.25)',
+              boxShadow: '0 12px 36px rgba(15, 23, 42,0.25)',
             }}
             onClick={(e) => e.stopPropagation()}
           >
@@ -3082,7 +3082,7 @@ export default function WhatsAppLiveChatTab({
                 marginBottom: 16,
               }}
             >
-              <div style={{ fontSize: 18, fontWeight: 700, color: '#111b21' }}>New WhatsApp Chat</div>
+              <div style={{ fontSize: 18, fontWeight: 700, color: '#0f172a' }}>New WhatsApp Chat</div>
               <button
                 type="button"
                 onClick={() => setNewChatModalOpen(false)}
@@ -3135,7 +3135,7 @@ export default function WhatsAppLiveChatTab({
                     }
                   }}
                   style={{
-                    background: '#00a884',
+                    background: '#05424A',
                     color: '#ffffff',
                     border: 'none',
                     borderRadius: 6,
@@ -3240,7 +3240,7 @@ export default function WhatsAppLiveChatTab({
           style={{
             position: 'fixed',
             inset: 0,
-            background: 'rgba(11,20,26,0.6)',
+            background: 'rgba(15, 23, 42,0.6)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -3254,11 +3254,11 @@ export default function WhatsAppLiveChatTab({
               borderRadius: 8,
               padding: 24,
               width: 360,
-              boxShadow: '0 12px 36px rgba(11,20,26,0.25)',
+              boxShadow: '0 12px 36px rgba(15, 23, 42,0.25)',
             }}
             onClick={(e) => e.stopPropagation()}
           >
-            <div style={{ fontSize: 17, fontWeight: 600, color: '#111b21', marginBottom: 16 }}>
+            <div style={{ fontSize: 17, fontWeight: 600, color: '#0f172a', marginBottom: 16 }}>
               Mute notifications for {activeChat?.name || activeChat?.phone}?
             </div>
 
@@ -3266,14 +3266,14 @@ export default function WhatsAppLiveChatTab({
               {(['8 hours', '1 week', 'Always'] as const).map((dur) => (
                 <label
                   key={dur}
-                  style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer', fontSize: 14, color: '#3b4a54' }}
+                  style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer', fontSize: 14, color: '#334155' }}
                 >
                   <input
                     type="radio"
                     name="muteDur"
                     checked={selectedMuteDuration === dur}
                     onChange={() => setSelectedMuteDuration(dur)}
-                    style={{ accentColor: '#00a884', width: 16, height: 16 }}
+                    style={{ accentColor: '#05424A', width: 16, height: 16 }}
                   />
                   <span>{dur}</span>
                 </label>
@@ -3291,7 +3291,7 @@ export default function WhatsAppLiveChatTab({
                   padding: '7px 18px',
                   fontSize: 13,
                   fontWeight: 600,
-                  color: '#00a884',
+                  color: '#05424A',
                   cursor: 'pointer',
                 }}
               >
@@ -3301,7 +3301,7 @@ export default function WhatsAppLiveChatTab({
                 type="button"
                 onClick={() => handleToggleMute(selectedMuteDuration)}
                 style={{
-                  background: '#00a884',
+                  background: '#05424A',
                   border: 'none',
                   borderRadius: 20,
                   padding: '7px 20px',
@@ -3324,7 +3324,7 @@ export default function WhatsAppLiveChatTab({
           style={{
             position: 'fixed',
             inset: 0,
-            background: 'rgba(11,20,26,0.6)',
+            background: 'rgba(15, 23, 42,0.6)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -3338,14 +3338,14 @@ export default function WhatsAppLiveChatTab({
               borderRadius: 8,
               padding: 24,
               width: 380,
-              boxShadow: '0 12px 36px rgba(11,20,26,0.25)',
+              boxShadow: '0 12px 36px rgba(15, 23, 42,0.25)',
             }}
             onClick={(e) => e.stopPropagation()}
           >
-            <div style={{ fontSize: 17, fontWeight: 600, color: '#111b21', marginBottom: 10 }}>
+            <div style={{ fontSize: 17, fontWeight: 600, color: '#0f172a', marginBottom: 10 }}>
               Clear this chat?
             </div>
-            <p style={{ fontSize: 13.5, color: '#667781', lineHeight: 1.5, margin: '0 0 24px' }}>
+            <p style={{ fontSize: 13.5, color: '#64748b', lineHeight: 1.5, margin: '0 0 24px' }}>
               Messages will be cleared from this conversation on both server and local storage.
             </p>
 
@@ -3360,7 +3360,7 @@ export default function WhatsAppLiveChatTab({
                   padding: '7px 18px',
                   fontSize: 13,
                   fontWeight: 600,
-                  color: '#00a884',
+                  color: '#05424A',
                   cursor: 'pointer',
                 }}
               >
@@ -3370,7 +3370,7 @@ export default function WhatsAppLiveChatTab({
                 type="button"
                 onClick={executeClearChat}
                 style={{
-                  background: '#ea0038',
+                  background: '#0f172a',
                   border: 'none',
                   borderRadius: 20,
                   padding: '7px 20px',
@@ -3393,7 +3393,7 @@ export default function WhatsAppLiveChatTab({
           style={{
             position: 'fixed',
             inset: 0,
-            background: 'rgba(11,20,26,0.6)',
+            background: 'rgba(15, 23, 42,0.6)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -3407,14 +3407,14 @@ export default function WhatsAppLiveChatTab({
               borderRadius: 8,
               padding: 24,
               width: 380,
-              boxShadow: '0 12px 36px rgba(11,20,26,0.25)',
+              boxShadow: '0 12px 36px rgba(15, 23, 42,0.25)',
             }}
             onClick={(e) => e.stopPropagation()}
           >
-            <div style={{ fontSize: 17, fontWeight: 600, color: '#111b21', marginBottom: 10 }}>
+            <div style={{ fontSize: 17, fontWeight: 600, color: '#0f172a', marginBottom: 10 }}>
               Delete this chat?
             </div>
-            <p style={{ fontSize: 13.5, color: '#667781', lineHeight: 1.5, margin: '0 0 24px' }}>
+            <p style={{ fontSize: 13.5, color: '#64748b', lineHeight: 1.5, margin: '0 0 24px' }}>
               This conversation and all its messages will be removed permanently.
             </p>
 
@@ -3429,7 +3429,7 @@ export default function WhatsAppLiveChatTab({
                   padding: '7px 18px',
                   fontSize: 13,
                   fontWeight: 600,
-                  color: '#00a884',
+                  color: '#05424A',
                   cursor: 'pointer',
                 }}
               >
@@ -3439,7 +3439,7 @@ export default function WhatsAppLiveChatTab({
                 type="button"
                 onClick={executeDeleteChat}
                 style={{
-                  background: '#ea0038',
+                  background: '#0f172a',
                   border: 'none',
                   borderRadius: 20,
                   padding: '7px 20px',

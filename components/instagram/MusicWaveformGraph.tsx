@@ -91,10 +91,10 @@ function generatePseudoPeaks(seedStr: string, count: number): number[] {
 }
 
 const DEFAULT_MARKERS: MusicPresetMarker[] = [
-  { time: 0, label: 'Intro (0:00)', icon: '⚡', color: '#38bdf8' },
-  { time: 8, label: 'Beat Drop (0:08)', icon: '💥', color: '#f43f5e' },
-  { time: 15, label: 'Main Chorus (0:15)', icon: '👑', color: '#eab308' },
-  { time: 22, label: 'Shehnai Climax (0:22)', icon: '🎺', color: '#a855f7' },
+  { time: 0, label: 'Intro (0:00)', icon: '⚡', color: '#05424A' },
+  { time: 8, label: 'Beat Drop (0:08)', icon: '💥', color: '#05424A' },
+  { time: 15, label: 'Main Chorus (0:15)', icon: '👑', color: '#05424A' },
+  { time: 22, label: 'Shehnai Climax (0:22)', icon: '🎺', color: '#05424A' },
 ];
 
 const DURATION_PRESETS = [
@@ -266,15 +266,15 @@ export const MusicWaveformGraph: React.FC<MusicWaveformGraphProps> = ({
   return (
     <div
       style={{
-        background: 'linear-gradient(180deg, #0b0f19 0%, #060911 100%)',
-        border: '1.5px solid rgba(225, 48, 108, 0.35)',
+        background: '#ffffff',
+        border: '1.5px solid #c2d7da',
         borderRadius: 16,
         padding: '14px 16px',
-        color: '#fff',
+        color: '#0f172a',
         display: 'flex',
         flexDirection: 'column',
         gap: 12,
-        boxShadow: '0 8px 30px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08)',
+        boxShadow: '0 6px 20px rgba(5, 66, 74, 0.08)',
         userSelect: 'none',
       }}
     >
@@ -286,11 +286,10 @@ export const MusicWaveformGraph: React.FC<MusicWaveformGraphProps> = ({
               width: 36,
               height: 36,
               borderRadius: 10,
-              background: 'linear-gradient(135deg, #f09433, #dc2743)',
+              background: '#05424A',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              boxShadow: '0 4px 12px rgba(220, 39, 67, 0.4)',
               flexShrink: 0,
             }}
           >
@@ -303,7 +302,7 @@ export const MusicWaveformGraph: React.FC<MusicWaveformGraphProps> = ({
                 style={{
                   fontSize: 13,
                   fontWeight: 800,
-                  color: '#fff',
+                  color: '#0f172a',
                   whiteSpace: 'nowrap',
                   overflow: 'hidden',
                   textOverflow: 'ellipsis',
@@ -319,9 +318,9 @@ export const MusicWaveformGraph: React.FC<MusicWaveformGraphProps> = ({
                     alignItems: 'center',
                     gap: 3,
                     fontSize: 9,
-                    background: 'rgba(34, 197, 94, 0.2)',
-                    color: '#4ade80',
-                    border: '1px solid rgba(34, 197, 94, 0.4)',
+                    background: '#eef5f6',
+                    color: '#05424A',
+                    border: '1px solid #05424A',
                     padding: '1px 6px',
                     borderRadius: 999,
                     fontWeight: 700,
@@ -332,7 +331,7 @@ export const MusicWaveformGraph: React.FC<MusicWaveformGraphProps> = ({
                       width: 5,
                       height: 5,
                       borderRadius: '50%',
-                      background: '#4ade80',
+                      background: '#05424A',
                       animation: 'pulse 1s infinite',
                     }}
                   />
@@ -340,7 +339,7 @@ export const MusicWaveformGraph: React.FC<MusicWaveformGraphProps> = ({
                 </span>
               )}
             </div>
-            <div style={{ fontSize: 10.5, color: '#94a3b8', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+            <div style={{ fontSize: 10.5, color: '#64748b', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
               {trackArtist} • Track Duration: {formatTime(safeTotalDuration)}
             </div>
           </div>
@@ -352,17 +351,17 @@ export const MusicWaveformGraph: React.FC<MusicWaveformGraphProps> = ({
             display: 'flex',
             alignItems: 'center',
             gap: 8,
-            background: 'rgba(255, 255, 255, 0.05)',
-            border: '1px solid rgba(255, 255, 255, 0.1)',
+            background: '#eef5f6',
+            border: '1px solid #c2d7da',
             padding: '5px 10px',
             borderRadius: 10,
           }}
         >
           <div style={{ textAlign: 'right' }}>
-            <div style={{ fontSize: 9.5, color: '#94a3b8', fontWeight: 600 }}>SET MUSIC CLIP</div>
-            <div style={{ fontSize: 13, fontWeight: 900, color: '#f43f5e', letterSpacing: 0.3 }}>
+            <div style={{ fontSize: 9.5, color: '#64748b', fontWeight: 700 }}>SET MUSIC CLIP</div>
+            <div style={{ fontSize: 13, fontWeight: 900, color: '#05424A', letterSpacing: 0.3 }}>
               {formatTime(startTime)} <span style={{ color: '#64748b' }}>➔</span> {formatTime(endTime)}
-              <span style={{ fontSize: 10.5, color: '#facc15', marginLeft: 5 }}>({duration}s)</span>
+              <span style={{ fontSize: 10.5, color: '#05424A', marginLeft: 5 }}>({duration}s)</span>
             </div>
           </div>
         </div>
@@ -378,8 +377,8 @@ export const MusicWaveformGraph: React.FC<MusicWaveformGraphProps> = ({
           style={{
             position: 'relative',
             height: 94,
-            background: 'rgba(15, 23, 42, 0.85)',
-            border: '1px solid rgba(255, 255, 255, 0.1)',
+            background: '#f8fafc',
+            border: '1px solid #e2e8f0',
             borderRadius: 12,
             overflow: 'hidden',
             cursor: 'crosshair',
@@ -387,7 +386,6 @@ export const MusicWaveformGraph: React.FC<MusicWaveformGraphProps> = ({
             display: 'flex',
             alignItems: 'center',
             padding: '0 6px',
-            boxShadow: 'inset 0 2px 10px rgba(0, 0, 0, 0.6)',
           }}
         >
           {/* Waveform Bars Container */}
@@ -408,20 +406,16 @@ export const MusicWaveformGraph: React.FC<MusicWaveformGraphProps> = ({
               const isInWindow = barProgress >= windowLeftPct && barProgress <= windowLeftPct + windowWidthPct;
               const isPastPlayhead = barProgress <= playheadPct;
 
-              // Waveform styling
+              // Waveform styling (Strictly Secondary #05424A shades)
               const barHeight = Math.max(8, peak * 78);
-              let barBg = 'rgba(100, 116, 139, 0.35)'; // Muted outside
-              let barGlow = 'none';
+              let barBg = 'rgba(100, 116, 139, 0.25)'; // Muted outside
+              const barGlow = 'none';
 
               if (isInWindow) {
                 if (isPlaying && isPastPlayhead) {
-                  // Currently playing energy wave
-                  barBg = 'linear-gradient(180deg, #fef08a 0%, #f59e0b 50%, #dc2626 100%)';
-                  barGlow = '0 0 6px rgba(245, 158, 11, 0.8)';
+                  barBg = '#032B30';
                 } else {
-                  // Inside selected clip window
-                  barBg = 'linear-gradient(180deg, #f09433 0%, #dc2743 70%, #bc2a8d 100%)';
-                  barGlow = '0 0 4px rgba(220, 39, 67, 0.4)';
+                  barBg = '#05424A';
                 }
               }
 
@@ -452,7 +446,7 @@ export const MusicWaveformGraph: React.FC<MusicWaveformGraphProps> = ({
                 top: 0,
                 bottom: 0,
                 width: 1,
-                background: 'rgba(255, 255, 255, 0.05)',
+                background: 'rgba(15, 23, 42, 0.06)',
                 pointerEvents: 'none',
               }}
             />
@@ -467,10 +461,9 @@ export const MusicWaveformGraph: React.FC<MusicWaveformGraphProps> = ({
               width: `${windowWidthPct}%`,
               top: 0,
               bottom: 0,
-              background: 'rgba(225, 48, 108, 0.14)',
-              borderTop: '2px solid #f43f5e',
-              borderBottom: '2px solid #f43f5e',
-              boxShadow: '0 0 25px rgba(225, 48, 108, 0.35), inset 0 0 15px rgba(244, 63, 94, 0.15)',
+              background: 'rgba(5, 66, 74, 0.08)',
+              borderTop: '2px solid #05424A',
+              borderBottom: '2px solid #05424A',
               cursor: isDraggingWindow ? 'grabbing' : 'grab',
               zIndex: 10,
               display: 'flex',
@@ -486,12 +479,11 @@ export const MusicWaveformGraph: React.FC<MusicWaveformGraphProps> = ({
               style={{
                 width: 14,
                 height: '100%',
-                background: 'linear-gradient(180deg, #f43f5e, #dc2626)',
+                background: '#05424A',
                 cursor: 'ew-resize',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                boxShadow: '-2px 0 8px rgba(244, 63, 94, 0.6)',
                 zIndex: 12,
                 touchAction: 'none',
               }}
@@ -505,11 +497,10 @@ export const MusicWaveformGraph: React.FC<MusicWaveformGraphProps> = ({
                 fontSize: 9,
                 fontWeight: 800,
                 color: '#fff',
-                background: 'rgba(15, 23, 42, 0.85)',
-                border: '1px solid rgba(244, 63, 94, 0.5)',
+                background: '#05424A',
                 padding: '2px 8px',
                 borderRadius: 999,
-                boxShadow: '0 2px 8px rgba(0, 0, 0, 0.4)',
+                boxShadow: '0 2px 8px rgba(5, 66, 74, 0.25)',
                 pointerEvents: 'none',
                 display: 'flex',
                 alignItems: 'center',
@@ -517,7 +508,7 @@ export const MusicWaveformGraph: React.FC<MusicWaveformGraphProps> = ({
                 whiteSpace: 'nowrap',
               }}
             >
-              <Sparkles size={9} color="#facc15" />
+              <Sparkles size={9} color="#ffffff" />
               <span>DRAG GRAPH TO SET MUSIC ({duration}s)</span>
             </div>
 
@@ -528,12 +519,11 @@ export const MusicWaveformGraph: React.FC<MusicWaveformGraphProps> = ({
               style={{
                 width: 14,
                 height: '100%',
-                background: 'linear-gradient(180deg, #f43f5e, #dc2626)',
+                background: '#05424A',
                 cursor: 'ew-resize',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                boxShadow: '2px 0 8px rgba(244, 63, 94, 0.6)',
                 zIndex: 12,
                 touchAction: 'none',
               }}
@@ -550,8 +540,7 @@ export const MusicWaveformGraph: React.FC<MusicWaveformGraphProps> = ({
               top: 0,
               bottom: 0,
               width: 2,
-              background: '#ffffff',
-              boxShadow: '0 0 10px #ffffff, 0 0 20px #f43f5e',
+              background: '#0f172a',
               zIndex: 15,
               pointerEvents: 'none',
               transition: isPlaying ? 'none' : 'left 0.15s ease',
@@ -567,8 +556,7 @@ export const MusicWaveformGraph: React.FC<MusicWaveformGraphProps> = ({
                 height: 10,
                 borderRadius: '50%',
                 background: '#ffffff',
-                border: '2px solid #f43f5e',
-                boxShadow: '0 0 8px #ffffff',
+                border: '2px solid #05424A',
               }}
             />
           </div>
@@ -604,9 +592,7 @@ export const MusicWaveformGraph: React.FC<MusicWaveformGraphProps> = ({
               onClick={onTogglePlay}
               className="btn btn-sm"
               style={{
-                background: isPlaying
-                  ? 'linear-gradient(135deg, #ef4444, #dc2626)'
-                  : 'linear-gradient(135deg, #f09433, #dc2743)',
+                background: isPlaying ? '#0f172a' : '#05424A',
                 color: '#fff',
                 border: 'none',
                 fontWeight: 800,
@@ -615,7 +601,7 @@ export const MusicWaveformGraph: React.FC<MusicWaveformGraphProps> = ({
                 display: 'flex',
                 alignItems: 'center',
                 gap: 6,
-                boxShadow: '0 4px 14px rgba(220, 39, 67, 0.45)',
+                boxShadow: '0 4px 12px rgba(5, 66, 74, 0.25)',
                 cursor: 'pointer',
               }}
             >
@@ -631,9 +617,9 @@ export const MusicWaveformGraph: React.FC<MusicWaveformGraphProps> = ({
             title="Step Back 1s"
             className="btn btn-xs btn-secondary"
             style={{
-              background: 'rgba(255, 255, 255, 0.08)',
-              color: '#fff',
-              border: '1px solid rgba(255, 255, 255, 0.15)',
+              background: '#ffffff',
+              color: '#05424A',
+              border: '1px solid #cbd5e1',
               padding: '6px 9px',
               borderRadius: 8,
               fontWeight: 700,
@@ -653,9 +639,9 @@ export const MusicWaveformGraph: React.FC<MusicWaveformGraphProps> = ({
             title="Step Forward 1s"
             className="btn btn-xs btn-secondary"
             style={{
-              background: 'rgba(255, 255, 255, 0.08)',
-              color: '#fff',
-              border: '1px solid rgba(255, 255, 255, 0.15)',
+              background: '#ffffff',
+              color: '#05424A',
+              border: '1px solid #cbd5e1',
               padding: '6px 9px',
               borderRadius: 8,
               fontWeight: 700,
@@ -676,9 +662,9 @@ export const MusicWaveformGraph: React.FC<MusicWaveformGraphProps> = ({
             title="Reset to Beginning (0:00)"
             className="btn btn-xs btn-secondary"
             style={{
-              background: 'rgba(255, 255, 255, 0.08)',
-              color: '#94a3b8',
-              border: '1px solid rgba(255, 255, 255, 0.15)',
+              background: '#ffffff',
+              color: '#475569',
+              border: '1px solid #cbd5e1',
               padding: '6px 8px',
               borderRadius: 8,
               fontWeight: 700,
@@ -693,7 +679,7 @@ export const MusicWaveformGraph: React.FC<MusicWaveformGraphProps> = ({
         {/* Clip Duration Presets */}
         {onChangeDuration && (
           <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-            <span style={{ fontSize: 10, color: '#94a3b8', fontWeight: 700, marginRight: 2 }}>
+            <span style={{ fontSize: 10, color: '#64748b', fontWeight: 700, marginRight: 2 }}>
               Clip Length:
             </span>
             {DURATION_PRESETS.map((p) => {
@@ -704,9 +690,9 @@ export const MusicWaveformGraph: React.FC<MusicWaveformGraphProps> = ({
                   type="button"
                   onClick={() => onChangeDuration(p.sec)}
                   style={{
-                    background: isSelected ? '#f43f5e' : 'rgba(255, 255, 255, 0.08)',
-                    color: isSelected ? '#fff' : '#cbd5e1',
-                    border: isSelected ? '1px solid #f43f5e' : '1px solid rgba(255, 255, 255, 0.12)',
+                    background: isSelected ? '#05424A' : '#f8fafc',
+                    color: isSelected ? '#fff' : '#334155',
+                    border: isSelected ? '1px solid #05424A' : '1px solid #e2e8f0',
                     borderRadius: 6,
                     padding: '3px 7px',
                     fontSize: 10,
@@ -726,8 +712,8 @@ export const MusicWaveformGraph: React.FC<MusicWaveformGraphProps> = ({
       {/* ── QUICK BEAT / SECTION JUMP MARKERS ── */}
       {markers && markers.length > 0 && (
         <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', paddingTop: 2 }}>
-          <span style={{ fontSize: 9.5, color: '#94a3b8', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 3 }}>
-            <Zap size={11} color="#facc15" /> Quick Beats:
+          <span style={{ fontSize: 9.5, color: '#64748b', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 3 }}>
+            <Zap size={11} color="#05424A" /> Quick Beats:
           </span>
           {markers.map((m, idx) => {
             const isNear = Math.abs(startTime - m.time) < 1.5;
@@ -739,9 +725,9 @@ export const MusicWaveformGraph: React.FC<MusicWaveformGraphProps> = ({
                   onSeekStartTime(clampStartTime(m.time));
                 }}
                 style={{
-                  background: isNear ? 'rgba(244, 63, 94, 0.25)' : 'rgba(255, 255, 255, 0.05)',
-                  border: isNear ? '1px solid #f43f5e' : '1px solid rgba(255, 255, 255, 0.1)',
-                  color: isNear ? '#fff' : '#cbd5e1',
+                  background: isNear ? '#05424A' : '#f8fafc',
+                  border: isNear ? '1px solid #05424A' : '1px solid #e2e8f0',
+                  color: isNear ? '#fff' : '#334155',
                   borderRadius: 999,
                   padding: '2px 8px',
                   fontSize: 9.5,

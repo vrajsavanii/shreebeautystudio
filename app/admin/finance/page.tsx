@@ -1628,14 +1628,14 @@ export default function FinanceAccountingPage() {
             gap: 6,
             padding: '10px 10px',
             borderRadius: 10,
-            background: '#059669',
+            background: '#05424A',
             color: '#ffffff',
             fontWeight: 700,
             fontSize: 12.5,
             border: 'none',
             cursor: 'pointer',
             whiteSpace: 'nowrap',
-            boxShadow: '0 4px 12px rgba(5, 150, 105, 0.2)',
+            boxShadow: '0 4px 12px rgba(5, 66, 74, 0.2)',
             transition: 'transform 0.15s ease',
           }}
           onMouseOver={(e) => (e.currentTarget.style.transform = 'translateY(-1px)')}
@@ -1653,14 +1653,14 @@ export default function FinanceAccountingPage() {
             gap: 6,
             padding: '10px 10px',
             borderRadius: 10,
-            background: '#2563eb',
+            background: '#05424A',
             color: '#ffffff',
             fontWeight: 700,
             fontSize: 12.5,
             border: 'none',
             cursor: 'pointer',
             whiteSpace: 'nowrap',
-            boxShadow: '0 4px 12px rgba(37, 99, 235, 0.2)',
+            boxShadow: '0 4px 12px rgba(5, 66, 74, 0.2)',
             transition: 'transform 0.15s ease',
           }}
           onMouseOver={(e) => (e.currentTarget.style.transform = 'translateY(-1px)')}
@@ -1678,14 +1678,14 @@ export default function FinanceAccountingPage() {
             gap: 6,
             padding: '10px 10px',
             borderRadius: 10,
-            background: '#0d9488',
+            background: '#05424A',
             color: '#ffffff',
             fontWeight: 700,
             fontSize: 12.5,
             border: 'none',
             cursor: 'pointer',
             whiteSpace: 'nowrap',
-            boxShadow: '0 4px 12px rgba(13, 148, 136, 0.2)',
+            boxShadow: '0 4px 12px rgba(5, 66, 74, 0.2)',
             transition: 'transform 0.15s ease',
           }}
           onMouseOver={(e) => (e.currentTarget.style.transform = 'translateY(-1px)')}
@@ -1703,14 +1703,14 @@ export default function FinanceAccountingPage() {
             gap: 6,
             padding: '10px 10px',
             borderRadius: 10,
-            background: '#d97706',
+            background: '#05424A',
             color: '#ffffff',
             fontWeight: 700,
             fontSize: 12.5,
             border: 'none',
             cursor: 'pointer',
             whiteSpace: 'nowrap',
-            boxShadow: '0 4px 12px rgba(217, 119, 6, 0.2)',
+            boxShadow: '0 4px 12px rgba(5, 66, 74, 0.2)',
             transition: 'transform 0.15s ease',
           }}
           onMouseOver={(e) => (e.currentTarget.style.transform = 'translateY(-1px)')}
@@ -1728,14 +1728,14 @@ export default function FinanceAccountingPage() {
             gap: 6,
             padding: '10px 10px',
             borderRadius: 10,
-            background: '#e11d48',
+            background: '#05424A',
             color: '#ffffff',
             fontWeight: 700,
             fontSize: 12.5,
             border: 'none',
             cursor: 'pointer',
             whiteSpace: 'nowrap',
-            boxShadow: '0 4px 12px rgba(225, 29, 72, 0.2)',
+            boxShadow: '0 4px 12px rgba(15, 23, 42, 0.2)',
             transition: 'transform 0.15s ease',
           }}
           onMouseOver={(e) => (e.currentTarget.style.transform = 'translateY(-1px)')}
@@ -1754,13 +1754,13 @@ export default function FinanceAccountingPage() {
             padding: '10px 10px',
             borderRadius: 10,
             background: '#ffffff',
-            color: '#7c3aed',
+            color: '#05424A',
             fontWeight: 700,
             fontSize: 12.5,
-            border: '1.5px solid #ddd6fe',
+            border: '1.5px solid #c2d7da',
             cursor: 'pointer',
             whiteSpace: 'nowrap',
-            boxShadow: '0 2px 8px rgba(124, 58, 237, 0.08)',
+            boxShadow: '0 2px 8px rgba(5, 66, 74, 0.08)',
             transition: 'transform 0.15s ease',
           }}
           onMouseOver={(e) => (e.currentTarget.style.transform = 'translateY(-1px)')}
@@ -1779,13 +1779,13 @@ export default function FinanceAccountingPage() {
             padding: '10px 10px',
             borderRadius: 10,
             background: '#ffffff',
-            color: '#0284c7',
+            color: '#05424A',
             fontWeight: 700,
             fontSize: 12.5,
-            border: '1.5px solid #bae6fd',
+            border: '1.5px solid #c2d7da',
             cursor: 'pointer',
             whiteSpace: 'nowrap',
-            boxShadow: '0 2px 8px rgba(2, 132, 199, 0.08)',
+            boxShadow: '0 2px 8px rgba(5, 66, 74, 0.08)',
             transition: 'transform 0.15s ease',
           }}
           onMouseOver={(e) => (e.currentTarget.style.transform = 'translateY(-1px)')}
@@ -1810,12 +1810,12 @@ export default function FinanceAccountingPage() {
           onClick={() => setActiveTab('parties')}
           title="Click to view Customers & Receivables"
           style={{
-            background: '#f0fdf4',
-            border: activeTab === 'parties' ? '2px solid #16a34a' : '1.5px solid #bbf7d0',
+            background: '#eef5f6',
+            border: activeTab === 'parties' ? '2px solid #05424A' : '1.5px solid #c2d7da',
             borderRadius: 12,
             padding: '10px 8px',
             position: 'relative',
-            boxShadow: activeTab === 'parties' ? '0 4px 12px rgba(34, 197, 94, 0.18)' : '0 2px 6px rgba(34, 197, 94, 0.05)',
+            boxShadow: activeTab === 'parties' ? '0 4px 12px rgba(5, 66, 74, 0.18)' : '0 2px 6px rgba(5, 66, 74, 0.05)',
             minWidth: 0,
             cursor: 'pointer',
             transition: 'all 0.15s ease',
@@ -1828,7 +1828,7 @@ export default function FinanceAccountingPage() {
           }}
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 2 }}>
-            <span style={{ fontSize: 9.5, fontWeight: 800, color: '#166534', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+            <span style={{ fontSize: 9.5, fontWeight: 800, color: '#032B30', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
               YOU&apos;LL GET
             </span>
             <div
@@ -1837,8 +1837,8 @@ export default function FinanceAccountingPage() {
                 height: 20,
                 minWidth: 20,
                 borderRadius: '50%',
-                background: '#dcfce7',
-                color: '#16a34a',
+                background: '#eef5f6',
+                color: '#05424A',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -1847,10 +1847,10 @@ export default function FinanceAccountingPage() {
               <ArrowDownLeft size={11} />
             </div>
           </div>
-          <div style={{ fontSize: 'clamp(15px, 1.2vw, 18px)', fontWeight: 900, color: '#14532d', margin: '4px 0 1px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+          <div style={{ fontSize: 'clamp(15px, 1.2vw, 18px)', fontWeight: 900, color: '#032B30', margin: '4px 0 1px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
             {money(metrics.receivables)}
           </div>
-          <div style={{ fontSize: 10, fontWeight: 600, color: '#15803d', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+          <div style={{ fontSize: 10, fontWeight: 600, color: '#05424A', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
             {metrics.dueCustomerCount} Customers Due
           </div>
         </div>
@@ -1860,12 +1860,12 @@ export default function FinanceAccountingPage() {
           onClick={() => setActiveTab('purchases')}
           title="Click to view Purchases & Payables"
           style={{
-            background: '#fff1f2',
-            border: activeTab === 'purchases' ? '2px solid #e11d48' : '1.5px solid #fecdd3',
+            background: '#f1f5f9',
+            border: activeTab === 'purchases' ? '2px solid #05424A' : '1.5px solid #cbd5e1',
             borderRadius: 12,
             padding: '10px 8px',
             position: 'relative',
-            boxShadow: activeTab === 'purchases' ? '0 4px 12px rgba(244, 63, 94, 0.18)' : '0 2px 6px rgba(244, 63, 94, 0.05)',
+            boxShadow: activeTab === 'purchases' ? '0 4px 12px rgba(15, 23, 42, 0.18)' : '0 2px 6px rgba(15, 23, 42, 0.05)',
             minWidth: 0,
             cursor: 'pointer',
             transition: 'all 0.15s ease',
@@ -1878,7 +1878,7 @@ export default function FinanceAccountingPage() {
           }}
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 2 }}>
-            <span style={{ fontSize: 9.5, fontWeight: 800, color: '#9f1239', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+            <span style={{ fontSize: 9.5, fontWeight: 800, color: '#0f172a', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
               YOU&apos;LL PAY
             </span>
             <div
@@ -1887,8 +1887,8 @@ export default function FinanceAccountingPage() {
                 height: 20,
                 minWidth: 20,
                 borderRadius: '50%',
-                background: '#ffe4e6',
-                color: '#e11d48',
+                background: '#f1f5f9',
+                color: '#05424A',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -1897,10 +1897,10 @@ export default function FinanceAccountingPage() {
               <ArrowUpRight size={11} />
             </div>
           </div>
-          <div style={{ fontSize: 'clamp(15px, 1.2vw, 18px)', fontWeight: 900, color: '#881337', margin: '4px 0 1px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+          <div style={{ fontSize: 'clamp(15px, 1.2vw, 18px)', fontWeight: 900, color: '#0f172a', margin: '4px 0 1px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
             {money(metrics.payables)}
           </div>
-          <div style={{ fontSize: 10, fontWeight: 600, color: '#be123c', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+          <div style={{ fontSize: 10, fontWeight: 600, color: '#032B30', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
             {metrics.dueSupplierCount} Suppliers Due
           </div>
         </div>
@@ -1910,12 +1910,12 @@ export default function FinanceAccountingPage() {
           onClick={() => setActiveTab('advances')}
           title="Click to view Advance Bookings & Deposits"
           style={{
-            background: 'linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%)',
-            border: activeTab === 'advances' ? '2px solid #d97706' : '1.5px solid #fde68a',
+            background: 'linear-gradient(180deg, #eef5f6 0%, #eef5f6 100%)',
+            border: activeTab === 'advances' ? '2px solid #05424A' : '1.5px solid #c2d7da',
             borderRadius: 12,
             padding: '10px 8px',
             position: 'relative',
-            boxShadow: activeTab === 'advances' ? '0 4px 12px rgba(217, 119, 6, 0.25)' : '0 2px 6px rgba(217, 119, 6, 0.08)',
+            boxShadow: activeTab === 'advances' ? '0 4px 12px rgba(5, 66, 74, 0.25)' : '0 2px 6px rgba(5, 66, 74, 0.08)',
             minWidth: 0,
             cursor: 'pointer',
             transition: 'all 0.15s ease',
@@ -1928,7 +1928,7 @@ export default function FinanceAccountingPage() {
           }}
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 2 }}>
-            <span style={{ fontSize: 9.5, fontWeight: 800, color: '#92400e', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+            <span style={{ fontSize: 9.5, fontWeight: 800, color: '#032B30', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
               ADVANCE REC.
             </span>
             <div
@@ -1937,8 +1937,8 @@ export default function FinanceAccountingPage() {
                 height: 20,
                 minWidth: 20,
                 borderRadius: '50%',
-                background: '#fef3c7',
-                color: '#d97706',
+                background: '#eef5f6',
+                color: '#05424A',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -1947,10 +1947,10 @@ export default function FinanceAccountingPage() {
               <Sparkles size={11} />
             </div>
           </div>
-          <div style={{ fontSize: 'clamp(15px, 1.2vw, 18px)', fontWeight: 900, color: '#78350f', margin: '4px 0 1px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+          <div style={{ fontSize: 'clamp(15px, 1.2vw, 18px)', fontWeight: 900, color: '#032B30', margin: '4px 0 1px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
             {money(metrics.activeAdvances)}
           </div>
-          <div style={{ fontSize: 10, fontWeight: 600, color: '#b45309', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+          <div style={{ fontSize: 10, fontWeight: 600, color: '#05424A', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
             {metrics.activeAdvanceCount} Active Bookings
           </div>
         </div>
@@ -1960,12 +1960,12 @@ export default function FinanceAccountingPage() {
           onClick={() => setActiveTab('advances')}
           title="Click to view Bookings Balance Due"
           style={{
-            background: 'linear-gradient(180deg, #fff1f2 0%, #ffe4e6 100%)',
-            border: activeTab === 'advances' ? '2px solid #e11d48' : '1.5px solid #fecdd3',
+            background: 'linear-gradient(180deg, #f1f5f9 0%, #f1f5f9 100%)',
+            border: activeTab === 'advances' ? '2px solid #05424A' : '1.5px solid #cbd5e1',
             borderRadius: 12,
             padding: '10px 8px',
             position: 'relative',
-            boxShadow: activeTab === 'advances' ? '0 4px 12px rgba(225, 29, 72, 0.22)' : '0 2px 6px rgba(225, 29, 72, 0.08)',
+            boxShadow: activeTab === 'advances' ? '0 4px 12px rgba(15, 23, 42, 0.22)' : '0 2px 6px rgba(15, 23, 42, 0.08)',
             minWidth: 0,
             cursor: 'pointer',
             transition: 'all 0.15s ease',
@@ -1978,7 +1978,7 @@ export default function FinanceAccountingPage() {
           }}
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 2 }}>
-            <span style={{ fontSize: 9.5, fontWeight: 800, color: '#9f1239', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+            <span style={{ fontSize: 9.5, fontWeight: 800, color: '#0f172a', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
               BALANCE DUE
             </span>
             <div
@@ -1987,8 +1987,8 @@ export default function FinanceAccountingPage() {
                 height: 20,
                 minWidth: 20,
                 borderRadius: '50%',
-                background: '#ffe4e6',
-                color: '#e11d48',
+                background: '#f1f5f9',
+                color: '#05424A',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -1997,10 +1997,10 @@ export default function FinanceAccountingPage() {
               <Clock size={11} />
             </div>
           </div>
-          <div style={{ fontSize: 'clamp(15px, 1.2vw, 18px)', fontWeight: 900, color: '#881337', margin: '4px 0 1px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+          <div style={{ fontSize: 'clamp(15px, 1.2vw, 18px)', fontWeight: 900, color: '#0f172a', margin: '4px 0 1px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
             {money(metrics.activeBalanceDue)}
           </div>
-          <div style={{ fontSize: 10, fontWeight: 600, color: '#be123c', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+          <div style={{ fontSize: 10, fontWeight: 600, color: '#032B30', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
             Total in Booking
           </div>
         </div>
@@ -2010,12 +2010,12 @@ export default function FinanceAccountingPage() {
           onClick={() => setActiveTab('rojmel')}
           title="Click to view Daily Rojmel & Cash Book"
           style={{
-            background: '#f0f9ff',
-            border: activeTab === 'rojmel' ? '2px solid #0284c7' : '1.5px solid #bae6fd',
+            background: '#eef5f6',
+            border: activeTab === 'rojmel' ? '2px solid #05424A' : '1.5px solid #c2d7da',
             borderRadius: 12,
             padding: '10px 8px',
             position: 'relative',
-            boxShadow: activeTab === 'rojmel' ? '0 4px 12px rgba(14, 165, 233, 0.18)' : '0 2px 6px rgba(14, 165, 233, 0.05)',
+            boxShadow: activeTab === 'rojmel' ? '0 4px 12px rgba(5, 66, 74, 0.18)' : '0 2px 6px rgba(5, 66, 74, 0.05)',
             minWidth: 0,
             cursor: 'pointer',
             transition: 'all 0.15s ease',
@@ -2028,7 +2028,7 @@ export default function FinanceAccountingPage() {
           }}
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 2 }}>
-            <span style={{ fontSize: 9.5, fontWeight: 800, color: '#075985', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+            <span style={{ fontSize: 9.5, fontWeight: 800, color: '#032B30', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
               CASH IN HAND
             </span>
             <div
@@ -2037,8 +2037,8 @@ export default function FinanceAccountingPage() {
                 height: 20,
                 minWidth: 20,
                 borderRadius: '50%',
-                background: '#e0f2fe',
-                color: '#0284c7',
+                background: '#eef5f6',
+                color: '#05424A',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -2047,10 +2047,10 @@ export default function FinanceAccountingPage() {
               <Wallet size={11} />
             </div>
           </div>
-          <div style={{ fontSize: 'clamp(15px, 1.2vw, 18px)', fontWeight: 900, color: '#0c4a6e', margin: '4px 0 1px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+          <div style={{ fontSize: 'clamp(15px, 1.2vw, 18px)', fontWeight: 900, color: '#032B30', margin: '4px 0 1px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
             {money(metrics.cashInHand)}
           </div>
-          <div style={{ fontSize: 10, fontWeight: 600, color: '#0369a1', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+          <div style={{ fontSize: 10, fontWeight: 600, color: '#05424A', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
             Counter &amp; Drawer
           </div>
         </div>
@@ -2065,12 +2065,12 @@ export default function FinanceAccountingPage() {
           }}
           title="Click to view Bank, UPI & Online transactions"
           style={{
-            background: '#f0fdfa',
-            border: activeTab === 'transactions' && typeFilter === 'All' ? '2px solid #0d9488' : '1.5px solid #99f6e4',
+            background: '#eef5f6',
+            border: activeTab === 'transactions' && typeFilter === 'All' ? '2px solid #05424A' : '1.5px solid #c2d7da',
             borderRadius: 12,
             padding: '10px 8px',
             position: 'relative',
-            boxShadow: activeTab === 'transactions' && typeFilter === 'All' ? '0 4px 12px rgba(20, 184, 166, 0.18)' : '0 2px 6px rgba(20, 184, 166, 0.05)',
+            boxShadow: activeTab === 'transactions' && typeFilter === 'All' ? '0 4px 12px rgba(5, 66, 74, 0.18)' : '0 2px 6px rgba(5, 66, 74, 0.05)',
             minWidth: 0,
             cursor: 'pointer',
             transition: 'all 0.15s ease',
@@ -2083,7 +2083,7 @@ export default function FinanceAccountingPage() {
           }}
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 2 }}>
-            <span style={{ fontSize: 9.5, fontWeight: 800, color: '#115e59', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+            <span style={{ fontSize: 9.5, fontWeight: 800, color: '#032B30', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
               BANK &amp; UPI
             </span>
             <div
@@ -2092,8 +2092,8 @@ export default function FinanceAccountingPage() {
                 height: 20,
                 minWidth: 20,
                 borderRadius: '50%',
-                background: '#ccfbf1',
-                color: '#0d9488',
+                background: '#eef5f6',
+                color: '#05424A',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -2102,10 +2102,10 @@ export default function FinanceAccountingPage() {
               <Landmark size={11} />
             </div>
           </div>
-          <div style={{ fontSize: 'clamp(15px, 1.2vw, 18px)', fontWeight: 900, color: '#134e4a', margin: '4px 0 1px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+          <div style={{ fontSize: 'clamp(15px, 1.2vw, 18px)', fontWeight: 900, color: '#032B30', margin: '4px 0 1px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
             {money(metrics.bankUpiBalance)}
           </div>
-          <div style={{ fontSize: 10, fontWeight: 600, color: '#0f766e', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+          <div style={{ fontSize: 10, fontWeight: 600, color: '#05424A', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
             Online &amp; Account
           </div>
         </div>
@@ -2115,27 +2115,27 @@ export default function FinanceAccountingPage() {
           onClick={() => setTotalBalanceModalOpen(true)}
           title="Click to view Total Balance Breakdown"
           style={{
-            background: 'linear-gradient(180deg, #eef2ff 0%, #e0e7ff 100%)',
-            border: totalBalanceModalOpen ? '2px solid #4f46e5' : '1.5px solid #c7d2fe',
+            background: 'linear-gradient(180deg, #eef5f6 0%, #eef5f6 100%)',
+            border: totalBalanceModalOpen ? '2px solid #05424A' : '1.5px solid #c2d7da',
             borderRadius: 12,
             padding: '10px 8px',
             position: 'relative',
-            boxShadow: totalBalanceModalOpen ? '0 4px 14px rgba(79, 70, 229, 0.25)' : '0 2px 6px rgba(79, 70, 229, 0.08)',
+            boxShadow: totalBalanceModalOpen ? '0 4px 14px rgba(5, 66, 74, 0.25)' : '0 2px 6px rgba(5, 66, 74, 0.08)',
             minWidth: 0,
             cursor: 'pointer',
             transition: 'all 0.15s ease',
           }}
           onMouseOver={(e) => {
             e.currentTarget.style.transform = 'translateY(-2px)';
-            e.currentTarget.style.boxShadow = '0 4px 14px rgba(79, 70, 229, 0.22)';
+            e.currentTarget.style.boxShadow = '0 4px 14px rgba(5, 66, 74, 0.22)';
           }}
           onMouseOut={(e) => {
             e.currentTarget.style.transform = 'translateY(0)';
-            e.currentTarget.style.boxShadow = totalBalanceModalOpen ? '0 4px 14px rgba(79, 70, 229, 0.25)' : '0 2px 6px rgba(79, 70, 229, 0.08)';
+            e.currentTarget.style.boxShadow = totalBalanceModalOpen ? '0 4px 14px rgba(5, 66, 74, 0.25)' : '0 2px 6px rgba(5, 66, 74, 0.08)';
           }}
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 2 }}>
-            <span style={{ fontSize: 9.5, fontWeight: 800, color: '#3730a3', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+            <span style={{ fontSize: 9.5, fontWeight: 800, color: '#032B30', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
               TOTAL BALANCE
             </span>
             <div
@@ -2144,8 +2144,8 @@ export default function FinanceAccountingPage() {
                 height: 20,
                 minWidth: 20,
                 borderRadius: '50%',
-                background: '#e0e7ff',
-                color: '#4f46e5',
+                background: '#eef5f6',
+                color: '#05424A',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -2154,10 +2154,10 @@ export default function FinanceAccountingPage() {
               <Scale size={11} />
             </div>
           </div>
-          <div style={{ fontSize: 'clamp(15px, 1.2vw, 18px)', fontWeight: 900, color: '#312e81', margin: '4px 0 1px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+          <div style={{ fontSize: 'clamp(15px, 1.2vw, 18px)', fontWeight: 900, color: '#032B30', margin: '4px 0 1px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
             {money(metrics.totalBalance)}
           </div>
-          <div style={{ fontSize: 9.5, fontWeight: 700, color: '#4338ca', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }} title={`Cash In Hand (${money(metrics.cashInHand)}) + Bank & UPI (${money(metrics.bankUpiBalance)})`}>
+          <div style={{ fontSize: 9.5, fontWeight: 700, color: '#05424A', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }} title={`Cash In Hand (${money(metrics.cashInHand)}) + Bank & UPI (${money(metrics.bankUpiBalance)})`}>
             Liquid Cash &amp; Bank
           </div>
         </div>
@@ -2167,27 +2167,27 @@ export default function FinanceAccountingPage() {
           onClick={() => setTotalBalanceModalOpen(true)}
           title="Click to view Net Position Breakdown"
           style={{
-            background: metrics.netPosition >= 0 ? 'linear-gradient(180deg, #f0fdf4 0%, #dcfce7 100%)' : 'linear-gradient(180deg, #fff1f2 0%, #ffe4e6 100%)',
-            border: metrics.netPosition >= 0 ? '1.5px solid #86efac' : '1.5px solid #fda4af',
+            background: metrics.netPosition >= 0 ? 'linear-gradient(180deg, #eef5f6 0%, #eef5f6 100%)' : 'linear-gradient(180deg, #f1f5f9 0%, #f1f5f9 100%)',
+            border: metrics.netPosition >= 0 ? '1.5px solid #c2d7da' : '1.5px solid #cbd5e1',
             borderRadius: 12,
             padding: '10px 8px',
             position: 'relative',
-            boxShadow: metrics.netPosition >= 0 ? '0 2px 6px rgba(34, 197, 94, 0.08)' : '0 2px 6px rgba(225, 29, 72, 0.08)',
+            boxShadow: metrics.netPosition >= 0 ? '0 2px 6px rgba(5, 66, 74, 0.08)' : '0 2px 6px rgba(15, 23, 42, 0.08)',
             minWidth: 0,
             cursor: 'pointer',
             transition: 'all 0.15s ease',
           }}
           onMouseOver={(e) => {
             e.currentTarget.style.transform = 'translateY(-2px)';
-            e.currentTarget.style.boxShadow = metrics.netPosition >= 0 ? '0 4px 14px rgba(34, 197, 94, 0.22)' : '0 4px 14px rgba(225, 29, 72, 0.22)';
+            e.currentTarget.style.boxShadow = metrics.netPosition >= 0 ? '0 4px 14px rgba(5, 66, 74, 0.22)' : '0 4px 14px rgba(15, 23, 42, 0.22)';
           }}
           onMouseOut={(e) => {
             e.currentTarget.style.transform = 'translateY(0)';
-            e.currentTarget.style.boxShadow = metrics.netPosition >= 0 ? '0 2px 6px rgba(34, 197, 94, 0.08)' : '0 2px 6px rgba(225, 29, 72, 0.08)';
+            e.currentTarget.style.boxShadow = metrics.netPosition >= 0 ? '0 2px 6px rgba(5, 66, 74, 0.08)' : '0 2px 6px rgba(15, 23, 42, 0.08)';
           }}
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 2 }}>
-            <span style={{ fontSize: 9.5, fontWeight: 800, color: metrics.netPosition >= 0 ? '#166534' : '#9f1239', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+            <span style={{ fontSize: 9.5, fontWeight: 800, color: metrics.netPosition >= 0 ? '#032B30' : '#0f172a', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
               NET POSITION
             </span>
             <div
@@ -2196,8 +2196,8 @@ export default function FinanceAccountingPage() {
                 height: 20,
                 minWidth: 20,
                 borderRadius: '50%',
-                background: metrics.netPosition >= 0 ? '#bbf7d0' : '#fecdd3',
-                color: metrics.netPosition >= 0 ? '#15803d' : '#e11d48',
+                background: metrics.netPosition >= 0 ? '#c2d7da' : '#cbd5e1',
+                color: metrics.netPosition >= 0 ? '#05424A' : '#05424A',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -2206,10 +2206,10 @@ export default function FinanceAccountingPage() {
               <Scale size={11} />
             </div>
           </div>
-          <div style={{ fontSize: 'clamp(15px, 1.2vw, 18px)', fontWeight: 900, color: metrics.netPosition >= 0 ? '#14532d' : '#881337', margin: '4px 0 1px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+          <div style={{ fontSize: 'clamp(15px, 1.2vw, 18px)', fontWeight: 900, color: metrics.netPosition >= 0 ? '#032B30' : '#0f172a', margin: '4px 0 1px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
             {metrics.netPosition >= 0 ? `+${money(metrics.netPosition)}` : money(metrics.netPosition)}
           </div>
-          <div style={{ fontSize: 9.5, fontWeight: 700, color: metrics.netPosition >= 0 ? '#15803d' : '#be123c', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }} title="Assets (Stock + Liquid Balance) minus Supplier Liabilities">
+          <div style={{ fontSize: 9.5, fontWeight: 700, color: metrics.netPosition >= 0 ? '#05424A' : '#032B30', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }} title="Assets (Stock + Liquid Balance) minus Supplier Liabilities">
             {metrics.netPosition >= 0 ? 'Assets Equal Liabilities' : 'Net Business Deficit'}
           </div>
         </div>
@@ -2219,12 +2219,12 @@ export default function FinanceAccountingPage() {
           onClick={() => setActiveTab('reports')}
           title="Click to view Stock & Valuation Reports"
           style={{
-            background: '#fffbeb',
-            border: activeTab === 'reports' ? '2px solid #d97706' : '1.5px solid #fde68a',
+            background: '#eef5f6',
+            border: activeTab === 'reports' ? '2px solid #05424A' : '1.5px solid #c2d7da',
             borderRadius: 12,
             padding: '10px 8px',
             position: 'relative',
-            boxShadow: activeTab === 'reports' ? '0 4px 12px rgba(245, 158, 11, 0.18)' : '0 2px 6px rgba(245, 158, 11, 0.05)',
+            boxShadow: activeTab === 'reports' ? '0 4px 12px rgba(5, 66, 74, 0.18)' : '0 2px 6px rgba(5, 66, 74, 0.05)',
             minWidth: 0,
             cursor: 'pointer',
             transition: 'all 0.15s ease',
@@ -2237,7 +2237,7 @@ export default function FinanceAccountingPage() {
           }}
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 2 }}>
-            <span style={{ fontSize: 9.5, fontWeight: 800, color: '#92400e', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+            <span style={{ fontSize: 9.5, fontWeight: 800, color: '#032B30', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
               STOCK VALUE
             </span>
             <div
@@ -2246,8 +2246,8 @@ export default function FinanceAccountingPage() {
                 height: 20,
                 minWidth: 20,
                 borderRadius: '50%',
-                background: '#fef3c7',
-                color: '#d97706',
+                background: '#eef5f6',
+                color: '#05424A',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -2256,10 +2256,10 @@ export default function FinanceAccountingPage() {
               <Package size={11} />
             </div>
           </div>
-          <div style={{ fontSize: 'clamp(15px, 1.2vw, 18px)', fontWeight: 900, color: '#78350f', margin: '4px 0 1px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+          <div style={{ fontSize: 'clamp(15px, 1.2vw, 18px)', fontWeight: 900, color: '#032B30', margin: '4px 0 1px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
             {money(metrics.stockValuation)}
           </div>
-          <div style={{ fontSize: 10, fontWeight: 600, color: '#b45309', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+          <div style={{ fontSize: 10, fontWeight: 600, color: '#05424A', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
             Warehouse Stock
           </div>
         </div>
@@ -2318,9 +2318,9 @@ export default function FinanceAccountingPage() {
             whiteSpace: 'nowrap',
             overflow: 'hidden',
             textOverflow: 'ellipsis',
-            background: activeTab === 'advances' ? '#d97706' : 'transparent',
-            color: activeTab === 'advances' ? '#ffffff' : '#b45309',
-            boxShadow: activeTab === 'advances' ? '0 3px 10px rgba(217, 119, 6, 0.25)' : 'none',
+            background: activeTab === 'advances' ? '#05424A' : 'transparent',
+            color: activeTab === 'advances' ? '#ffffff' : '#05424A',
+            boxShadow: activeTab === 'advances' ? '0 3px 10px rgba(5, 66, 74, 0.25)' : 'none',
             transition: 'all 0.15s ease',
           }}
         >
@@ -2574,11 +2574,11 @@ export default function FinanceAccountingPage() {
                 ) : (
                   filteredTransactions.map((tx) => {
                     const typeColors: Record<string, { bg: string; text: string; border: string }> = {
-                      Sale: { bg: '#dcfce7', text: '#15803d', border: '#bbf7d0' },
-                      Purchase: { bg: '#dbeafe', text: '#1d4ed8', border: '#bfdbfe' },
-                      'Payment In': { bg: '#ccfbf1', text: '#0f766e', border: '#99f6e4' },
-                      'Payment Out': { bg: '#ffedd5', text: '#c2410c', border: '#fed7aa' },
-                      Expense: { bg: '#ffe4e6', text: '#be123c', border: '#fecdd3' },
+                      Sale: { bg: '#eef5f6', text: '#05424A', border: '#c2d7da' },
+                      Purchase: { bg: '#eef5f6', text: '#05424A', border: '#c2d7da' },
+                      'Payment In': { bg: '#eef5f6', text: '#05424A', border: '#c2d7da' },
+                      'Payment Out': { bg: '#eef5f6', text: '#05424A', border: '#c2d7da' },
+                      Expense: { bg: '#f1f5f9', text: '#032B30', border: '#cbd5e1' },
                     };
                     const badge = typeColors[tx.type] || { bg: '#f1f5f9', text: '#475569', border: '#e2e8f0' };
 
@@ -2626,7 +2626,7 @@ export default function FinanceAccountingPage() {
                               }}
                               title={tx.notes}
                             >
-                              <span style={{ fontWeight: 700, color: '#0f766e', whiteSpace: 'nowrap' }}>
+                              <span style={{ fontWeight: 700, color: '#05424A', whiteSpace: 'nowrap' }}>
                                 📦 {tx.itemsCount} {tx.itemsCount === 1 ? 'item' : 'items'}
                               </span>
                               {tx.notes && (
@@ -2662,10 +2662,10 @@ export default function FinanceAccountingPage() {
                         <td style={{ padding: '7px 6px', textAlign: 'right', fontWeight: 800, color: '#0f172a', whiteSpace: 'nowrap', fontSize: 12 }}>
                           {money(tx.totalAmount)}
                         </td>
-                        <td style={{ padding: '7px 6px', textAlign: 'right', fontWeight: 700, color: '#15803d', whiteSpace: 'nowrap', fontSize: 12 }}>
+                        <td style={{ padding: '7px 6px', textAlign: 'right', fontWeight: 700, color: '#05424A', whiteSpace: 'nowrap', fontSize: 12 }}>
                           {money(tx.paidAmount)}
                         </td>
-                        <td style={{ padding: '7px 6px', textAlign: 'right', fontWeight: 700, color: tx.balanceDue > 0 ? '#dc2626' : '#94a3b8', whiteSpace: 'nowrap', fontSize: 12 }}>
+                        <td style={{ padding: '7px 6px', textAlign: 'right', fontWeight: 700, color: tx.balanceDue > 0 ? '#0f172a' : '#94a3b8', whiteSpace: 'nowrap', fontSize: 12 }}>
                           {tx.balanceDue > 0 ? money(tx.balanceDue) : '₹0'}
                         </td>
                         <td style={{ padding: '7px 5px', whiteSpace: 'nowrap' }}>
@@ -2684,10 +2684,10 @@ export default function FinanceAccountingPage() {
                               fontWeight: 700,
                               color:
                                 tx.status === 'Paid' || tx.status === 'Completed'
-                                  ? '#15803d'
+                                  ? '#05424A'
                                   : tx.status === 'Partial'
-                                  ? '#d97706'
-                                  : '#dc2626',
+                                  ? '#05424A'
+                                  : '#0f172a',
                             }}
                           >
                             ● {tx.status}
@@ -2746,9 +2746,9 @@ export default function FinanceAccountingPage() {
                               style={{
                                 padding: '4px 6px',
                                 borderRadius: 4,
-                                background: '#eff6ff',
-                                border: '1px solid #bfdbfe',
-                                color: '#1d4ed8',
+                                background: '#eef5f6',
+                                border: '1px solid #c2d7da',
+                                color: '#05424A',
                                 cursor: 'pointer',
                                 display: 'inline-flex',
                                 alignItems: 'center',
@@ -2763,9 +2763,9 @@ export default function FinanceAccountingPage() {
                               style={{
                                 padding: '4px 6px',
                                 borderRadius: 4,
-                                background: '#fee2e2',
-                                border: '1px solid #fecaca',
-                                color: '#dc2626',
+                                background: '#f1f5f9',
+                                border: '1px solid #cbd5e1',
+                                color: '#0f172a',
                                 cursor: 'pointer',
                                 display: 'inline-flex',
                                 alignItems: 'center',
@@ -2792,20 +2792,20 @@ export default function FinanceAccountingPage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 12 }}>
             <div
               style={{
-                background: 'linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%)',
-                border: '1.5px solid #fde68a',
+                background: 'linear-gradient(135deg, #eef5f6 0%, #eef5f6 100%)',
+                border: '1.5px solid #c2d7da',
                 borderRadius: 14,
                 padding: '14px 18px',
-                boxShadow: '0 2px 10px rgba(217, 119, 6, 0.08)',
+                boxShadow: '0 2px 10px rgba(5, 66, 74, 0.08)',
               }}
             >
-              <div style={{ fontSize: 11, fontWeight: 800, color: '#92400e', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+              <div style={{ fontSize: 11, fontWeight: 800, color: '#032B30', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                 Active Unadjusted Advances
               </div>
-              <div style={{ fontSize: 24, fontWeight: 900, color: '#78350f', margin: '6px 0 2px' }}>
+              <div style={{ fontSize: 24, fontWeight: 900, color: '#032B30', margin: '6px 0 2px' }}>
                 {money(metrics.activeAdvances)}
               </div>
-              <div style={{ fontSize: 12, fontWeight: 600, color: '#b45309' }}>
+              <div style={{ fontSize: 12, fontWeight: 600, color: '#05424A' }}>
                 {metrics.activeAdvanceCount} Bookings pending service / billing
               </div>
             </div>
@@ -2813,18 +2813,18 @@ export default function FinanceAccountingPage() {
             {/* NEW: BALANCE DUE (TOTAL IN BOOKING) */}
             <div
               style={{
-                background: 'linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%)',
-                border: '1.5px solid #fecdd3',
+                background: 'linear-gradient(135deg, #f1f5f9 0%, #f1f5f9 100%)',
+                border: '1.5px solid #cbd5e1',
                 borderRadius: 14,
                 padding: '14px 18px',
-                boxShadow: '0 2px 10px rgba(225, 29, 72, 0.08)',
+                boxShadow: '0 2px 10px rgba(15, 23, 42, 0.08)',
               }}
             >
               <div
                 style={{
                   fontSize: 11,
                   fontWeight: 800,
-                  color: '#9f1239',
+                  color: '#0f172a',
                   textTransform: 'uppercase',
                   letterSpacing: '0.04em',
                   display: 'flex',
@@ -2836,9 +2836,9 @@ export default function FinanceAccountingPage() {
                 <span
                   style={{
                     fontSize: 9.5,
-                    background: '#ffe4e6',
-                    border: '1px solid #fecdd3',
-                    color: '#be123c',
+                    background: '#f1f5f9',
+                    border: '1px solid #cbd5e1',
+                    color: '#032B30',
                     padding: '1px 6px',
                     borderRadius: 99,
                     fontWeight: 800,
@@ -2847,30 +2847,30 @@ export default function FinanceAccountingPage() {
                   TOTAL IN BOOKING
                 </span>
               </div>
-              <div style={{ fontSize: 24, fontWeight: 900, color: '#be123c', margin: '6px 0 2px' }}>
+              <div style={{ fontSize: 24, fontWeight: 900, color: '#032B30', margin: '6px 0 2px' }}>
                 {money(metrics.activeBalanceDue)}
               </div>
-              <div style={{ fontSize: 12, fontWeight: 600, color: '#9f1239' }}>
+              <div style={{ fontSize: 12, fontWeight: 600, color: '#0f172a' }}>
                 {metrics.activeAdvanceCount} Bookings Pending Balance • Deal: {money(metrics.activeTotalDeal)}
               </div>
             </div>
 
             <div
               style={{
-                background: 'linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%)',
-                border: '1.5px solid #bbf7d0',
+                background: 'linear-gradient(135deg, #eef5f6 0%, #eef5f6 100%)',
+                border: '1.5px solid #c2d7da',
                 borderRadius: 14,
                 padding: '14px 18px',
-                boxShadow: '0 2px 10px rgba(22, 163, 74, 0.08)',
+                boxShadow: '0 2px 10px rgba(5, 66, 74, 0.08)',
               }}
             >
-              <div style={{ fontSize: 11, fontWeight: 800, color: '#166534', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+              <div style={{ fontSize: 11, fontWeight: 800, color: '#032B30', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                 Converted to Completed Sales
               </div>
-              <div style={{ fontSize: 24, fontWeight: 900, color: '#14532d', margin: '6px 0 2px' }}>
+              <div style={{ fontSize: 24, fontWeight: 900, color: '#032B30', margin: '6px 0 2px' }}>
                 {money(metrics.totalAdvancesCollected - metrics.activeAdvances)}
               </div>
-              <div style={{ fontSize: 12, fontWeight: 600, color: '#15803d' }}>
+              <div style={{ fontSize: 12, fontWeight: 600, color: '#05424A' }}>
                 {metrics.advanceItems.filter((i) => i.isConverted).length} Bookings fulfilled &amp; billed
               </div>
             </div>
@@ -2947,7 +2947,7 @@ export default function FinanceAccountingPage() {
                     fontWeight: 700,
                     border: 'none',
                     cursor: 'pointer',
-                    background: advanceFilter === 'active' ? '#d97706' : 'transparent',
+                    background: advanceFilter === 'active' ? '#05424A' : 'transparent',
                     color: advanceFilter === 'active' ? '#ffffff' : '#475569',
                     transition: 'all 0.15s ease',
                   }}
@@ -2963,7 +2963,7 @@ export default function FinanceAccountingPage() {
                     fontWeight: 700,
                     border: 'none',
                     cursor: 'pointer',
-                    background: advanceFilter === 'converted' ? '#16a34a' : 'transparent',
+                    background: advanceFilter === 'converted' ? '#05424A' : 'transparent',
                     color: advanceFilter === 'converted' ? '#ffffff' : '#475569',
                     transition: 'all 0.15s ease',
                   }}
@@ -3026,8 +3026,8 @@ export default function FinanceAccountingPage() {
                                 borderRadius: 5,
                                 fontSize: 10.5,
                                 fontWeight: 700,
-                                background: item.bookingType === 'Bridal' ? '#ffe4e6' : '#e0f2fe',
-                                color: item.bookingType === 'Bridal' ? '#e11d48' : '#0284c7',
+                                background: item.bookingType === 'Bridal' ? '#f1f5f9' : '#eef5f6',
+                                color: item.bookingType === 'Bridal' ? '#05424A' : '#05424A',
                               }}
                             >
                               {item.bookingType === 'Bridal' ? '👰 Bridal Booking' : '💅 Appointment'}
@@ -3043,7 +3043,7 @@ export default function FinanceAccountingPage() {
                             {item.service}
                           </td>
                           <td style={{ padding: '8px 8px', textAlign: 'right', whiteSpace: 'nowrap' }}>
-                            <div style={{ fontSize: 13, fontWeight: 800, color: '#b45309' }}>
+                            <div style={{ fontSize: 13, fontWeight: 800, color: '#05424A' }}>
                               {money(item.advance)}
                             </div>
                             <span
@@ -3052,8 +3052,8 @@ export default function FinanceAccountingPage() {
                                 fontWeight: 700,
                                 padding: '1px 5px',
                                 borderRadius: 4,
-                                background: '#fef3c7',
-                                color: '#92400e',
+                                background: '#eef5f6',
+                                color: '#032B30',
                               }}
                             >
                               {item.mode}
@@ -3062,7 +3062,7 @@ export default function FinanceAccountingPage() {
                           <td style={{ padding: '8px 8px', textAlign: 'right', fontWeight: 700, color: '#1e293b' }}>
                             {money(item.totalPrice)}
                           </td>
-                          <td style={{ padding: '8px 8px', textAlign: 'right', fontWeight: 700, color: item.balance > 0 ? '#dc2626' : '#16a34a' }}>
+                          <td style={{ padding: '8px 8px', textAlign: 'right', fontWeight: 700, color: item.balance > 0 ? '#0f172a' : '#05424A' }}>
                             {money(item.balance)}
                           </td>
                           <td style={{ padding: '8px 6px', whiteSpace: 'nowrap' }}>
@@ -3076,8 +3076,8 @@ export default function FinanceAccountingPage() {
                                   borderRadius: 99,
                                   fontSize: 10.5,
                                   fontWeight: 700,
-                                  background: '#dcfce7',
-                                  color: '#15803d',
+                                  background: '#eef5f6',
+                                  color: '#05424A',
                                 }}
                               >
                                 ● Converted to Sale {item.invoiceId ? `(#${item.invoiceId})` : ''}
@@ -3092,8 +3092,8 @@ export default function FinanceAccountingPage() {
                                   borderRadius: 99,
                                   fontSize: 10.5,
                                   fontWeight: 700,
-                                  background: '#fef3c7',
-                                  color: '#b45309',
+                                  background: '#eef5f6',
+                                  color: '#05424A',
                                 }}
                               >
                                 ● Active Advance ({item.status})
@@ -3118,7 +3118,7 @@ export default function FinanceAccountingPage() {
                                     gap: 4,
                                     padding: '5px 9px',
                                     borderRadius: 6,
-                                    background: '#059669',
+                                    background: '#05424A',
                                     color: '#ffffff',
                                     fontWeight: 700,
                                     fontSize: 11,
@@ -3142,9 +3142,9 @@ export default function FinanceAccountingPage() {
                                   style={{
                                     padding: '5px 8px',
                                     borderRadius: 6,
-                                    background: '#dcfce7',
-                                    border: '1px solid #bbf7d0',
-                                    color: '#15803d',
+                                    background: '#eef5f6',
+                                    border: '1px solid #c2d7da',
+                                    color: '#05424A',
                                     cursor: 'pointer',
                                   }}
                                 >
@@ -3164,13 +3164,13 @@ export default function FinanceAccountingPage() {
                       <td colSpan={4} style={{ padding: '12px 16px', color: '#0f172a', textAlign: 'right', fontSize: 12 }}>
                         TOTAL IN BOOKING ({filteredAdvances.length} Records):
                       </td>
-                      <td style={{ padding: '12px 16px', textAlign: 'right', color: '#b45309', fontSize: 14 }}>
+                      <td style={{ padding: '12px 16px', textAlign: 'right', color: '#05424A', fontSize: 14 }}>
                         {money(filteredAdvances.reduce((s, i) => s + Number(i.advance || 0), 0))}
                       </td>
                       <td style={{ padding: '12px 16px', textAlign: 'right', color: '#0f172a', fontSize: 14 }}>
                         {money(filteredAdvances.reduce((s, i) => s + Number(i.totalPrice || 0), 0))}
                       </td>
-                      <td style={{ padding: '12px 16px', textAlign: 'right', color: '#dc2626', fontSize: 14 }}>
+                      <td style={{ padding: '12px 16px', textAlign: 'right', color: '#0f172a', fontSize: 14 }}>
                         {money(filteredAdvances.reduce((s, i) => s + Number(i.balance || 0), 0))}
                       </td>
                       <td colSpan={2} style={{ padding: '12px 16px', color: '#64748b', fontSize: 11 }}>
@@ -3192,7 +3192,7 @@ export default function FinanceAccountingPage() {
           <div style={{ background: '#ffffff', borderRadius: 16, border: '1px solid #e2e8f0', padding: 20 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16, flexWrap: 'wrap', gap: 8 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <Users size={18} color="#059669" />
+                <Users size={18} color="#05424A" />
                 <h3 style={{ margin: 0, fontSize: 16, fontWeight: 800, color: '#0f172a' }}>
                   Customers Khata ({customerKhataFilter === 'due' ? `${metrics.dueCustomerCount} Due` : (data.customers || []).length})
                 </h3>
@@ -3208,7 +3208,7 @@ export default function FinanceAccountingPage() {
                       fontWeight: 700,
                       border: 'none',
                       cursor: 'pointer',
-                      background: customerKhataFilter === 'due' ? '#059669' : 'transparent',
+                      background: customerKhataFilter === 'due' ? '#05424A' : 'transparent',
                       color: customerKhataFilter === 'due' ? '#ffffff' : '#64748b',
                     }}
                   >
@@ -3223,14 +3223,14 @@ export default function FinanceAccountingPage() {
                       fontWeight: 700,
                       border: 'none',
                       cursor: 'pointer',
-                      background: customerKhataFilter === 'all' ? '#059669' : 'transparent',
+                      background: customerKhataFilter === 'all' ? '#05424A' : 'transparent',
                       color: customerKhataFilter === 'all' ? '#ffffff' : '#64748b',
                     }}
                   >
                     All ({(data.customers || []).length})
                   </button>
                 </div>
-                <span style={{ fontSize: 12, fontWeight: 700, color: '#059669' }}>
+                <span style={{ fontSize: 12, fontWeight: 700, color: '#05424A' }}>
                   Receivables: {money(metrics.receivables)}
                 </span>
               </div>
@@ -3238,10 +3238,10 @@ export default function FinanceAccountingPage() {
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               {customerListWithBalance.length === 0 ? (
-                <div style={{ padding: '24px 16px', textAlign: 'center', color: '#166534', background: '#f0fdf4', borderRadius: 10, border: '1px solid #bbf7d0' }}>
-                  <CheckCircle2 size={24} color="#16a34a" style={{ margin: '0 auto 6px' }} />
+                <div style={{ padding: '24px 16px', textAlign: 'center', color: '#032B30', background: '#eef5f6', borderRadius: 10, border: '1px solid #c2d7da' }}>
+                  <CheckCircle2 size={24} color="#05424A" style={{ margin: '0 auto 6px' }} />
                   <div style={{ fontWeight: 700, fontSize: 13.5 }}>All Customer Accounts Clear!</div>
-                  <div style={{ fontSize: 12, color: '#15803d', marginTop: 2 }}>No pending receivables.</div>
+                  <div style={{ fontSize: 12, color: '#05424A', marginTop: 2 }}>No pending receivables.</div>
                 </div>
               ) : (
                 customerListWithBalance.map((c) => (
@@ -3251,8 +3251,8 @@ export default function FinanceAccountingPage() {
                       padding: 12,
                       borderRadius: 10,
                       border: '1.5px solid',
-                      borderColor: c.balance > 0 ? '#fecaca' : '#e2e8f0',
-                      background: c.balance > 0 ? '#fff5f5' : '#f8fafc',
+                      borderColor: c.balance > 0 ? '#cbd5e1' : '#e2e8f0',
+                      background: c.balance > 0 ? '#f8fafc' : '#f8fafc',
                       display: 'flex',
                       justifyContent: 'space-between',
                       alignItems: 'center',
@@ -3263,7 +3263,7 @@ export default function FinanceAccountingPage() {
                       <div style={{ fontSize: 12, color: '#64748b', marginTop: 2 }}>📞 {c.mobile || 'No mobile'}</div>
                     </div>
                     <div style={{ textAlign: 'right' }}>
-                      <div style={{ fontWeight: 900, fontSize: 14, color: c.balance > 0 ? '#dc2626' : '#16a34a' }}>
+                      <div style={{ fontWeight: 900, fontSize: 14, color: c.balance > 0 ? '#0f172a' : '#05424A' }}>
                         {c.balance > 0 ? `To Receive: ${money(c.balance)}` : 'Clear (₹0)'}
                       </div>
                       {c.balance > 0 && c.mobile && (
@@ -3273,7 +3273,7 @@ export default function FinanceAccountingPage() {
                             marginTop: 4,
                             padding: '5px 9px',
                             borderRadius: 6,
-                            background: '#25D366',
+                            background: '#05424A',
                             color: '#ffffff',
                             fontSize: 11,
                             fontWeight: 700,
@@ -3298,7 +3298,7 @@ export default function FinanceAccountingPage() {
           <div style={{ background: '#ffffff', borderRadius: 16, border: '1px solid #e2e8f0', padding: 20 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16, flexWrap: 'wrap', gap: 8 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <Building2 size={18} color="#2563eb" />
+                <Building2 size={18} color="#05424A" />
                 <h3 style={{ margin: 0, fontSize: 16, fontWeight: 800, color: '#0f172a' }}>
                   Suppliers &amp; Vendors ({supplierKhataFilter === 'due' ? `${metrics.dueSupplierCount} Due` : (data.suppliers || []).length})
                 </h3>
@@ -3314,7 +3314,7 @@ export default function FinanceAccountingPage() {
                       fontWeight: 700,
                       border: 'none',
                       cursor: 'pointer',
-                      background: supplierKhataFilter === 'due' ? '#2563eb' : 'transparent',
+                      background: supplierKhataFilter === 'due' ? '#05424A' : 'transparent',
                       color: supplierKhataFilter === 'due' ? '#ffffff' : '#64748b',
                     }}
                   >
@@ -3329,14 +3329,14 @@ export default function FinanceAccountingPage() {
                       fontWeight: 700,
                       border: 'none',
                       cursor: 'pointer',
-                      background: supplierKhataFilter === 'all' ? '#2563eb' : 'transparent',
+                      background: supplierKhataFilter === 'all' ? '#05424A' : 'transparent',
                       color: supplierKhataFilter === 'all' ? '#ffffff' : '#64748b',
                     }}
                   >
                     All ({(data.suppliers || []).length})
                   </button>
                 </div>
-                <span style={{ fontSize: 12, fontWeight: 700, color: '#dc2626' }}>
+                <span style={{ fontSize: 12, fontWeight: 700, color: '#0f172a' }}>
                   Payables: {money(metrics.payables)}
                 </span>
               </div>
@@ -3344,10 +3344,10 @@ export default function FinanceAccountingPage() {
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               {supplierListWithBalance.length === 0 ? (
-                <div style={{ padding: '24px 16px', textAlign: 'center', color: '#1e40af', background: '#eff6ff', borderRadius: 10, border: '1px solid #bfdbfe' }}>
-                  <CheckCircle2 size={24} color="#2563eb" style={{ margin: '0 auto 6px' }} />
+                <div style={{ padding: '24px 16px', textAlign: 'center', color: '#032B30', background: '#eef5f6', borderRadius: 10, border: '1px solid #c2d7da' }}>
+                  <CheckCircle2 size={24} color="#05424A" style={{ margin: '0 auto 6px' }} />
                   <div style={{ fontWeight: 700, fontSize: 13.5 }}>All Supplier Accounts Clear!</div>
-                  <div style={{ fontSize: 12, color: '#1d4ed8', marginTop: 2 }}>No pending payables / dues.</div>
+                  <div style={{ fontSize: 12, color: '#05424A', marginTop: 2 }}>No pending payables / dues.</div>
                 </div>
               ) : (
                 supplierListWithBalance.map((s) => (
@@ -3357,8 +3357,8 @@ export default function FinanceAccountingPage() {
                       padding: 12,
                       borderRadius: 10,
                       border: '1.5px solid',
-                      borderColor: s.balance > 0 ? '#fed7aa' : '#e2e8f0',
-                      background: s.balance > 0 ? '#fff7ed' : '#f8fafc',
+                      borderColor: s.balance > 0 ? '#c2d7da' : '#e2e8f0',
+                      background: s.balance > 0 ? '#eef5f6' : '#f8fafc',
                       display: 'flex',
                       justifyContent: 'space-between',
                       alignItems: 'center',
@@ -3369,7 +3369,7 @@ export default function FinanceAccountingPage() {
                       <div style={{ fontSize: 12, color: '#64748b', marginTop: 2 }}>📞 {s.mobile || s.contact || 'No phone'}</div>
                     </div>
                     <div style={{ textAlign: 'right' }}>
-                      <div style={{ fontWeight: 900, fontSize: 14, color: s.balance > 0 ? '#dc2626' : '#16a34a' }}>
+                      <div style={{ fontWeight: 900, fontSize: 14, color: s.balance > 0 ? '#0f172a' : '#05424A' }}>
                         {s.balance > 0 ? `To Pay: ${money(s.balance)}` : 'Clear (₹0)'}
                       </div>
                       <button
@@ -3390,7 +3390,7 @@ export default function FinanceAccountingPage() {
                           marginTop: 4,
                           padding: '5px 9px',
                           borderRadius: 6,
-                          background: '#d97706',
+                          background: '#05424A',
                           color: '#ffffff',
                           fontSize: 11,
                           fontWeight: 700,
@@ -3421,7 +3421,7 @@ export default function FinanceAccountingPage() {
               style={{
                 padding: '7px 14px',
                 borderRadius: 8,
-                background: '#059669',
+                background: '#05424A',
                 color: '#ffffff',
                 fontWeight: 700,
                 fontSize: 13,
@@ -3453,10 +3453,10 @@ export default function FinanceAccountingPage() {
                     <td style={{ padding: '10px 14px', color: '#64748b' }}>{fmtDate(inv.date)}</td>
                     <td style={{ padding: '10px 14px', fontWeight: 600 }}>{inv.customer}</td>
                     <td style={{ padding: '10px 14px', textAlign: 'right', fontWeight: 800 }}>{money(inv.total)}</td>
-                    <td style={{ padding: '10px 14px', textAlign: 'right', color: '#16a34a', fontWeight: 700 }}>
+                    <td style={{ padding: '10px 14px', textAlign: 'right', color: '#05424A', fontWeight: 700 }}>
                       {money((inv.paid || 0) + (inv.advance || 0))}
                     </td>
-                    <td style={{ padding: '10px 14px', textAlign: 'right', color: (inv.balance || 0) > 0 ? '#dc2626' : '#94a3b8', fontWeight: 700 }}>
+                    <td style={{ padding: '10px 14px', textAlign: 'right', color: (inv.balance || 0) > 0 ? '#0f172a' : '#94a3b8', fontWeight: 700 }}>
                       {money(inv.balance || 0)}
                     </td>
                     <td style={{ padding: '10px 14px', textAlign: 'center' }}>
@@ -3496,7 +3496,7 @@ export default function FinanceAccountingPage() {
               style={{
                 padding: '7px 14px',
                 borderRadius: 8,
-                background: '#2563eb',
+                background: '#05424A',
                 color: '#ffffff',
                 fontWeight: 700,
                 fontSize: 13,
@@ -3529,10 +3529,10 @@ export default function FinanceAccountingPage() {
                     <td style={{ padding: '10px 14px', fontWeight: 600 }}>{p.supplier}</td>
                     <td style={{ padding: '10px 14px', color: '#64748b' }}>{p.supplierInvoice || '—'}</td>
                     <td style={{ padding: '10px 14px', textAlign: 'right', fontWeight: 800 }}>{money(p.total)}</td>
-                    <td style={{ padding: '10px 14px', textAlign: 'right', color: '#16a34a', fontWeight: 700 }}>
+                    <td style={{ padding: '10px 14px', textAlign: 'right', color: '#05424A', fontWeight: 700 }}>
                       {money(p.paid)}
                     </td>
-                    <td style={{ padding: '10px 14px', textAlign: 'right', color: (p.balance || 0) > 0 ? '#dc2626' : '#94a3b8', fontWeight: 700 }}>
+                    <td style={{ padding: '10px 14px', textAlign: 'right', color: (p.balance || 0) > 0 ? '#0f172a' : '#94a3b8', fontWeight: 700 }}>
                       {money(p.balance || 0)}
                     </td>
                   </tr>
@@ -3561,7 +3561,7 @@ export default function FinanceAccountingPage() {
           >
             <div>
               <h2 style={{ margin: 0, fontSize: 21, fontWeight: 800, color: '#0f172a', display: 'flex', alignItems: 'center', gap: 8 }}>
-                <BookOpen size={22} color="#0284c7" /> Daily Cash Book (Rojmel)
+                <BookOpen size={22} color="#05424A" /> Daily Cash Book (Rojmel)
               </h2>
               <p style={{ margin: '4px 0 0', fontSize: 13, color: '#64748b' }}>
                 Daily record of cash inflows, expenses, and closing balance.
@@ -3570,7 +3570,7 @@ export default function FinanceAccountingPage() {
 
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 6, background: '#f8fafc', padding: '4px 8px', borderRadius: 10, border: '1px solid #cbd5e1' }}>
-                <Calendar size={15} color="#0284c7" />
+                <Calendar size={15} color="#05424A" />
                 <input
                   type="date"
                   value={rojmelDate}
@@ -3631,9 +3631,9 @@ export default function FinanceAccountingPage() {
               </span>
               {[
                 { id: 'all', label: '🔘 All Payments', color: '#0f172a' },
-                { id: 'cash', label: '💵 Cash Only', color: '#166534' },
-                { id: 'online', label: '📱 UPI / Online', color: '#0284c7' },
-                { id: 'bank', label: '🏦 Bank Transfer', color: '#7c3aed' },
+                { id: 'cash', label: '💵 Cash Only', color: '#032B30' },
+                { id: 'online', label: '📱 UPI / Online', color: '#05424A' },
+                { id: 'bank', label: '🏦 Bank Transfer', color: '#05424A' },
               ].map((tab) => (
                 <button
                   key={tab.id}
@@ -3686,9 +3686,9 @@ export default function FinanceAccountingPage() {
             {/* 📥 COLUMN 1 (LEFT): JAMA / CASH & ONLINE IN */}
             <div
               style={{
-                background: '#f0fdf4',
+                background: '#eef5f6',
                 borderRadius: 14,
-                border: '1.5px solid #86efac',
+                border: '1.5px solid #c2d7da',
                 padding: 18,
                 display: 'flex',
                 flexDirection: 'column',
@@ -3701,25 +3701,25 @@ export default function FinanceAccountingPage() {
                   alignItems: 'center',
                   marginBottom: 14,
                   paddingBottom: 10,
-                  borderBottom: '1px dashed #bbf7d0',
+                  borderBottom: '1px dashed #c2d7da',
                 }}
               >
                 <div>
-                  <span style={{ fontSize: 13.5, fontWeight: 800, color: '#166534', display: 'flex', alignItems: 'center', gap: 6 }}>
-                    <ArrowDownLeft size={16} color="#16a34a" /> 📥 JAMA / CASH &amp; ONLINE IN
+                  <span style={{ fontSize: 13.5, fontWeight: 800, color: '#032B30', display: 'flex', alignItems: 'center', gap: 6 }}>
+                    <ArrowDownLeft size={16} color="#05424A" /> 📥 JAMA / CASH &amp; ONLINE IN
                   </span>
-                  <div style={{ fontSize: 11.5, color: '#15803d', marginTop: 2 }}>
+                  <div style={{ fontSize: 11.5, color: '#05424A', marginTop: 2 }}>
                     {rojmelData.cashInList.length} Inflow Transactions
                   </div>
                 </div>
-                <span style={{ fontSize: 18, fontWeight: 900, color: '#14532d' }}>
+                <span style={{ fontSize: 18, fontWeight: 900, color: '#032B30' }}>
                   +{money(rojmelData.totalIn)}
                 </span>
               </div>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8, maxHeight: 460, overflowY: 'auto', flex: 1, paddingRight: 4 }}>
                 {rojmelData.cashInList.length === 0 ? (
-                  <div style={{ fontSize: 13, color: '#86efac', textAlign: 'center', padding: '40px 0' }}>
+                  <div style={{ fontSize: 13, color: '#c2d7da', textAlign: 'center', padding: '40px 0' }}>
                     No inflow entries recorded for this date.
                   </div>
                 ) : (
@@ -3735,7 +3735,7 @@ export default function FinanceAccountingPage() {
                           padding: '10px 12px',
                           background: '#ffffff',
                           borderRadius: 10,
-                          border: '1px solid #dcfce7',
+                          border: '1px solid #eef5f6',
                           display: 'flex',
                           justifyContent: 'space-between',
                           alignItems: 'center',
@@ -3757,8 +3757,8 @@ export default function FinanceAccountingPage() {
                                 fontWeight: 700,
                                 padding: '2px 6px',
                                 borderRadius: 4,
-                                background: isCash ? '#fef3c7' : isUpi ? '#e0f2fe' : isBank ? '#f3e8ff' : '#f1f5f9',
-                                color: isCash ? '#92400e' : isUpi ? '#0369a1' : isBank ? '#6b21a8' : '#334155',
+                                background: isCash ? '#eef5f6' : isUpi ? '#eef5f6' : isBank ? '#eef5f6' : '#f1f5f9',
+                                color: isCash ? '#032B30' : isUpi ? '#05424A' : isBank ? '#032B30' : '#334155',
                               }}
                             >
                               {isCash ? '💵 Cash' : isUpi ? '📱 UPI / Online' : isBank ? '🏦 Bank' : `💳 ${item.mode}`}
@@ -3766,7 +3766,7 @@ export default function FinanceAccountingPage() {
                             {item.time && <span style={{ fontSize: 10.5, color: '#94a3b8' }}>🕒 {item.time}</span>}
                           </div>
                         </div>
-                        <div style={{ fontWeight: 900, fontSize: 14, color: '#16a34a', whiteSpace: 'nowrap' }}>
+                        <div style={{ fontWeight: 900, fontSize: 14, color: '#05424A', whiteSpace: 'nowrap' }}>
                           +{money(item.amount)}
                         </div>
                       </div>
@@ -3779,9 +3779,9 @@ export default function FinanceAccountingPage() {
             {/* ⚖️ COLUMN 2 (MIDDLE): NET DAILY BALANCE */}
             <div
               style={{
-                background: 'linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%)',
+                background: 'linear-gradient(180deg, #eef5f6 0%, #eef5f6 100%)',
                 borderRadius: 14,
-                border: '1.5px solid #7dd3fc',
+                border: '1.5px solid #c2d7da',
                 padding: 18,
                 display: 'flex',
                 flexDirection: 'column',
@@ -3796,11 +3796,11 @@ export default function FinanceAccountingPage() {
                     alignItems: 'center',
                     marginBottom: 14,
                     paddingBottom: 10,
-                    borderBottom: '1px dashed #bae6fd',
+                    borderBottom: '1px dashed #c2d7da',
                   }}
                 >
-                  <span style={{ fontSize: 13.5, fontWeight: 800, color: '#0369a1', display: 'flex', alignItems: 'center', gap: 6 }}>
-                    <Scale size={16} color="#0284c7" /> ⚖️ NET DAILY BALANCE
+                  <span style={{ fontSize: 13.5, fontWeight: 800, color: '#05424A', display: 'flex', alignItems: 'center', gap: 6 }}>
+                    <Scale size={16} color="#05424A" /> ⚖️ NET DAILY BALANCE
                   </span>
                   <span
                     style={{
@@ -3809,8 +3809,8 @@ export default function FinanceAccountingPage() {
                       padding: '3px 8px',
                       borderRadius: 6,
                       background: '#ffffff',
-                      color: '#0369a1',
-                      border: '1px solid #7dd3fc',
+                      color: '#05424A',
+                      border: '1px solid #c2d7da',
                     }}
                   >
                     {fmtDate(rojmelDate)}
@@ -3823,10 +3823,10 @@ export default function FinanceAccountingPage() {
                     background: '#ffffff',
                     borderRadius: 12,
                     padding: '16px 14px',
-                    border: '1.5px solid #bae6fd',
+                    border: '1.5px solid #c2d7da',
                     textAlign: 'center',
                     marginBottom: 12,
-                    boxShadow: '0 2px 8px rgba(2,132,199,0.08)',
+                    boxShadow: '0 2px 8px rgba(5, 66, 74,0.08)',
                   }}
                 >
                   <div style={{ fontSize: 11.5, fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
@@ -3836,7 +3836,7 @@ export default function FinanceAccountingPage() {
                     style={{
                       fontSize: 26,
                       fontWeight: 900,
-                      color: rojmelData.netDayChange >= 0 ? '#15803d' : '#dc2626',
+                      color: rojmelData.netDayChange >= 0 ? '#05424A' : '#0f172a',
                       marginTop: 4,
                     }}
                   >
@@ -3849,15 +3849,15 @@ export default function FinanceAccountingPage() {
 
                 {/* Opening & Closing Balance Badges */}
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginBottom: 12 }}>
-                  <div style={{ background: '#ffffff', padding: '10px 12px', borderRadius: 10, border: '1px solid #e0f2fe' }}>
+                  <div style={{ background: '#ffffff', padding: '10px 12px', borderRadius: 10, border: '1px solid #eef5f6' }}>
                     <div style={{ fontSize: 11, fontWeight: 700, color: '#64748b' }}>Opening Balance</div>
                     <div style={{ fontSize: 13.5, fontWeight: 800, color: '#334155', marginTop: 2 }}>
                       {money(rojmelData.openingBalance)}
                     </div>
                   </div>
-                  <div style={{ background: '#ffffff', padding: '10px 12px', borderRadius: 10, border: '1px solid #e0f2fe' }}>
-                    <div style={{ fontSize: 11, fontWeight: 700, color: '#0369a1' }}>Closing Balance</div>
-                    <div style={{ fontSize: 13.5, fontWeight: 900, color: rojmelData.closingBalance >= 0 ? '#0284c7' : '#dc2626', marginTop: 2 }}>
+                  <div style={{ background: '#ffffff', padding: '10px 12px', borderRadius: 10, border: '1px solid #eef5f6' }}>
+                    <div style={{ fontSize: 11, fontWeight: 700, color: '#05424A' }}>Closing Balance</div>
+                    <div style={{ fontSize: 13.5, fontWeight: 900, color: rojmelData.closingBalance >= 0 ? '#05424A' : '#0f172a', marginTop: 2 }}>
                       {money(rojmelData.closingBalance)}
                     </div>
                   </div>
@@ -3868,7 +3868,7 @@ export default function FinanceAccountingPage() {
                   {/* Cash in Hand */}
                   <div style={{ background: '#ffffff', padding: '8px 12px', borderRadius: 8, border: '1px solid #e2e8f0', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <span style={{ fontSize: 12, fontWeight: 700, color: '#334155' }}>💵 Cash In Drawer:</span>
-                    <span style={{ fontSize: 13, fontWeight: 800, color: rojmelData.todayCashNet >= 0 ? '#16a34a' : '#dc2626' }}>
+                    <span style={{ fontSize: 13, fontWeight: 800, color: rojmelData.todayCashNet >= 0 ? '#05424A' : '#0f172a' }}>
                       {rojmelData.todayCashNet >= 0 ? `+${money(rojmelData.todayCashNet)}` : money(rojmelData.todayCashNet)}
                     </span>
                   </div>
@@ -3876,7 +3876,7 @@ export default function FinanceAccountingPage() {
                   {/* UPI / Online */}
                   <div style={{ background: '#ffffff', padding: '8px 12px', borderRadius: 8, border: '1px solid #e2e8f0', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <span style={{ fontSize: 12, fontWeight: 700, color: '#334155' }}>📱 UPI / Online:</span>
-                    <span style={{ fontSize: 13, fontWeight: 800, color: rojmelData.todayUpiNet >= 0 ? '#0284c7' : '#dc2626' }}>
+                    <span style={{ fontSize: 13, fontWeight: 800, color: rojmelData.todayUpiNet >= 0 ? '#05424A' : '#0f172a' }}>
                       {rojmelData.todayUpiNet >= 0 ? `+${money(rojmelData.todayUpiNet)}` : money(rojmelData.todayUpiNet)}
                     </span>
                   </div>
@@ -3884,7 +3884,7 @@ export default function FinanceAccountingPage() {
                   {/* Bank Account */}
                   <div style={{ background: '#ffffff', padding: '8px 12px', borderRadius: 8, border: '1px solid #e2e8f0', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <span style={{ fontSize: 12, fontWeight: 700, color: '#334155' }}>🏦 Bank Account:</span>
-                    <span style={{ fontSize: 13, fontWeight: 800, color: rojmelData.todayBankNet >= 0 ? '#7c3aed' : '#dc2626' }}>
+                    <span style={{ fontSize: 13, fontWeight: 800, color: rojmelData.todayBankNet >= 0 ? '#05424A' : '#0f172a' }}>
                       {rojmelData.todayBankNet >= 0 ? `+${money(rojmelData.todayBankNet)}` : money(rojmelData.todayBankNet)}
                     </span>
                   </div>
@@ -3892,7 +3892,7 @@ export default function FinanceAccountingPage() {
               </div>
 
               {/* Bottom Quick Footer */}
-              <div style={{ padding: '8px 10px', background: '#ffffff', borderRadius: 8, border: '1px dashed #7dd3fc', fontSize: 11.5, color: '#0369a1', textAlign: 'center', fontWeight: 700 }}>
+              <div style={{ padding: '8px 10px', background: '#ffffff', borderRadius: 8, border: '1px dashed #c2d7da', fontSize: 11.5, color: '#05424A', textAlign: 'center', fontWeight: 700 }}>
                 📊 Total {rojmelData.cashInList.length} Inflows • {rojmelData.cashOutList.length} Outflows
               </div>
             </div>
@@ -3900,9 +3900,9 @@ export default function FinanceAccountingPage() {
             {/* 📤 COLUMN 3 (RIGHT): UDHAR / CASH & ONLINE OUT */}
             <div
               style={{
-                background: '#fff1f2',
+                background: '#f1f5f9',
                 borderRadius: 14,
-                border: '1.5px solid #fecdd3',
+                border: '1.5px solid #cbd5e1',
                 padding: 18,
                 display: 'flex',
                 flexDirection: 'column',
@@ -3915,25 +3915,25 @@ export default function FinanceAccountingPage() {
                   alignItems: 'center',
                   marginBottom: 14,
                   paddingBottom: 10,
-                  borderBottom: '1px dashed #fecdd3',
+                  borderBottom: '1px dashed #cbd5e1',
                 }}
               >
                 <div>
-                  <span style={{ fontSize: 13.5, fontWeight: 800, color: '#9f1239', display: 'flex', alignItems: 'center', gap: 6 }}>
-                    <ArrowUpRight size={16} color="#e11d48" /> 📤 UDHAR / CASH &amp; ONLINE OUT
+                  <span style={{ fontSize: 13.5, fontWeight: 800, color: '#0f172a', display: 'flex', alignItems: 'center', gap: 6 }}>
+                    <ArrowUpRight size={16} color="#05424A" /> 📤 UDHAR / CASH &amp; ONLINE OUT
                   </span>
-                  <div style={{ fontSize: 11.5, color: '#be123c', marginTop: 2 }}>
+                  <div style={{ fontSize: 11.5, color: '#032B30', marginTop: 2 }}>
                     {rojmelData.cashOutList.length} Outflow Transactions
                   </div>
                 </div>
-                <span style={{ fontSize: 18, fontWeight: 900, color: '#881337' }}>
+                <span style={{ fontSize: 18, fontWeight: 900, color: '#0f172a' }}>
                   -{money(rojmelData.totalOut)}
                 </span>
               </div>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8, maxHeight: 460, overflowY: 'auto', flex: 1, paddingRight: 4 }}>
                 {rojmelData.cashOutList.length === 0 ? (
-                  <div style={{ fontSize: 13, color: '#fda4af', textAlign: 'center', padding: '40px 0' }}>
+                  <div style={{ fontSize: 13, color: '#cbd5e1', textAlign: 'center', padding: '40px 0' }}>
                     No outflow entries recorded for this date.
                   </div>
                 ) : (
@@ -3949,7 +3949,7 @@ export default function FinanceAccountingPage() {
                           padding: '10px 12px',
                           background: '#ffffff',
                           borderRadius: 10,
-                          border: '1px solid #fee2e2',
+                          border: '1px solid #f1f5f9',
                           display: 'flex',
                           justifyContent: 'space-between',
                           alignItems: 'center',
@@ -3971,8 +3971,8 @@ export default function FinanceAccountingPage() {
                                 fontWeight: 700,
                                 padding: '2px 6px',
                                 borderRadius: 4,
-                                background: isCash ? '#fef3c7' : isUpi ? '#e0f2fe' : isBank ? '#f3e8ff' : '#f1f5f9',
-                                color: isCash ? '#92400e' : isUpi ? '#0369a1' : isBank ? '#6b21a8' : '#334155',
+                                background: isCash ? '#eef5f6' : isUpi ? '#eef5f6' : isBank ? '#eef5f6' : '#f1f5f9',
+                                color: isCash ? '#032B30' : isUpi ? '#05424A' : isBank ? '#032B30' : '#334155',
                               }}
                             >
                               {isCash ? '💵 Cash' : isUpi ? '📱 UPI / Online' : isBank ? '🏦 Bank' : `💳 ${item.mode}`}
@@ -3980,7 +3980,7 @@ export default function FinanceAccountingPage() {
                             {item.category && <span style={{ fontSize: 10.5, color: '#94a3b8' }}>🏷️ {item.category}</span>}
                           </div>
                         </div>
-                        <div style={{ fontWeight: 900, fontSize: 14, color: '#dc2626', whiteSpace: 'nowrap' }}>
+                        <div style={{ fontWeight: 900, fontSize: 14, color: '#0f172a', whiteSpace: 'nowrap' }}>
                           -{money(item.amount)}
                         </div>
                       </div>
@@ -4005,21 +4005,21 @@ export default function FinanceAccountingPage() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', padding: '10px 0', borderBottom: '1px solid #f1f5f9' }}>
                 <span style={{ color: '#475569', fontWeight: 600 }}>Total Revenue / Sales:</span>
-                <span style={{ fontWeight: 800, color: '#16a34a' }}>
+                <span style={{ fontWeight: 800, color: '#05424A' }}>
                   {money((data.invoices || []).reduce((acc, i) => acc + Number(i.total || 0), 0))}
                 </span>
               </div>
 
               <div style={{ display: 'flex', justifyContent: 'space-between', padding: '10px 0', borderBottom: '1px solid #f1f5f9' }}>
                 <span style={{ color: '#475569', fontWeight: 600 }}>Total Purchases (COGS):</span>
-                <span style={{ fontWeight: 800, color: '#dc2626' }}>
+                <span style={{ fontWeight: 800, color: '#0f172a' }}>
                   -{money((data.purchases || []).reduce((acc, p) => acc + Number(p.total || 0), 0))}
                 </span>
               </div>
 
               <div style={{ display: 'flex', justifyContent: 'space-between', padding: '10px 0', borderBottom: '1px solid #f1f5f9' }}>
                 <span style={{ color: '#475569', fontWeight: 600 }}>Operating Expenses:</span>
-                <span style={{ fontWeight: 800, color: '#dc2626' }}>
+                <span style={{ fontWeight: 800, color: '#0f172a' }}>
                   -{money((data.expenses || []).reduce((acc, e) => acc + Number(e.amount || 0), 0))}
                 </span>
               </div>
@@ -4037,15 +4037,15 @@ export default function FinanceAccountingPage() {
                       justifyContent: 'space-between',
                       padding: '16px 14px',
                       borderRadius: 10,
-                      background: net >= 0 ? '#f0fdf4' : '#fff1f2',
-                      border: `1.5px solid ${net >= 0 ? '#bbf7d0' : '#fecdd3'}`,
+                      background: net >= 0 ? '#eef5f6' : '#f1f5f9',
+                      border: `1.5px solid ${net >= 0 ? '#c2d7da' : '#cbd5e1'}`,
                       marginTop: 10,
                     }}
                   >
-                    <span style={{ fontWeight: 800, color: net >= 0 ? '#166534' : '#9f1239' }}>
+                    <span style={{ fontWeight: 800, color: net >= 0 ? '#032B30' : '#0f172a' }}>
                       Net Salon Profit:
                     </span>
-                    <span style={{ fontWeight: 900, fontSize: 18, color: net >= 0 ? '#15803d' : '#be123c' }}>
+                    <span style={{ fontWeight: 900, fontSize: 18, color: net >= 0 ? '#05424A' : '#032B30' }}>
                       {money(net)}
                     </span>
                   </div>
@@ -4082,7 +4082,7 @@ export default function FinanceAccountingPage() {
                     }}
                   >
                     <span style={{ fontWeight: 600, color: '#334155' }}>{cat}</span>
-                    <span style={{ fontWeight: 800, color: '#dc2626' }}>{money(total)}</span>
+                    <span style={{ fontWeight: 800, color: '#0f172a' }}>{money(total)}</span>
                   </div>
                 );
               })}
@@ -4166,7 +4166,7 @@ export default function FinanceAccountingPage() {
             style={{
               padding: '12px',
               borderRadius: 8,
-              background: '#059669',
+              background: '#05424A',
               color: '#ffffff',
               fontWeight: 800,
               fontSize: 14,
@@ -4255,7 +4255,7 @@ export default function FinanceAccountingPage() {
             style={{
               padding: '12px',
               borderRadius: 8,
-              background: '#2563eb',
+              background: '#05424A',
               color: '#ffffff',
               fontWeight: 800,
               fontSize: 14,
@@ -4323,7 +4323,7 @@ export default function FinanceAccountingPage() {
             style={{
               padding: '12px',
               borderRadius: 8,
-              background: '#0d9488',
+              background: '#05424A',
               color: '#ffffff',
               fontWeight: 800,
               fontSize: 14,
@@ -4381,7 +4381,7 @@ export default function FinanceAccountingPage() {
             style={{
               padding: '12px',
               borderRadius: 8,
-              background: '#d97706',
+              background: '#05424A',
               color: '#ffffff',
               fontWeight: 800,
               fontSize: 14,
@@ -4452,7 +4452,7 @@ export default function FinanceAccountingPage() {
             style={{
               padding: '12px',
               borderRadius: 8,
-              background: '#e11d48',
+              background: '#05424A',
               color: '#ffffff',
               fontWeight: 800,
               fontSize: 14,
@@ -4541,7 +4541,7 @@ export default function FinanceAccountingPage() {
             style={{
               padding: '12px',
               borderRadius: 8,
-              background: '#7c3aed',
+              background: '#05424A',
               color: '#ffffff',
               fontWeight: 800,
               fontSize: 14,
@@ -4572,7 +4572,7 @@ export default function FinanceAccountingPage() {
             }}
           >
             <div style={{ fontWeight: 800, fontSize: 13.5, color: '#0f172a', display: 'flex', alignItems: 'center', gap: 6 }}>
-              <Landmark size={16} color="#0284c7" /> + Add New Bank Account / UPI ID
+              <Landmark size={16} color="#05424A" /> + Add New Bank Account / UPI ID
             </div>
             <div>
               <label style={{ display: 'block', fontSize: 12, fontWeight: 700, marginBottom: 4 }}>Bank / Account Name *</label>
@@ -4634,7 +4634,7 @@ export default function FinanceAccountingPage() {
               style={{
                 padding: '10px 16px',
                 borderRadius: 8,
-                background: '#0284c7',
+                background: '#05424A',
                 color: '#ffffff',
                 fontWeight: 800,
                 fontSize: 13.5,
@@ -4673,7 +4673,7 @@ export default function FinanceAccountingPage() {
                   >
                     <div>
                       <div style={{ fontWeight: 800, color: '#0f172a', fontSize: 13.5, display: 'flex', alignItems: 'center', gap: 6 }}>
-                        <Landmark size={14} color="#0284c7" /> {acc.name}
+                        <Landmark size={14} color="#05424A" /> {acc.name}
                       </div>
                       <div style={{ fontSize: 12, color: '#64748b', marginTop: 2 }}>
                         {acc.accountNo ? `A/c: ${acc.accountNo}` : ''} {acc.ifsc ? `• IFSC: ${acc.ifsc}` : ''} {acc.upiId ? `• UPI: ${acc.upiId}` : ''}
@@ -4689,7 +4689,7 @@ export default function FinanceAccountingPage() {
                         style={{
                           background: 'none',
                           border: 'none',
-                          color: '#ef4444',
+                          color: '#0f172a',
                           cursor: 'pointer',
                           padding: 4,
                         }}
@@ -4776,8 +4776,8 @@ export default function FinanceAccountingPage() {
                                   fontWeight: 800,
                                   padding: '2px 7px',
                                   borderRadius: 4,
-                                  background: isHigh ? '#dcfce7' : isMed ? '#e0f2fe' : isLow ? '#fef3c7' : '#fee2e2',
-                                  color: isHigh ? '#15803d' : isMed ? '#0369a1' : isLow ? '#b45309' : '#b91c1c',
+                                  background: isHigh ? '#eef5f6' : isMed ? '#eef5f6' : isLow ? '#eef5f6' : '#f1f5f9',
+                                  color: isHigh ? '#05424A' : isMed ? '#05424A' : isLow ? '#05424A' : '#0f172a',
                                 }}
                                 title={"Margin: " + margin.toFixed(1) + "% | Profit: ₹" + (Number(l.mrp) - Number(l.rate)).toFixed(2) + " per unit"}
                               >
@@ -4810,11 +4810,11 @@ export default function FinanceAccountingPage() {
                 <span>Grand Total</span>
                 <span style={{ color: 'var(--teal)' }}>{money(viewPurchase.total)}</span>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', padding: '4px 0', fontSize: 13, color: '#16a34a' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', padding: '4px 0', fontSize: 13, color: '#05424A' }}>
                 <span>Paid Amount</span>
                 <span>{money(viewPurchase.paid)}</span>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', padding: '4px 0', fontSize: 13, fontWeight: 700, color: (viewPurchase.balance || 0) > 0 ? '#dc2626' : '#16a34a' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', padding: '4px 0', fontSize: 13, fontWeight: 700, color: (viewPurchase.balance || 0) > 0 ? '#0f172a' : '#05424A' }}>
                 <span>Balance Due</span>
                 <span>{money(viewPurchase.balance || 0)}</span>
               </div>
@@ -4836,28 +4836,28 @@ export default function FinanceAccountingPage() {
               {/* Card 1: Ready Cash, Bank & Stock */}
               <div
                 style={{
-                  background: 'linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%)',
-                  border: '2px solid #818cf8',
+                  background: 'linear-gradient(135deg, #eef5f6 0%, #eef5f6 100%)',
+                  border: '2px solid #0a5a65',
                   borderRadius: 14,
                   padding: '14px 16px',
-                  boxShadow: '0 4px 14px rgba(99, 102, 241, 0.15)',
+                  boxShadow: '0 4px 14px rgba(5, 66, 74, 0.15)',
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ fontSize: 11, fontWeight: 800, color: '#3730a3', textTransform: 'uppercase' }}>
+                  <span style={{ fontSize: 11, fontWeight: 800, color: '#032B30', textTransform: 'uppercase' }}>
                     Total Liquid Balance
                   </span>
-                  <div style={{ width: 26, height: 26, borderRadius: '50%', background: '#c7d2fe', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#4338ca' }}>
+                  <div style={{ width: 26, height: 26, borderRadius: '50%', background: '#c2d7da', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#05424A' }}>
                     <Wallet size={14} />
                   </div>
                 </div>
-                <div style={{ fontSize: 26, fontWeight: 900, color: '#312e81', margin: '6px 0 2px' }}>
+                <div style={{ fontSize: 26, fontWeight: 900, color: '#032B30', margin: '6px 0 2px' }}>
                   {money(metrics.totalBalance)}
                 </div>
-                <div style={{ fontSize: 11.5, fontWeight: 700, color: '#4338ca' }}>
+                <div style={{ fontSize: 11.5, fontWeight: 700, color: '#05424A' }}>
                   Liquid Cash &amp; Bank (Net in Hand)
                 </div>
-                <div style={{ fontSize: 11, color: '#6366f1', marginTop: 4, fontWeight: 600 }}>
+                <div style={{ fontSize: 11, color: '#05424A', marginTop: 4, fontWeight: 600 }}>
                   Cash: {money(metrics.cashInHand)} • Bank &amp; UPI: {money(metrics.bankUpiBalance)}
                 </div>
               </div>
@@ -4865,28 +4865,28 @@ export default function FinanceAccountingPage() {
               {/* Card 2: Net Position after Payables */}
               <div
                 style={{
-                  background: metrics.netPosition >= 0 ? 'linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%)' : 'linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%)',
-                  border: metrics.netPosition >= 0 ? '2px solid #86efac' : '2px solid #fda4af',
+                  background: metrics.netPosition >= 0 ? 'linear-gradient(135deg, #eef5f6 0%, #eef5f6 100%)' : 'linear-gradient(135deg, #f1f5f9 0%, #f1f5f9 100%)',
+                  border: metrics.netPosition >= 0 ? '2px solid #c2d7da' : '2px solid #cbd5e1',
                   borderRadius: 14,
                   padding: '14px 16px',
-                  boxShadow: metrics.netPosition >= 0 ? '0 4px 14px rgba(34, 197, 94, 0.15)' : '0 4px 14px rgba(225, 29, 72, 0.15)',
+                  boxShadow: metrics.netPosition >= 0 ? '0 4px 14px rgba(5, 66, 74, 0.15)' : '0 4px 14px rgba(15, 23, 42, 0.15)',
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ fontSize: 11, fontWeight: 800, color: metrics.netPosition >= 0 ? '#166534' : '#9f1239', textTransform: 'uppercase' }}>
+                  <span style={{ fontSize: 11, fontWeight: 800, color: metrics.netPosition >= 0 ? '#032B30' : '#0f172a', textTransform: 'uppercase' }}>
                     NET POSITION
                   </span>
-                  <div style={{ width: 26, height: 26, borderRadius: '50%', background: metrics.netPosition >= 0 ? '#bbf7d0' : '#fecdd3', display: 'flex', alignItems: 'center', justifyContent: 'center', color: metrics.netPosition >= 0 ? '#15803d' : '#e11d48' }}>
+                  <div style={{ width: 26, height: 26, borderRadius: '50%', background: metrics.netPosition >= 0 ? '#c2d7da' : '#cbd5e1', display: 'flex', alignItems: 'center', justifyContent: 'center', color: metrics.netPosition >= 0 ? '#05424A' : '#05424A' }}>
                     <Scale size={14} />
                   </div>
                 </div>
-                <div style={{ fontSize: 26, fontWeight: 900, color: metrics.netPosition >= 0 ? '#14532d' : '#881337', margin: '6px 0 2px' }}>
+                <div style={{ fontSize: 26, fontWeight: 900, color: metrics.netPosition >= 0 ? '#032B30' : '#0f172a', margin: '6px 0 2px' }}>
                   {metrics.netPosition >= 0 ? `+${money(metrics.netPosition)}` : money(metrics.netPosition)}
                 </div>
-                <div style={{ fontSize: 11.5, fontWeight: 700, color: metrics.netPosition >= 0 ? '#15803d' : '#be123c' }}>
+                <div style={{ fontSize: 11.5, fontWeight: 700, color: metrics.netPosition >= 0 ? '#05424A' : '#032B30' }}>
                   {metrics.netPosition >= 0 ? 'Surplus / Balanced after all supplier liabilities' : 'Deficit after paying supplier liabilities'}
                 </div>
-                <div style={{ fontSize: 11, color: metrics.netPosition >= 0 ? '#16a34a' : '#f43f5e', marginTop: 4, fontWeight: 600 }}>
+                <div style={{ fontSize: 11, color: metrics.netPosition >= 0 ? '#05424A' : '#0f172a', marginTop: 4, fontWeight: 600 }}>
                   Total Assets (Cash + Stock): +{money(metrics.totalLiquidBalance + metrics.stockValuation)} • Liabilities: -{money(metrics.payables)}
                 </div>
               </div>
@@ -4904,49 +4904,49 @@ export default function FinanceAccountingPage() {
               }}
             >
               <div style={{ fontWeight: 800, color: '#0f172a', marginBottom: 8, display: 'flex', alignItems: 'center', gap: 6 }}>
-                <Calculator size={14} color="#6366f1" />
+                <Calculator size={14} color="#05424A" />
                 <span>Step-by-Step Mathematical Calculation:</span>
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', padding: '4px 0', borderBottom: '1px dashed #cbd5e1' }}>
-                  <span style={{ color: '#0284c7', fontWeight: 700 }}>[+] Cash In Hand (Drawer):</span>
-                  <span style={{ fontWeight: 800, color: '#0284c7' }}>+{money(metrics.cashInHand)}</span>
+                  <span style={{ color: '#05424A', fontWeight: 700 }}>[+] Cash In Hand (Drawer):</span>
+                  <span style={{ fontWeight: 800, color: '#05424A' }}>+{money(metrics.cashInHand)}</span>
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', padding: '4px 0', borderBottom: '1px dashed #cbd5e1' }}>
-                  <span style={{ color: '#0d9488', fontWeight: 700 }}>[+] Bank &amp; UPI Balance:</span>
-                  <span style={{ fontWeight: 800, color: '#0d9488' }}>+{money(metrics.bankUpiBalance)}</span>
+                  <span style={{ color: '#05424A', fontWeight: 700 }}>[+] Bank &amp; UPI Balance:</span>
+                  <span style={{ fontWeight: 800, color: '#05424A' }}>+{money(metrics.bankUpiBalance)}</span>
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', padding: '6px 0', borderBottom: '2px solid #cbd5e1', fontWeight: 800 }}>
-                  <span style={{ color: '#312e81' }}>[=] Total Liquid Balance (Net in Hand):</span>
-                  <span style={{ color: '#312e81', fontSize: 14 }}>{money(metrics.totalBalance)}</span>
+                  <span style={{ color: '#032B30' }}>[=] Total Liquid Balance (Net in Hand):</span>
+                  <span style={{ color: '#032B30', fontSize: 14 }}>{money(metrics.totalBalance)}</span>
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', padding: '4px 0', borderBottom: '1px dashed #cbd5e1' }}>
-                  <span style={{ color: '#d97706', fontWeight: 700 }}>[+] Warehouse Stock Inventory Value:</span>
-                  <span style={{ fontWeight: 800, color: '#d97706' }}>+{money(metrics.stockValuation)}</span>
+                  <span style={{ color: '#05424A', fontWeight: 700 }}>[+] Warehouse Stock Inventory Value:</span>
+                  <span style={{ fontWeight: 800, color: '#05424A' }}>+{money(metrics.stockValuation)}</span>
                 </div>
                 {metrics.activeAdvances > 0 && (
-                  <div style={{ display: 'flex', justifyContent: 'space-between', padding: '4px 0', borderBottom: '1px dashed #cbd5e1', fontSize: 11.5, background: '#fffbeb', borderRadius: 6, margin: '2px 0' }}>
-                    <span style={{ color: '#b45309', fontWeight: 700 }}>[ℹ] Booking Advances (Added to Cash upon Estimate generation):</span>
-                    <span style={{ fontWeight: 800, color: '#b45309' }}>{money(metrics.activeAdvances)} ({metrics.activeAdvanceCount} Bookings)</span>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', padding: '4px 0', borderBottom: '1px dashed #cbd5e1', fontSize: 11.5, background: '#eef5f6', borderRadius: 6, margin: '2px 0' }}>
+                    <span style={{ color: '#05424A', fontWeight: 700 }}>[ℹ] Booking Advances (Added to Cash upon Estimate generation):</span>
+                    <span style={{ fontWeight: 800, color: '#05424A' }}>{money(metrics.activeAdvances)} ({metrics.activeAdvanceCount} Bookings)</span>
                   </div>
                 )}
                 <div style={{ display: 'flex', justifyContent: 'space-between', padding: '4px 0', borderBottom: '1px dashed #cbd5e1', fontSize: 11.5 }}>
-                  <span style={{ color: '#0284c7' }}>[+] Customer Receivables (You'll Get):</span>
-                  <span style={{ fontWeight: 700, color: '#0284c7' }}>+{money(metrics.receivables)}</span>
+                  <span style={{ color: '#05424A' }}>[+] Customer Receivables (You'll Get):</span>
+                  <span style={{ fontWeight: 700, color: '#05424A' }}>+{money(metrics.receivables)}</span>
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', padding: '4px 0', borderBottom: '1px dashed #cbd5e1', fontSize: 11.5 }}>
-                  <span style={{ color: '#b45309' }}>[+] Booking Balance Due (Future Inflow):</span>
-                  <span style={{ fontWeight: 700, color: '#b45309' }}>+{money(metrics.activeBalanceDue)}</span>
+                  <span style={{ color: '#05424A' }}>[+] Booking Balance Due (Future Inflow):</span>
+                  <span style={{ fontWeight: 700, color: '#05424A' }}>+{money(metrics.activeBalanceDue)}</span>
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', padding: '4px 0', borderBottom: '1px dashed #cbd5e1', fontSize: 11.5 }}>
-                  <span style={{ color: '#e11d48' }}>[-] Supplier Payables (You'll Pay):</span>
-                  <span style={{ fontWeight: 700, color: '#e11d48' }}>-{money(metrics.payables)}</span>
+                  <span style={{ color: '#05424A' }}>[-] Supplier Payables (You'll Pay):</span>
+                  <span style={{ fontWeight: 700, color: '#05424A' }}>-{money(metrics.payables)}</span>
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', padding: '6px 0', fontWeight: 900, fontSize: 13 }}>
-                  <span style={{ color: metrics.netPosition >= 0 ? '#15803d' : '#881337' }}>
+                  <span style={{ color: metrics.netPosition >= 0 ? '#05424A' : '#0f172a' }}>
                     [=] NET POSITION:
                   </span>
-                  <span style={{ color: metrics.netPosition >= 0 ? '#15803d' : '#881337' }}>
+                  <span style={{ color: metrics.netPosition >= 0 ? '#05424A' : '#0f172a' }}>
                     {metrics.netPosition >= 0 ? `+${money(metrics.netPosition)}` : money(metrics.netPosition)}
                   </span>
                 </div>
@@ -4967,9 +4967,9 @@ export default function FinanceAccountingPage() {
                   gap: 6,
                   padding: '8px 16px',
                   borderRadius: 8,
-                  border: '1.5px solid #0284c7',
-                  background: '#f0f9ff',
-                  color: '#0369a1',
+                  border: '1.5px solid #05424A',
+                  background: '#eef5f6',
+                  color: '#05424A',
                   fontSize: 12.5,
                   fontWeight: 700,
                   cursor: 'pointer',
@@ -5119,9 +5119,9 @@ export default function FinanceAccountingPage() {
                         style={{
                           fontSize: 11,
                           fontWeight: 800,
-                          color: '#15803d',
-                          background: '#dcfce7',
-                          border: '1px solid #bbf7d0',
+                          color: '#05424A',
+                          background: '#eef5f6',
+                          border: '1px solid #c2d7da',
                           borderRadius: 4,
                           padding: '1px 6px',
                           cursor: 'pointer',
@@ -5142,7 +5142,7 @@ export default function FinanceAccountingPage() {
                           balanceDue: Math.max(0, Number(prev.totalAmount || 0) - val),
                         }));
                       }}
-                      style={{ width: '100%', padding: '9px 12px', borderRadius: 8, border: '1px solid #cbd5e1', fontSize: 13, fontWeight: 700, color: '#15803d' }}
+                      style={{ width: '100%', padding: '9px 12px', borderRadius: 8, border: '1px solid #cbd5e1', fontSize: 13, fontWeight: 700, color: '#05424A' }}
                     />
                   </div>
                 </div>
@@ -5150,7 +5150,7 @@ export default function FinanceAccountingPage() {
                 {/* Remaining Balance Due Display */}
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '6px 8px', background: '#ffffff', borderRadius: 6, border: '1px solid #e2e8f0', fontSize: 12.5, fontWeight: 700 }}>
                   <span style={{ color: '#64748b' }}>Remaining Balance Due:</span>
-                  <span style={{ color: editForm.balanceDue > 0 ? '#dc2626' : '#15803d', fontSize: 13 }}>
+                  <span style={{ color: editForm.balanceDue > 0 ? '#0f172a' : '#05424A', fontSize: 13 }}>
                     {money(editForm.balanceDue)}
                   </span>
                 </div>
@@ -5256,7 +5256,7 @@ export default function FinanceAccountingPage() {
                   padding: '9px 20px',
                   borderRadius: 8,
                   border: 'none',
-                  background: 'linear-gradient(135deg, #05424a 0%, #032b30 100%)',
+                  background: 'linear-gradient(135deg, #05424A 0%, #032B30 100%)',
                   color: '#ffffff',
                   fontWeight: 700,
                   fontSize: 13,

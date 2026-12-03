@@ -30,7 +30,7 @@ import {
   MapPin,
 } from 'lucide-react';
 
-// ── 5 Designated Colorful Bottom Navigation Tabs ─────────────────────
+// ── 5 Unified 2-Color Bottom Navigation Tabs (White Primary + #05424A Secondary) ─
 const BOTTOM_NAV_TABS = [
   {
     id: 'home',
@@ -38,10 +38,10 @@ const BOTTOM_NAV_TABS = [
     label: 'Home',
     gujarati: 'હોમ',
     icon: LayoutDashboard,
-    color: '#05424A', // Luxury Deep Teal
-    activeBg: 'rgba(5, 66, 74, 0.12)',
-    activeBorder: 'rgba(5, 66, 74, 0.28)',
-    glow: 'rgba(5, 66, 74, 0.40)',
+    color: '#05424A',
+    activeBg: '#eef5f6',
+    activeBorder: '#c2d7da',
+    glow: 'rgba(5, 66, 74, 0.25)',
     exact: true,
   },
   {
@@ -50,10 +50,10 @@ const BOTTOM_NAV_TABS = [
     label: 'Appts',
     gujarati: 'એપોઇન્ટ',
     icon: Calendar,
-    color: '#0284c7', // Ocean Sky Blue
-    activeBg: 'rgba(2, 132, 199, 0.12)',
-    activeBorder: 'rgba(2, 132, 199, 0.28)',
-    glow: 'rgba(2, 132, 199, 0.40)',
+    color: '#05424A',
+    activeBg: '#eef5f6',
+    activeBorder: '#c2d7da',
+    glow: 'rgba(5, 66, 74, 0.25)',
     exact: false,
   },
   {
@@ -62,10 +62,10 @@ const BOTTOM_NAV_TABS = [
     label: 'Bridal',
     gujarati: 'બ્રાઇડલ',
     icon: Heart,
-    color: '#e11d48', // Romantic Rose / Crimson Pink
-    activeBg: 'rgba(225, 29, 72, 0.12)',
-    activeBorder: 'rgba(225, 29, 72, 0.28)',
-    glow: 'rgba(225, 29, 72, 0.40)',
+    color: '#05424A',
+    activeBg: '#eef5f6',
+    activeBorder: '#c2d7da',
+    glow: 'rgba(5, 66, 74, 0.25)',
     exact: false,
     badge: '★',
   },
@@ -75,10 +75,10 @@ const BOTTOM_NAV_TABS = [
     label: 'Billing',
     gujarati: 'બિલિંગ',
     icon: Receipt,
-    color: '#059669', // Emerald Cash Green
-    activeBg: 'rgba(5, 150, 105, 0.12)',
-    activeBorder: 'rgba(5, 150, 105, 0.28)',
-    glow: 'rgba(5, 150, 105, 0.40)',
+    color: '#05424A',
+    activeBg: '#eef5f6',
+    activeBorder: '#c2d7da',
+    glow: 'rgba(5, 66, 74, 0.25)',
     exact: false,
   },
   {
@@ -87,10 +87,10 @@ const BOTTOM_NAV_TABS = [
     label: 'More',
     gujarati: 'વધુ',
     icon: MoreHorizontal,
-    color: '#7c3aed', // Royal Purple / Indigo
-    activeBg: 'rgba(124, 58, 237, 0.12)',
-    activeBorder: 'rgba(124, 58, 237, 0.28)',
-    glow: 'rgba(124, 58, 237, 0.40)',
+    color: '#05424A',
+    activeBg: '#eef5f6',
+    activeBorder: '#c2d7da',
+    glow: 'rgba(5, 66, 74, 0.25)',
   },
 ];
 
@@ -102,8 +102,8 @@ const QUICK_ENTRY_ACTIONS = [
     gujarati: 'નવું બિલિંગ (POS)',
     desc: 'Instant counter billing & thermal print',
     icon: Receipt,
-    color: '#059669',
-    bg: '#ecfdf5',
+    color: '#05424A',
+    bg: '#eef5f6',
     badge: 'Fast POS',
   },
   {
@@ -112,8 +112,8 @@ const QUICK_ENTRY_ACTIONS = [
     gujarati: 'નવી એપોઇન્ટમેન્ટ',
     desc: 'Book client slot & assign beautician',
     icon: Calendar,
-    color: '#0284c7',
-    bg: '#f0f9ff',
+    color: '#05424A',
+    bg: '#eef5f6',
     badge: 'Instant',
   },
   {
@@ -122,8 +122,8 @@ const QUICK_ENTRY_ACTIONS = [
     gujarati: 'બ્રાઇડલ / સાઇડર બુકિંગ',
     desc: 'Multi-event packages & advance setup',
     icon: Heart,
-    color: '#e11d48',
-    bg: '#fff1f2',
+    color: '#05424A',
+    bg: '#eef5f6',
     badge: 'Luxury',
   },
   {
@@ -132,8 +132,8 @@ const QUICK_ENTRY_ACTIONS = [
     gujarati: 'નવો ગ્રાહક ઉમેરો',
     desc: 'Save client name, mobile & birthday',
     icon: UserPlus,
-    color: '#7c3aed',
-    bg: '#f5f3ff',
+    color: '#05424A',
+    bg: '#eef5f6',
   },
   {
     href: '/admin/finance?new=expense',
@@ -141,8 +141,8 @@ const QUICK_ENTRY_ACTIONS = [
     gujarati: 'રોજમેળ / ખર્ચ એન્ટ્રી',
     desc: 'Daily studio cash flow & expense khata',
     icon: Wallet,
-    color: '#d97706',
-    bg: '#fffbeb',
+    color: '#05424A',
+    bg: '#eef5f6',
   },
   {
     href: '/admin/purchases',
@@ -150,8 +150,8 @@ const QUICK_ENTRY_ACTIONS = [
     gujarati: 'માલ ખરીદી / સ્ટોક',
     desc: 'Vendor inward bill & inventory stock',
     icon: ShoppingBag,
-    color: '#0d9488',
-    bg: '#f0fdfa',
+    color: '#05424A',
+    bg: '#eef5f6',
   },
   {
     href: '/admin/whatsapp',
@@ -159,23 +159,23 @@ const QUICK_ENTRY_ACTIONS = [
     gujarati: 'વોટ્સએપ મેસેજિંગ',
     desc: 'Direct WhatsApp 1-click auto sender & promos',
     icon: MessageCircle,
-    color: '#25D366',
-    bg: '#f0fdf4',
+    color: '#05424A',
+    bg: '#eef5f6',
   },
 ];
 
 // ── All Studio Modules inside More Drawer ─────────────────────────────
 const MORE_NAV = [
-  { href: '/admin/finance',     label: 'Finance & Rojmel', gujarati: 'રોજમેળ / ખર્ચ',   icon: Wallet,        color: '#d97706', bg: '#fffbeb' },
-  { href: '/admin/customers',   label: 'Staff, Suppliers, Customers', gujarati: 'સ્ટાફ, સપ્લાયર્સ & ગ્રાહક', icon: Users, color: '#0284c7', bg: '#f0f9ff' },
-  { href: '/admin/whatsapp',    label: 'WhatsApp',         gujarati: 'મેસેજિંગ હબ',    icon: MessageCircle, color: '#16a34a', bg: '#f0fdf4' },
-  { href: '/admin/instagram',   label: 'Instagram Auto',   gujarati: 'ઇન્સ્ટાગ્રામ ઓટો', icon: Instagram,    color: '#E1306C', bg: '#fdf2f8' },
-  { href: '/admin/google-maps', label: 'Google Map Auto',  gujarati: 'ગૂગલ મેપ ઓટો',   icon: MapPin,       color: '#4285F4', bg: '#eff6ff' },
-  { href: '/admin/inventory',   label: 'Inventory',        gujarati: 'પ્રોડક્ટ સ્ટોક',  icon: Package,       color: '#0d9488', bg: '#f0fdfa' },
-  { href: '/admin/purchases',   label: 'Purchases',        gujarati: 'માલ ખરીદી બિલ',  icon: ShoppingBag,   color: '#ca8a04', bg: '#fefce8' },
-  { href: '/admin/reminders',   label: 'Reminders',        gujarati: 'રિમાઇન્ડર્સ',    icon: Bell,          color: '#ea580c', bg: '#fff7ed' },
-  { href: '/admin/reports',     label: 'Reports',          gujarati: 'રિપોર્ટ એનાલિટિક્સ', icon: BarChart3, color: '#059669', bg: '#ecfdf5' },
-  { href: '/admin/settings',    label: 'Settings',         gujarati: 'સેટિંગ્સ',       icon: Settings,      color: '#475569', bg: '#f8fafc' },
+  { href: '/admin/finance',     label: 'Finance & Rojmel', gujarati: 'રોજમેળ / ખર્ચ',   icon: Wallet,        color: '#05424A', bg: '#f8fafc' },
+  { href: '/admin/customers',   label: 'Staff, Suppliers, Customers', gujarati: 'સ્ટાફ, સપ્લાયર્સ & ગ્રાહક', icon: Users, color: '#05424A', bg: '#f8fafc' },
+  { href: '/admin/whatsapp',    label: 'WhatsApp',         gujarati: 'મેસેજિંગ હબ',    icon: MessageCircle, color: '#05424A', bg: '#f8fafc' },
+  { href: '/admin/instagram',   label: 'Instagram Auto',   gujarati: 'ઇન્સ્ટાગ્રામ ઓટો', icon: Instagram,    color: '#05424A', bg: '#f8fafc' },
+  { href: '/admin/google-maps', label: 'Google Map Auto',  gujarati: 'ગૂગલ મેપ ઓટો',   icon: MapPin,       color: '#05424A', bg: '#f8fafc' },
+  { href: '/admin/inventory',   label: 'Inventory',        gujarati: 'પ્રોડક્ટ સ્ટોક',  icon: Package,       color: '#05424A', bg: '#f8fafc' },
+  { href: '/admin/purchases',   label: 'Purchases',        gujarati: 'માલ ખરીદી બિલ',  icon: ShoppingBag,   color: '#05424A', bg: '#f8fafc' },
+  { href: '/admin/reminders',   label: 'Reminders',        gujarati: 'રિમાઇન્ડર્સ',    icon: Bell,          color: '#05424A', bg: '#f8fafc' },
+  { href: '/admin/reports',     label: 'Reports',          gujarati: 'રિપોર્ટ એનાલિટિક્સ', icon: BarChart3, color: '#05424A', bg: '#f8fafc' },
+  { href: '/admin/settings',    label: 'Settings',         gujarati: 'સેટિંગ્સ',       icon: Settings,      color: '#05424A', bg: '#f8fafc' },
 ];
 
 function SearchParamsTabSync({ onTabChange }: { onTabChange: (tab: string) => void }) {
@@ -387,11 +387,11 @@ export default function MobileBottomNav() {
                       width: 36,
                       height: 36,
                       borderRadius: 12,
-                      background: 'linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%)',
+                      background: '#05424A',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      boxShadow: '0 3px 10px rgba(124, 58, 237, 0.3)',
+                      boxShadow: '0 3px 10px rgba(5, 66, 74, 0.25)',
                     }}
                   >
                     <Sparkles size={19} color="#ffffff" />
@@ -456,7 +456,7 @@ export default function MobileBottomNav() {
                     transition: 'all 0.15s ease',
                   }}
                 >
-                  <Zap size={15} color={activeTabSection === 'quick' ? '#EABA38' : '#94a3b8'} />
+                  <Zap size={15} color={activeTabSection === 'quick' ? '#05424A' : '#94a3b8'} />
                   <span>⚡ ઝડપી નવી એન્ટ્રી (Quick Entry)</span>
                 </button>
                 <button
@@ -474,12 +474,12 @@ export default function MobileBottomNav() {
                     fontSize: 12,
                     cursor: 'pointer',
                     background: activeTabSection === 'modules' ? '#ffffff' : 'transparent',
-                    color: activeTabSection === 'modules' ? '#7c3aed' : '#64748b',
+                    color: activeTabSection === 'modules' ? '#05424A' : '#64748b',
                     boxShadow: activeTabSection === 'modules' ? '0 2px 6px rgba(0,0,0,0.06)' : 'none',
                     transition: 'all 0.15s ease',
                   }}
                 >
-                  <MoreHorizontal size={15} color={activeTabSection === 'modules' ? '#7c3aed' : '#94a3b8'} />
+                  <MoreHorizontal size={15} color={activeTabSection === 'modules' ? '#05424A' : '#94a3b8'} />
                   <span>📂 તમામ મોડ્યુલ (All Modules)</span>
                 </button>
               </div>
@@ -573,7 +573,7 @@ export default function MobileBottomNav() {
                           padding: '12px 10px',
                           borderRadius: 14,
                           textDecoration: 'none',
-                          background: isActive ? '#edf7f9' : bg || '#f8fafc',
+                          background: isActive ? '#eef5f6' : bg || '#f8fafc',
                           border: isActive ? `1.5px solid ${color}` : `1px solid ${color}20`,
                           boxShadow: isActive ? `0 2px 8px ${color}20` : 'none',
                         }}
@@ -637,11 +637,11 @@ export default function MobileBottomNav() {
                     justifyContent: 'center',
                     gap: 8,
                     padding: '11px 16px',
-                    background: 'linear-gradient(135deg, #fefce8 0%, #fffbeb 100%)',
-                    border: '1px solid #fef08a',
+                    background: '#eef5f6',
+                    border: '1px solid #c2d7da',
                     borderRadius: 12,
                     textDecoration: 'none',
-                    color: '#854d0e',
+                    color: '#05424A',
                     fontWeight: 700,
                     fontSize: 13,
                   }}

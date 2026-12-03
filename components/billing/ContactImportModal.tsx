@@ -161,7 +161,7 @@ export default function ContactImportModal({
         <div
           style={{
             padding: '14px 18px',
-            background: 'linear-gradient(135deg, #05424A 0%, #0d9488 100%)',
+            background: 'linear-gradient(135deg, #05424A 0%, #05424A 100%)',
             color: '#ffffff',
             display: 'flex',
             alignItems: 'center',
@@ -186,7 +186,7 @@ export default function ContactImportModal({
               <div style={{ fontSize: 14, fontWeight: 700, lineHeight: 1.2 }}>
                 Import Contact (Android & iPhone)
               </div>
-              <div style={{ fontSize: 11, color: '#ccfbf1', marginTop: 1 }}>
+              <div style={{ fontSize: 11, color: '#eef5f6', marginTop: 1 }}>
                 Auto-match & import Name & Mobile Number
               </div>
             </div>
@@ -223,11 +223,11 @@ export default function ContactImportModal({
               flex: 1,
               padding: '8px 4px',
               border: 'none',
-              borderBottom: activeTab === 'paste' ? '2px solid #0d9488' : '2px solid transparent',
+              borderBottom: activeTab === 'paste' ? '2px solid #05424A' : '2px solid transparent',
               background: 'transparent',
               fontWeight: activeTab === 'paste' ? 700 : 500,
               fontSize: 11.5,
-              color: activeTab === 'paste' ? '#0f766e' : '#64748b',
+              color: activeTab === 'paste' ? '#05424A' : '#64748b',
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
@@ -245,11 +245,11 @@ export default function ContactImportModal({
               flex: 1,
               padding: '8px 4px',
               border: 'none',
-              borderBottom: activeTab === 'search' ? '2px solid #0d9488' : '2px solid transparent',
+              borderBottom: activeTab === 'search' ? '2px solid #05424A' : '2px solid transparent',
               background: 'transparent',
               fontWeight: activeTab === 'search' ? 700 : 500,
               fontSize: 11.5,
-              color: activeTab === 'search' ? '#0f766e' : '#64748b',
+              color: activeTab === 'search' ? '#05424A' : '#64748b',
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
@@ -267,11 +267,11 @@ export default function ContactImportModal({
               flex: 1,
               padding: '8px 4px',
               border: 'none',
-              borderBottom: activeTab === 'vcf' ? '2px solid #0d9488' : '2px solid transparent',
+              borderBottom: activeTab === 'vcf' ? '2px solid #05424A' : '2px solid transparent',
               background: 'transparent',
               fontWeight: activeTab === 'vcf' ? 700 : 500,
               fontSize: 11.5,
-              color: activeTab === 'vcf' ? '#0f766e' : '#64748b',
+              color: activeTab === 'vcf' ? '#05424A' : '#64748b',
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
@@ -313,7 +313,7 @@ export default function ContactImportModal({
                   type="button"
                   onClick={handleParseAndApply}
                   style={{
-                    background: '#0d9488',
+                    background: '#05424A',
                     color: '#ffffff',
                     border: 'none',
                     borderRadius: 8,
@@ -335,11 +335,11 @@ export default function ContactImportModal({
                 style={{
                   marginTop: 14,
                   padding: 10,
-                  background: '#f0fdf4',
+                  background: '#eef5f6',
                   borderRadius: 8,
-                  border: '1px solid #bbf7d0',
+                  border: '1px solid #c2d7da',
                   fontSize: 11,
-                  color: '#166534',
+                  color: '#032B30',
                   lineHeight: 1.45,
                 }}
               >
@@ -398,14 +398,14 @@ export default function ContactImportModal({
                         cursor: 'pointer',
                         transition: 'all 0.15s',
                       }}
-                      onMouseEnter={(e) => (e.currentTarget.style.background = '#f0fdfa')}
+                      onMouseEnter={(e) => (e.currentTarget.style.background = '#eef5f6')}
                       onMouseLeave={(e) => (e.currentTarget.style.background = '#ffffff')}
                     >
                       <div>
                         <div style={{ fontSize: 12.5, fontWeight: 700, color: '#0f172a' }}>
                           {c.name}
                         </div>
-                        <div style={{ fontSize: 11, color: '#0d9488', fontWeight: 600 }}>
+                        <div style={{ fontSize: 11, color: '#05424A', fontWeight: 600 }}>
                           📞 {c.mobile}
                         </div>
                       </div>
@@ -436,8 +436,8 @@ export default function ContactImportModal({
                   width: 44,
                   height: 44,
                   borderRadius: 12,
-                  background: '#f0fdfa',
-                  color: '#0d9488',
+                  background: '#eef5f6',
+                  color: '#05424A',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -460,7 +460,7 @@ export default function ContactImportModal({
                   gap: 6,
                   padding: '9px 18px',
                   borderRadius: 8,
-                  background: '#0d9488',
+                  background: '#05424A',
                   color: '#ffffff',
                   fontSize: 12.5,
                   fontWeight: 700,

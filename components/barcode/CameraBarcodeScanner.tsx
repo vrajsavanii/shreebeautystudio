@@ -245,7 +245,7 @@ export default function CameraBarcodeScanner({
             width: '100%',
             maxWidth: 420,
             minHeight: 260,
-            background: '#071e23',
+            background: '#032B30',
             borderRadius: 14,
             overflow: 'hidden',
             display: 'flex',
@@ -266,7 +266,7 @@ export default function CameraBarcodeScanner({
               style={{
                 position: 'absolute',
                 inset: 0,
-                background: 'rgba(16, 185, 129, 0.92)',
+                background: 'rgba(5, 66, 74, 0.92)',
                 display: 'flex',
                 flexDirection: 'column',
                 alignItems: 'center',
@@ -287,9 +287,9 @@ export default function CameraBarcodeScanner({
 
           {/* Camera Error Message */}
           {cameraError && (
-            <div style={{ padding: 20, textAlign: 'center', color: '#fca5a5', fontSize: 12.5, zIndex: 10 }}>
+            <div style={{ padding: 20, textAlign: 'center', color: '#cbd5e1', fontSize: 12.5, zIndex: 10 }}>
               <p style={{ fontWeight: 700, marginBottom: 6, fontSize: 14 }}>📷 Camera Access Needed</p>
-              <p style={{ fontSize: 12, color: '#fecaca', marginBottom: 12, lineHeight: 1.5 }}>{cameraError}</p>
+              <p style={{ fontSize: 12, color: '#cbd5e1', marginBottom: 12, lineHeight: 1.5 }}>{cameraError}</p>
               <div style={{ display: 'flex', gap: 8, justifyContent: 'center', flexWrap: 'wrap' }}>
                 <button
                   type="button"
@@ -329,7 +329,7 @@ export default function CameraBarcodeScanner({
                   onClick={toggleTorch}
                   title={torchOn ? 'Turn Off Flashlight' : 'Turn On Flashlight'}
                   style={{
-                    background: torchOn ? '#eab308' : 'rgba(0,0,0,0.65)',
+                    background: torchOn ? '#05424A' : 'rgba(0,0,0,0.65)',
                     border: '1px solid rgba(255,255,255,0.25)',
                     color: torchOn ? '#000' : '#fff',
                     borderRadius: '50%',

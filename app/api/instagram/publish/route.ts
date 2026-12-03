@@ -83,11 +83,12 @@ async function createContainerWithFallback(
   if (result.ok && result.data.id) return { success: true, id: result.data.id };
   if (isTokenError(result.data)) return { success: false, error: 'Instagram Access Token has expired. Please reconnect Instagram in Settings.', tokenExpired: true };
 
-  // Attempt 2: Strip user_tags + location_id (common failure sources)
-  if (params.user_tags || params.location_id) {
+  // Attempt 2: Strip optional metadata (user_tags, location_id, accessibility_caption)
+  if (params.user_tags || params.location_id || params.accessibility_caption) {
     const fallback1 = { ...params };
     delete fallback1.location_id;
     delete fallback1.user_tags;
+    delete fallback1.accessibility_caption;
     result = await metaPost(baseUrl, fallback1);
     if (result.ok && result.data.id) return { success: true, id: result.data.id };
     if (isTokenError(result.data)) return { success: false, error: 'Instagram Access Token has expired. Please reconnect Instagram in Settings.', tokenExpired: true };
@@ -99,6 +100,7 @@ async function createContainerWithFallback(
     const fallback2 = { ...params };
     delete fallback2.location_id;
     delete fallback2.user_tags;
+    delete fallback2.accessibility_caption;
     fallback2.caption = fallback2.caption.substring(0, 800);
     result = await metaPost(baseUrl, fallback2);
     if (result.ok && result.data.id) return { success: true, id: result.data.id };
@@ -262,7 +264,10 @@ export async function POST(req: NextRequest) {
     let mediaType: 'photo' | 'reel' | 'carousel' | 'story' = 'photo';
     let caption = '';
     let location = '';
+    let locationId = '';
     let collaborator = '';
+    let altText = '';
+    let shareToFeed = true;
 
     const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://eqwfbcouxozwfwkzqano.supabase.co';
 
@@ -271,7 +276,11 @@ export async function POST(req: NextRequest) {
       const formData = await req.formData();
       caption = (formData.get('caption') as string) || '';
       location = (formData.get('location') as string) || '';
+      locationId = (formData.get('locationId') as string) || '';
       collaborator = (formData.get('collaborator') as string) || '';
+      altText = (formData.get('altText') as string) || '';
+      const rawShareFeed = formData.get('shareToFeed');
+      shareToFeed = rawShareFeed === null ? true : String(rawShareFeed) !== 'false';
       mediaType = (formData.get('mediaType') as any) || 'photo';
 
       const files = formData.getAll('files') as File[];
@@ -337,6 +346,11 @@ export async function POST(req: NextRequest) {
     } else {
       const json = await req.json();
       caption = json.caption || '';
+      location = json.location || '';
+      locationId = json.locationId || '';
+      collaborator = json.collaborator || '';
+      altText = json.altText || '';
+      shareToFeed = json.shareToFeed !== false;
       mediaType = json.mediaType || 'photo';
       if (Array.isArray(json.mediaUrls)) {
         mediaUrls = json.mediaUrls;
@@ -404,8 +418,10 @@ export async function POST(req: NextRequest) {
     } catch {}
 
     let creationId = '';
-    const cleanUser = collaborator ? collaborator.replace(/^@/, '').trim() : '';
+    const cleanUser = collaborator ? collaborator.replace(/^@/, '').trim().split(/[\s,]+/)[0] : '';
     const safeCaption = sanitizeCaption(caption);
+    const safeLocationId = locationId && /^\d+$/.test(locationId.trim()) ? locationId.trim() : '';
+    const safeAltText = altText ? altText.trim().slice(0, 950) : '';
 
     // ── STEP 5: CREATE MEDIA CONTAINER(S) ──
 
@@ -420,6 +436,9 @@ export async function POST(req: NextRequest) {
         storyParams.video_url = mediaUrls[0];
       } else {
         storyParams.image_url = mediaUrls[0];
+      }
+      if (cleanUser) {
+        storyParams.user_tags = JSON.stringify([{ username: cleanUser, x: 0.5, y: 0.8 }]);
       }
 
       const storyResult = await createContainerWithFallback(accountId, token, storyParams);
@@ -454,6 +473,9 @@ export async function POST(req: NextRequest) {
           if (cleanUser) {
             childParams.user_tags = JSON.stringify([{ username: cleanUser, x: 0.5, y: 0.5 }]);
           }
+          if (safeAltText) {
+            childParams.accessibility_caption = safeAltText;
+          }
         }
 
         const childResult = await createContainerWithFallback(accountId, token, childParams);
@@ -486,6 +508,9 @@ export async function POST(req: NextRequest) {
         children: childContainerIds.join(','),
         caption: safeCaption,
       };
+      if (safeLocationId) {
+        parentParams.location_id = safeLocationId;
+      }
 
       const parentResult = await createContainerWithFallback(accountId, token, parentParams);
       if (parentResult.tokenExpired) {
@@ -506,9 +531,12 @@ export async function POST(req: NextRequest) {
         access_token: token,
         media_type: 'REELS',
         video_url: mediaUrls[0],
-        share_to_feed: 'true',
+        share_to_feed: shareToFeed ? 'true' : 'false',
         caption: safeCaption,
       };
+      if (safeLocationId) {
+        reelParams.location_id = safeLocationId;
+      }
 
       const reelResult = await createContainerWithFallback(accountId, token, reelParams);
       if (reelResult.tokenExpired) {
@@ -532,6 +560,12 @@ export async function POST(req: NextRequest) {
       };
       if (cleanUser) {
         photoParams.user_tags = JSON.stringify([{ username: cleanUser, x: 0.5, y: 0.5 }]);
+      }
+      if (safeLocationId) {
+        photoParams.location_id = safeLocationId;
+      }
+      if (safeAltText) {
+        photoParams.accessibility_caption = safeAltText;
       }
 
       const photoResult = await createContainerWithFallback(accountId, token, photoParams);

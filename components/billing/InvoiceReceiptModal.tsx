@@ -489,7 +489,7 @@ Have a wonderful day! 🙏✨`;
         {/* Header Bar */}
         <div
           style={{
-            background: 'linear-gradient(135deg, #023d38 0%, #0d544c 100%)',
+            background: 'linear-gradient(135deg, #032B30 0%, #05424A 100%)',
             color: '#fff',
             padding: '10px 14px',
             display: 'flex',
@@ -846,7 +846,7 @@ Have a wonderful day! 🙏✨`;
                         textAlign: 'right',
                         fontWeight: 500,
                         width: '45%',
-                        color: '#15803d',
+                        color: '#05424A',
                       }}
                     >
                       -₹{discountAmt.toLocaleString('en-IN')}
@@ -962,16 +962,16 @@ Have a wonderful day! 🙏✨`;
                 borderRadius: 8,
                 background:
                   waResult.status === 'sent' || emailResult.status === 'sent'
-                    ? '#dcfce7'
+                    ? '#eef5f6'
                     : waResult.status === 'sending' || emailResult.status === 'sending'
-                    ? '#e0f2fe'
-                    : '#fee2e2',
+                    ? '#eef5f6'
+                    : '#f1f5f9',
                 color:
                   waResult.status === 'sent' || emailResult.status === 'sent'
-                    ? '#15803d'
+                    ? '#05424A'
                     : waResult.status === 'sending' || emailResult.status === 'sending'
-                    ? '#0369a1'
-                    : '#b91c1c',
+                    ? '#05424A'
+                    : '#0f172a',
                 display: 'flex',
                 alignItems: 'center',
                 gap: 6,
@@ -985,8 +985,8 @@ Have a wonderful day! 🙏✨`;
           {emailFallback && (
             <div
               style={{
-                background: '#FEF2F2',
-                border: '1.5px solid #FECACA',
+                background: '#f1f5f9',
+                border: '1.5px solid #cbd5e1',
                 borderRadius: 10,
                 padding: '12px 14px',
                 marginBottom: 10,
@@ -996,8 +996,8 @@ Have a wonderful day! 🙏✨`;
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12.5, fontWeight: 700, color: '#991B1B' }}>
-                  <AlertCircle size={15} color="#DC2626" />
+                <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12.5, fontWeight: 700, color: '#0f172a' }}>
+                  <AlertCircle size={15} color="#0f172a" />
                   <span>Dispatch Estimate via Email</span>
                 </div>
                 <button
@@ -1008,7 +1008,7 @@ Have a wonderful day! 🙏✨`;
                     background: 'transparent',
                     cursor: 'pointer',
                     fontSize: 14,
-                    color: '#991B1B',
+                    color: '#0f172a',
                     padding: 2,
                   }}
                   title="Dismiss"
@@ -1017,7 +1017,7 @@ Have a wonderful day! 🙏✨`;
                 </button>
               </div>
 
-              <div style={{ fontSize: 11.5, color: '#7F1D1D', lineHeight: 1.45 }}>
+              <div style={{ fontSize: 11.5, color: '#0f172a', lineHeight: 1.45 }}>
                 Send official pre-formatted estimate receipt directly to <b>{emailFallback.targetEmail}</b>:
               </div>
 
@@ -1028,7 +1028,7 @@ Have a wonderful day! 🙏✨`;
                   rel="noopener noreferrer"
                   className="btn btn-sm"
                   style={{
-                    background: '#EA4335',
+                    background: '#0f172a',
                     color: '#ffffff',
                     fontWeight: 700,
                     fontSize: 11.5,
@@ -1093,20 +1093,20 @@ Have a wonderful day! 🙏✨`;
           {(waResult.isPaymentRequired || (waResult.status === 'failed' && salonData?.settings?.whatsappPaymentIssue)) && (
             <div
               style={{
-                background: '#fef2f2',
-                border: '1.5px solid #fca5a5',
+                background: '#f1f5f9',
+                border: '1.5px solid #cbd5e1',
                 borderRadius: 10,
                 padding: '12px 14px',
                 marginBottom: 12,
                 fontSize: 12,
-                color: '#991b1b',
+                color: '#0f172a',
               }}
             >
               <div style={{ fontWeight: 800, marginBottom: 4, display: 'flex', alignItems: 'center', gap: 6 }}>
-                <AlertCircle size={16} color="#dc2626" />
+                <AlertCircle size={16} color="#0f172a" />
                 <span>Meta WhatsApp Action Required: Add Payment Method</span>
               </div>
-              <div style={{ fontSize: 11.5, color: '#7f1d1d', lineHeight: 1.45, marginBottom: 10 }}>
+              <div style={{ fontSize: 11.5, color: '#0f172a', lineHeight: 1.45, marginBottom: 10 }}>
                 Meta Cloud API has temporarily paused automated messages because no payment method is linked to your WhatsApp Business Account (ID: 3350176545369989). Add a payment method on Meta, or use Direct WA below.
               </div>
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
@@ -1119,7 +1119,7 @@ Have a wonderful day! 🙏✨`;
                   target="_blank"
                   rel="noopener noreferrer"
                   style={{
-                    background: '#dc2626',
+                    background: '#0f172a',
                     color: '#ffffff',
                     fontWeight: 700,
                     fontSize: 11.5,
@@ -1129,7 +1129,7 @@ Have a wonderful day! 🙏✨`;
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: 5,
-                    boxShadow: '0 2px 6px rgba(220,38,38,0.3)',
+                    boxShadow: '0 2px 6px rgba(15, 23, 42,0.3)',
                   }}
                 >
                   <ExternalLink size={13} />
@@ -1141,7 +1141,7 @@ Have a wonderful day! 🙏✨`;
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{
-                      background: '#25D366',
+                      background: '#05424A',
                       color: '#ffffff',
                       fontWeight: 700,
                       fontSize: 11.5,
@@ -1151,7 +1151,7 @@ Have a wonderful day! 🙏✨`;
                       display: 'inline-flex',
                       alignItems: 'center',
                       gap: 5,
-                      boxShadow: '0 2px 6px rgba(37,211,102,0.3)',
+                      boxShadow: '0 2px 6px rgba(5, 66, 74,0.3)',
                     }}
                   >
                     <MessageCircle size={13} />
@@ -1166,13 +1166,13 @@ Have a wonderful day! 🙏✨`;
           {waResult.status === 'failed' && !waResult.isPaymentRequired && !salonData?.settings?.whatsappPaymentIssue && (
             <div
               style={{
-                background: '#fffbeb',
-                border: '1.5px solid #fde68a',
+                background: '#eef5f6',
+                border: '1.5px solid #c2d7da',
                 borderRadius: 10,
                 padding: '10px 14px',
                 marginBottom: 12,
                 fontSize: 12,
-                color: '#92400e',
+                color: '#032B30',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
@@ -1182,7 +1182,7 @@ Have a wonderful day! 🙏✨`;
             >
               <div>
                 <span style={{ fontWeight: 800 }}>⚠️ {waResult.message}</span>
-                <div style={{ fontSize: 11, color: '#b45309', marginTop: 2 }}>
+                <div style={{ fontSize: 11, color: '#05424A', marginTop: 2 }}>
                   Meta Cloud API requires customer interaction first. Click below to deliver via WhatsApp Web/App:
                 </div>
               </div>
@@ -1192,7 +1192,7 @@ Have a wonderful day! 🙏✨`;
                   target="_blank"
                   rel="noopener noreferrer"
                   style={{
-                    background: '#25D366',
+                    background: '#05424A',
                     color: '#ffffff',
                     fontWeight: 800,
                     fontSize: 12,
@@ -1202,7 +1202,7 @@ Have a wonderful day! 🙏✨`;
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: 5,
-                    boxShadow: '0 2px 6px rgba(37,211,102,0.3)',
+                    boxShadow: '0 2px 6px rgba(5, 66, 74,0.3)',
                   }}
                 >
                   <MessageCircle size={13} />
@@ -1235,9 +1235,9 @@ Have a wonderful day! 🙏✨`;
                   padding: '6px 10px',
                   fontWeight: 700,
                   fontSize: 11.5,
-                  border: '1.5px solid #059669',
+                  border: '1.5px solid #05424A',
                   borderRadius: 7,
-                  background: '#059669',
+                  background: '#05424A',
                   color: '#ffffff',
                   cursor: downloading ? 'wait' : 'pointer',
                   whiteSpace: 'nowrap',
@@ -1286,10 +1286,10 @@ Have a wonderful day! 🙏✨`;
                     padding: '6px 10px',
                     fontWeight: 700,
                     fontSize: 11.5,
-                    border: '1.5px solid #ddd6fe',
+                    border: '1.5px solid #c2d7da',
                     borderRadius: 7,
-                    background: '#f5f3ff',
-                    color: '#7c3aed',
+                    background: '#eef5f6',
+                    color: '#05424A',
                     cursor: 'pointer',
                     whiteSpace: 'nowrap',
                   }}
@@ -1309,7 +1309,7 @@ Have a wonderful day! 🙏✨`;
                 fontWeight: 800,
                 fontSize: 11.5,
                 borderRadius: 7,
-                background: '#0d9488',
+                background: '#05424A',
                 color: '#ffffff',
                 border: 'none',
                 cursor: 'pointer',

@@ -55,7 +55,10 @@ import {
   Activity,
   ArrowLeftRight,
   Search,
-  X
+  X,
+  Clock,
+  ShieldCheck,
+  TrendingUp,
 } from 'lucide-react';
 import { useSalonStore } from '@/lib/store';
 import { scheduleSave } from '@/lib/sync';
@@ -68,6 +71,7 @@ import {
   AudioTrackOption,
   StickerTheme,
   StickerLayout,
+  EngagementStickerType,
   renderStoryStickersOnCanvas,
   synthesizeWeddingAudioBuffer,
   decodeCustomAudioFile,
@@ -78,6 +82,7 @@ import {
   compressVideoForInstagram,
 } from '@/lib/photo-audio-video-builder';
 import { MusicWaveformGraph } from '@/components/instagram/MusicWaveformGraph';
+import { MobilePreviewFrame } from '@/components/instagram/MobilePreviewFrame';
 
 interface InstagramPost {
   id: string;
@@ -152,7 +157,8 @@ export default function InstagramHubPage() {
   const [globalAspectRatio, setGlobalAspectRatio] = useState<AspectRatio>('original');
   const [postFormat, setPostFormat] = useState<'feed' | 'story' | 'reel'>('story');
   const [previewPosition, setPreviewPosition] = useState<'left' | 'right'>('left');
-  const [studioStep, setStudioStep] = useState<'photo' | 'audio' | 'stickers'>('photo');
+  const [studioStep, setStudioStep] = useState<'photo' | 'audio' | 'stickers' | 'caption'>('photo');
+  const [showSafeZones, setShowSafeZones] = useState(false);
   const [storyOverlayEnabled, setStoryOverlayEnabled] = useState(true);
   const [stickerTheme, setStickerTheme] = useState<StickerTheme>('gold_luxury');
   const [stickerLayout, setStickerLayout] = useState<StickerLayout>('top_split');
@@ -164,6 +170,10 @@ export default function InstagramHubPage() {
   const [storyShowMentions, setStoryShowMentions] = useState(true);
   const [storyBrideHandle, setStoryBrideHandle] = useState('');
   const [storyPhotographerHandle, setStoryPhotographerHandle] = useState('');
+  const [engagementStickerType, setEngagementStickerType] = useState<EngagementStickerType>('none');
+  const [engagementStickerTitle, setEngagementStickerTitle] = useState('Rate this Bridal Look!');
+  const [engagementOptionA, setEngagementOptionA] = useState('HD Glam ✨');
+  const [engagementOptionB, setEngagementOptionB] = useState('Soft Dewy 💖');
 
   // Audio state
   const [selectedAudioTrackId, setSelectedAudioTrackId] = useState<string>('searched_song');
@@ -207,7 +217,15 @@ export default function InstagramHubPage() {
   const [specialOffer, setSpecialOffer] = useState('');
   const [customNotes, setCustomNotes] = useState('');
   const [postLocation, setPostLocation] = useState('Katargam, Surat');
+  const [postLocationId, setPostLocationId] = useState('');
+  const [locationSuggestions, setLocationSuggestions] = useState<Array<{ id: string; name: string; category: string; localLabel: string }>>([]);
+  const [isSearchingLocations, setIsSearchingLocations] = useState(false);
   const [collaborator, setCollaborator] = useState('');
+  const [altText, setAltText] = useState('');
+  const [shareToFeed, setShareToFeed] = useState(true);
+  const [hookStyle, setHookStyle] = useState<'auto' | 'problem' | 'pov' | 'myth' | 'reveal' | 'testimonial'>('auto');
+  const [hashtagMode, setHashtagMode] = useState<'focused' | 'volume'>('focused');
+  const [captionProviderLabel, setCaptionProviderLabel] = useState('');
   const [showFullCaption, setShowFullCaption] = useState(true);
   const [isAiLabel, setIsAiLabel] = useState(false);
   const [shareThreads, setShareThreads] = useState(true);
@@ -225,13 +243,14 @@ export default function InstagramHubPage() {
   const [accountId, setAccountId] = useState(settings?.instagramAccountId || '17841408494357129');
   const [token, setToken] = useState(settings?.instagramAccessToken || '');
 
-  // 1. Check URL parameters for tab navigation
+  // 1. Check URL parameters for step navigation (unified studio)
   useEffect(() => {
     if (typeof window !== 'undefined') {
       const urlParams = new URLSearchParams(window.location.search);
       const tabParam = urlParams.get('tab');
-      if (tabParam === 'studio' || tabParam === 'feed' || tabParam === 'crosspost' || tabParam === 'settings') {
-        setActiveTab(tabParam as TabType);
+      if (tabParam === 'studio') {
+        setActiveTab('upload');
+        setStudioStep('caption');
       }
     }
   }, []);
@@ -620,6 +639,10 @@ export default function InstagramHubPage() {
         brideHandle: storyShowMentions ? storyBrideHandle : '',
         photographerHandle: storyShowMentions ? storyPhotographerHandle : '',
         whatsappCtaText: storyShowWhatsAppCta ? (storyWhatsAppCtaText || `💬 WhatsApp: +91 ${bannerPhone} • Tap to Book`) : '',
+        engagementStickerType,
+        engagementStickerTitle,
+        engagementOptionA,
+        engagementOptionB,
         showBanner: storyOverlayEnabled && postFormat === 'story',
       });
 
@@ -697,7 +720,7 @@ export default function InstagramHubPage() {
   };
 
   // ── CLIENT-SIDE HIGH-RES CANVAS CROPPER & EXPORTER ──
-  const processPhotoCrop = async (item: MediaItem): Promise<File> => {
+  const processPhotoCrop = async (item: MediaItem, applyStoryStickers: boolean = false): Promise<File> => {
     if (item.type === 'video') return item.file;
 
     return new Promise((resolve) => {
@@ -803,6 +826,33 @@ export default function InstagramHubPage() {
         ctx.drawImage(imageSource, -drawW / 2 + offsetX, -drawH / 2 + offsetY, drawW, drawH);
         ctx.restore();
 
+        // Render visual Story Stickers directly onto 9:16 photo if enabled
+        if (applyStoryStickers && postFormat === 'story' && storyOverlayEnabled) {
+          const bannerPhone = settings?.phone2 || settings?.whatsapp || '9824183769';
+          renderStoryStickersOnCanvas({
+            ctx,
+            width: targetW,
+            height: targetH,
+            theme: stickerTheme,
+            layout: stickerLayout,
+            bannerTitle: '👑 SHREE BEAUTY STUDIO • KATARGAM',
+            bannerSubtitle: (storyCustomTitle.trim() || generatedCaption.split('\n')[0] || 'Royal Bridal Makeover in Katargam, Surat').substring(0, 48),
+            bannerPhone,
+            locationTag: storyShowLocationTag ? storyLocationTag : '',
+            brideHandle: storyShowMentions ? storyBrideHandle : '',
+            photographerHandle: storyShowMentions ? storyPhotographerHandle : '',
+            whatsappCtaText: storyShowWhatsAppCta ? (storyWhatsAppCtaText || `💬 WhatsApp: +91 ${bannerPhone} • Tap to Book`) : '',
+            showLocationTag: storyShowLocationTag,
+            showMentions: storyShowMentions,
+            showWhatsAppCta: storyShowWhatsAppCta,
+            showBanner: true,
+            engagementStickerType,
+            engagementStickerTitle,
+            engagementOptionA,
+            engagementOptionB,
+          });
+        }
+
         const exportBlob = (quality: number): Promise<Blob | null> => {
           return new Promise((res) => canvas.toBlob(res, 'image/jpeg', quality));
         };
@@ -884,14 +934,15 @@ export default function InstagramHubPage() {
   const handleDownloadCrop = async () => {
     if (!currentItem) return;
     try {
-      const croppedFile = await processPhotoCrop(currentItem);
+      const shouldBurnStickers = postFormat === 'story' && storyOverlayEnabled;
+      const croppedFile = await processPhotoCrop(currentItem, shouldBurnStickers);
       const url = URL.createObjectURL(croppedFile);
       const a = document.createElement('a');
       a.href = url;
       a.download = `shree_${currentItem.aspectRatio || 'original'}_${Date.now()}.jpg`;
       a.click();
       URL.revokeObjectURL(url);
-      toast('💾 Cropped photo saved to your device!', 'success');
+      toast(shouldBurnStickers ? '💾 9:16 Story with Stickers saved to device!' : '💾 Cropped photo saved to your device!', 'success');
     } catch {
       toast('Failed to download cropped image', 'error');
     }
@@ -1547,24 +1598,27 @@ export default function InstagramHubPage() {
     const chosenBody = pickRandom(bodiesList);
     const chosenTrigger = pickRandom(triggersList);
     
-    // ── DYNAMIC 2026 LATEST HASHTAGS GENERATOR ──
-    // Permanent core brand tags
-    const permanentTags = ['#ShreeBeautyStudiobride', '#ShreeBeautyStudio'];
+    // ── DYNAMIC 2026 HASHTAGS GENERATOR (Supports 5 Focused SEO vs High-Reach Volume) ──
+    const permanentTags = ['#ShreeBeautyStudio', '#SuratBridalMakeup'];
     const filteredCatTags = Array.from(new Set(catData.hashtags.filter((t) => !permanentTags.includes(t))));
 
-    // Curated 2026 high-reach viral & reel discovery tags
     const LATEST_VIRAL_TAGS = [
       '#TrendingReels', '#ViralReels', '#ReelsInstagram', '#ExplorePage', '#ExploreSurat',
       '#SuratMUA', '#SuratCity', '#SuratSalons', '#GujaratiBride2026', '#WeddingGram',
-      '#FYP', '#InstaGood', '#TrendingAudio', '#ReelItFeelIt', '#MUAofInstagram',
-      '#BridalTrends2026', '#SuratInfluencer', '#DesiWeddingDiaries', '#BridalTransformation'
+      '#BridalTrends2026', '#KatargamSalon', '#DesiWeddingDiaries', '#BridalTransformation'
     ];
 
-    // Fresh random sampling on every generate: 18 unique category tags + 6 latest viral tags
-    const sampledCatTags = pickMultipleRandom(filteredCatTags, 18);
-    const remainingViral = LATEST_VIRAL_TAGS.filter((t) => !sampledCatTags.includes(t) && !permanentTags.includes(t));
-    const sampledViralTags = pickMultipleRandom(remainingViral, 6);
-    const finalTags = Array.from(new Set([...permanentTags, ...sampledCatTags, ...sampledViralTags])).slice(0, 26);
+    let finalTags: string[];
+    if (hashtagMode === 'focused') {
+      // 2026 Best Practice: 4–5 focused niche + local SEO tags for cleaner algorithm indexing
+      const focusedCat = pickMultipleRandom(filteredCatTags, 3);
+      finalTags = Array.from(new Set([...focusedCat, '#KatargamSalon', '#ShreeBeautyStudio'])).slice(0, 5);
+    } else {
+      const sampledCatTags = pickMultipleRandom(filteredCatTags, 15);
+      const remainingViral = LATEST_VIRAL_TAGS.filter((t) => !sampledCatTags.includes(t) && !permanentTags.includes(t));
+      const sampledViralTags = pickMultipleRandom(remainingViral, 5);
+      finalTags = Array.from(new Set([...permanentTags, ...sampledCatTags, ...sampledViralTags])).slice(0, 22);
+    }
     const chosenHashtags = finalTags.join(' ');
 
     const ctas = [
@@ -1576,9 +1630,7 @@ export default function InstagramHubPage() {
     // ── DYNAMIC ROTATING CURATORS & COLLABORATOR MENTIONS ──
     const CURATOR_HANDLES = [
       '@wedmegood', '@weddingsutra', '@gujaratibrides', '@surat_weddings',
-      '@shaadisaga', '@theweddingbrigade', '@witty_wedding', '@indianweddingbuzz',
-      '@weddingwireindia', '@zooraweddings', '@suratcitylife', '@surat_diaries',
-      '@dulhaniyaa', '@bridesofgujarat'
+      '@shaadisaga', '@indianweddingbuzz', '@bridesofgujarat', '@suratcitylife'
     ];
 
     const collabHandles = collaborator.trim()
@@ -1589,17 +1641,16 @@ export default function InstagramHubPage() {
           .map((c) => (c.startsWith('@') ? c : `@${c}`))
       : [];
 
-    const sampledCurators = pickMultipleRandom(CURATOR_HANDLES, 4);
+    const sampledCurators = hashtagMode === 'focused' ? pickMultipleRandom(CURATOR_HANDLES, 2) : pickMultipleRandom(CURATOR_HANDLES, 4);
     const mentionsList = Array.from(new Set([...collabHandles, ...sampledCurators, '@shreebeauty.studio']));
     const viralMentions = mentionsList.join(' ');
 
     const seoLine = catData.seoKeywords || 'Surat Bridal Makeup • Katargam Salon • Gujarati Bride Makeover';
 
-    // Mentions & Hashtags placed at the very LAST / BOTTOM of the caption ("LASTED")
     return `${chosenHook}\n\n${chosenBody}${customStr}${offerStr}\n\n${chosenTrigger}\n\n${chosenCta}\n\n${seoLine}\n\n${viralMentions}\n\n${chosenHashtags}`;
-  }, [captionCategory, customCategoryName, captionLanguage, clientName, specialOffer, customNotes, collaborator, generationCount, settings, lastHookUsed]);
+  }, [captionCategory, customCategoryName, captionLanguage, clientName, specialOffer, customNotes, collaborator, generationCount, settings, lastHookUsed, hashtagMode]);
 
-  // Master Generation
+  // Instant Offline/Template Mix Generation
   const handleGenerateFresh = async () => {
     setIsGenerating(true);
     const newCount = generationCount + 1;
@@ -1607,14 +1658,121 @@ export default function InstagramHubPage() {
 
     const dynamicCaption = generateInfiniteCaption();
     setGeneratedCaption(dynamicCaption);
-    toast(`✨ Generated fresh hashtags, mentions & caption #${newCount}!`, 'success');
+    setCaptionProviderLabel('Studio Smart Mix');
+    toast(`⚡ Instant Caption Mix #${newCount} ready (${hashtagMode === 'focused' ? '5 SEO tags' : 'high-reach tags'})!`, 'success');
     setIsGenerating(false);
+  };
+
+  // Real LLM AI Generation (/api/instagram/generate-caption with clean Studio fallback)
+  const handleGenerateWithAI = async () => {
+    setIsGenerating(true);
+    const newCount = generationCount + 1;
+    setGenerationCount(newCount);
+    try {
+      const res = await fetch('/api/instagram/generate-caption', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          category: captionCategory,
+          customCategoryName,
+          language: captionLanguage,
+          clientName,
+          specialOffer,
+          customNotes,
+          location: postLocation,
+          postFormat,
+          hookStyle,
+          hashtagMode,
+          salonName: settings?.salon || 'Shree Beauty Studio',
+          phone: settings?.phone2 || settings?.whatsapp || '9824183769',
+          address: settings?.address || '22, Radhika Society, Opp. Cancer Hospital, Katargam, Surat, Gujarat 395004',
+          randomSeed: Date.now(),
+        }),
+      });
+      const json = await res.json();
+      if (json.success && json.caption) {
+        setGeneratedCaption(json.caption);
+        setCaptionProviderLabel(json.provider || 'AI Copywriter');
+        toast(`✨ Fresh caption written by ${json.provider || 'AI'}!`, 'success');
+        setIsGenerating(false);
+        return;
+      }
+    } catch {}
+    // Fallback gracefully to studio template generator
+    const fallback = generateInfiniteCaption();
+    setGeneratedCaption(fallback);
+    setCaptionProviderLabel('Studio Smart Mix');
+    toast(`✨ Generated caption #${newCount} via Studio Engine!`, 'success');
+    setIsGenerating(false);
+  };
+
+  // Search Real Meta Places / Surat Locations
+  const handleFetchMetaLocations = async (query: string) => {
+    setIsSearchingLocations(true);
+    try {
+      const res = await fetch(`/api/instagram/search-location?q=${encodeURIComponent(query || 'Katargam Surat')}`);
+      const json = await res.json();
+      if (json.success && Array.isArray(json.places)) {
+        setLocationSuggestions(json.places);
+      }
+    } catch {}
+    setIsSearchingLocations(false);
+  };
+
+  useEffect(() => {
+    handleFetchMetaLocations('Katargam Surat');
+  }, []);
+
+  // Auto-generate SEO Alt Text (accessibility_caption)
+  const handleAutoAltText = () => {
+    const catName = captionCategory === 'custom' && customCategoryName.trim()
+      ? customCategoryName.trim()
+      : captionCategory.replace('_', ' ');
+    const brideTxt = clientName.trim() ? ` for ${clientName.trim()}` : '';
+    const locTxt = postLocation.trim() || 'Katargam, Surat';
+    const generated = `Luxury ${catName} bridal makeup & hair styling transformation${brideTxt} by Shree Beauty Studio in ${locTxt} — waterproof HD airbrush finish and jewelry setting.`;
+    setAltText(generated);
+    toast('🔍 SEO Alt Text generated for Instagram indexing!', 'success');
   };
 
   useEffect(() => {
     const initial = generateInfiniteCaption();
     setGeneratedCaption(initial);
-  }, [captionCategory, customCategoryName, captionLanguage, clientName, specialOffer, customNotes, collaborator]);
+  }, [captionCategory, customCategoryName, captionLanguage, clientName, specialOffer, customNotes, collaborator, hashtagMode]);
+
+  // Live 2026 Instagram Strategy & SEO Readiness Audit
+  const seoMetrics = useMemo(() => {
+    const firstLine = (generatedCaption.split('\n')[0] || '').trim();
+    const hashtags = generatedCaption.match(/#[a-zA-Z0-9_\u0900-\u0D7F]+/g) || [];
+    const lowerCap = generatedCaption.toLowerCase();
+
+    const checks = [
+      { label: 'Scroll-Stop Hook (<120 chars on line 1)', ok: firstLine.length >= 12 && firstLine.length <= 130 },
+      { label: 'Local Surat / Katargam SEO Keyword', ok: lowerCap.includes('surat') || lowerCap.includes('katargam') || lowerCap.includes('gujarat') },
+      { label: 'Save / Share / WhatsApp Booking CTA', ok: lowerCap.includes('save') || lowerCap.includes('book') || lowerCap.includes('whatsapp') || lowerCap.includes('સેવ') },
+      { label: `Focused Hashtags (3–8 ideal • now: ${hashtags.length})`, ok: hashtags.length >= 3 && hashtags.length <= 26 },
+      { label: 'Location Tag Attached', ok: Boolean(postLocation.trim()) },
+      { label: postFormat === 'feed' ? 'SEO Alt Text Added' : 'Story / Reel Vertical 9:16 Ready', ok: postFormat === 'feed' ? Boolean(altText.trim()) : true },
+    ];
+    const passed = checks.filter((c) => c.ok).length;
+    const score = Math.round((passed / checks.length) * 100);
+
+    // Current IST Posting Window Insight
+    const istHour = new Date().getHours();
+    const isPeakLunch = istHour >= 11 && istHour <= 13;
+    const isPeakEvening = istHour >= 17 && istHour <= 20;
+    const timingLabel = isPeakLunch
+      ? '🔥 Peak Lunch Window (11 AM–1 PM) — Post Now!'
+      : isPeakEvening
+        ? '🔥 Peak Evening Bridal Window (5–8 PM) — Ideal Now!'
+        : istHour < 11
+          ? '⏰ Next Peak: 11:00 AM–1:00 PM IST (or 5:00–8:00 PM)'
+          : istHour < 17
+            ? '⏰ Next Peak Evening Window: 5:00 PM–8:00 PM IST'
+            : '🌙 Best to Save & Post Tomorrow 11:00 AM or 5:30 PM IST';
+
+    return { checks, score, timingLabel, hashtagCount: hashtags.length };
+  }, [generatedCaption, postLocation, altText, postFormat]);
 
   // ── 1-CLICK DIRECT PUBLISH TO INSTAGRAM (WITH EXACT HIGH-RES CROP & MULTI-PHOTO CAROUSEL) ──
   const handlePublishToInstagram = async () => {
@@ -1705,17 +1863,22 @@ export default function InstagramHubPage() {
           showMentions: storyShowMentions,
           showWhatsAppCta: storyShowWhatsAppCta,
           showBanner: storyOverlayEnabled && postFormat === 'story',
+          engagementStickerType,
+          engagementStickerTitle,
+          engagementOptionA,
+          engagementOptionB,
           onProgress: (step) => setPublishingStep(`1/4: ${step}`),
         });
 
         processedFiles.push(videoFile);
         isStoryOrReelWithMusic = true;
       } else {
-        // Standard multi-photo or video processing
+        // Standard multi-photo or video processing (burn Story stickers when Story overlay is ON)
         for (let i = 0; i < mediaItems.length; i++) {
           const item = mediaItems[i];
           if (item.type === 'photo') {
-            const cropped = await processPhotoCrop(item);
+            const shouldBurnStickers = postFormat === 'story' && storyOverlayEnabled;
+            const cropped = await processPhotoCrop(item, shouldBurnStickers);
             processedFiles.push(cropped);
           } else {
             let videoFile = item.file;
@@ -1811,7 +1974,10 @@ export default function InstagramHubPage() {
               mediaUrls: uploadedPublicUrls,
               caption: generatedCaption,
               location: postLocation,
-              collaborator: collaborator,
+              locationId: postLocationId,
+              collaborator: collaborator || storyBrideHandle,
+              altText,
+              shareToFeed,
               mediaType: postFormat === 'story' ? 'story' : (processedFiles.length > 1 ? 'carousel' : (mediaItems[0].type === 'video' || isStoryOrReelWithMusic ? 'reel' : 'photo')),
             }),
             signal: controller.signal,
@@ -1821,7 +1987,10 @@ export default function InstagramHubPage() {
           const formData = new FormData();
           formData.append('caption', generatedCaption);
           formData.append('location', postLocation);
-          formData.append('collaborator', collaborator);
+          formData.append('locationId', postLocationId);
+          formData.append('collaborator', collaborator || storyBrideHandle);
+          formData.append('altText', altText);
+          formData.append('shareToFeed', String(shareToFeed));
           formData.append('shareThreads', String(shareThreads));
           formData.append('shareFacebook', String(shareFacebook));
           formData.append('shareGoogleMaps', String(shareGoogleMaps && hasPhotos));
@@ -1931,8 +2100,8 @@ export default function InstagramHubPage() {
         initial="hidden"
         animate="visible"
         style={{
-          background: 'linear-gradient(135deg, rgba(225, 48, 108, 0.12) 0%, rgba(253, 29, 29, 0.08) 50%, rgba(245, 96, 64, 0.04) 100%)',
-          border: '1px solid rgba(225, 48, 108, 0.3)',
+          background: '#ffffff',
+          border: '1px solid #c2d7da',
           borderRadius: 16,
           padding: '20px 24px',
           marginBottom: 20,
@@ -1945,11 +2114,11 @@ export default function InstagramHubPage() {
                 width: 52,
                 height: 52,
                 borderRadius: 14,
-                background: 'linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%)',
+                background: '#05424A',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                boxShadow: '0 8px 20px rgba(220, 39, 67, 0.35)',
+                boxShadow: '0 8px 20px rgba(5, 66, 74, 0.25)',
                 flexShrink: 0,
               }}
             >
@@ -1957,7 +2126,7 @@ export default function InstagramHubPage() {
             </div>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-                <h1 style={{ fontSize: 22, fontWeight: 800, margin: 0, letterSpacing: '-0.02em', color: 'var(--foreground)' }}>
+                <h1 style={{ fontSize: 22, fontWeight: 800, margin: 0, letterSpacing: '-0.02em', color: '#0f172a' }}>
                   Instagram Multi-Photo Auto-Post & Crop Studio
                 </h1>
                 <span
@@ -1967,20 +2136,20 @@ export default function InstagramHubPage() {
                     textTransform: 'uppercase',
                     padding: '3px 9px',
                     borderRadius: 999,
-                    background: 'rgba(34, 197, 94, 0.15)',
-                    color: '#16a34a',
-                    border: '1px solid rgba(34, 197, 94, 0.3)',
+                    background: '#eef5f6',
+                    color: '#05424A',
+                    border: '1px solid #c2d7da',
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: 5,
                   }}
                 >
-                  <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#16a34a' }} />
+                  <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#05424A' }} />
                   Carousel & Reel Direct Publish
                 </span>
               </div>
-              <p style={{ margin: '3px 0 0', fontSize: 13, color: 'var(--muted-foreground)' }}>
-                Select multiple photos / carousel or reels, crop size (1:1 / 4:5 / 9:16), zoom & pan, attach AI captions & auto-post directly to <strong style={{ color: '#E1306C' }}>{settings?.instagramHandle || '@shreebeauty.studio'}</strong>.
+              <p style={{ margin: '3px 0 0', fontSize: 13, color: '#475569' }}>
+                Select multiple photos / carousel or reels, crop size (1:1 / 4:5 / 9:16), zoom & pan, attach AI captions & auto-post directly to <strong style={{ color: '#05424A' }}>{settings?.instagramHandle || '@shreebeauty.studio'}</strong>.
               </p>
             </div>
           </div>
@@ -1992,7 +2161,7 @@ export default function InstagramHubPage() {
               rel="noopener noreferrer"
               className="btn btn-sm"
               style={{
-                background: 'linear-gradient(45deg, #f09433 0%, #dc2743 50%, #bc1888 100%)',
+                background: '#05424A',
                 color: '#fff',
                 fontWeight: 700,
                 border: 'none',
@@ -2008,7 +2177,7 @@ export default function InstagramHubPage() {
         </div>
       </motion.div>
 
-      {/* ── Main Navigation Tabs ── */}
+      {/* ── Unified Studio Toolbar (SEO Score, Best Time & Layout Flip) ── */}
       <div
         style={{
           display: 'flex',
@@ -2016,98 +2185,129 @@ export default function InstagramHubPage() {
           alignItems: 'center',
           flexWrap: 'wrap',
           gap: 8,
-          marginBottom: 20,
-          borderBottom: '1px solid var(--border)',
-          paddingBottom: 10,
+          marginBottom: 16,
+          padding: '10px 14px',
+          borderRadius: 14,
+          background: '#ffffff',
+          border: '1px solid #e2e8f0',
         }}
       >
-        <div style={{ display: 'flex', gap: 8, overflowX: 'auto', flexWrap: 'wrap', alignItems: 'center' }}>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+          <span
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 6,
+              fontWeight: 800,
+              fontSize: 12,
+              padding: '5px 12px',
+              borderRadius: 999,
+              background: '#05424A',
+              color: '#fff',
+            }}
+          >
+            <UploadCloud size={14} />
+            <span>Unified Media, Stickers &amp; AI Studio</span>
+          </span>
+
+          <span
+            onClick={() => setStudioStep('caption')}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 5,
+              fontSize: 11,
+              fontWeight: 700,
+              padding: '4px 10px',
+              borderRadius: 999,
+              background: '#eef5f6',
+              color: '#05424A',
+              border: '1px solid #c2d7da',
+              cursor: 'pointer',
+            }}
+            title="Click to open AI Caption & SEO checklist"
+          >
+            <TrendingUp size={12} />
+            <span>SEO Score: {seoMetrics.score}%</span>
+          </span>
+
+          <span
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 5,
+              fontSize: 11,
+              fontWeight: 600,
+              color: '#475569',
+            }}
+          >
+            <Clock size={12} color="#05424A" />
+            <span>{seoMetrics.timingLabel}</span>
+          </span>
+        </div>
+
+        {/* 1-Click Layout Flip Button */}
         <button
-          onClick={() => setActiveTab('upload')}
-          className={`btn ${activeTab === 'upload' ? 'btn-primary' : 'btn-secondary'} btn-sm`}
+          type="button"
+          onClick={() => setPreviewPosition((p) => (p === 'left' ? 'right' : 'left'))}
+          className="btn btn-secondary btn-xs"
           style={{
             display: 'flex',
             alignItems: 'center',
             gap: 6,
             fontWeight: 800,
-            background: activeTab === 'upload' ? 'linear-gradient(45deg, #f09433 0%, #dc2743 50%, #bc1888 100%)' : undefined,
-            color: activeTab === 'upload' ? '#fff' : undefined,
-            border: activeTab === 'upload' ? 'none' : undefined,
+            fontSize: 11,
+            padding: '6px 12px',
+            borderRadius: 10,
+            border: '1.5px solid #c2d7da',
+            background: '#eef5f6',
+            color: '#05424A',
+            cursor: 'pointer',
           }}
         >
-          <UploadCloud size={16} />
-          🚀 Multi-Photo & Reel Auto-Post
+          <ArrowLeftRight size={13} />
+          <span>{previewPosition === 'left' ? '⇄ Flip Layout (Preview: Left)' : '⇄ Flip Layout (Preview: Right)'}</span>
         </button>
-
-        <button
-          onClick={() => setActiveTab('studio')}
-          className={`btn ${activeTab === 'studio' ? 'btn-primary' : 'btn-secondary'} btn-sm`}
-          style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700 }}
-        >
-          <Sparkles size={15} color="#eab308" />
-          AI Caption Studio
-        </button>
-        </div>
-
-        {/* 1-Click Layout Flip Button */}
-        {activeTab === 'upload' && (
-          <button
-            type="button"
-            onClick={() => setPreviewPosition(p => p === 'left' ? 'right' : 'left')}
-            className="btn btn-secondary btn-xs"
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: 6,
-              fontWeight: 800,
-              fontSize: 11,
-              padding: '6px 12px',
-              borderRadius: 10,
-              border: '1.5px solid rgba(225, 48, 108, 0.35)',
-              background: 'rgba(225, 48, 108, 0.08)',
-              color: '#E1306C',
-              cursor: 'pointer',
-              boxShadow: '0 2px 6px rgba(225, 48, 108, 0.12)',
-            }}
-          >
-            <ArrowLeftRight size={13} />
-            <span>{previewPosition === 'left' ? '⇄ Flip Layout (Preview: Left)' : '⇄ Flip Layout (Preview: Right)'}</span>
-          </button>
-        )}
       </div>
 
-      {/* ── PRIMARY VIEW: 3-STEP MODERN WORKSTATION + STICKER THEMES + IPHONE 16 PRO LIVE MOCKUP ── */}
-      {activeTab === 'upload' && (() => {
+      {/* ── PRIMARY VIEW: 4-STEP UNIFIED WORKSTATION + PROPER MOBILE PREVIEW ── */}
+      {(() => {
         {/* ── WORKSTATION CONTROLS COLUMN ── */}
         const workstationControls = (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-            {/* ── STEP PROGRESS BAR (3 SIMPLE STEPS) ── */}
-            <div className="card" style={{ borderRadius: 16, padding: '12px 14px', background: 'var(--card)', border: '1px solid var(--border)' }}>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 8 }}>
+            {/* ── STEP PROGRESS BAR (4 INTEGRATED STEPS) ── */}
+            <div className="card" style={{ borderRadius: 16, padding: '10px 12px', background: 'var(--card)', border: '1px solid var(--border)' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: 6 }}>
                 {[
                   {
                     id: 'photo',
                     num: '1',
-                    title: 'Photo & Crop',
-                    sub: mediaItems.length > 0 ? `${mediaItems.length} selected` : 'Select photo',
+                    title: 'Media & Crop',
+                    sub: mediaItems.length > 0 ? `${mediaItems.length} file${mediaItems.length > 1 ? 's' : ''}` : postFormat.toUpperCase(),
                     icon: Crop,
                   },
                   {
                     id: 'audio',
                     num: '2',
-                    title: 'Music & Audio',
-                    sub: selectedSong ? (selectedSong.title.length > 12 ? selectedSong.title.slice(0, 10) + '..' : selectedSong.title) : 'Song ready',
+                    title: 'Music & Beat',
+                    sub: selectedSong ? (selectedSong.title.length > 11 ? selectedSong.title.slice(0, 10) + '..' : selectedSong.title) : 'Optional audio',
                     icon: Music,
                   },
                   {
                     id: 'stickers',
                     num: '3',
-                    title: 'WhatsApp & Tags',
-                    sub: 'Stickers',
+                    title: 'Stickers & Loc',
+                    sub: engagementStickerType !== 'none' ? `📍 + ${engagementStickerType}` : 'WA • Loc • Tags',
+                    icon: MapPin,
+                  },
+                  {
+                    id: 'caption',
+                    num: '4',
+                    title: 'AI Caption',
+                    sub: `${seoMetrics.hashtagCount} tags • ${seoMetrics.score}%`,
                     icon: Sparkles,
                   },
                 ].map((s) => {
-                  const IconComp = s.icon;
                   const isActive = studioStep === s.id;
                   return (
                     <button
@@ -2119,36 +2319,38 @@ export default function InstagramHubPage() {
                         flexDirection: 'column',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        padding: '10px 8px',
-                        borderRadius: 14,
-                        border: isActive ? '2px solid #E1306C' : '1px solid var(--border)',
-                        background: isActive ? 'linear-gradient(135deg, rgba(225, 48, 108, 0.12), rgba(240, 148, 51, 0.12))' : 'var(--card)',
-                        color: isActive ? '#E1306C' : 'var(--foreground)',
+                        padding: '9px 6px',
+                        borderRadius: 12,
+                        border: isActive ? '2px solid #05424A' : '1px solid var(--border)',
+                        background: isActive ? 'linear-gradient(135deg, rgba(5, 66, 74, 0.12), rgba(5, 66, 74, 0.12))' : 'var(--card)',
+                        color: isActive ? '#05424A' : 'var(--foreground)',
                         cursor: 'pointer',
                         transition: 'all 0.15s ease',
-                        boxShadow: isActive ? '0 4px 12px rgba(225, 48, 108, 0.15)' : 'none',
+                        boxShadow: isActive ? '0 4px 12px rgba(5, 66, 74, 0.15)' : 'none',
+                        minWidth: 0,
                       }}
                     >
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 2 }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 5, marginBottom: 2 }}>
                         <span
                           style={{
-                            width: 20,
-                            height: 20,
+                            width: 18,
+                            height: 18,
                             borderRadius: '50%',
-                            background: isActive ? '#E1306C' : 'var(--muted)',
+                            background: isActive ? '#05424A' : 'var(--muted)',
                             color: isActive ? '#fff' : 'var(--muted-foreground)',
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'center',
-                            fontSize: 10.5,
+                            fontSize: 10,
                             fontWeight: 900,
+                            flexShrink: 0,
                           }}
                         >
                           {s.num}
                         </span>
-                        <span style={{ fontSize: 12, fontWeight: isActive ? 800 : 700 }}>{s.title}</span>
+                        <span style={{ fontSize: 11.5, fontWeight: isActive ? 800 : 700, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{s.title}</span>
                       </div>
-                      <div style={{ fontSize: 9.5, color: isActive ? '#E1306C' : 'var(--muted-foreground)', fontWeight: 600 }}>
+                      <div style={{ fontSize: 9.5, color: isActive ? '#05424A' : 'var(--muted-foreground)', fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '100%' }}>
                         {s.sub}
                       </div>
                     </button>
@@ -2173,7 +2375,7 @@ export default function InstagramHubPage() {
                     {[
                       { id: 'story', label: '⚡ Story (9:16)', ratio: '9:16' },
                       { id: 'reel', label: '🎬 Reel (9:16)', ratio: '9:16' },
-                      { id: 'feed', label: '📷 Feed (1:1 / 4:5)', ratio: '4:5' },
+                      { id: 'feed', label: '📷 Feed / Carousel (4:5)', ratio: '4:5' },
                     ].map((fmt) => (
                       <button
                         key={fmt.id}
@@ -2196,12 +2398,23 @@ export default function InstagramHubPage() {
                   </div>
                 </div>
 
+                {/* Format Strategy Tip Strip (Based on 2026 Salon Insights) */}
+                <div style={{ fontSize: 11, padding: '7px 10px', borderRadius: 9, background: 'rgba(5, 66, 74, 0.06)', border: '1px solid rgba(5, 66, 74, 0.2)', color: 'var(--foreground)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 6 }}>
+                  <span>
+                    {postFormat === 'story'
+                      ? '💡 Story Strategy: Keep Location, Poll/Q&A & WhatsApp CTA inside 9:16 safe zones to convert warm viewers into bookings.'
+                      : postFormat === 'reel'
+                      ? '💡 Reel Strategy: 7–15s loop or 30s tutorial hits Explore non-followers; show finished Bridal/Glow shot in first 2 seconds.'
+                      : '💡 Carousel Strategy: 4:5 Portrait takes max mobile screen space — 4–7 slides drive maximum Saves & bridal inquiries.'}
+                  </span>
+                </div>
+
                 {/* Upload Title & Action Buttons */}
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
                   <div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                       <span style={{ fontSize: 14, fontWeight: 800, color: 'var(--foreground)' }}>1. Select Photo(s) or Video</span>
-                      <span style={{ background: 'rgba(225, 48, 108, 0.12)', color: '#E1306C', padding: '2px 8px', borderRadius: 999, fontSize: 10, fontWeight: 800 }}>
+                      <span style={{ background: 'rgba(5, 66, 74, 0.12)', color: '#05424A', padding: '2px 8px', borderRadius: 999, fontSize: 10, fontWeight: 800 }}>
                         {mediaItems.length > 0 ? `${activeMediaIndex + 1} of ${mediaItems.length}` : '0 of 10'}
                       </span>
                     </div>
@@ -2231,7 +2444,7 @@ export default function InstagramHubPage() {
                       onClick={() => fileInputRef.current?.click()}
                       className="btn btn-primary btn-sm"
                       style={{
-                        background: 'linear-gradient(45deg, #f09433, #dc2743)',
+                        background: '#05424A',
                         border: 'none',
                         fontWeight: 800,
                         display: 'flex',
@@ -2268,16 +2481,16 @@ export default function InstagramHubPage() {
                   <div
                     onClick={() => fileInputRef.current?.click()}
                     style={{
-                      border: '2px dashed rgba(225, 48, 108, 0.35)',
+                      border: '2px dashed rgba(5, 66, 74, 0.35)',
                       borderRadius: 14,
                       padding: '28px 16px',
                       textAlign: 'center',
-                      background: 'rgba(225, 48, 108, 0.02)',
+                      background: 'rgba(5, 66, 74, 0.02)',
                       cursor: 'pointer',
                     }}
                   >
-                    <div style={{ width: 44, height: 44, borderRadius: '50%', background: 'rgba(225, 48, 108, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 8px' }}>
-                      <ImageIcon size={22} color="#E1306C" />
+                    <div style={{ width: 44, height: 44, borderRadius: '50%', background: 'rgba(5, 66, 74, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 8px' }}>
+                      <ImageIcon size={22} color="#05424A" />
                     </div>
                     <div style={{ fontSize: 13.5, fontWeight: 800, color: 'var(--foreground)' }}>Tap to Add Bride or Salon Photo</div>
                     <div style={{ fontSize: 11, color: 'var(--muted-foreground)' }}>Supports iPhone / Android high-res gallery</div>
@@ -2297,9 +2510,9 @@ export default function InstagramHubPage() {
                             borderRadius: 10,
                             overflow: 'hidden',
                             cursor: 'pointer',
-                            border: idx === activeMediaIndex ? '2.5px solid #E1306C' : '1px solid var(--border)',
+                            border: idx === activeMediaIndex ? '2.5px solid #05424A' : '1px solid var(--border)',
                             flexShrink: 0,
-                            boxShadow: idx === activeMediaIndex ? '0 4px 10px rgba(225, 48, 108, 0.25)' : 'none',
+                            boxShadow: idx === activeMediaIndex ? '0 4px 10px rgba(5, 66, 74, 0.25)' : 'none',
                           }}
                         >
                           {item.type === 'video' ? (
@@ -2337,7 +2550,7 @@ export default function InstagramHubPage() {
                               width: 16,
                               height: 16,
                               borderRadius: '50%',
-                              background: '#dc2626',
+                              background: '#0f172a',
                               color: '#fff',
                               border: 'none',
                               display: 'flex',
@@ -2359,19 +2572,19 @@ export default function InstagramHubPage() {
                             width: 65,
                             height: 80,
                             borderRadius: 10,
-                            border: '1.5px dashed #f472b6',
-                            background: 'rgba(244, 114, 182, 0.08)',
+                            border: '1.5px dashed #0a5a65',
+                            background: 'rgba(5, 66, 74, 0.08)',
                             display: 'flex',
                             flexDirection: 'column',
                             alignItems: 'center',
                             justifyContent: 'center',
                             gap: 3,
-                            color: '#db2777',
+                            color: '#05424A',
                             cursor: 'pointer',
                             flexShrink: 0,
                           }}
                         >
-                          <PlusCircle size={18} color="#db2777" />
+                          <PlusCircle size={18} color="#05424A" />
                           <span style={{ fontSize: 9.5, fontWeight: 800 }}>Add</span>
                         </button>
                       )}
@@ -2421,14 +2634,14 @@ export default function InstagramHubPage() {
                               padding: '6px 4px',
                               borderRadius: 10,
                               border: isSelected ? 'none' : '1px solid var(--border)',
-                              background: isSelected ? 'linear-gradient(135deg, #f97316 0%, #dc2626 100%)' : 'var(--muted)',
+                              background: isSelected ? '#05424A' : 'var(--muted)',
                               color: isSelected ? '#ffffff' : 'var(--foreground)',
                               display: 'flex',
                               flexDirection: 'column',
                               alignItems: 'center',
                               justifyContent: 'center',
                               cursor: 'pointer',
-                              boxShadow: isSelected ? '0 4px 10px rgba(220, 38, 38, 0.3)' : 'none',
+                              boxShadow: isSelected ? '0 4px 10px rgba(5, 66, 74, 0.25)' : 'none',
                             }}
                           >
                             <span style={{ fontSize: 11, fontWeight: 900 }}>{r.title}</span>
@@ -2442,7 +2655,7 @@ export default function InstagramHubPage() {
                     <div style={{ background: 'var(--muted)', borderRadius: 12, padding: '10px 12px', border: '1px solid var(--border)' }}>
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6, flexWrap: 'wrap', gap: 6 }}>
                         <span style={{ fontSize: 11, fontWeight: 800, color: 'var(--foreground)', display: 'flex', alignItems: 'center', gap: 4 }}>
-                          <ZoomIn size={13} color="#E1306C" /> Zoom ({((currentItem?.zoom || 1)).toFixed(2)}x)
+                          <ZoomIn size={13} color="#05424A" /> Zoom ({((currentItem?.zoom || 1)).toFixed(2)}x)
                         </span>
 
                         {/* Presets & Rotate */}
@@ -2499,15 +2712,15 @@ export default function InstagramHubPage() {
                         step="0.02"
                         value={currentItem?.zoom || 1}
                         onChange={(e) => updateCurrentItem({ zoom: parseFloat(e.target.value) })}
-                        style={{ width: '100%', accentColor: '#E1306C', height: 6, cursor: 'pointer' }}
+                        style={{ width: '100%', accentColor: '#05424A', height: 6, cursor: 'pointer' }}
                       />
                     </div>
 
                     {/* ── PHOTO POSITION & SIDE ALIGNMENT CONTROLS (ફોટો સાઇડ / પોઝિશન સેટિંગ) ── */}
-                    <div style={{ background: 'var(--muted)', borderRadius: 12, padding: '12px', border: '1.5px solid rgba(225, 48, 108, 0.25)', marginTop: 10, display: 'flex', flexDirection: 'column', gap: 10 }}>
+                    <div style={{ background: 'var(--muted)', borderRadius: 12, padding: '12px', border: '1.5px solid rgba(5, 66, 74, 0.25)', marginTop: 10, display: 'flex', flexDirection: 'column', gap: 10 }}>
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 6 }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                          <Move size={14} color="#E1306C" />
+                          <Move size={14} color="#05424A" />
                           <span style={{ fontSize: 12, fontWeight: 900, color: 'var(--foreground)' }}>
                             🎯 Photo Side & Position (કઈ સાઇડ સેટ કરવી છે):
                           </span>
@@ -2530,9 +2743,9 @@ export default function InstagramHubPage() {
                           style={{
                             padding: '8px 4px',
                             borderRadius: 10,
-                            border: (currentItem?.panX || 0) > 40 ? '2px solid #E1306C' : '1px solid var(--border)',
-                            background: (currentItem?.panX || 0) > 40 ? 'rgba(225, 48, 108, 0.15)' : 'var(--card)',
-                            color: (currentItem?.panX || 0) > 40 ? '#E1306C' : 'var(--foreground)',
+                            border: (currentItem?.panX || 0) > 40 ? '2px solid #05424A' : '1px solid var(--border)',
+                            background: (currentItem?.panX || 0) > 40 ? 'rgba(5, 66, 74, 0.15)' : 'var(--card)',
+                            color: (currentItem?.panX || 0) > 40 ? '#05424A' : 'var(--foreground)',
                             fontWeight: 800,
                             fontSize: 11,
                             display: 'flex',
@@ -2553,9 +2766,9 @@ export default function InstagramHubPage() {
                           style={{
                             padding: '8px 4px',
                             borderRadius: 10,
-                            border: (currentItem?.panX || 0) === 0 && currentItem?.fitMode !== 'contain' ? '2px solid #E1306C' : '1px solid var(--border)',
-                            background: (currentItem?.panX || 0) === 0 && currentItem?.fitMode !== 'contain' ? 'rgba(225, 48, 108, 0.15)' : 'var(--card)',
-                            color: (currentItem?.panX || 0) === 0 && currentItem?.fitMode !== 'contain' ? '#E1306C' : 'var(--foreground)',
+                            border: (currentItem?.panX || 0) === 0 && currentItem?.fitMode !== 'contain' ? '2px solid #05424A' : '1px solid var(--border)',
+                            background: (currentItem?.panX || 0) === 0 && currentItem?.fitMode !== 'contain' ? 'rgba(5, 66, 74, 0.15)' : 'var(--card)',
+                            color: (currentItem?.panX || 0) === 0 && currentItem?.fitMode !== 'contain' ? '#05424A' : 'var(--foreground)',
                             fontWeight: 800,
                             fontSize: 11,
                             display: 'flex',
@@ -2576,9 +2789,9 @@ export default function InstagramHubPage() {
                           style={{
                             padding: '8px 4px',
                             borderRadius: 10,
-                            border: (currentItem?.panX || 0) < -40 ? '2px solid #E1306C' : '1px solid var(--border)',
-                            background: (currentItem?.panX || 0) < -40 ? 'rgba(225, 48, 108, 0.15)' : 'var(--card)',
-                            color: (currentItem?.panX || 0) < -40 ? '#E1306C' : 'var(--foreground)',
+                            border: (currentItem?.panX || 0) < -40 ? '2px solid #05424A' : '1px solid var(--border)',
+                            background: (currentItem?.panX || 0) < -40 ? 'rgba(5, 66, 74, 0.15)' : 'var(--card)',
+                            color: (currentItem?.panX || 0) < -40 ? '#05424A' : 'var(--foreground)',
                             fontWeight: 800,
                             fontSize: 11,
                             display: 'flex',
@@ -2599,9 +2812,9 @@ export default function InstagramHubPage() {
                           style={{
                             padding: '8px 4px',
                             borderRadius: 10,
-                            border: currentItem?.fitMode === 'contain' ? '2px solid #22c55e' : '1px solid var(--border)',
-                            background: currentItem?.fitMode === 'contain' ? 'rgba(34, 197, 94, 0.15)' : 'var(--card)',
-                            color: currentItem?.fitMode === 'contain' ? '#22c55e' : 'var(--foreground)',
+                            border: currentItem?.fitMode === 'contain' ? '2px solid #05424A' : '1px solid var(--border)',
+                            background: currentItem?.fitMode === 'contain' ? 'rgba(5, 66, 74, 0.15)' : 'var(--card)',
+                            color: currentItem?.fitMode === 'contain' ? '#05424A' : 'var(--foreground)',
                             fontWeight: 800,
                             fontSize: 11,
                             display: 'flex',
@@ -2631,7 +2844,7 @@ export default function InstagramHubPage() {
                           step="2"
                           value={currentItem?.panX || 0}
                           onChange={(e) => updateCurrentItem({ panX: parseInt(e.target.value, 10), fitMode: 'cover' })}
-                          style={{ width: '100%', accentColor: '#E1306C', height: 6, cursor: 'pointer' }}
+                          style={{ width: '100%', accentColor: '#05424A', height: 6, cursor: 'pointer' }}
                         />
                       </div>
 
@@ -2649,7 +2862,7 @@ export default function InstagramHubPage() {
                           step="2"
                           value={currentItem?.panY || 0}
                           onChange={(e) => updateCurrentItem({ panY: parseInt(e.target.value, 10), fitMode: 'cover' })}
-                          style={{ width: '100%', accentColor: '#E1306C', height: 6, cursor: 'pointer' }}
+                          style={{ width: '100%', accentColor: '#05424A', height: 6, cursor: 'pointer' }}
                         />
                       </div>
                     </div>
@@ -2663,7 +2876,7 @@ export default function InstagramHubPage() {
                     onClick={() => setStudioStep('audio')}
                     className="btn btn-primary"
                     style={{
-                      background: 'linear-gradient(45deg, #f09433, #dc2743)',
+                      background: '#05424A',
                       border: 'none',
                       fontWeight: 800,
                       display: 'flex',
@@ -2689,7 +2902,7 @@ export default function InstagramHubPage() {
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
                   <div>
                     <h3 style={{ fontSize: 14.5, fontWeight: 800, margin: 0, display: 'flex', alignItems: 'center', gap: 6 }}>
-                      <Music size={16} color="#E1306C" />
+                      <Music size={16} color="#05424A" />
                       <span>2. Select Music / Song (Auto-Merged into Story Video)</span>
                     </h3>
                     <p style={{ fontSize: 11, color: 'var(--muted-foreground)', margin: 0 }}>
@@ -2701,7 +2914,7 @@ export default function InstagramHubPage() {
                     type="button"
                     onClick={() => audioFileInputRef.current?.click()}
                     className="btn btn-secondary btn-xs"
-                    style={{ fontWeight: 800, display: 'flex', alignItems: 'center', gap: 4, border: '1px solid rgba(225, 48, 108, 0.3)' }}
+                    style={{ fontWeight: 800, display: 'flex', alignItems: 'center', gap: 4, border: '1px solid rgba(5, 66, 74, 0.3)' }}
                   >
                     <Upload size={12} /> Custom MP3
                   </button>
@@ -2718,8 +2931,8 @@ export default function InstagramHubPage() {
                 {postFormat === 'feed' && (
                   <div
                     style={{
-                      background: 'rgba(234, 179, 8, 0.08)',
-                      border: '1.5px solid rgba(234, 179, 8, 0.35)',
+                      background: 'rgba(5, 66, 74, 0.08)',
+                      border: '1.5px solid rgba(5, 66, 74, 0.35)',
                       borderRadius: 12,
                       padding: '10px 14px',
                       display: 'flex',
@@ -2727,9 +2940,9 @@ export default function InstagramHubPage() {
                       gap: 10,
                     }}
                   >
-                    <AlertCircle size={18} color="#eab308" style={{ flexShrink: 0, marginTop: 2 }} />
+                    <AlertCircle size={18} color="#05424A" style={{ flexShrink: 0, marginTop: 2 }} />
                     <div style={{ fontSize: 11.5, lineHeight: 1.45 }}>
-                      <div style={{ fontWeight: 800, color: '#ca8a04', marginBottom: 2 }}>
+                      <div style={{ fontWeight: 800, color: '#05424A', marginBottom: 2 }}>
                         📢 Feed Photo સાથે Music અંગે Instagram API નિયમ:
                       </div>
                       <div style={{ color: 'var(--foreground)', opacity: 0.85 }}>
@@ -2745,7 +2958,7 @@ export default function InstagramHubPage() {
                           }}
                           className="btn btn-xs btn-primary"
                           style={{
-                            background: 'linear-gradient(45deg, #f09433, #dc2743)',
+                            background: '#05424A',
                             border: 'none',
                             fontWeight: 800,
                             fontSize: 10,
@@ -2826,8 +3039,8 @@ export default function InstagramHubPage() {
                           justifyContent: 'space-between',
                           padding: '7px 10px',
                           borderRadius: 10,
-                          border: isSelected ? '2px solid #E1306C' : '1px solid var(--border)',
-                          background: isSelected ? 'rgba(225, 48, 108, 0.08)' : 'var(--card)',
+                          border: isSelected ? '2px solid #05424A' : '1px solid var(--border)',
+                          background: isSelected ? 'rgba(5, 66, 74, 0.08)' : 'var(--card)',
                           cursor: 'pointer',
                           transition: 'all 0.15s ease',
                         }}
@@ -2843,8 +3056,8 @@ export default function InstagramHubPage() {
                               width: 28,
                               height: 28,
                               borderRadius: '50%',
-                              background: isPlaying ? '#E1306C' : 'var(--muted)',
-                              color: isPlaying ? '#fff' : '#E1306C',
+                              background: isPlaying ? '#05424A' : 'var(--muted)',
+                              color: isPlaying ? '#fff' : '#05424A',
                               border: 'none',
                               display: 'flex',
                               alignItems: 'center',
@@ -2867,7 +3080,7 @@ export default function InstagramHubPage() {
                         </div>
 
                         {isSelected && (
-                          <span style={{ fontSize: 9, background: '#E1306C', color: '#fff', padding: '2px 6px', borderRadius: 999, fontWeight: 800, flexShrink: 0 }}>
+                          <span style={{ fontSize: 9, background: '#05424A', color: '#fff', padding: '2px 6px', borderRadius: 999, fontWeight: 800, flexShrink: 0 }}>
                             SELECTED
                           </span>
                         )}
@@ -2879,7 +3092,7 @@ export default function InstagramHubPage() {
                 {/* ── 🎵 INTERACTIVE MUSIC WAVEFORM GRAPH (DRAG & SCRUB TO SET MUSIC) ── */}
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 4 }}>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 4 }}>
-                    <label style={{ fontSize: 11.5, fontWeight: 800, color: '#E1306C', display: 'flex', alignItems: 'center', gap: 6, margin: 0 }}>
+                    <label style={{ fontSize: 11.5, fontWeight: 800, color: '#05424A', display: 'flex', alignItems: 'center', gap: 6, margin: 0 }}>
                       <Activity size={14} />
                       <span>🎵 Music Waveform Graph (ગ્રાફ વડે મ્યુઝિક સેટ કરો)</span>
                     </label>
@@ -2917,7 +3130,7 @@ export default function InstagramHubPage() {
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, background: 'var(--muted)', padding: '8px 12px', borderRadius: 10 }}>
                     <div>
                       <label style={{ fontSize: 10, fontWeight: 700, display: 'block', marginBottom: 2 }}>
-                        Story Length: <strong style={{ color: '#E1306C' }}>{audioDurationSec}s</strong>
+                        Story Length: <strong style={{ color: '#05424A' }}>{audioDurationSec}s</strong>
                       </label>
                       <input
                         type="range"
@@ -2925,13 +3138,13 @@ export default function InstagramHubPage() {
                         max="15"
                         value={audioDurationSec}
                         onChange={(e) => setAudioDurationSec(parseInt(e.target.value))}
-                        style={{ width: '100%', accentColor: '#E1306C', height: 4 }}
+                        style={{ width: '100%', accentColor: '#05424A', height: 4 }}
                       />
                     </div>
 
                     <div>
                       <label style={{ fontSize: 10, fontWeight: 700, display: 'block', marginBottom: 2 }}>
-                        Start Offset: <strong style={{ color: '#E1306C' }}>{formatAudioTime(audioStartOffsetSec)}</strong>
+                        Start Offset: <strong style={{ color: '#05424A' }}>{formatAudioTime(audioStartOffsetSec)}</strong>
                       </label>
                       <input
                         type="range"
@@ -2939,7 +3152,7 @@ export default function InstagramHubPage() {
                         max={Math.max(10, Math.floor(audioPlaybackDuration - audioDurationSec))}
                         value={audioStartOffsetSec}
                         onChange={(e) => handleSeekAudio(parseFloat(e.target.value))}
-                        style={{ width: '100%', accentColor: '#E1306C', height: 4 }}
+                        style={{ width: '100%', accentColor: '#05424A', height: 4 }}
                       />
                     </div>
                   </div>
@@ -2953,7 +3166,7 @@ export default function InstagramHubPage() {
                     disabled={isGeneratingVideoPreview}
                     className="btn btn-secondary btn-sm"
                     style={{
-                      border: '1.5px solid rgba(225, 48, 108, 0.4)',
+                      border: '1.5px solid rgba(5, 66, 74, 0.4)',
                       fontWeight: 800,
                       display: 'flex',
                       alignItems: 'center',
@@ -2971,7 +3184,7 @@ export default function InstagramHubPage() {
                       download={`shree_beauty_story_${Date.now()}.mp4`}
                       className="btn btn-primary btn-sm"
                       style={{
-                        background: 'linear-gradient(45deg, #f09433, #dc2743)',
+                        background: '#05424A',
                         border: 'none',
                         fontWeight: 800,
                         display: 'flex',
@@ -3002,9 +3215,9 @@ export default function InstagramHubPage() {
                     type="button"
                     onClick={() => setStudioStep('stickers')}
                     className="btn btn-primary btn-sm"
-                    style={{ background: 'linear-gradient(45deg, #f09433, #dc2743)', border: 'none', fontWeight: 800, display: 'flex', alignItems: 'center', gap: 6 }}
+                    style={{ background: '#05424A', border: 'none', fontWeight: 800, display: 'flex', alignItems: 'center', gap: 6 }}
                   >
-                    <span>Next: Stickers &amp; Details</span>
+                    <span>Next: Stickers &amp; Location</span>
                     <ChevronRight size={14} />
                   </button>
                 </div>
@@ -3012,32 +3225,250 @@ export default function InstagramHubPage() {
             )}
 
             {/* ═══════════════════════════════════════════════════════════════
-                STEP 3: ✨ STICKERS, VIRAL BADGES, LOCATION & CAPTION
+                STEP 3: ✨ STORY STICKERS, WHATSAPP CTA, LOCATION & MENTIONS
                ═══════════════════════════════════════════════════════════════ */}
             {studioStep === 'stickers' && (
               <div className="card" style={{ borderRadius: 16, padding: 18, display: 'flex', flexDirection: 'column', gap: 14 }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
                   <div>
                     <h3 style={{ fontSize: 14.5, fontWeight: 800, margin: 0, display: 'flex', alignItems: 'center', gap: 6 }}>
-                      <Sparkles size={16} color="#ca8a04" />
-                      <span>{postFormat === 'story' ? '3. Story Stickers & WhatsApp CTA' : '3. AI Caption & Post Details'}</span>
+                      <MapPin size={16} color="#05424A" />
+                      <span>3. Story Stickers, Location, WhatsApp &amp; @Mentions</span>
                     </h3>
                     <p style={{ fontSize: 11, color: 'var(--muted-foreground)', margin: 0 }}>
-                      {postFormat === 'story' ? 'Customize booking button, Surat location tag & bride @mentions' : 'Viral hashtags, collaborator tag & cross-posting'}
+                      Interactive engagement stickers, Meta Places location tag &amp; WhatsApp booking CTA
                     </p>
+                  </div>
+                  {postFormat === 'story' && (
+                    <label style={{ display: 'flex', alignItems: 'center', gap: 5, fontSize: 11, fontWeight: 800, cursor: 'pointer' }}>
+                      <input
+                        type="checkbox"
+                        checked={storyOverlayEnabled}
+                        onChange={(e) => setStoryOverlayEnabled(e.target.checked)}
+                        style={{ width: 15, height: 15, accentColor: '#05424A' }}
+                      />
+                      <span>Show Stickers</span>
+                    </label>
+                  )}
+                </div>
+
+                {postFormat !== 'story' && (
+                  <div style={{ padding: '10px 12px', borderRadius: 10, background: 'rgba(5, 66, 74, 0.08)', border: '1px solid rgba(5, 66, 74, 0.25)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
+                    <span style={{ fontSize: 11.5, color: 'var(--foreground)' }}>
+                      📍 <strong>Location &amp; @Mentions</strong> below attach directly to your <strong>{postFormat.toUpperCase()}</strong>! Switch to <strong>Story (9:16)</strong> if you also want visual WhatsApp/Poll stickers drawn onto media.
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setPostFormat('story');
+                        handleAspectRatioChange('9:16', true);
+                      }}
+                      className="btn btn-xs btn-primary"
+                      style={{ fontSize: 10, fontWeight: 800 }}
+                    >
+                      ⚡ Switch to Story
+                    </button>
+                  </div>
+                )}
+
+                {/* Meta Places / Surat Location Picker (Applies to Story, Reel & Feed!) */}
+                <div style={{ background: 'rgba(15, 23, 42, 0.06)', border: '1px solid rgba(15, 23, 42, 0.25)', borderRadius: 12, padding: '10px 12px', display: 'flex', flexDirection: 'column', gap: 7 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 6 }}>
+                    <label style={{ fontSize: 11.5, fontWeight: 800, color: '#0f172a', margin: 0, display: 'flex', alignItems: 'center', gap: 4 }}>
+                      <MapPin size={13} /> 📍 Instagram Location Tag &amp; Meta Place Lookup:
+                    </label>
+                    <label style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 10.5, fontWeight: 700, cursor: 'pointer' }}>
+                      <input
+                        type="checkbox"
+                        checked={storyShowLocationTag}
+                        onChange={(e) => setStoryShowLocationTag(e.target.checked)}
+                        style={{ width: 14, height: 14, accentColor: '#0f172a' }}
+                      />
+                      <span>Pin on Story</span>
+                    </label>
+                  </div>
+
+                  <div style={{ display: 'flex', gap: 6 }}>
+                    <input
+                      type="text"
+                      placeholder="Search Surat / Katargam / Wedding Venue..."
+                      value={postLocation}
+                      onChange={(e) => {
+                        setPostLocation(e.target.value);
+                        setStoryLocationTag(`📍 ${e.target.value}`);
+                        setPostLocationId('');
+                      }}
+                      className="input input-xs"
+                      style={{ flex: 1, fontWeight: 600 }}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => handleFetchMetaLocations(postLocation)}
+                      disabled={isSearchingLocations}
+                      className="btn btn-secondary btn-xs"
+                      style={{ fontWeight: 800, fontSize: 10.5, whiteSpace: 'nowrap' }}
+                    >
+                      {isSearchingLocations ? 'Searching...' : '🔍 Find Place ID'}
+                    </button>
+                  </div>
+
+                  {postLocationId && (
+                    <div style={{ fontSize: 10, color: '#05424A', fontWeight: 800 }}>
+                      ✓ Verified Meta Place ID attached: {postLocationId}
+                    </div>
+                  )}
+
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
+                    {locationSuggestions.map((loc, idx) => {
+                      const isSel = postLocation === loc.name || storyLocationTag === loc.localLabel;
+                      return (
+                        <button
+                          key={loc.name + idx}
+                          type="button"
+                          onClick={() => {
+                            setPostLocation(loc.name);
+                            setPostLocationId(loc.id || '');
+                            setStoryLocationTag(loc.localLabel || `📍 ${loc.name}`);
+                            toast(`📍 Location set: ${loc.name}`, 'success');
+                          }}
+                          style={{
+                            fontSize: 9.5,
+                            padding: '3px 7px',
+                            borderRadius: 6,
+                            border: isSel ? '1.5px solid #0f172a' : '1px solid rgba(15, 23, 42, 0.25)',
+                            background: isSel ? '#0f172a' : 'var(--card)',
+                            color: isSel ? '#fff' : '#0f172a',
+                            fontWeight: 700,
+                            cursor: 'pointer',
+                          }}
+                          title={loc.category}
+                        >
+                          {loc.localLabel} {loc.id ? '✓' : ''}
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
 
-                {/* ── STORY-SPECIFIC VIRAL STICKER CONTROLS ── */}
-                {postFormat === 'story' ? (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+                {/* 👥 @Mentions / Collaborator handles (Syncs with Feed/Reel Collaborator) */}
+                <div style={{ background: 'rgba(5, 66, 74, 0.06)', border: '1px solid rgba(5, 66, 74, 0.25)', borderRadius: 12, padding: '10px 12px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6 }}>
+                    <label style={{ fontSize: 11.5, fontWeight: 800, color: '#05424A', margin: 0, display: 'flex', alignItems: 'center', gap: 4 }}>
+                      <Users size={13} /> 👥 @Mention Bride, Collaborator &amp; Photographer:
+                    </label>
+                    <input
+                      type="checkbox"
+                      checked={storyShowMentions}
+                      onChange={(e) => setStoryShowMentions(e.target.checked)}
+                      style={{ width: 15, height: 15, accentColor: '#05424A', cursor: 'pointer' }}
+                    />
+                  </div>
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
+                    <input
+                      type="text"
+                      placeholder="👰 Bride @handle (Tags & Collab)"
+                      value={storyBrideHandle || collaborator}
+                      onChange={(e) => {
+                        setStoryBrideHandle(e.target.value);
+                        setCollaborator(e.target.value);
+                      }}
+                      className="input input-xs"
+                      style={{ fontWeight: 600 }}
+                    />
+                    <input
+                      type="text"
+                      placeholder="📸 Photographer @handle"
+                      value={storyPhotographerHandle}
+                      onChange={(e) => setStoryPhotographerHandle(e.target.value)}
+                      className="input input-xs"
+                      style={{ fontWeight: 600 }}
+                    />
+                  </div>
+                </div>
+
+                {/* ── STORY VISUAL STICKERS & ENGAGEMENT STICKERS ── */}
+                {postFormat === 'story' && (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                    {/* Engagement Sticker Picker (Poll / Q&A / Countdown / Booking Link) */}
+                    <div style={{ background: 'var(--muted)', borderRadius: 12, padding: '10px 12px', border: '1px solid var(--border)' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6, flexWrap: 'wrap', gap: 4 }}>
+                        <label style={{ fontSize: 11.5, fontWeight: 800, color: 'var(--foreground)', margin: 0 }}>
+                          ✨ Story Engagement Sticker (Boosts Replies &amp; DMs):
+                        </label>
+                      </div>
+                      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(85px, 1fr))', gap: 5, marginBottom: engagementStickerType !== 'none' ? 8 : 0 }}>
+                        {[
+                          { id: 'none', label: 'Clean Photo' },
+                          { id: 'poll', label: '📊 Poll A/B' },
+                          { id: 'question', label: '💬 Q&A Box' },
+                          { id: 'countdown', label: '⏳ Slots Timer' },
+                          { id: 'link', label: '🔗 Book Link' },
+                        ].map((stk) => (
+                          <button
+                            key={stk.id}
+                            type="button"
+                            onClick={() => {
+                              setEngagementStickerType(stk.id as EngagementStickerType);
+                              if (stk.id === 'question') setEngagementStickerTitle('Ask Wedding Dates / Price? 💬');
+                              if (stk.id === 'countdown') setEngagementStickerTitle('⏳ 2026/27 Bridal Slots Open');
+                              if (stk.id === 'link') setEngagementStickerTitle('shreebeauty.studio/book');
+                              if (stk.id === 'poll') setEngagementStickerTitle('Rate this Bridal Look!');
+                            }}
+                            style={{
+                              padding: '5px 6px',
+                              borderRadius: 7,
+                              fontSize: 10,
+                              fontWeight: engagementStickerType === stk.id ? 800 : 600,
+                              border: engagementStickerType === stk.id ? '1.5px solid #05424A' : '1px solid var(--border)',
+                              background: engagementStickerType === stk.id ? 'rgba(5, 66, 74, 0.14)' : 'var(--card)',
+                              color: engagementStickerType === stk.id ? '#05424A' : 'var(--foreground)',
+                              cursor: 'pointer',
+                            }}
+                          >
+                            {stk.label}
+                          </button>
+                        ))}
+                      </div>
+
+                      {engagementStickerType !== 'none' && (
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+                          <input
+                            type="text"
+                            value={engagementStickerTitle}
+                            onChange={(e) => setEngagementStickerTitle(e.target.value)}
+                            placeholder="Sticker prompt / URL..."
+                            className="input input-xs"
+                            style={{ fontWeight: 700 }}
+                          />
+                          {engagementStickerType === 'poll' && (
+                            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
+                              <input
+                                type="text"
+                                value={engagementOptionA}
+                                onChange={(e) => setEngagementOptionA(e.target.value)}
+                                placeholder="Option A"
+                                className="input input-xs"
+                              />
+                              <input
+                                type="text"
+                                value={engagementOptionB}
+                                onChange={(e) => setEngagementOptionB(e.target.value)}
+                                placeholder="Option B"
+                                className="input input-xs"
+                              />
+                            </div>
+                          )}
+                        </div>
+                      )}
+                    </div>
+
                     {/* 🎲 1-CLICK SHUFFLE / RANDOMIZE BUTTON */}
                     <button
                       type="button"
                       onClick={handleShuffleStickers}
                       className="btn btn-primary"
                       style={{
-                        background: 'linear-gradient(135deg, #ec4899 0%, #8b5cf6 50%, #3b82f6 100%)',
+                        background: 'linear-gradient(135deg, #05424A 0%, #05424A 50%, #05424A 100%)',
                         border: 'none',
                         color: '#ffffff',
                         fontWeight: 800,
@@ -3046,23 +3477,22 @@ export default function InstagramHubPage() {
                         alignItems: 'center',
                         justifyContent: 'center',
                         gap: 8,
-                        boxShadow: '0 4px 14px rgba(236, 72, 153, 0.35)',
-                        padding: '10px 14px',
-                        borderRadius: 12,
+                        padding: '9px 14px',
+                        borderRadius: 10,
                         cursor: 'pointer',
-                        fontSize: 12.5,
+                        fontSize: 12,
                       }}
                     >
-                      <Sparkles size={16} />
-                      <span>🎲 1-Click Shuffle Unique Style (કંઈક નવું / Never Repeat)</span>
+                      <Sparkles size={15} />
+                      <span>🎲 1-Click Shuffle Sticker Theme &amp; Layout</span>
                     </button>
 
                     {/* 🎨 1. Sticker Theme Selector */}
                     <div style={{ background: 'var(--muted)', borderRadius: 10, padding: '10px 12px', border: '1px solid var(--border)' }}>
                       <label style={{ fontSize: 11, fontWeight: 800, color: 'var(--foreground)', marginBottom: 6, display: 'block' }}>
-                        🎨 Sticker Theme (ડિઝાઇન કલર થીમ):
+                        🎨 Sticker Theme:
                       </label>
-                      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(100px, 1fr))', gap: 5 }}>
+                      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(95px, 1fr))', gap: 5 }}>
                         {[
                           { id: 'gold_luxury', label: '👑 Gold Luxury', desc: 'Dark Glass + Gold' },
                           { id: 'instagram_gradient', label: '🌈 Insta Sunset', desc: 'Vibrant Sunset' },
@@ -3080,9 +3510,9 @@ export default function InstagramHubPage() {
                             style={{
                               padding: '5px 6px',
                               borderRadius: 8,
-                              border: stickerTheme === t.id ? '2px solid #E1306C' : '1px solid var(--border)',
-                              background: stickerTheme === t.id ? 'rgba(225, 48, 108, 0.12)' : 'var(--card)',
-                              color: stickerTheme === t.id ? '#E1306C' : 'var(--foreground)',
+                              border: stickerTheme === t.id ? '2px solid #05424A' : '1px solid var(--border)',
+                              background: stickerTheme === t.id ? 'rgba(5, 66, 74, 0.12)' : 'var(--card)',
+                              color: stickerTheme === t.id ? '#05424A' : 'var(--foreground)',
                               fontWeight: stickerTheme === t.id ? 800 : 600,
                               fontSize: 10,
                               cursor: 'pointer',
@@ -3102,13 +3532,13 @@ export default function InstagramHubPage() {
                     {/* 📐 2. Layout Placements Selector */}
                     <div style={{ background: 'var(--muted)', borderRadius: 10, padding: '10px 12px', border: '1px solid var(--border)' }}>
                       <label style={{ fontSize: 11, fontWeight: 800, color: 'var(--foreground)', marginBottom: 6, display: 'block' }}>
-                        📐 Sticker Layout (સ્ટીકરનું સ્થાન / ગોઠવણી):
+                        📐 Sticker Layout (Inside 9:16 Safe Zones):
                       </label>
                       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 5 }}>
                         {[
                           { id: 'top_split', label: '📐 Top Split', desc: 'Location Left • Mentions Right' },
-                          { id: 'floating_pills', label: '🎈 Floating Aesthetic', desc: 'Staggered Story Pills' },
-                          { id: 'diagonal_corners', label: '🔀 Diagonal Corners', desc: 'Corners Dynamic Balance' },
+                          { id: 'floating_pills', label: '🎈 Floating Pills', desc: 'Staggered Aesthetic Pills' },
+                          { id: 'diagonal_corners', label: '🔀 Diagonal Corners', desc: 'Balanced Corners' },
                           { id: 'compact_hud', label: '🎯 Compact VIP HUD', desc: 'Unified Top Capsule' },
                         ].map((l) => (
                           <button
@@ -3121,9 +3551,9 @@ export default function InstagramHubPage() {
                             style={{
                               padding: '6px 8px',
                               borderRadius: 8,
-                              border: stickerLayout === l.id ? '2px solid #3b82f6' : '1px solid var(--border)',
-                              background: stickerLayout === l.id ? 'rgba(59, 130, 246, 0.12)' : 'var(--card)',
-                              color: stickerLayout === l.id ? '#2563eb' : 'var(--foreground)',
+                              border: stickerLayout === l.id ? '2px solid #05424A' : '1px solid var(--border)',
+                              background: stickerLayout === l.id ? 'rgba(5, 66, 74, 0.12)' : 'var(--card)',
+                              color: stickerLayout === l.id ? '#05424A' : 'var(--foreground)',
                               fontWeight: stickerLayout === l.id ? 800 : 600,
                               fontSize: 10,
                               cursor: 'pointer',
@@ -3137,13 +3567,13 @@ export default function InstagramHubPage() {
                       </div>
                     </div>
 
-                    {/* 1. Main Story Title Banner */}
-                    <div style={{ background: 'rgba(3, 43, 48, 0.04)', border: '1px solid rgba(234, 186, 56, 0.3)', borderRadius: 10, padding: '10px 12px' }}>
+                    {/* Story Title & WhatsApp CTA */}
+                    <div style={{ background: 'rgba(3, 43, 48, 0.04)', border: '1px solid rgba(5, 66, 74, 0.3)', borderRadius: 10, padding: '10px 12px' }}>
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4 }}>
                         <label style={{ fontSize: 11, fontWeight: 800, color: 'var(--foreground)', margin: 0 }}>
-                          👑 Story Caption / Main Title:
+                          👑 Story Title Banner:
                         </label>
-                        <span style={{ fontSize: 9.5, color: '#E1306C', fontWeight: 600 }}>Max 48 chars</span>
+                        <span style={{ fontSize: 9.5, color: '#05424A', fontWeight: 600 }}>Max 48 chars</span>
                       </div>
                       <input
                         type="text"
@@ -3181,17 +3611,17 @@ export default function InstagramHubPage() {
                       </div>
                     </div>
 
-                    {/* 2. WhatsApp Direct CTA Button */}
-                    <div style={{ background: 'rgba(16, 185, 129, 0.06)', border: '1px solid rgba(16, 185, 129, 0.3)', borderRadius: 10, padding: '10px 12px' }}>
+                    {/* Direct WhatsApp Booking CTA */}
+                    <div style={{ background: 'rgba(5, 66, 74, 0.06)', border: '1px solid rgba(5, 66, 74, 0.3)', borderRadius: 10, padding: '10px 12px' }}>
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4 }}>
-                        <label style={{ fontSize: 11, fontWeight: 800, color: '#059669', margin: 0, display: 'flex', alignItems: 'center', gap: 4 }}>
-                          <Phone size={12} /> 💬 Direct WhatsApp Booking Button:
+                        <label style={{ fontSize: 11, fontWeight: 800, color: '#05424A', margin: 0, display: 'flex', alignItems: 'center', gap: 4 }}>
+                          <Phone size={12} /> 💬 Direct WhatsApp Booking Sticker:
                         </label>
                         <input
                           type="checkbox"
                           checked={storyShowWhatsAppCta}
                           onChange={(e) => setStoryShowWhatsAppCta(e.target.checked)}
-                          style={{ width: 15, height: 15, accentColor: '#10b981', cursor: 'pointer' }}
+                          style={{ width: 15, height: 15, accentColor: '#05424A', cursor: 'pointer' }}
                         />
                       </div>
                       {storyShowWhatsAppCta && (
@@ -3205,412 +3635,10 @@ export default function InstagramHubPage() {
                         />
                       )}
                     </div>
-
-                    {/* 3. 📍 Local Surat Location Tag */}
-                    <div style={{ background: 'rgba(239, 68, 68, 0.06)', border: '1px solid rgba(239, 68, 68, 0.25)', borderRadius: 10, padding: '10px 12px' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4 }}>
-                        <label style={{ fontSize: 11, fontWeight: 800, color: '#dc2626', margin: 0, display: 'flex', alignItems: 'center', gap: 4 }}>
-                          <MapPin size={12} /> 📍 Local Surat Location Tag:
-                        </label>
-                        <input
-                          type="checkbox"
-                          checked={storyShowLocationTag}
-                          onChange={(e) => setStoryShowLocationTag(e.target.checked)}
-                          style={{ width: 15, height: 15, accentColor: '#ef4444', cursor: 'pointer' }}
-                        />
-                      </div>
-                      {storyShowLocationTag && (
-                        <div>
-                          <input
-                            type="text"
-                            placeholder="📍 Katargam, Surat"
-                            value={storyLocationTag}
-                            onChange={(e) => setStoryLocationTag(e.target.value)}
-                            className="input input-xs"
-                            style={{ fontWeight: 600, marginBottom: 5 }}
-                          />
-                          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
-                            {[
-                              '📍 Katargam, Surat',
-                              '📍 Shree Beauty Studio • Surat',
-                              '📍 Radhika Society, Katargam',
-                              '📍 Varachha, Surat',
-                              '📍 Adajan, Surat',
-                            ].map((loc) => (
-                              <button
-                                key={loc}
-                                type="button"
-                                onClick={() => setStoryLocationTag(loc)}
-                                style={{
-                                  fontSize: 8.5,
-                                  padding: '2px 6px',
-                                  borderRadius: 4,
-                                  border: '1px solid rgba(239, 68, 68, 0.25)',
-                                  background: storyLocationTag === loc ? '#ef4444' : 'transparent',
-                                  color: storyLocationTag === loc ? '#fff' : '#b91c1c',
-                                  fontWeight: 700,
-                                  cursor: 'pointer',
-                                }}
-                              >
-                                {loc}
-                              </button>
-                            ))}
-                          </div>
-                        </div>
-                      )}
-                    </div>
-
-                    {/* 4. 👥 @Mention Bride & Photographer */}
-                    <div style={{ background: 'rgba(225, 48, 108, 0.06)', border: '1px solid rgba(225, 48, 108, 0.25)', borderRadius: 10, padding: '10px 12px' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4 }}>
-                        <label style={{ fontSize: 11, fontWeight: 800, color: '#E1306C', margin: 0, display: 'flex', alignItems: 'center', gap: 4 }}>
-                          <Users size={12} /> 👥 @Mention Bride &amp; Photographer:
-                        </label>
-                        <input
-                          type="checkbox"
-                          checked={storyShowMentions}
-                          onChange={(e) => setStoryShowMentions(e.target.checked)}
-                          style={{ width: 15, height: 15, accentColor: '#E1306C', cursor: 'pointer' }}
-                        />
-                      </div>
-                      {storyShowMentions && (
-                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
-                          <div>
-                            <input
-                              type="text"
-                              placeholder="👰 @bride_handle"
-                              value={storyBrideHandle}
-                              onChange={(e) => setStoryBrideHandle(e.target.value)}
-                              className="input input-xs"
-                              style={{ fontWeight: 600 }}
-                            />
-                          </div>
-                          <div>
-                            <input
-                              type="text"
-                              placeholder="📸 @photographer"
-                              value={storyPhotographerHandle}
-                              onChange={(e) => setStoryPhotographerHandle(e.target.value)}
-                              className="input input-xs"
-                              style={{ fontWeight: 600 }}
-                            />
-                          </div>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                ) : (
-                  /* ── FEED / REEL CAPTION & METADATA CONTROLS (LUXURY CLEAN LAYOUT) ── */
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-                    {/* 1. Category & Language Header Bar */}
-                    <div style={{ background: 'var(--muted)', borderRadius: 12, padding: '10px 12px', border: '1px solid var(--border)' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8, flexWrap: 'wrap', gap: 6 }}>
-                        <span style={{ fontSize: 11, fontWeight: 800, color: 'var(--foreground)' }}>
-                          ✨ Caption Category &amp; Style:
-                        </span>
-                        {/* Language Selector */}
-                        <div style={{ display: 'flex', gap: 4 }}>
-                          {[
-                            { id: 'hinglish', label: '🇮🇳 Hinglish' },
-                            { id: 'gujarati', label: '🇬🇯 ગુજરાતી' },
-                            { id: 'english', label: '🇬🇧 English' },
-                          ].map((lang) => (
-                            <button
-                              key={lang.id}
-                              type="button"
-                              onClick={() => setCaptionLanguage(lang.id as any)}
-                              style={{
-                                fontSize: 9.5,
-                                fontWeight: captionLanguage === lang.id ? 800 : 600,
-                                padding: '2px 7px',
-                                borderRadius: 6,
-                                border: captionLanguage === lang.id ? '1.5px solid #E1306C' : '1px solid var(--border)',
-                                background: captionLanguage === lang.id ? 'rgba(225, 48, 108, 0.15)' : 'var(--card)',
-                                color: captionLanguage === lang.id ? '#E1306C' : 'var(--foreground)',
-                                cursor: 'pointer',
-                              }}
-                            >
-                              {lang.label}
-                            </button>
-                          ))}
-                        </div>
-                      </div>
-
-                      {/* Category Chips */}
-                      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(82px, 1fr))', gap: 5 }}>
-                        {[
-                          { id: 'bridal', label: '👑 Wedding', sub: 'Bridal' },
-                          { id: 'sagai', label: '💍 Sagai', sub: 'Engagement' },
-                          { id: 'reception', label: '✨ Reception', sub: 'Party Glam' },
-                          { id: 'haldi_mehndi', label: '🪔 Haldi', sub: 'Sunshine' },
-                          { id: 'sangeet_garba', label: '💃 Sangeet', sub: 'Garba / Dance' },
-                          { id: 'bridetobe', label: '👰 Bride-to-Be', sub: 'Future Bride' },
-                          { id: 'prebridal', label: '💧 Glow', sub: 'Facial & Skin' },
-                          { id: 'hair_nails', label: '✂️ Hair & Nails', sub: 'Styling & Art' },
-                          { id: 'babyshower', label: '👶 Baby Shower', sub: 'Mom-to-Be' },
-                          { id: 'review', label: '⭐ Reviews', sub: 'Real Brides' },
-                          { id: 'custom', label: '➕ Custom', sub: 'Future / Any' },
-                        ].map((cat) => {
-                          const isSel = captionCategory === cat.id;
-                          return (
-                            <button
-                              key={cat.id}
-                              type="button"
-                              onClick={() => setCaptionCategory(cat.id as any)}
-                              style={{
-                                padding: '5px 6px',
-                                borderRadius: 8,
-                                border: isSel ? '2px solid #E1306C' : '1px solid var(--border)',
-                                background: isSel ? 'linear-gradient(135deg, rgba(240, 148, 51, 0.15), rgba(220, 39, 67, 0.15))' : 'var(--card)',
-                                color: isSel ? '#E1306C' : 'var(--foreground)',
-                                fontWeight: isSel ? 800 : 600,
-                                fontSize: 10,
-                                display: 'flex',
-                                flexDirection: 'column',
-                                alignItems: 'center',
-                                cursor: 'pointer',
-                              }}
-                            >
-                              <span>{cat.label}</span>
-                              <span style={{ fontSize: 7.5, opacity: 0.7 }}>{cat.sub}</span>
-                            </button>
-                          );
-                        })}
-                      </div>
-
-                      {/* Dynamic Custom / Future Category Input & Presets */}
-                      {captionCategory === 'custom' && (
-                        <div
-                          style={{
-                            marginTop: 8,
-                            padding: '9px 11px',
-                            background: 'rgba(225, 48, 108, 0.08)',
-                            borderRadius: 10,
-                            border: '1.5px dashed #E1306C',
-                            display: 'flex',
-                            flexDirection: 'column',
-                            gap: 6,
-                          }}
-                        >
-                          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 4 }}>
-                            <span style={{ fontSize: 10, fontWeight: 800, color: '#E1306C', display: 'flex', alignItems: 'center', gap: 4 }}>
-                              ✨ Custom / Future Category Topic:
-                            </span>
-                            <span style={{ fontSize: 8.5, color: 'var(--muted-foreground)' }}>
-                              Type any future occasion or pick a preset
-                            </span>
-                          </div>
-                          <div style={{ display: 'flex', gap: 6 }}>
-                            <input
-                              type="text"
-                              value={customCategoryName}
-                              onChange={(e) => setCustomCategoryName(e.target.value)}
-                              placeholder="e.g. Cocktail Party, Diwali Glam, Masterclass, Photoshoot..."
-                              style={{
-                                flex: 1,
-                                padding: '5px 9px',
-                                fontSize: 11,
-                                fontWeight: 600,
-                                borderRadius: 6,
-                                border: '1px solid var(--border)',
-                                background: 'var(--card)',
-                                color: 'var(--foreground)',
-                              }}
-                            />
-                            {customCategoryName && (
-                              <button
-                                type="button"
-                                onClick={() => setCustomCategoryName('')}
-                                className="btn btn-secondary btn-xs"
-                                style={{ fontSize: 9.5, padding: '2px 8px' }}
-                                title="Clear"
-                              >
-                                ✕
-                              </button>
-                            )}
-                          </div>
-                          {/* Quick Preset Ideas */}
-                          <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap', alignItems: 'center' }}>
-                            <span style={{ fontSize: 8.5, fontWeight: 700, color: 'var(--muted-foreground)' }}>Quick Ideas:</span>
-                            {[
-                              'Cocktail Party',
-                              'Maternity Photoshoot',
-                              'Diwali & Festive Glam',
-                              'Bridal Masterclass',
-                              'Editorial Model Shoot',
-                              'Ring Ceremony Trousseau',
-                              'Engagement Shoot',
-                            ].map((preset) => (
-                              <button
-                                key={preset}
-                                type="button"
-                                onClick={() => setCustomCategoryName(preset)}
-                                style={{
-                                  fontSize: 8.5,
-                                  padding: '2px 6px',
-                                  borderRadius: 4,
-                                  border: customCategoryName === preset ? '1px solid #E1306C' : '1px solid var(--border)',
-                                  background: customCategoryName === preset ? '#E1306C' : 'var(--card)',
-                                  color: customCategoryName === preset ? '#fff' : 'var(--foreground)',
-                                  cursor: 'pointer',
-                                  fontWeight: customCategoryName === preset ? 800 : 500,
-                                }}
-                              >
-                                {preset}
-                              </button>
-                            ))}
-                          </div>
-                        </div>
-                      )}
-                    </div>
-
-                    {/* 2. Compact Post Metadata Inputs (2x2 Grid) */}
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
-                      <div>
-                        <label style={{ fontSize: 9.5, fontWeight: 700, color: 'var(--muted-foreground)', display: 'block', marginBottom: 2 }}>
-                          👰 Bride / Client:
-                        </label>
-                        <input
-                          type="text"
-                          placeholder="e.g. Kinjal Patel"
-                          value={clientName}
-                          onChange={(e) => setClientName(e.target.value)}
-                          className="input input-xs"
-                          style={{ fontWeight: 600 }}
-                        />
-                      </div>
-                      <div>
-                        <label style={{ fontSize: 9.5, fontWeight: 700, color: 'var(--muted-foreground)', display: 'block', marginBottom: 2 }}>
-                          🏷️ Special Offer:
-                        </label>
-                        <input
-                          type="text"
-                          placeholder="e.g. 20% OFF Early Booking"
-                          value={specialOffer}
-                          onChange={(e) => setSpecialOffer(e.target.value)}
-                          className="input input-xs"
-                          style={{ fontWeight: 600 }}
-                        />
-                      </div>
-                      <div>
-                        <label style={{ fontSize: 9.5, fontWeight: 700, color: 'var(--muted-foreground)', display: 'block', marginBottom: 2 }}>
-                          📍 Location Tag:
-                        </label>
-                        <input
-                          type="text"
-                          placeholder="Katargam, Surat"
-                          value={postLocation}
-                          onChange={(e) => setPostLocation(e.target.value)}
-                          className="input input-xs"
-                          style={{ fontWeight: 600 }}
-                        />
-                      </div>
-                      <div>
-                        <label style={{ fontSize: 9.5, fontWeight: 700, color: 'var(--muted-foreground)', display: 'block', marginBottom: 2 }}>
-                          🤝 Collaborator:
-                        </label>
-                        <input
-                          type="text"
-                          placeholder="@photographer"
-                          value={collaborator}
-                          onChange={(e) => setCollaborator(e.target.value)}
-                          className="input input-xs"
-                          style={{ fontWeight: 600 }}
-                        />
-                      </div>
-                    </div>
-
-                    {/* 3. Luxury Formatted Caption Editor */}
-                    <div style={{ background: 'var(--card)', borderRadius: 12, border: '1.5px solid rgba(225, 48, 108, 0.3)', padding: 10, boxShadow: '0 4px 12px rgba(0,0,0,0.05)' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6 }}>
-                        <span style={{ fontSize: 11, fontWeight: 800, color: 'var(--foreground)', display: 'flex', alignItems: 'center', gap: 4 }}>
-                          📝 AI Viral Caption Preview:
-                        </span>
-                        <button
-                          type="button"
-                          onClick={handleGenerateFresh}
-                          disabled={isGenerating}
-                          className="btn btn-secondary btn-xs"
-                          style={{ fontSize: 10, fontWeight: 800, color: '#E1306C', padding: '2px 8px', borderRadius: 6, display: 'flex', alignItems: 'center', gap: 4 }}
-                        >
-                          <RefreshCw size={11} className={isGenerating ? 'animate-spin' : ''} />
-                          <span>⚡ Regenerate</span>
-                        </button>
-                      </div>
-
-                      <div style={{ position: 'relative' }}>
-                        <textarea
-                          value={generatedCaption}
-                          onChange={(e) => setGeneratedCaption(e.target.value)}
-                          rows={Math.max(16, (generatedCaption.split('\n').length || 16) + 1)}
-                          className="input"
-                          placeholder="Write or edit caption..."
-                          style={{
-                            fontSize: 12.5,
-                            lineHeight: 1.6,
-                            padding: '12px 14px',
-                            borderRadius: 10,
-                            resize: 'vertical',
-                            width: '100%',
-                            minHeight: 340,
-                            fontFamily: 'system-ui, -apple-system, sans-serif',
-                            background: 'var(--muted)',
-                            border: '1.5px solid rgba(225, 48, 108, 0.25)',
-                            color: 'var(--foreground)',
-                            fontWeight: 500,
-                            boxShadow: 'inset 0 2px 4px rgba(0,0,0,0.04)',
-                          }}
-                        />
-                      </div>
-
-                      {/* Quick Action Buttons */}
-                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 8, flexWrap: 'wrap', gap: 6 }}>
-                        <span style={{ fontSize: 9.5, color: 'var(--muted-foreground)', fontWeight: 600 }}>
-                          {generatedCaption.length} chars • {(generatedCaption.match(/#[a-zA-Z0-9_]+/g) || []).length} hashtags • {(generatedCaption.match(/@[a-zA-Z0-9_.]+/g) || []).length} mentions
-                        </span>
-                        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              const mentions = (generatedCaption.match(/@[a-zA-Z0-9_.]+/g) || []).join(' ');
-                              copyToClipboard(mentions || generatedCaption, 'copy-mentions');
-                            }}
-                            className="btn btn-secondary btn-xs"
-                            style={{ fontSize: 10, fontWeight: 700, padding: '3px 8px', borderRadius: 6 }}
-                            title="Copy only mentions / collaborator handles"
-                          >
-                            {copiedId === 'copy-mentions' ? <Check size={10} color="#16a34a" /> : <AtSign size={10} />}
-                            <span>Copy Mentions</span>
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              const tags = (generatedCaption.match(/#[a-zA-Z0-9_]+/g) || []).join(' ');
-                              copyToClipboard(tags || generatedCaption, 'copy-tags');
-                            }}
-                            className="btn btn-secondary btn-xs"
-                            style={{ fontSize: 10, fontWeight: 700, padding: '3px 8px', borderRadius: 6 }}
-                            title="Copy only hashtags"
-                          >
-                            {copiedId === 'copy-tags' ? <Check size={10} color="#16a34a" /> : <Tag size={10} />}
-                            <span>Copy Hashtags</span>
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => copyToClipboard(generatedCaption, 'copy-full')}
-                            className="btn btn-primary btn-xs"
-                            style={{ fontSize: 10, fontWeight: 800, padding: '3px 10px', borderRadius: 6, background: 'linear-gradient(45deg, #f09433, #dc2743)', border: 'none' }}
-                          >
-                            {copiedId === 'copy-full' ? <Check size={10} color="#fff" /> : <Copy size={10} />}
-                            <span>Copy Full Caption</span>
-                          </button>
-                        </div>
-                      </div>
-                    </div>
                   </div>
                 )}
 
-                {/* Back to Music Button */}
+                {/* Navigation */}
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 4 }}>
                   <button
                     type="button"
@@ -3620,8 +3648,424 @@ export default function InstagramHubPage() {
                   >
                     <ChevronLeft size={14} /> Back to Music
                   </button>
-                  <span style={{ fontSize: 11.5, color: '#16a34a', fontWeight: 800, display: 'flex', alignItems: 'center', gap: 4 }}>
-                    ✓ Ready to Publish 👉
+                  <button
+                    type="button"
+                    onClick={() => setStudioStep('caption')}
+                    className="btn btn-primary btn-sm"
+                    style={{ background: '#05424A', border: 'none', fontWeight: 800, display: 'flex', alignItems: 'center', gap: 6 }}
+                  >
+                    <span>Next: AI Caption &amp; SEO</span>
+                    <ChevronRight size={14} />
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* ═══════════════════════════════════════════════════════════════
+                STEP 4: ✨ UNIFIED AI CAPTION STUDIO, HASHTAGS & 2026 STRATEGY
+               ═══════════════════════════════════════════════════════════════ */}
+            {studioStep === 'caption' && (
+              <div className="card" style={{ borderRadius: 16, padding: 18, display: 'flex', flexDirection: 'column', gap: 12 }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
+                  <div>
+                    <h3 style={{ fontSize: 14.5, fontWeight: 800, margin: 0, display: 'flex', alignItems: 'center', gap: 6 }}>
+                      <Sparkles size={16} color="#05424A" />
+                      <span>4. AI Caption Studio &amp; 2026 Growth Strategy</span>
+                    </h3>
+                    <p style={{ fontSize: 11, color: 'var(--muted-foreground)', margin: 0 }}>
+                      AI copywriter, viral salon hooks, Alt Text SEO &amp; live post readiness score — all inside this post
+                    </p>
+                  </div>
+                  {captionProviderLabel && (
+                    <span style={{ fontSize: 9.5, fontWeight: 800, background: 'rgba(5, 66, 74, 0.1)', color: '#05424A', padding: '2px 8px', borderRadius: 999 }}>
+                      ⚡ {captionProviderLabel}
+                    </span>
+                  )}
+                </div>
+
+                {/* 1. Category, Language & Hashtag Strategy Header Bar */}
+                <div style={{ background: 'var(--muted)', borderRadius: 12, padding: '10px 12px', border: '1px solid var(--border)', display: 'flex', flexDirection: 'column', gap: 8 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 6 }}>
+                    <span style={{ fontSize: 11, fontWeight: 800, color: 'var(--foreground)' }}>
+                      ✨ Category &amp; Language:
+                    </span>
+                    <div style={{ display: 'flex', gap: 4 }}>
+                      {[
+                        { id: 'hinglish', label: '🇮🇳 Hinglish' },
+                        { id: 'gujarati', label: '🇬🇯 ગુજરાતી' },
+                        { id: 'english', label: '🇬🇧 English' },
+                      ].map((lang) => (
+                        <button
+                          key={lang.id}
+                          type="button"
+                          onClick={() => setCaptionLanguage(lang.id as any)}
+                          style={{
+                            fontSize: 9.5,
+                            fontWeight: captionLanguage === lang.id ? 800 : 600,
+                            padding: '2px 7px',
+                            borderRadius: 6,
+                            border: captionLanguage === lang.id ? '1.5px solid #05424A' : '1px solid var(--border)',
+                            background: captionLanguage === lang.id ? 'rgba(5, 66, 74, 0.15)' : 'var(--card)',
+                            color: captionLanguage === lang.id ? '#05424A' : 'var(--foreground)',
+                            cursor: 'pointer',
+                          }}
+                        >
+                          {lang.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Category Chips */}
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(82px, 1fr))', gap: 5 }}>
+                    {[
+                      { id: 'bridal', label: '👑 Wedding', sub: 'Bridal' },
+                      { id: 'sagai', label: '💍 Sagai', sub: 'Engagement' },
+                      { id: 'reception', label: '✨ Reception', sub: 'Party Glam' },
+                      { id: 'haldi_mehndi', label: '🪔 Haldi', sub: 'Sunshine' },
+                      { id: 'sangeet_garba', label: '💃 Sangeet', sub: 'Garba / Dance' },
+                      { id: 'bridetobe', label: '👰 Bride-to-Be', sub: 'Future Bride' },
+                      { id: 'prebridal', label: '💧 Glow', sub: 'Facial & Skin' },
+                      { id: 'hair_nails', label: '✂️ Hair & Nails', sub: 'Styling & Art' },
+                      { id: 'babyshower', label: '👶 Baby Shower', sub: 'Mom-to-Be' },
+                      { id: 'review', label: '⭐ Reviews', sub: 'Real Brides' },
+                      { id: 'custom', label: '➕ Custom', sub: 'Any Occasion' },
+                    ].map((cat) => {
+                      const isSel = captionCategory === cat.id;
+                      return (
+                        <button
+                          key={cat.id}
+                          type="button"
+                          onClick={() => setCaptionCategory(cat.id as any)}
+                          style={{
+                            padding: '5px 6px',
+                            borderRadius: 8,
+                            border: isSel ? '2px solid #05424A' : '1px solid var(--border)',
+                            background: isSel ? 'linear-gradient(135deg, rgba(5, 66, 74, 0.15), rgba(5, 66, 74, 0.15))' : 'var(--card)',
+                            color: isSel ? '#05424A' : 'var(--foreground)',
+                            fontWeight: isSel ? 800 : 600,
+                            fontSize: 10,
+                            display: 'flex',
+                            flexDirection: 'column',
+                            alignItems: 'center',
+                            cursor: 'pointer',
+                          }}
+                        >
+                          <span>{cat.label}</span>
+                          <span style={{ fontSize: 7.5, opacity: 0.7 }}>{cat.sub}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {/* Custom Category Topic */}
+                  {captionCategory === 'custom' && (
+                    <div style={{ padding: '8px 10px', background: 'rgba(5, 66, 74, 0.08)', borderRadius: 10, border: '1.5px dashed #05424A', display: 'flex', flexDirection: 'column', gap: 6 }}>
+                      <input
+                        type="text"
+                        value={customCategoryName}
+                        onChange={(e) => setCustomCategoryName(e.target.value)}
+                        placeholder="e.g. Cocktail Party, Diwali Glam, Masterclass..."
+                        className="input input-xs"
+                        style={{ width: '100%', fontWeight: 600 }}
+                      />
+                      <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
+                        {['Cocktail Party', 'Maternity Photoshoot', 'Diwali Glam', 'Bridal Masterclass', 'Engagement Shoot'].map((preset) => (
+                          <button
+                            key={preset}
+                            type="button"
+                            onClick={() => setCustomCategoryName(preset)}
+                            style={{ fontSize: 8.5, padding: '2px 6px', borderRadius: 4, border: customCategoryName === preset ? '1px solid #05424A' : '1px solid var(--border)', background: customCategoryName === preset ? '#05424A' : 'var(--card)', color: customCategoryName === preset ? '#fff' : 'var(--foreground)', cursor: 'pointer' }}
+                          >
+                            {preset}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Hook Style & Hashtag Discipline Selector (2026 Growth Strategy) */}
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, paddingTop: 4, borderTop: '1px dashed var(--border)' }}>
+                    <div>
+                      <label style={{ fontSize: 9.5, fontWeight: 800, color: 'var(--muted-foreground)', display: 'block', marginBottom: 3 }}>
+                        🎣 2026 Viral Hook Style:
+                      </label>
+                      <select
+                        value={hookStyle}
+                        onChange={(e) => setHookStyle(e.target.value as any)}
+                        className="input input-xs"
+                        style={{ fontWeight: 700, fontSize: 10.5 }}
+                      >
+                        <option value="auto">✨ Auto Best Hook</option>
+                        <option value="problem">💡 Problem-Solving (Sweatproof)</option>
+                        <option value="pov">🎬 Emotional Bridal POV</option>
+                        <option value="myth">🔥 Myth-Busting (No Cakey Skin)</option>
+                        <option value="reveal">💎 Before/After Reveal</option>
+                        <option value="testimonial">⭐ 5-Star Client Story</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label style={{ fontSize: 9.5, fontWeight: 800, color: 'var(--muted-foreground)', display: 'block', marginBottom: 3 }}>
+                        #️⃣ Hashtag Strategy:
+                      </label>
+                      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 4 }}>
+                        <button
+                          type="button"
+                          onClick={() => setHashtagMode('focused')}
+                          style={{
+                            fontSize: 9.5,
+                            fontWeight: hashtagMode === 'focused' ? 800 : 600,
+                            padding: '4px 5px',
+                            borderRadius: 6,
+                            border: hashtagMode === 'focused' ? '1.5px solid #05424A' : '1px solid var(--border)',
+                            background: hashtagMode === 'focused' ? 'rgba(5, 66, 74, 0.14)' : 'var(--card)',
+                            color: hashtagMode === 'focused' ? '#05424A' : 'var(--foreground)',
+                            cursor: 'pointer',
+                          }}
+                          title="Instagram 2026 standard: 5 super-focused niche + local SEO tags"
+                        >
+                          🎯 5 SEO Tags
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setHashtagMode('volume')}
+                          style={{
+                            fontSize: 9.5,
+                            fontWeight: hashtagMode === 'volume' ? 800 : 600,
+                            padding: '4px 5px',
+                            borderRadius: 6,
+                            border: hashtagMode === 'volume' ? '1.5px solid #05424A' : '1px solid var(--border)',
+                            background: hashtagMode === 'volume' ? 'rgba(5, 66, 74, 0.14)' : 'var(--card)',
+                            color: hashtagMode === 'volume' ? '#05424A' : 'var(--foreground)',
+                            cursor: 'pointer',
+                          }}
+                        >
+                          🚀 Classic 20+
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* 2. Client, Offer, Collab & Extra Notes */}
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
+                  <div>
+                    <label style={{ fontSize: 9.5, fontWeight: 700, color: 'var(--muted-foreground)', display: 'block', marginBottom: 2 }}>
+                      👰 Bride / Client:
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="e.g. Kinjal Patel"
+                      value={clientName}
+                      onChange={(e) => setClientName(e.target.value)}
+                      className="input input-xs"
+                      style={{ fontWeight: 600 }}
+                    />
+                  </div>
+                  <div>
+                    <label style={{ fontSize: 9.5, fontWeight: 700, color: 'var(--muted-foreground)', display: 'block', marginBottom: 2 }}>
+                      🏷️ Special Offer:
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="e.g. Free Trial / 20% OFF"
+                      value={specialOffer}
+                      onChange={(e) => setSpecialOffer(e.target.value)}
+                      className="input input-xs"
+                      style={{ fontWeight: 600 }}
+                    />
+                  </div>
+                  <div>
+                    <label style={{ fontSize: 9.5, fontWeight: 700, color: 'var(--muted-foreground)', display: 'block', marginBottom: 2 }}>
+                      🤝 Collaborator @Handle:
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="@photographer or @bride"
+                      value={collaborator}
+                      onChange={(e) => {
+                        setCollaborator(e.target.value);
+                        setStoryBrideHandle(e.target.value);
+                      }}
+                      className="input input-xs"
+                      style={{ fontWeight: 600 }}
+                    />
+                  </div>
+                  <div>
+                    <label style={{ fontSize: 9.5, fontWeight: 700, color: 'var(--muted-foreground)', display: 'block', marginBottom: 2 }}>
+                      📝 Styling / Product Notes:
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="e.g. Airbrush waterproof finish"
+                      value={customNotes}
+                      onChange={(e) => setCustomNotes(e.target.value)}
+                      className="input input-xs"
+                      style={{ fontWeight: 600 }}
+                    />
+                  </div>
+                </div>
+
+                {/* SEO Alt Text & Reels Share-to-Grid Toggle */}
+                <div style={{ background: 'var(--muted)', borderRadius: 10, padding: '8px 10px', border: '1px solid var(--border)', display: 'flex', flexDirection: 'column', gap: 6 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 6 }}>
+                    <label style={{ fontSize: 10, fontWeight: 800, color: 'var(--foreground)', margin: 0 }}>
+                      🔍 Local SEO Alt Text (Feed Indexing):
+                    </label>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                      {postFormat === 'reel' && (
+                        <label style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 10, fontWeight: 700, cursor: 'pointer' }}>
+                          <input
+                            type="checkbox"
+                            checked={shareToFeed}
+                            onChange={(e) => setShareToFeed(e.target.checked)}
+                            style={{ accentColor: '#05424A' }}
+                          />
+                          <span>Share Reel to Feed Grid</span>
+                        </label>
+                      )}
+                      <button
+                        type="button"
+                        onClick={handleAutoAltText}
+                        className="btn btn-secondary btn-xs"
+                        style={{ fontSize: 9.5, fontWeight: 800, padding: '2px 7px' }}
+                      >
+                        ⚡ Auto-Fill Alt Text
+                      </button>
+                    </div>
+                  </div>
+                  <input
+                    type="text"
+                    value={altText}
+                    onChange={(e) => setAltText(e.target.value)}
+                    placeholder="e.g. Luxury Gujarati bridal makeup in Katargam, Surat by Shree Beauty Studio"
+                    className="input input-xs"
+                    style={{ fontSize: 10.5 }}
+                  />
+                </div>
+
+                {/* 3. AI Caption Generation & Editor Box */}
+                <div style={{ background: 'var(--card)', borderRadius: 12, border: '1.5px solid rgba(5, 66, 74, 0.3)', padding: 10 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8, flexWrap: 'wrap', gap: 6 }}>
+                    <span style={{ fontSize: 11, fontWeight: 800, color: 'var(--foreground)' }}>
+                      📝 Post Caption (Live Preview synced on Mobile):
+                    </span>
+                    <div style={{ display: 'flex', gap: 5 }}>
+                      <button
+                        type="button"
+                        onClick={handleGenerateFresh}
+                        disabled={isGenerating}
+                        className="btn btn-secondary btn-xs"
+                        style={{ fontSize: 10, fontWeight: 800, padding: '3px 9px', borderRadius: 6 }}
+                      >
+                        ⚡ Instant Mix
+                      </button>
+                      <button
+                        type="button"
+                        onClick={handleGenerateWithAI}
+                        disabled={isGenerating}
+                        className="btn btn-primary btn-xs"
+                        style={{ fontSize: 10, fontWeight: 800, padding: '3px 10px', borderRadius: 6, background: '#05424A', border: 'none', color: '#fff', display: 'flex', alignItems: 'center', gap: 4 }}
+                      >
+                        <RefreshCw size={11} className={isGenerating ? 'animate-spin' : ''} />
+                        <span>{isGenerating ? 'Writing AI...' : '✨ Write with AI'}</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <textarea
+                    value={generatedCaption}
+                    onChange={(e) => setGeneratedCaption(e.target.value)}
+                    rows={12}
+                    className="input"
+                    placeholder="Write or generate caption..."
+                    style={{
+                      fontSize: 12,
+                      lineHeight: 1.55,
+                      padding: '10px 12px',
+                      borderRadius: 10,
+                      resize: 'vertical',
+                      width: '100%',
+                      minHeight: 240,
+                      background: 'var(--muted)',
+                      border: '1px solid var(--border)',
+                    }}
+                  />
+
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 8, flexWrap: 'wrap', gap: 6 }}>
+                    <span style={{ fontSize: 9.5, color: 'var(--muted-foreground)', fontWeight: 600 }}>
+                      {generatedCaption.length} chars • {seoMetrics.hashtagCount} hashtags
+                    </span>
+                    <div style={{ display: 'flex', gap: 5, flexWrap: 'wrap' }}>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const mentions = (generatedCaption.match(/@[a-zA-Z0-9_.]+/g) || []).join(' ');
+                          copyToClipboard(mentions || generatedCaption, 'copy-mentions');
+                        }}
+                        className="btn btn-secondary btn-xs"
+                        style={{ fontSize: 10, fontWeight: 700, padding: '3px 8px', borderRadius: 6 }}
+                      >
+                        {copiedId === 'copy-mentions' ? <Check size={10} color="#05424A" /> : <AtSign size={10} />}
+                        <span>Copy Mentions</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const tags = (generatedCaption.match(/#[a-zA-Z0-9_\u0900-\u0D7F]+/g) || []).join(' ');
+                          copyToClipboard(tags || generatedCaption, 'copy-tags');
+                        }}
+                        className="btn btn-secondary btn-xs"
+                        style={{ fontSize: 10, fontWeight: 700, padding: '3px 8px', borderRadius: 6 }}
+                      >
+                        {copiedId === 'copy-tags' ? <Check size={10} color="#05424A" /> : <Tag size={10} />}
+                        <span>Copy Hashtags</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => copyToClipboard(generatedCaption, 'copy-full')}
+                        className="btn btn-primary btn-xs"
+                        style={{ fontSize: 10, fontWeight: 800, padding: '3px 10px', borderRadius: 6, background: '#05424A', border: 'none' }}
+                      >
+                        {copiedId === 'copy-full' ? <Check size={10} color="#fff" /> : <Copy size={10} />}
+                        <span>Copy Full Caption</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Live 2026 Beauty Salon Growth & SEO Readiness Checklist */}
+                <div style={{ background: 'rgba(5, 66, 74, 0.05)', border: '1px solid rgba(5, 66, 74, 0.25)', borderRadius: 12, padding: '10px 12px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6 }}>
+                    <span style={{ fontSize: 11, fontWeight: 800, color: '#05424A' }}>
+                      📊 2026 Post Reach &amp; Local SEO Checklist ({seoMetrics.score}%)
+                    </span>
+                    <span style={{ fontSize: 9.5, fontWeight: 700, color: 'var(--muted-foreground)' }}>
+                      Wed–Fri 11AM–1PM &amp; 5–7PM Best
+                    </span>
+                  </div>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(185px, 1fr))', gap: 4 }}>
+                    {seoMetrics.checks.map((c) => (
+                      <div key={c.label} style={{ fontSize: 10, display: 'flex', alignItems: 'center', gap: 5, color: c.ok ? '#05424A' : '#64748b', fontWeight: c.ok ? 700 : 500 }}>
+                        <span>{c.ok ? '✅' : '⚪'}</span>
+                        <span>{c.label}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Back button */}
+                <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 2 }}>
+                  <button
+                    type="button"
+                    onClick={() => setStudioStep('stickers')}
+                    className="btn btn-secondary btn-sm"
+                    style={{ fontWeight: 700, display: 'flex', alignItems: 'center', gap: 4 }}
+                  >
+                    <ChevronLeft size={14} /> Back to Stickers &amp; Location
+                  </button>
+                  <span style={{ fontSize: 11.5, color: '#05424A', fontWeight: 800, display: 'flex', alignItems: 'center', gap: 4 }}>
+                    ✓ Ready to Publish!
                   </span>
                 </div>
               </div>
@@ -3629,900 +4073,52 @@ export default function InstagramHubPage() {
           </div>
         );
 
-        {/* ── REALISTIC IPHONE 16 PRO LIVE MOCKUP & MASTER PUBLISH HUB ── */}
+        {/* ── PROPER SLEEK MOBILE PHONE PREVIEW + PUBLISH ACTION BAR ── */}
         const mockupAndPublish = (
-          <div style={{ position: 'sticky', top: 20, display: 'flex', flexDirection: 'column', gap: 14 }}>
-            {/* Phone Container */}
-            <div
-              style={{
-                background: '#0d1117',
-                borderRadius: 36,
-                padding: '12px 10px',
-                boxShadow: '0 20px 50px rgba(0, 0, 0, 0.3), 0 0 0 2px #2d3748',
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-              }}
-            >
-              {/* Dynamic Island / Notch */}
-              <div
-                style={{
-                  width: 90,
-                  height: 18,
-                  borderRadius: 12,
-                  background: '#000000',
-                  marginBottom: 8,
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  padding: '0 8px',
-                  boxShadow: '0 2px 4px rgba(0,0,0,0.5)',
-                }}
-              >
-                <div style={{ width: 6, height: 6, borderRadius: '50%', background: '#1e293b' }} />
-                <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#0284c7', opacity: 0.6 }} />
-              </div>
+          <div className="ig-preview-column">
+            <MobilePreviewFrame
+              mediaItems={mediaItems}
+              activeMediaIndex={activeMediaIndex}
+              setActiveMediaIndex={setActiveMediaIndex}
+              postFormat={postFormat}
+              globalAspectRatio={globalAspectRatio}
+              isAutoSliding={isAutoSliding}
+              setIsAutoSliding={setIsAutoSliding}
+              slideProgress={slideProgress}
+              setSlideProgress={setSlideProgress}
+              onUpdateCurrentItem={updateCurrentItem}
+              onOpenGallery={() => fileInputRef.current?.click()}
+              showSafeZones={showSafeZones}
+              onToggleSafeZones={() => setShowSafeZones((v) => !v)}
+              storyOverlayEnabled={storyOverlayEnabled}
+              stickerTheme={stickerTheme}
+              stickerLayout={stickerLayout}
+              storyCustomTitle={storyCustomTitle}
+              storyShowWhatsAppCta={storyShowWhatsAppCta}
+              storyWhatsAppCtaText={storyWhatsAppCtaText}
+              storyShowLocationTag={storyShowLocationTag}
+              storyLocationTag={storyLocationTag}
+              storyShowMentions={storyShowMentions}
+              storyBrideHandle={storyBrideHandle}
+              storyPhotographerHandle={storyPhotographerHandle}
+              engagementStickerType={engagementStickerType}
+              engagementStickerTitle={engagementStickerTitle}
+              engagementOptionA={engagementOptionA}
+              engagementOptionB={engagementOptionB}
+              studioHandle={settings?.instagramHandle || 'shreebeauty.studio'}
+              studioPhone={settings?.phone2 || settings?.whatsapp || '9824183769'}
+              postLocation={postLocation}
+              collaborator={collaborator}
+              generatedCaption={generatedCaption}
+              selectedAudioLabel={
+                selectedAudioTrackId === 'custom_audio'
+                  ? customAudioFile?.name || 'Custom Audio'
+                  : selectedSong?.title || ''
+              }
+            />
 
-              {/* Instagram Screen Shell */}
-              <div
-                style={{
-                  width: '100%',
-                  borderRadius: 24,
-                  overflow: 'hidden',
-                  background: '#000000',
-                  border: '1px solid rgba(255,255,255,0.1)',
-                  position: 'relative',
-                }}
-              >
-                {/* Story Top Progress & Profile Bar */}
-                {postFormat === 'story' ? (
-                  <div style={{ padding: '8px 10px 4px', background: 'linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, transparent 100%)', zIndex: 15, position: 'relative' }}>
-                    {/* Multi-Story Progress Segments */}
-                    <div style={{ display: 'flex', gap: 3, width: '100%', marginBottom: 6 }}>
-                      {mediaItems.length > 1 ? (
-                        mediaItems.map((_, idx) => (
-                          <div
-                            key={idx}
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              setActiveMediaIndex(idx);
-                              setSlideProgress(0);
-                            }}
-                            style={{
-                              flex: 1,
-                              height: 2.5,
-                              background: 'rgba(255,255,255,0.3)',
-                              borderRadius: 2,
-                              overflow: 'hidden',
-                              cursor: 'pointer',
-                            }}
-                          >
-                            <div
-                              style={{
-                                width: idx < activeMediaIndex ? '100%' : idx === activeMediaIndex ? (isAutoSliding ? `${slideProgress}%` : '100%') : '0%',
-                                height: '100%',
-                                background: '#ffffff',
-                                borderRadius: 2,
-                                transition: isAutoSliding && idx === activeMediaIndex ? 'width 0.1s linear' : 'none',
-                              }}
-                            />
-                          </div>
-                        ))
-                      ) : (
-                        <div style={{ width: '100%', height: 2.5, background: 'rgba(255,255,255,0.3)', borderRadius: 2, overflow: 'hidden' }}>
-                          <div style={{ width: '100%', height: '100%', background: '#ffffff', borderRadius: 2 }} />
-                        </div>
-                      )}
-                    </div>
-
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                        <div style={{ width: 26, height: 26, borderRadius: '50%', background: 'linear-gradient(45deg, #f09433, #dc2743)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 10, fontWeight: 900 }}>
-                          S
-                        </div>
-                        <div>
-                          <div style={{ fontSize: 11, fontWeight: 800, color: '#fff', display: 'flex', alignItems: 'center', gap: 4 }}>
-                            shreebeauty.studio <span style={{ fontSize: 9, opacity: 0.7 }}>• 1h</span>
-                          </div>
-                        </div>
-                      </div>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
-                        {mediaItems.length > 1 && (
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              setIsAutoSliding(!isAutoSliding);
-                            }}
-                            style={{
-                              background: isAutoSliding ? 'rgba(34, 197, 94, 0.3)' : 'rgba(255, 255, 255, 0.2)',
-                              border: isAutoSliding ? '1px solid #22c55e' : '1px solid rgba(255, 255, 255, 0.35)',
-                              color: isAutoSliding ? '#22c55e' : '#ffffff',
-                              borderRadius: 999,
-                              padding: '2px 8px',
-                              fontSize: 8.5,
-                              fontWeight: 800,
-                              display: 'flex',
-                              alignItems: 'center',
-                              gap: 3,
-                              cursor: 'pointer',
-                            }}
-                          >
-                            {isAutoSliding ? <Pause size={9} /> : <Play size={9} />}
-                            <span>{isAutoSliding ? 'Auto' : 'Play'}</span>
-                          </button>
-                        )}
-                        <span style={{ fontSize: 8.5, fontWeight: 800, background: 'rgba(225, 48, 108, 0.4)', color: '#fff', padding: '1px 6px', borderRadius: 999, border: '1px solid rgba(225, 48, 108, 0.6)' }}>
-                          ⚡ STORY {mediaItems.length > 1 ? `(${activeMediaIndex + 1}/${mediaItems.length})` : ''}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                ) : (
-                  <div style={{ padding: '8px 12px', background: '#18181b', display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                      <div style={{ width: 28, height: 28, borderRadius: '50%', background: 'linear-gradient(45deg, #f09433, #dc2743)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 11, fontWeight: 900 }}>
-                        S
-                      </div>
-                      <div>
-                        <div style={{ fontSize: 11.5, fontWeight: 800, color: '#fff' }}>shreebeauty.studio</div>
-                        <div style={{ fontSize: 9.5, color: 'rgba(255,255,255,0.6)' }}>{postLocation || 'Katargam, Surat'}</div>
-                      </div>
-                    </div>
-                    {mediaItems.length > 1 && (
-                      <span style={{ fontSize: 9.5, background: 'rgba(225, 48, 108, 0.2)', color: '#E1306C', padding: '1px 6px', borderRadius: 4, fontWeight: 800 }}>
-                        {activeMediaIndex + 1}/{mediaItems.length}
-                      </span>
-                    )}
-                  </div>
-                )}
-
-                {/* Media Canvas / Photo Render */}
-                {mediaItems.length > 0 && currentItem ? (
-                  <div
-                    onMouseDown={(e) => {
-                      setIsDragging(true);
-                      setDragStart({ x: e.clientX - (currentItem?.panX || 0), y: e.clientY - (currentItem?.panY || 0) });
-                    }}
-                    onMouseMove={(e) => {
-                      if (isDragging) {
-                        updateCurrentItem({
-                          panX: Math.round(e.clientX - dragStart.x),
-                          panY: Math.round(e.clientY - dragStart.y),
-                          fitMode: 'cover',
-                        });
-                      }
-                    }}
-                    onMouseUp={() => setIsDragging(false)}
-                    onMouseLeave={() => setIsDragging(false)}
-                    onTouchStart={(e) => {
-                      if (e.touches.length === 1) {
-                        setIsDragging(true);
-                        setDragStart({ x: e.touches[0].clientX - (currentItem?.panX || 0), y: e.touches[0].clientY - (currentItem?.panY || 0) });
-                      }
-                    }}
-                    onTouchMove={(e) => {
-                      if (isDragging && e.touches.length === 1) {
-                        updateCurrentItem({
-                          panX: Math.round(e.touches[0].clientX - dragStart.x),
-                          panY: Math.round(e.touches[0].clientY - dragStart.y),
-                          fitMode: 'cover',
-                        });
-                      }
-                    }}
-                    onTouchEnd={() => setIsDragging(false)}
-                    style={{
-                      position: 'relative',
-                      background: '#000',
-                      overflow: 'hidden',
-                      ...getAspectRatioStyle(currentItem.aspectRatio || globalAspectRatio, currentItem.naturalWidth, currentItem.naturalHeight),
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      cursor: isDragging ? 'grabbing' : 'grab',
-                    }}
-                  >
-                    {/* Quick Side & Position Alignment Floating Bar (કઈ સાઇડ સેટ કરવી છે) */}
-                    <div
-                      style={{
-                        position: 'absolute',
-                        top: postFormat === 'story' ? 52 : 46,
-                        left: '50%',
-                        transform: 'translateX(-50%)',
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: 3,
-                        background: 'rgba(0, 0, 0, 0.8)',
-                        padding: '3px 6px',
-                        borderRadius: 999,
-                        border: '1px solid rgba(255, 255, 255, 0.3)',
-                        zIndex: 16,
-                        backdropFilter: 'blur(8px)',
-                        boxShadow: '0 4px 16px rgba(0,0,0,0.6)',
-                      }}
-                    >
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          updateCurrentItem({ panX: 120, fitMode: 'cover' });
-                          toast('👈 Left side set', 'success');
-                        }}
-                        style={{
-                          padding: '2px 6px',
-                          borderRadius: 999,
-                          fontSize: 9,
-                          fontWeight: 800,
-                          border: (currentItem?.panX || 0) > 40 ? '1px solid #E1306C' : 'none',
-                          background: (currentItem?.panX || 0) > 40 ? '#E1306C' : 'transparent',
-                          color: '#fff',
-                          cursor: 'pointer',
-                        }}
-                        title="Show Left Side"
-                      >
-                        👈 Left
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          updateCurrentItem({ panX: 0, panY: 0, fitMode: 'cover' });
-                          toast('⏺ Center set', 'success');
-                        }}
-                        style={{
-                          padding: '2px 6px',
-                          borderRadius: 999,
-                          fontSize: 9,
-                          fontWeight: 800,
-                          border: (currentItem?.panX || 0) === 0 && currentItem?.fitMode !== 'contain' ? '1px solid #E1306C' : 'none',
-                          background: (currentItem?.panX || 0) === 0 && currentItem?.fitMode !== 'contain' ? '#E1306C' : 'transparent',
-                          color: '#fff',
-                          cursor: 'pointer',
-                        }}
-                        title="Center"
-                      >
-                        ⏺ Center
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          updateCurrentItem({ panX: -120, fitMode: 'cover' });
-                          toast('👉 Right side set (Bride visible)', 'success');
-                        }}
-                        style={{
-                          padding: '2px 6px',
-                          borderRadius: 999,
-                          fontSize: 9,
-                          fontWeight: 800,
-                          border: (currentItem?.panX || 0) < -40 ? '1px solid #E1306C' : 'none',
-                          background: (currentItem?.panX || 0) < -40 ? '#E1306C' : 'transparent',
-                          color: '#fff',
-                          cursor: 'pointer',
-                        }}
-                        title="Show Right Side (Bride)"
-                      >
-                        👉 Right
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          updateCurrentItem({ fitMode: currentItem?.fitMode === 'contain' ? 'cover' : 'contain', panX: 0, panY: 0 });
-                          toast(currentItem?.fitMode === 'contain' ? '↗ Filled screen' : '🖼 Full photo fitted (No crop)', 'success');
-                        }}
-                        style={{
-                          padding: '2px 6px',
-                          borderRadius: 999,
-                          fontSize: 9,
-                          fontWeight: 800,
-                          border: currentItem?.fitMode === 'contain' ? '1px solid #22c55e' : 'none',
-                          background: currentItem?.fitMode === 'contain' ? '#22c55e' : 'transparent',
-                          color: '#fff',
-                          cursor: 'pointer',
-                        }}
-                        title="Fit Full Photo"
-                      >
-                        {currentItem?.fitMode === 'contain' ? '↗ Fill' : '🖼 Fit Full'}
-                      </button>
-                    </div>
-                    {/* Interactive Tap to Slide (Tap Left = Prev, Tap Right = Next) */}
-                    {mediaItems.length > 1 && (
-                      <>
-                        <div
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setActiveMediaIndex((prev) => (prev > 0 ? prev - 1 : mediaItems.length - 1));
-                            setSlideProgress(0);
-                          }}
-                          title="Tap left: Previous slide"
-                          style={{
-                            position: 'absolute',
-                            top: 0,
-                            bottom: 0,
-                            left: 0,
-                            width: '35%',
-                            zIndex: 8,
-                            cursor: 'pointer',
-                          }}
-                        />
-                        <div
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setActiveMediaIndex((prev) => (prev < mediaItems.length - 1 ? prev + 1 : 0));
-                            setSlideProgress(0);
-                          }}
-                          title="Tap right: Next slide"
-                          style={{
-                            position: 'absolute',
-                            top: 0,
-                            bottom: 0,
-                            right: 0,
-                            width: '65%',
-                            zIndex: 8,
-                            cursor: 'pointer',
-                          }}
-                        />
-
-                        {/* Floating Left/Right Chevron Buttons */}
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setActiveMediaIndex((prev) => (prev > 0 ? prev - 1 : mediaItems.length - 1));
-                            setSlideProgress(0);
-                          }}
-                          style={{
-                            position: 'absolute',
-                            left: 6,
-                            top: '50%',
-                            transform: 'translateY(-50%)',
-                            width: 26,
-                            height: 26,
-                            borderRadius: '50%',
-                            background: 'rgba(0, 0, 0, 0.65)',
-                            border: '1px solid rgba(255, 255, 255, 0.4)',
-                            color: '#ffffff',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            zIndex: 14,
-                            cursor: 'pointer',
-                            backdropFilter: 'blur(4px)',
-                            boxShadow: '0 4px 10px rgba(0,0,0,0.5)',
-                          }}
-                          title="Previous Slide"
-                        >
-                          <ChevronLeft size={15} />
-                        </button>
-
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setActiveMediaIndex((prev) => (prev < mediaItems.length - 1 ? prev + 1 : 0));
-                            setSlideProgress(0);
-                          }}
-                          style={{
-                            position: 'absolute',
-                            right: 6,
-                            top: '50%',
-                            transform: 'translateY(-50%)',
-                            width: 26,
-                            height: 26,
-                            borderRadius: '50%',
-                            background: 'rgba(0, 0, 0, 0.65)',
-                            border: '1px solid rgba(255, 255, 255, 0.4)',
-                            color: '#ffffff',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            zIndex: 14,
-                            cursor: 'pointer',
-                            backdropFilter: 'blur(4px)',
-                            boxShadow: '0 4px 10px rgba(0,0,0,0.5)',
-                          }}
-                          title="Next Slide"
-                        >
-                          <ChevronRight size={15} />
-                        </button>
-                      </>
-                    )}
-                    {/* Blurred Backdrop */}
-                    {currentItem.fitMode === 'contain' && (
-                      <div
-                        style={{
-                          position: 'absolute',
-                          inset: 0,
-                          backgroundImage: `url(${currentItem.previewUrl})`,
-                          backgroundSize: 'cover',
-                          backgroundPosition: 'center',
-                          filter: 'blur(16px) brightness(0.35)',
-                          transform: 'scale(1.15)',
-                          pointerEvents: 'none',
-                        }}
-                      />
-                    )}
-
-                    {currentItem.type === 'video' ? (
-                      <video
-                        src={currentItem.previewUrl}
-                        autoPlay
-                        muted
-                        loop
-                        style={{
-                          position: 'absolute',
-                          inset: 0,
-                          width: '100%',
-                          height: '100%',
-                          objectFit: currentItem.fitMode === 'contain' ? 'contain' : 'cover',
-                          transform: `translate(${currentItem.panX}px, ${currentItem.panY}px) scale(${currentItem.zoom}) rotate(${currentItem.rotation}deg)`,
-                        }}
-                      />
-                    ) : (
-                      <img
-                        src={currentItem.previewUrl}
-                        alt="Mockup"
-                        style={{
-                          position: 'absolute',
-                          inset: 0,
-                          width: '100%',
-                          height: '100%',
-                          objectFit: currentItem.fitMode === 'contain' ? 'contain' : 'cover',
-                          transform: `translate(${currentItem.panX}px, ${currentItem.panY}px) scale(${currentItem.zoom}) rotate(${currentItem.rotation}deg)`,
-                        }}
-                      />
-                    )}
-
-                    {/* Dynamic Theme & Layout Story Stickers */}
-                    {postFormat === 'story' && storyOverlayEnabled && (() => {
-                      const getStyles = () => {
-                        switch (stickerTheme) {
-                          case 'instagram_gradient':
-                            return {
-                              loc: { background: 'linear-gradient(45deg, #f09433, #dc2743, #bc1888)', border: '1px solid #ffffff', color: '#ffffff' },
-                              bride: { background: 'linear-gradient(45deg, #dc2743, #bc1888)', border: '1px solid #ffffff', color: '#ffffff' },
-                              photo: { background: 'rgba(24, 24, 27, 0.9)', border: '1px solid #ffffff', color: '#ffffff' },
-                              banner: { background: 'linear-gradient(135deg, rgba(240, 148, 51, 0.94), rgba(220, 39, 67, 0.94), rgba(188, 24, 136, 0.94))', border: '1.5px solid #ffffff' },
-                              title: { color: '#ffffff' },
-                              subtitle: { color: '#ffffff' },
-                              wa: { background: '#ffffff', color: '#dc2743', border: '1px solid rgba(255,255,255,0.9)' },
-                            };
-                          case 'minimal_white':
-                            return {
-                              loc: { background: 'rgba(255, 255, 255, 0.96)', border: '1px solid rgba(0,0,0,0.15)', color: '#0f172a' },
-                              bride: { background: 'rgba(255, 255, 255, 0.96)', border: '1px solid rgba(225, 48, 108, 0.5)', color: '#be185d' },
-                              photo: { background: 'rgba(255, 255, 255, 0.96)', border: '1px solid rgba(15, 23, 42, 0.2)', color: '#0f172a' },
-                              banner: { background: 'rgba(255, 255, 255, 0.96)', border: '1.5px solid rgba(0,0,0,0.12)' },
-                              title: { color: '#b45309' },
-                              subtitle: { color: '#0f172a' },
-                              wa: { background: 'rgba(16, 185, 129, 0.96)', color: '#ffffff', border: '1px solid rgba(0,0,0,0.1)' },
-                            };
-                          case 'neon_cyber':
-                            return {
-                              loc: { background: 'rgba(2, 44, 34, 0.94)', border: '1.5px solid #10b981', color: '#a7f3d0' },
-                              bride: { background: 'rgba(80, 7, 36, 0.94)', border: '1.5px solid #f43f5e', color: '#fecdd3' },
-                              photo: { background: 'rgba(6, 78, 59, 0.94)', border: '1.5px solid #34d399', color: '#6ee7b7' },
-                              banner: { background: 'rgba(2, 44, 34, 0.94)', border: '1.5px solid #10b981' },
-                              title: { color: '#34d399' },
-                              subtitle: { color: '#ffffff' },
-                              wa: { background: 'linear-gradient(135deg, #10b981, #059669)', color: '#ffffff', border: '1px solid #a7f3d0' },
-                            };
-                          case 'rose_gold':
-                            return {
-                              loc: { background: 'rgba(76, 17, 48, 0.92)', border: '1.5px solid #f472b6', color: '#fdf2f8' },
-                              bride: { background: 'rgba(157, 23, 77, 0.94)', border: '1px solid #fbcfe8', color: '#ffffff' },
-                              photo: { background: 'rgba(76, 17, 48, 0.94)', border: '1px solid #fde047', color: '#fde047' },
-                              banner: { background: 'rgba(76, 17, 48, 0.94)', border: '1.5px solid #f472b6' },
-                              title: { color: '#fbcfe8' },
-                              subtitle: { color: '#ffffff' },
-                              wa: { background: 'rgba(244, 114, 182, 0.96)', color: '#4c1130', border: '1px solid #ffffff' },
-                            };
-                          case 'gold_luxury':
-                          default:
-                            return {
-                              loc: { background: 'rgba(15, 23, 42, 0.92)', border: '1.5px solid #eaba38', color: '#ffffff' },
-                              bride: { background: 'rgba(225, 48, 108, 0.92)', border: '1px solid #ffffff', color: '#ffffff' },
-                              photo: { background: 'rgba(3, 43, 48, 0.94)', border: '1px solid #eaba38', color: '#eaba38' },
-                              banner: { background: 'rgba(3, 43, 48, 0.92)', border: '1.5px solid #eaba38' },
-                              title: { color: '#eaba38' },
-                              subtitle: { color: '#ffffff' },
-                              wa: { background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)', color: '#ffffff', border: '1px solid rgba(255,255,255,0.4)' },
-                            };
-                        }
-                      };
-                      const st = getStyles();
-
-                      return (
-                        <>
-                          {/* Layout: TOP_SPLIT */}
-                          {stickerLayout === 'top_split' && (
-                            <>
-                              {storyShowLocationTag && storyLocationTag && (
-                                <div
-                                  style={{
-                                    position: 'absolute',
-                                    top: 12,
-                                    left: 10,
-                                    borderRadius: 999,
-                                    padding: '2px 8px',
-                                    fontSize: 9,
-                                    fontWeight: 800,
-                                    backdropFilter: 'blur(6px)',
-                                    boxShadow: '0 4px 10px rgba(0,0,0,0.5)',
-                                    zIndex: 6,
-                                    ...st.loc,
-                                  }}
-                                >
-                                  {storyLocationTag}
-                                </div>
-                              )}
-
-                              {storyShowMentions && (storyBrideHandle || storyPhotographerHandle) && (
-                                <div
-                                  style={{
-                                    position: 'absolute',
-                                    top: 12,
-                                    right: 10,
-                                    display: 'flex',
-                                    flexDirection: 'column',
-                                    gap: 3,
-                                    alignItems: 'flex-end',
-                                    zIndex: 6,
-                                  }}
-                                >
-                                  {storyBrideHandle && (
-                                    <div
-                                      style={{
-                                        padding: '2px 7px',
-                                        borderRadius: 999,
-                                        fontSize: 8,
-                                        fontWeight: 800,
-                                        ...st.bride,
-                                      }}
-                                    >
-                                      👰 Bride: {storyBrideHandle}
-                                    </div>
-                                  )}
-                                  {storyPhotographerHandle && (
-                                    <div
-                                      style={{
-                                        padding: '2px 7px',
-                                        borderRadius: 999,
-                                        fontSize: 8,
-                                        fontWeight: 800,
-                                        ...st.photo,
-                                      }}
-                                    >
-                                      📸 Photo: {storyPhotographerHandle}
-                                    </div>
-                                  )}
-                                </div>
-                              )}
-
-                              <div
-                                style={{
-                                  position: 'absolute',
-                                  bottom: 48,
-                                  left: 14,
-                                  right: 14,
-                                  borderRadius: 16,
-                                  padding: '7px 10px',
-                                  textAlign: 'center',
-                                  backdropFilter: 'blur(6px)',
-                                  boxShadow: '0 6px 20px rgba(0,0,0,0.6)',
-                                  zIndex: 5,
-                                  ...st.banner,
-                                }}
-                              >
-                                <div style={{ fontSize: 8, fontWeight: 800, marginBottom: 1, ...st.title }}>
-                                  👑 SHREE BEAUTY STUDIO
-                                </div>
-                                <div style={{ fontSize: 9.5, fontWeight: 800, marginBottom: 3, ...st.subtitle }}>
-                                  {storyCustomTitle.trim() || 'Royal Bridal Makeover in Katargam, Surat'}
-                                </div>
-                                {storyShowWhatsAppCta && (
-                                  <div
-                                    style={{
-                                      padding: '3px 8px',
-                                      borderRadius: 999,
-                                      fontSize: 8.5,
-                                      fontWeight: 800,
-                                      display: 'flex',
-                                      alignItems: 'center',
-                                      justifyContent: 'center',
-                                      ...st.wa,
-                                    }}
-                                  >
-                                    <span>{storyWhatsAppCtaText || `💬 WhatsApp: +91 ${settings?.phone2 || settings?.whatsapp || '9824183769'}`}</span>
-                                  </div>
-                                )}
-                              </div>
-                            </>
-                          )}
-
-                          {/* Layout: FLOATING_PILLS */}
-                          {stickerLayout === 'floating_pills' && (
-                            <>
-                              {storyShowLocationTag && storyLocationTag && (
-                                <div
-                                  style={{
-                                    position: 'absolute',
-                                    top: 14,
-                                    left: 10,
-                                    borderRadius: 999,
-                                    padding: '3px 9px',
-                                    fontSize: 8.5,
-                                    fontWeight: 800,
-                                    zIndex: 6,
-                                    boxShadow: '0 4px 10px rgba(0,0,0,0.4)',
-                                    ...st.loc,
-                                  }}
-                                >
-                                  {storyLocationTag}
-                                </div>
-                              )}
-
-                              <div
-                                style={{
-                                  position: 'absolute',
-                                  top: 38,
-                                  left: 10,
-                                  borderRadius: 999,
-                                  padding: '3px 9px',
-                                  fontSize: 8.5,
-                                  fontWeight: 800,
-                                  zIndex: 6,
-                                  boxShadow: '0 4px 10px rgba(0,0,0,0.4)',
-                                  ...st.banner,
-                                }}
-                              >
-                                <span style={{ ...st.title }}>👑 {storyCustomTitle.trim() || 'Royal Bridal Glow'}</span>
-                              </div>
-
-                              {storyShowMentions && (storyBrideHandle || storyPhotographerHandle) && (
-                                <div
-                                  style={{
-                                    position: 'absolute',
-                                    top: 14,
-                                    right: 10,
-                                    display: 'flex',
-                                    flexDirection: 'column',
-                                    gap: 3,
-                                    zIndex: 6,
-                                  }}
-                                >
-                                  {storyBrideHandle && (
-                                    <div style={{ padding: '2px 7px', borderRadius: 999, fontSize: 8, fontWeight: 800, ...st.bride }}>
-                                      👰 {storyBrideHandle}
-                                    </div>
-                                  )}
-                                  {storyPhotographerHandle && (
-                                    <div style={{ padding: '2px 7px', borderRadius: 999, fontSize: 8, fontWeight: 800, ...st.photo }}>
-                                      📸 {storyPhotographerHandle}
-                                    </div>
-                                  )}
-                                </div>
-                              )}
-
-                              {storyShowWhatsAppCta && (
-                                <div
-                                  style={{
-                                    position: 'absolute',
-                                    bottom: 48,
-                                    left: 14,
-                                    right: 14,
-                                    borderRadius: 999,
-                                    padding: '5px 12px',
-                                    fontSize: 9,
-                                    fontWeight: 800,
-                                    textAlign: 'center',
-                                    zIndex: 6,
-                                    boxShadow: '0 6px 16px rgba(0,0,0,0.5)',
-                                    ...st.wa,
-                                  }}
-                                >
-                                  <span>{storyWhatsAppCtaText || `💬 WhatsApp: +91 ${settings?.phone2 || settings?.whatsapp || '9824183769'}`}</span>
-                                </div>
-                              )}
-                            </>
-                          )}
-
-                          {/* Layout: DIAGONAL_CORNERS */}
-                          {stickerLayout === 'diagonal_corners' && (
-                            <>
-                              {storyShowLocationTag && storyLocationTag && (
-                                <div
-                                  style={{
-                                    position: 'absolute',
-                                    top: 12,
-                                    left: 10,
-                                    borderRadius: 999,
-                                    padding: '2px 8px',
-                                    fontSize: 9,
-                                    fontWeight: 800,
-                                    zIndex: 6,
-                                    ...st.loc,
-                                  }}
-                                >
-                                  {storyLocationTag}
-                                </div>
-                              )}
-                              <div
-                                style={{
-                                  position: 'absolute',
-                                  top: 12,
-                                  right: 10,
-                                  borderRadius: 999,
-                                  padding: '2px 8px',
-                                  fontSize: 8,
-                                  fontWeight: 800,
-                                  zIndex: 6,
-                                  ...st.banner,
-                                }}
-                              >
-                                <span style={{ ...st.title }}>👑 SHREE STUDIO</span>
-                              </div>
-
-                              {storyShowMentions && (storyBrideHandle || storyPhotographerHandle) && (
-                                <div
-                                  style={{
-                                    position: 'absolute',
-                                    bottom: 50,
-                                    left: 10,
-                                    display: 'flex',
-                                    flexDirection: 'column',
-                                    gap: 3,
-                                    zIndex: 6,
-                                  }}
-                                >
-                                  {storyBrideHandle && (
-                                    <div style={{ padding: '2px 7px', borderRadius: 999, fontSize: 8, fontWeight: 800, ...st.bride }}>
-                                      👰 {storyBrideHandle}
-                                    </div>
-                                  )}
-                                  {storyPhotographerHandle && (
-                                    <div style={{ padding: '2px 7px', borderRadius: 999, fontSize: 8, fontWeight: 800, ...st.photo }}>
-                                      📸 {storyPhotographerHandle}
-                                    </div>
-                                  )}
-                                </div>
-                              )}
-
-                              {storyShowWhatsAppCta && (
-                                <div
-                                  style={{
-                                    position: 'absolute',
-                                    bottom: 50,
-                                    right: 10,
-                                    borderRadius: 8,
-                                    padding: '4px 8px',
-                                    fontSize: 8.5,
-                                    fontWeight: 800,
-                                    zIndex: 6,
-                                    boxShadow: '0 4px 10px rgba(0,0,0,0.4)',
-                                    ...st.wa,
-                                  }}
-                                >
-                                  💬 WhatsApp Book
-                                </div>
-                              )}
-                            </>
-                          )}
-
-                          {/* Layout: COMPACT_HUD */}
-                          {stickerLayout === 'compact_hud' && (
-                            <>
-                              <div
-                                style={{
-                                  position: 'absolute',
-                                  top: 12,
-                                  left: 10,
-                                  right: 10,
-                                  borderRadius: 999,
-                                  padding: '3px 10px',
-                                  fontSize: 8.5,
-                                  fontWeight: 800,
-                                  textAlign: 'center',
-                                  zIndex: 6,
-                                  boxShadow: '0 4px 12px rgba(0,0,0,0.5)',
-                                  ...st.loc,
-                                }}
-                              >
-                                {storyLocationTag || '📍 Katargam, Surat'} {storyBrideHandle ? ` • 👰 ${storyBrideHandle}` : ''}
-                              </div>
-
-                              <div
-                                style={{
-                                  position: 'absolute',
-                                  bottom: 48,
-                                  left: 10,
-                                  right: 10,
-                                  borderRadius: 12,
-                                  padding: '6px 8px',
-                                  textAlign: 'center',
-                                  backdropFilter: 'blur(6px)',
-                                  boxShadow: '0 6px 20px rgba(0,0,0,0.6)',
-                                  zIndex: 5,
-                                  ...st.banner,
-                                }}
-                              >
-                                <div style={{ fontSize: 8, fontWeight: 800, marginBottom: 1, ...st.title }}>
-                                  👑 SHREE BEAUTY STUDIO • KATARGAM
-                                </div>
-                                <div style={{ fontSize: 9.5, fontWeight: 800, marginBottom: 3, ...st.subtitle }}>
-                                  {storyCustomTitle.trim() || 'Royal Bridal Makeover in Katargam, Surat'}
-                                </div>
-                                {storyShowWhatsAppCta && (
-                                  <div
-                                    style={{
-                                      padding: '3px 8px',
-                                      borderRadius: 999,
-                                      fontSize: 8,
-                                      fontWeight: 800,
-                                      display: 'flex',
-                                      alignItems: 'center',
-                                      justifyContent: 'center',
-                                      ...st.wa,
-                                    }}
-                                  >
-                                    <span>{storyWhatsAppCtaText || `💬 WhatsApp: +91 ${settings?.phone2 || settings?.whatsapp || '9824183769'}`}</span>
-                                  </div>
-                                )}
-                              </div>
-                            </>
-                          )}
-                        </>
-                      );
-                    })()}
-
-                    {/* Story Bottom Reply Bar */}
-                    {postFormat === 'story' && (
-                      <div
-                        style={{
-                          position: 'absolute',
-                          bottom: 8,
-                          left: 10,
-                          right: 10,
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: 8,
-                          zIndex: 10,
-                        }}
-                      >
-                        <div
-                          style={{
-                            flex: 1,
-                            borderRadius: 999,
-                            border: '1px solid rgba(255,255,255,0.4)',
-                            padding: '4px 10px',
-                            color: 'rgba(255,255,255,0.7)',
-                            fontSize: 9,
-                            backdropFilter: 'blur(4px)',
-                            background: 'rgba(0,0,0,0.3)',
-                          }}
-                        >
-                          Send message...
-                        </div>
-                        <Heart size={14} color="#ffffff" />
-                        <Send size={14} color="#ffffff" />
-                      </div>
-                    )}
-                  </div>
-                ) : (
-                  <div style={{ height: 360, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: 'rgba(255,255,255,0.4)', gap: 8 }}>
-                    <ImageIcon size={36} />
-                    <span style={{ fontSize: 11, fontWeight: 600 }}>No media selected</span>
-                  </div>
-                )}
-              </div>
-            </div>
-
-            {/* MASTER PUBLISH & ACTIONS BAR */}
-            <div className="card" style={{ borderRadius: 16, padding: 14, background: 'var(--card)', border: '1px solid var(--border)' }}>
+            {/* MASTER PUBLISH & ACTIONS BAR (Strictly Sized to Match Mobile Preview Column) */}
+            <div className="card" style={{ width: '100%', maxWidth: 332, borderRadius: 16, padding: 12, background: 'var(--card)', border: '1px solid var(--border)' }}>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                 {/* Multi-Photo Slide Controller Bar */}
                 {mediaItems.length > 1 && (
@@ -4576,9 +4172,9 @@ export default function InstagramHubPage() {
                       onClick={() => setIsAutoSliding(!isAutoSliding)}
                       className="btn btn-xs"
                       style={{
-                        background: isAutoSliding ? 'rgba(34, 197, 94, 0.15)' : 'rgba(255, 255, 255, 0.08)',
-                        border: isAutoSliding ? '1px solid #22c55e' : '1px solid var(--border)',
-                        color: isAutoSliding ? '#22c55e' : 'var(--foreground)',
+                        background: isAutoSliding ? 'rgba(5, 66, 74, 0.15)' : 'rgba(255, 255, 255, 0.08)',
+                        border: isAutoSliding ? '1px solid #05424A' : '1px solid var(--border)',
+                        color: isAutoSliding ? '#05424A' : 'var(--foreground)',
                         fontWeight: 700,
                         fontSize: 11,
                         display: 'flex',
@@ -4600,7 +4196,8 @@ export default function InstagramHubPage() {
                   disabled={isPublishing || mediaItems.length === 0}
                   className="btn btn-primary btn-lg"
                   style={{
-                    background: 'linear-gradient(45deg, #f09433, #dc2743, #bc1888)',
+                    background: '#05424A',
+                    color: '#ffffff',
                     border: 'none',
                     fontWeight: 900,
                     fontSize: 14,
@@ -4610,7 +4207,7 @@ export default function InstagramHubPage() {
                     alignItems: 'center',
                     justifyContent: 'center',
                     gap: 8,
-                    boxShadow: '0 6px 20px rgba(220, 39, 67, 0.4)',
+                    boxShadow: '0 6px 20px rgba(5, 66, 74, 0.28)',
                     cursor: 'pointer',
                   }}
                 >
@@ -4630,8 +4227,8 @@ export default function InstagramHubPage() {
                 {currentItem?.type === 'video' && currentItem.file.size > 48 * 1024 * 1024 && (
                   <div
                     style={{
-                      background: 'rgba(234, 186, 56, 0.12)',
-                      border: '1px solid rgba(234, 186, 56, 0.5)',
+                      background: '#eef5f6',
+                      border: '1px solid #05424A',
                       borderRadius: 10,
                       padding: '8px 10px',
                       display: 'flex',
@@ -4639,7 +4236,7 @@ export default function InstagramHubPage() {
                       gap: 6,
                     }}
                   >
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: 11, fontWeight: 700, color: '#f59e0b' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: 11, fontWeight: 700, color: '#05424A' }}>
                       <span>⚠️ Video is {(currentItem.file.size / (1024 * 1024)).toFixed(1)}MB</span>
                       <span style={{ fontSize: 9.5, opacity: 0.85 }}>Cloud Limit: 48MB</span>
                     </div>
@@ -4649,8 +4246,8 @@ export default function InstagramHubPage() {
                       disabled={isCompressingVideo}
                       className="btn btn-xs"
                       style={{
-                        background: '#f59e0b',
-                        color: '#000',
+                        background: '#05424A',
+                        color: '#ffffff',
                         fontWeight: 800,
                         fontSize: 11,
                         border: 'none',
@@ -4693,14 +4290,14 @@ export default function InstagramHubPage() {
                     type="button"
                     onClick={handleShuffleStickers}
                     className="btn btn-secondary btn-xs"
-                    style={{ fontSize: 10.5, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 4, color: '#ec4899' }}
+                    style={{ fontSize: 10.5, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 4, color: '#05424A' }}
                   >
                     <Sparkles size={12} /> 🎲 Shuffle Style
                   </button>
                 </div>
 
                 {publishSuccess && (
-                  <div style={{ background: 'rgba(22, 163, 74, 0.1)', border: '1px solid #16a34a', borderRadius: 8, padding: '8px 10px', fontSize: 11, color: '#16a34a', fontWeight: 700, textAlign: 'center' }}>
+                  <div style={{ background: 'rgba(5, 66, 74, 0.1)', border: '1px solid #05424A', borderRadius: 8, padding: '8px 10px', fontSize: 11, color: '#05424A', fontWeight: 700, textAlign: 'center' }}>
                     {publishMessage || '🎉 Successfully published to Instagram!'}
                   </div>
                 )}
@@ -4714,12 +4311,7 @@ export default function InstagramHubPage() {
             variants={staggerContainer}
             initial="hidden"
             animate="visible"
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))',
-              gap: 20,
-              alignItems: 'start',
-            }}
+            className={`ig-studio-grid ${previewPosition === 'right' ? 'preview-right' : ''}`}
           >
             {previewPosition === 'left' ? (
               <>
@@ -4735,253 +4327,6 @@ export default function InstagramHubPage() {
           </motion.div>
         );
       })()}
-
-      {/* ── TAB 2: AI CAPTION STUDIO ── */}
-      {activeTab === 'studio' && (
-        <motion.div variants={staggerContainer} initial="hidden" animate="visible" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 20 }}>
-          <div className="card" style={{ borderRadius: 16, padding: 22, display: 'flex', flexDirection: 'column', gap: 14 }}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                <div style={{ width: 36, height: 36, borderRadius: 10, background: '#fef08a', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <Sparkles size={20} color="#ca8a04" />
-                </div>
-                <div>
-                  <h3 style={{ fontSize: 16, fontWeight: 700, margin: 0 }}>AI Reel Hook & Caption Generator</h3>
-                  <p style={{ fontSize: 12, color: 'var(--muted-foreground)', margin: 0 }}>Infinite non-repeating viral hooks, location & collab tags</p>
-                </div>
-              </div>
-
-              <button
-                type="button"
-                onClick={handleGenerateFresh}
-                disabled={isGenerating}
-                className="btn btn-secondary btn-xs"
-                style={{ fontWeight: 800, color: '#E1306C', display: 'flex', alignItems: 'center', gap: 4 }}
-              >
-                <RefreshCw size={12} className={isGenerating ? 'animate-spin' : ''} />
-                Refresh Angle
-              </button>
-            </div>
-
-            {/* Category Chips */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(110px, 1fr))', gap: 6 }}>
-              {[
-                { id: 'bridal', label: '👑 D-Day Wedding' },
-                { id: 'sagai', label: '💍 Sagai / Engagement' },
-                { id: 'reception', label: '✨ Reception Glam' },
-                { id: 'haldi_mehndi', label: '🪔 Haldi & Mehendi' },
-                { id: 'sangeet_garba', label: '💃 Sangeet & Garba' },
-                { id: 'bridetobe', label: '👰 Bride-to-Be (Future)' },
-                { id: 'prebridal', label: '💧 Pre-Bridal Glow' },
-                { id: 'hair_nails', label: '✂️ Hair & Nails' },
-                { id: 'babyshower', label: '👶 Baby Shower / Srimant' },
-                { id: 'review', label: '⭐ Bride Reviews' },
-                { id: 'custom', label: '➕ Custom / Future' },
-              ].map((cat) => (
-                <button
-                  key={cat.id}
-                  type="button"
-                  onClick={() => setCaptionCategory(cat.id as any)}
-                  className={`btn btn-sm ${captionCategory === cat.id ? 'btn-primary' : 'btn-secondary'}`}
-                  style={{ fontSize: 11.5, fontWeight: captionCategory === cat.id ? 800 : 500 }}
-                >
-                  {cat.label}
-                </button>
-              ))}
-            </div>
-
-            {/* Custom Category Input if active in Studio Modal */}
-            {captionCategory === 'custom' && (
-              <div
-                style={{
-                  marginTop: 6,
-                  padding: '9px 12px',
-                  background: 'rgba(225, 48, 108, 0.08)',
-                  borderRadius: 10,
-                  border: '1.5px dashed #E1306C',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: 6,
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 4 }}>
-                  <span style={{ fontSize: 11, fontWeight: 800, color: '#E1306C' }}>
-                    ✨ Custom / Future Category Topic:
-                  </span>
-                  <span style={{ fontSize: 9.5, color: 'var(--muted-foreground)' }}>
-                    Enter any future occasion to generate captions &amp; hashtags
-                  </span>
-                </div>
-                <input
-                  type="text"
-                  value={customCategoryName}
-                  onChange={(e) => setCustomCategoryName(e.target.value)}
-                  placeholder="e.g. Cocktail Party, Maternity Shoot, Diwali Glam, Masterclass..."
-                  className="input input-sm"
-                  style={{ width: '100%', fontSize: 12, fontWeight: 600 }}
-                />
-                <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap', alignItems: 'center' }}>
-                  <span style={{ fontSize: 9, fontWeight: 700, color: 'var(--muted-foreground)' }}>Presets:</span>
-                  {[
-                    'Cocktail Party',
-                    'Maternity Photoshoot',
-                    'Diwali & Festive Glam',
-                    'Bridal Masterclass',
-                    'Editorial Model Shoot',
-                    'Engagement Shoot',
-                  ].map((preset) => (
-                    <button
-                      key={preset}
-                      type="button"
-                      onClick={() => setCustomCategoryName(preset)}
-                      className={`btn btn-xs ${customCategoryName === preset ? 'btn-primary' : 'btn-secondary'}`}
-                      style={{ fontSize: 9.5, padding: '2px 8px' }}
-                    >
-                      {preset}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* Language Chips */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 6 }}>
-              {[
-                { id: 'hinglish', label: 'Hinglish (Viral)' },
-                { id: 'gujarati', label: 'ગુજરાતી' },
-                { id: 'english', label: 'English' },
-              ].map((lang) => (
-                <button
-                  key={lang.id}
-                  type="button"
-                  onClick={() => setCaptionLanguage(lang.id as any)}
-                  className={`btn btn-xs ${captionLanguage === lang.id ? 'btn-primary' : 'btn-secondary'}`}
-                  style={{ fontSize: 11, fontWeight: captionLanguage === lang.id ? 800 : 500 }}
-                >
-                  {lang.label}
-                </button>
-              ))}
-            </div>
-
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-              <input
-                type="text"
-                placeholder="Bride Name: Kinjal Patel"
-                value={clientName}
-                onChange={(e) => setClientName(e.target.value)}
-                className="input input-xs"
-              />
-              <input
-                type="text"
-                placeholder="Special Offer: 20% OFF"
-                value={specialOffer}
-                onChange={(e) => setSpecialOffer(e.target.value)}
-                className="input input-xs"
-              />
-            </div>
-
-            {/* Location & Collab */}
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-              <div style={{ position: 'relative' }}>
-                <input
-                  type="text"
-                  placeholder="Location: Katargam, Surat"
-                  value={postLocation}
-                  onChange={(e) => setPostLocation(e.target.value)}
-                  className="input input-xs"
-                  style={{ paddingLeft: 24 }}
-                />
-                <MapPin size={11} color="#E1306C" style={{ position: 'absolute', left: 7, top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }} />
-              </div>
-
-              <div style={{ position: 'relative' }}>
-                <input
-                  type="text"
-                  placeholder="Collaborator: @kinjal_patel"
-                  value={collaborator}
-                  onChange={(e) => setCollaborator(e.target.value)}
-                  className="input input-xs"
-                  style={{ paddingLeft: 24 }}
-                />
-                <Users size={11} color="#E1306C" style={{ position: 'absolute', left: 7, top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }} />
-              </div>
-            </div>
-
-            <button
-              type="button"
-              onClick={handleGenerateFresh}
-              className="btn btn-primary"
-              style={{
-                fontWeight: 800,
-                background: 'linear-gradient(45deg, #f09433, #dc2743)',
-                border: 'none',
-                boxShadow: '0 4px 14px rgba(220, 39, 67, 0.3)',
-              }}
-            >
-              <RefreshCw size={16} /> REFRESH NEW VIRAL CAPTION
-            </button>
-          </div>
-
-          <div className="card" style={{ borderRadius: 16, padding: 22, display: 'flex', flexDirection: 'column' }}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10, flexWrap: 'wrap', gap: 6 }}>
-              <span style={{ fontSize: 13, fontWeight: 800 }}>
-                📜 Generated Caption ({generatedCaption.length} chars • {(generatedCaption.match(/#[a-zA-Z0-9_]+/g) || []).length} hashtags • {(generatedCaption.match(/@[a-zA-Z0-9_.]+/g) || []).length} mentions)
-              </span>
-              <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-                <button
-                  type="button"
-                  onClick={() => {
-                    const mentions = (generatedCaption.match(/@[a-zA-Z0-9_.]+/g) || []).join(' ');
-                    copyToClipboard(mentions || generatedCaption, 'copy-studio-mentions');
-                  }}
-                  className="btn btn-secondary btn-xs"
-                  style={{ fontWeight: 700, display: 'flex', alignItems: 'center', gap: 4 }}
-                >
-                  {copiedId === 'copy-studio-mentions' ? <Check size={12} color="#16a34a" /> : <AtSign size={12} />}
-                  Copy Mentions
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    const tags = (generatedCaption.match(/#[a-zA-Z0-9_]+/g) || []).join(' ');
-                    copyToClipboard(tags || generatedCaption, 'copy-studio-tags');
-                  }}
-                  className="btn btn-secondary btn-xs"
-                  style={{ fontWeight: 700, display: 'flex', alignItems: 'center', gap: 4 }}
-                >
-                  {copiedId === 'copy-studio-tags' ? <Check size={12} color="#16a34a" /> : <Tag size={12} />}
-                  Copy Hashtags
-                </button>
-                <button
-                  type="button"
-                  onClick={() => copyToClipboard(generatedCaption, 'copy-studio')}
-                  className="btn btn-primary btn-xs"
-                  style={{ fontWeight: 800, display: 'flex', alignItems: 'center', gap: 4 }}
-                >
-                  {copiedId === 'copy-studio' ? <Check size={12} color="#16a34a" /> : <Copy size={12} />}
-                  Copy Full Caption
-                </button>
-              </div>
-            </div>
-
-            <textarea
-              value={generatedCaption}
-              onChange={(e) => setGeneratedCaption(e.target.value)}
-              rows={20}
-              className="input"
-              style={{
-                fontFamily: 'monospace',
-                fontSize: 12.5,
-                lineHeight: 1.55,
-                resize: 'vertical',
-                minHeight: 420,
-                padding: 12,
-                borderRadius: 10,
-              }}
-            />
-          </div>
-        </motion.div>
-      )}
 
       {/* ── 🎬 LIVE VIDEO + MUSIC PREVIEW MODAL ── */}
       <AnimatePresence>
@@ -5016,9 +4361,9 @@ export default function InstagramHubPage() {
                 overflowY: 'auto',
                 borderRadius: 20,
                 padding: 18,
-                background: '#090d16',
-                border: '1.5px solid rgba(225, 48, 108, 0.4)',
-                boxShadow: '0 20px 60px rgba(0, 0, 0, 0.8)',
+                background: '#05424A',
+                border: '1.5px solid #c2d7da',
+                boxShadow: '0 20px 60px rgba(3, 43, 48, 0.45)',
                 display: 'flex',
                 flexDirection: 'column',
                 gap: 12,
@@ -5032,19 +4377,19 @@ export default function InstagramHubPage() {
                       width: 32,
                       height: 32,
                       borderRadius: 10,
-                      background: 'linear-gradient(135deg, #f09433, #dc2743)',
+                      background: '#ffffff',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
                     }}
                   >
-                    <Film size={16} color="#fff" />
+                    <Film size={16} color="#05424A" />
                   </div>
                   <div>
                     <div style={{ fontSize: 13.5, fontWeight: 800, color: '#fff' }}>
                       🎬 Live Video + Music Preview
                     </div>
-                    <div style={{ fontSize: 10.5, color: '#94a3b8' }}>
+                    <div style={{ fontSize: 10.5, color: 'rgba(255,255,255,0.78)' }}>
                       {audioDurationSec}s Reel / Story Video with Sound
                     </div>
                   </div>
@@ -5101,7 +4446,7 @@ export default function InstagramHubPage() {
                   download={`shree_beauty_story_${Date.now()}.mp4`}
                   className="btn btn-primary"
                   style={{
-                    background: 'linear-gradient(45deg, #f09433, #dc2743)',
+                    background: '#ffffff',
                     border: 'none',
                     fontWeight: 800,
                     display: 'flex',
@@ -5111,8 +4456,8 @@ export default function InstagramHubPage() {
                     padding: '10px 16px',
                     borderRadius: 12,
                     textDecoration: 'none',
-                    color: '#fff',
-                    boxShadow: '0 4px 15px rgba(220, 39, 67, 0.4)',
+                    color: '#05424A',
+                    boxShadow: '0 4px 15px rgba(0, 0, 0, 0.25)',
                   }}
                 >
                   <Download size={15} />

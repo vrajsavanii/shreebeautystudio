@@ -972,7 +972,7 @@ export default function WhatsAppHubPage() {
           mobile: a.mobile,
           tag: `📅 ${a.time} • ${a.service}`,
           badge: 'Today Appt',
-          badgeColor: '#0284c7',
+          badgeColor: '#05424A',
           extraData: { type: 'appt', item: a },
         }));
 
@@ -987,7 +987,7 @@ export default function WhatsAppHubPage() {
           mobile: a.mobile,
           tag: `📅 ${fmtDate(a.date)} ${a.time} • ${a.service}`,
           badge: a.date === tomorrowStr ? 'Tomorrow' : 'Upcoming',
-          badgeColor: '#0284c7',
+          badgeColor: '#05424A',
           extraData: { type: 'appt', item: a },
         }));
     }
@@ -999,7 +999,7 @@ export default function WhatsAppHubPage() {
         mobile: c.mobile,
         tag: '🎂 Birthday Today! (20% Treat)',
         badge: 'Birthday 🎉',
-        badgeColor: '#e11d48',
+        badgeColor: '#05424A',
         extraData: { type: 'wish', occasion: 'birthday', item: c },
       }));
       const annivs = todayAnniversaries.map((c) => ({
@@ -1008,7 +1008,7 @@ export default function WhatsAppHubPage() {
         mobile: c.mobile,
         tag: '💍 Wedding Anniversary Today!',
         badge: 'Anniversary 💕',
-        badgeColor: '#9333ea',
+        badgeColor: '#05424A',
         extraData: { type: 'wish', occasion: 'anniversary', item: c },
       }));
       const combined = [...bdays, ...annivs].filter((c) => !q || c.name.toLowerCase().includes(q) || c.mobile.includes(q));
@@ -1023,7 +1023,7 @@ export default function WhatsAppHubPage() {
           mobile: c.mobile,
           tag: `🎂 Birthday: ${fmtDate(c.birthday)}`,
           badge: 'Celebration',
-          badgeColor: '#e11d48',
+          badgeColor: '#05424A',
           extraData: { type: 'wish', occasion: 'birthday', item: c },
         }));
     }
@@ -1038,7 +1038,7 @@ export default function WhatsAppHubPage() {
           mobile: i.mobile || '',
           tag: `🧾 ${i.no} • Total: ${money(i.total)}`,
           badge: Number(i.balance || 0) > 0 ? `Due: ${money(i.balance)}` : 'Paid',
-          badgeColor: Number(i.balance || 0) > 0 ? '#dc2626' : '#16a34a',
+          badgeColor: Number(i.balance || 0) > 0 ? '#0f172a' : '#05424A',
           extraData: { type: 'invoice', item: i },
         }));
     }
@@ -1052,7 +1052,7 @@ export default function WhatsAppHubPage() {
           mobile: a.mobile,
           tag: `💰 Adv: ${money(a.advance)} • ${fmtDate(a.date)}`,
           badge: 'Advance Paid',
-          badgeColor: '#d97706',
+          badgeColor: '#05424A',
           extraData: { type: 'advance', item: a },
         }));
     }
@@ -1066,7 +1066,7 @@ export default function WhatsAppHubPage() {
           mobile: c.mobile,
           tag: `⚠️ Pending Due: ${money(c.balanceDue)}`,
           badge: `Due: ${money(c.balanceDue)}`,
-          badgeColor: '#dc2626',
+          badgeColor: '#0f172a',
           extraData: { type: 'due', item: c },
         }));
     }
@@ -1081,7 +1081,7 @@ export default function WhatsAppHubPage() {
         mobile: c.mobile,
         tag: c.notes || `Spend: ${money(c.totalSpend)} • ${c.visitCount} visits`,
         badge: c.balanceDue > 0 ? `Due: ${money(c.balanceDue)}` : 'Client',
-        badgeColor: c.balanceDue > 0 ? '#dc2626' : '#05424A',
+        badgeColor: c.balanceDue > 0 ? '#0f172a' : '#05424A',
         extraData: { type: 'customer', item: c },
       }));
   }, [
@@ -1429,11 +1429,11 @@ export default function WhatsAppHubPage() {
               width: 28,
               height: 28,
               borderRadius: 7,
-              background: '#25D366',
+              background: '#05424A',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              boxShadow: '0 2px 6px rgba(37,211,102,0.25)',
+              boxShadow: '0 2px 6px rgba(5, 66, 74,0.25)',
               flexShrink: 0,
             }}
           >
@@ -1457,17 +1457,17 @@ export default function WhatsAppHubPage() {
               style={{
                 fontSize: 11,
                 fontWeight: 700,
-                background: '#dcfce7',
-                color: '#15803d',
+                background: '#eef5f6',
+                color: '#05424A',
                 padding: '3px 9px',
                 borderRadius: 99,
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: 5,
-                border: '1px solid #86efac',
+                border: '1px solid #c2d7da',
               }}
             >
-              <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#16a34a' }} />
+              <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#05424A' }} />
               Connected (+91 {waConnectedPhone || salonPhone.replace(/\D/g, '').slice(-10)})
             </span>
           ) : waStatus === 'connecting' ? (
@@ -1475,14 +1475,14 @@ export default function WhatsAppHubPage() {
               style={{
                 fontSize: 11,
                 fontWeight: 700,
-                background: '#e0f2fe',
-                color: '#0369a1',
+                background: '#eef5f6',
+                color: '#05424A',
                 padding: '3px 9px',
                 borderRadius: 99,
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: 5,
-                border: '1px solid #bae6fd',
+                border: '1px solid #c2d7da',
               }}
             >
               <RefreshCw size={11} className="animate-spin" />
@@ -1493,17 +1493,17 @@ export default function WhatsAppHubPage() {
               style={{
                 fontSize: 11,
                 fontWeight: 700,
-                background: '#fef3c7',
-                color: '#b45309',
+                background: '#eef5f6',
+                color: '#05424A',
                 padding: '3px 9px',
                 borderRadius: 99,
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: 5,
-                border: '1px solid #fde68a',
+                border: '1px solid #c2d7da',
               }}
             >
-              <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#d97706' }} />
+              <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#05424A' }} />
               Scan QR to Connect
             </span>
           )}
@@ -1535,22 +1535,22 @@ export default function WhatsAppHubPage() {
             type="button"
             onClick={() => setTutorialModal(true)}
             style={{
-              background: '#fff1f2',
-              border: '1px solid #fecdd3',
+              background: '#f1f5f9',
+              border: '1px solid #cbd5e1',
               borderRadius: 6,
               padding: '4px 8px',
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
               gap: 5,
-              color: '#e11d48',
+              color: '#05424A',
               fontWeight: 700,
               fontSize: 11,
               height: 28,
             }}
             title="Watch WhatsApp Connect Tutorial Video"
           >
-            <div style={{ width: 14, height: 11, background: '#e11d48', borderRadius: 3, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <div style={{ width: 14, height: 11, background: '#05424A', borderRadius: 3, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <div style={{ width: 0, height: 0, borderTop: '2.5px solid transparent', borderBottom: '2.5px solid transparent', borderLeft: '5px solid #ffffff' }} />
             </div>
             <span>Tutorial</span>
@@ -1562,28 +1562,28 @@ export default function WhatsAppHubPage() {
       {waStatus === 'disconnected' && (
         <div
           style={{
-            background: '#fee2e2',
-            border: '1px solid #fca5a5',
+            background: '#f1f5f9',
+            border: '1px solid #cbd5e1',
             borderRadius: 10,
             padding: '10px 16px',
             marginBottom: 16,
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            color: '#991b1b',
+            color: '#0f172a',
             fontSize: 13,
             fontWeight: 600,
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <AlertCircle size={18} color="#dc2626" />
+            <AlertCircle size={18} color="#0f172a" />
             <span>Connection to WhatsApp lost. Scan QR or click Reconnect to resume live chat.</span>
           </div>
           <button
             type="button"
             onClick={handleBackendReconnect}
             style={{
-              background: '#dc2626',
+              background: '#0f172a',
               color: '#ffffff',
               border: 'none',
               borderRadius: 6,
@@ -1636,7 +1636,7 @@ export default function WhatsAppHubPage() {
               gap: 5,
               ...(activeTab === 'connect'
                 ? {
-                    background: 'linear-gradient(135deg, #05424A, #0a6572)',
+                    background: 'linear-gradient(135deg, #05424A, #0a5a65)',
                     color: '#fff',
                     borderColor: '#05424A',
                     fontWeight: 700,
@@ -1653,7 +1653,7 @@ export default function WhatsAppHubPage() {
                 borderRadius: 99,
                 padding: '1px 5px',
                 marginLeft: 3,
-                background: waStatus === 'connected' ? '#22c55e' : waStatus === 'connecting' ? '#0284c7' : '#f59e0b',
+                background: waStatus === 'connected' ? '#05424A' : waStatus === 'connecting' ? '#05424A' : '#05424A',
                 color: '#ffffff',
               }}
             >
@@ -1756,7 +1756,7 @@ export default function WhatsAppHubPage() {
                       width: 5,
                       height: 5,
                       borderRadius: '50%',
-                      background: '#22c55e',
+                      background: '#05424A',
                       display: 'inline-block',
                     }}
                   />
@@ -1788,7 +1788,7 @@ export default function WhatsAppHubPage() {
                     style={{
                       fontSize: 9,
                       fontWeight: 800,
-                      background: '#ef4444',
+                      background: '#0f172a',
                       color: '#ffffff',
                       borderRadius: 8,
                       padding: '1px 5px',
@@ -1808,9 +1808,9 @@ export default function WhatsAppHubPage() {
               fontWeight: 700,
               padding: '3px 9px',
               borderRadius: 99,
-              background: waStatus === 'connected' ? '#dcfce7' : waStatus === 'connecting' ? '#e0f2fe' : '#fffbeb',
-              color: waStatus === 'connected' ? '#15803d' : waStatus === 'connecting' ? '#0369a1' : '#b45309',
-              border: `1px solid ${waStatus === 'connected' ? '#86efac' : waStatus === 'connecting' ? '#bae6fd' : '#fde68a'}`,
+              background: waStatus === 'connected' ? '#eef5f6' : waStatus === 'connecting' ? '#eef5f6' : '#eef5f6',
+              color: waStatus === 'connected' ? '#05424A' : waStatus === 'connecting' ? '#05424A' : '#05424A',
+              border: `1px solid ${waStatus === 'connected' ? '#c2d7da' : waStatus === 'connecting' ? '#c2d7da' : '#c2d7da'}`,
               display: 'inline-flex',
               alignItems: 'center',
               gap: 5,
@@ -1822,7 +1822,7 @@ export default function WhatsAppHubPage() {
                 width: 6,
                 height: 6,
                 borderRadius: '50%',
-                background: waStatus === 'connected' ? '#16a34a' : waStatus === 'connecting' ? '#0284c7' : '#f59e0b',
+                background: waStatus === 'connected' ? '#05424A' : waStatus === 'connecting' ? '#05424A' : '#05424A',
               }}
             />
             {waStatus === 'connected'
@@ -1968,14 +1968,14 @@ export default function WhatsAppHubPage() {
               >
                 {[
                   { id: 'appointment', label: '📅 Booking Confirm', color: 'var(--teal)' },
-                  { id: 'invoice', label: '🧾 Estimate Receipt', color: '#16a34a' },
-                  { id: 'birthday', label: '🎂 Birthday Wish', color: '#e69a22' },
-                  { id: 'anniversary', label: '💍 Anniversary Wish', color: '#9333ea' },
-                  { id: 'review', label: '⭐ Google Review', color: '#3b6ff5' },
-                  { id: 'payment', label: '💳 Payment Reminder', color: '#dc2626' },
-                  { id: 'loyalty', label: '🌟 Points & Wallet', color: '#c49821' },
-                  { id: 'bridal', label: '👰 Bridal Reminder', color: '#db2777' },
-                  { id: 'festival', label: '🎉 Festive Promo', color: '#ea580c' },
+                  { id: 'invoice', label: '🧾 Estimate Receipt', color: '#05424A' },
+                  { id: 'birthday', label: '🎂 Birthday Wish', color: '#05424A' },
+                  { id: 'anniversary', label: '💍 Anniversary Wish', color: '#05424A' },
+                  { id: 'review', label: '⭐ Google Review', color: '#05424A' },
+                  { id: 'payment', label: '💳 Payment Reminder', color: '#0f172a' },
+                  { id: 'loyalty', label: '🌟 Points & Wallet', color: '#05424A' },
+                  { id: 'bridal', label: '👰 Bridal Reminder', color: '#05424A' },
+                  { id: 'festival', label: '🎉 Festive Promo', color: '#05424A' },
                   { id: 'custom', label: '✍️ Custom Note', color: '#4b5563' },
                 ].map((tpl) => (
                   <button
@@ -2012,7 +2012,7 @@ export default function WhatsAppHubPage() {
                     type="button"
                     onClick={handleSaveCustomTemplate}
                     style={{
-                      background: 'linear-gradient(135deg, #16a34a, #15803d)',
+                      background: 'linear-gradient(135deg, #05424A, #05424A)',
                       color: '#ffffff',
                       border: 'none',
                       padding: '5px 12px',
@@ -2101,7 +2101,7 @@ export default function WhatsAppHubPage() {
                   padding: '11px 16px',
                   fontSize: 13,
                   fontWeight: 800,
-                  background: 'linear-gradient(135deg, #25D366, #15803d)',
+                  background: 'linear-gradient(135deg, #05424A, #05424A)',
                   border: 'none',
                   color: '#ffffff',
                   display: 'flex',
@@ -2109,7 +2109,7 @@ export default function WhatsAppHubPage() {
                   alignItems: 'center',
                   gap: 8,
                   borderRadius: 10,
-                  boxShadow: '0 4px 14px rgba(37,211,102,0.35)',
+                  boxShadow: '0 4px 14px rgba(5, 66, 74,0.35)',
                   cursor: 'pointer',
                 }}
               >
@@ -2134,14 +2134,14 @@ export default function WhatsAppHubPage() {
                 borderRadius: 14,
                 overflow: 'hidden',
                 boxShadow: '0 8px 30px rgba(0,0,0,0.12)',
-                border: '1px solid #d1d7db',
-                background: '#efeae2',
+                border: '1px solid #cbd5e1',
+                background: '#f8fafc',
               }}
             >
               {/* WhatsApp Web Header */}
               <div
                 style={{
-                  background: '#005c4b',
+                  background: '#032B30',
                   color: '#fff',
                   padding: '10px 14px',
                   display: 'flex',
@@ -2154,7 +2154,7 @@ export default function WhatsAppHubPage() {
                     width: 38,
                     height: 38,
                     borderRadius: '50%',
-                    background: '#25D366',
+                    background: '#05424A',
                     color: '#fff',
                     display: 'flex',
                     alignItems: 'center',
@@ -2187,19 +2187,19 @@ export default function WhatsAppHubPage() {
                   gap: 10,
                 }}
               >
-                <div style={{ alignSelf: 'center', background: '#e1f5fe', padding: '4px 10px', borderRadius: 6, fontSize: 10.5, color: '#0284c7', fontWeight: 600 }}>
+                <div style={{ alignSelf: 'center', background: '#eef5f6', padding: '4px 10px', borderRadius: 6, fontSize: 10.5, color: '#05424A', fontWeight: 600 }}>
                   🔒 Messages are end-to-end encrypted
                 </div>
 
                 <div
                   style={{
                     alignSelf: 'flex-end',
-                    background: '#d9fdd3',
+                    background: '#eef5f6',
                     borderRadius: '10px 0 10px 10px',
                     padding: '10px 14px',
                     maxWidth: '88%',
                     boxShadow: '0 1px 2px rgba(0,0,0,0.13)',
-                    color: '#111b21',
+                    color: '#0f172a',
                     fontSize: 12.5,
                     lineHeight: 1.5,
                     whiteSpace: 'pre-wrap',
@@ -2215,11 +2215,11 @@ export default function WhatsAppHubPage() {
                       gap: 4,
                       marginTop: 4,
                       fontSize: 10,
-                      color: '#667781',
+                      color: '#64748b',
                     }}
                   >
                     <span>{format(new Date(), 'hh:mm a')}</span>
-                    <CheckCheck size={13} color="#53bdeb" />
+                    <CheckCheck size={13} color="#0a5a65" />
                   </div>
                 </div>
               </div>
@@ -2227,12 +2227,12 @@ export default function WhatsAppHubPage() {
               {/* Chat Send Footer */}
               <div
                 style={{
-                  background: '#f0f2f5',
+                  background: '#f1f5f9',
                   padding: '10px 14px',
                   display: 'flex',
                   alignItems: 'center',
                   gap: 8,
-                  borderTop: '1px solid #e9edef',
+                  borderTop: '1px solid #e2e8f0',
                 }}
               >
                 <button
@@ -2240,8 +2240,8 @@ export default function WhatsAppHubPage() {
                   onClick={() => handleSendInPageMessage()}
                   style={{
                     flex: 1,
-                    background: '#25D366',
-                    color: '#053320',
+                    background: '#05424A',
+                    color: '#ffffff',
                     fontWeight: 800,
                     border: 'none',
                     borderRadius: 8,
@@ -2347,7 +2347,7 @@ export default function WhatsAppHubPage() {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
               <div>
                 <div style={{ fontSize: 13, fontWeight: 800, color: '#0f172a', display: 'flex', alignItems: 'center', gap: 6 }}>
-                  <Zap size={14} color="#16a34a" /> Bulk Broadcast with Anti-Ban Protection
+                  <Zap size={14} color="#05424A" /> Bulk Broadcast with Anti-Ban Protection
                 </div>
                 <div style={{ fontSize: 11.5, color: '#64748b', marginTop: 2 }}>
                   Sends customized templates to all clients in this segment with a random 5–15 sec delay between messages.
@@ -2367,7 +2367,7 @@ export default function WhatsAppHubPage() {
                   }}
                   disabled={filteredBroadcastClients.length === 0}
                   style={{
-                    background: 'linear-gradient(135deg, #05424A, #0f766e)',
+                    background: 'linear-gradient(135deg, #05424A, #05424A)',
                     color: '#ffffff',
                     border: 'none',
                     borderRadius: 8,
@@ -2391,9 +2391,9 @@ export default function WhatsAppHubPage() {
                     toast('🛑 Stopping broadcast...', 'info');
                   }}
                   style={{
-                    background: '#fee2e2',
-                    border: '1px solid #fecaca',
-                    color: '#dc2626',
+                    background: '#f1f5f9',
+                    border: '1px solid #cbd5e1',
+                    color: '#0f172a',
                     borderRadius: 8,
                     padding: '8px 14px',
                     fontSize: 12,
@@ -2420,7 +2420,7 @@ export default function WhatsAppHubPage() {
                     style={{
                       width: `${(bulkProgress.current / bulkProgress.total) * 100}%`,
                       height: '100%',
-                      background: 'linear-gradient(90deg, #16a34a, #22c55e)',
+                      background: 'linear-gradient(90deg, #05424A, #05424A)',
                       transition: 'width 0.3s ease',
                     }}
                   />
@@ -2485,8 +2485,8 @@ export default function WhatsAppHubPage() {
                             type="button"
                             className="btn btn-sm"
                             style={{
-                              background: '#25D366',
-                              color: '#053320',
+                              background: '#05424A',
+                              color: '#ffffff',
                               border: 'none',
                               fontWeight: 700,
                               fontSize: 11.5,
@@ -2588,7 +2588,7 @@ export default function WhatsAppHubPage() {
                 />
               </div>
 
-              <div style={{ fontSize: 13, fontWeight: 800, color: '#15803d', marginBottom: 14 }}>
+              <div style={{ fontSize: 13, fontWeight: 800, color: '#05424A', marginBottom: 14 }}>
                 💬 +91 {salonPhone.replace(/\D/g, '').slice(-10)} (Sends &quot;Hi&quot;)
               </div>
 
@@ -2644,7 +2644,7 @@ export default function WhatsAppHubPage() {
             >
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10 }}>
-                  <Sparkles size={18} color="#EABA38" />
+                  <Sparkles size={18} color="#05424A" />
                   <h3 style={{ margin: 0, fontSize: 15, fontWeight: 800, color: '#0f172a' }}>
                     100% Free In-Page Web WhatsApp Desk
                   </h3>
@@ -2654,19 +2654,19 @@ export default function WhatsAppHubPage() {
                 </p>
                 <div style={{ display: 'grid', gap: 10 }}>
                   <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
-                    <span style={{ fontSize: 14, background: '#f0fdf4', color: '#16a34a', borderRadius: '50%', width: 22, height: 22, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, fontWeight: 800 }}>1</span>
+                    <span style={{ fontSize: 14, background: '#eef5f6', color: '#05424A', borderRadius: '50%', width: 22, height: 22, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, fontWeight: 800 }}>1</span>
                     <div style={{ fontSize: 12, color: '#334155' }}>
                       <strong>Zero Setup Cost:</strong> Send appointments, birthday wishes, digital bills, and advance receipts with 1-click right on the page.
                     </div>
                   </div>
                   <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
-                    <span style={{ fontSize: 14, background: '#f0fdf4', color: '#16a34a', borderRadius: '50%', width: 22, height: 22, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, fontWeight: 800 }}>2</span>
+                    <span style={{ fontSize: 14, background: '#eef5f6', color: '#05424A', borderRadius: '50%', width: 22, height: 22, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, fontWeight: 800 }}>2</span>
                     <div style={{ fontSize: 12, color: '#334155' }}>
                       <strong>No Tab Switching:</strong> Web WhatsApp runs directly inside this page, preserving all customer contexts and logs.
                     </div>
                   </div>
                   <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
-                    <span style={{ fontSize: 14, background: '#f0fdf4', color: '#16a34a', borderRadius: '50%', width: 22, height: 22, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, fontWeight: 800 }}>3</span>
+                    <span style={{ fontSize: 14, background: '#eef5f6', color: '#05424A', borderRadius: '50%', width: 22, height: 22, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, fontWeight: 800 }}>3</span>
                     <div style={{ fontSize: 12, color: '#334155' }}>
                       <strong>Customizable &amp; Permanent Templates:</strong> Edit templates in real-time and save them permanently in local and cloud sync.
                     </div>
@@ -2735,21 +2735,21 @@ export default function WhatsAppHubPage() {
             {pairingCode && (
               <div
                 style={{
-                  background: '#f0fdf4',
-                  border: '1.5px solid #86efac',
+                  background: '#eef5f6',
+                  border: '1.5px solid #c2d7da',
                   borderRadius: 10,
                   padding: '12px 14px',
                   textAlign: 'center',
                   marginBottom: 14,
                 }}
               >
-                <div style={{ fontSize: 11, fontWeight: 700, color: '#166534', marginBottom: 4 }}>
+                <div style={{ fontSize: 11, fontWeight: 700, color: '#032B30', marginBottom: 4 }}>
                   YOUR 8-CHARACTER PAIRING CODE:
                 </div>
-                <div style={{ fontSize: 24, fontWeight: 900, letterSpacing: 4, color: '#15803d', fontFamily: 'monospace' }}>
+                <div style={{ fontSize: 24, fontWeight: 900, letterSpacing: 4, color: '#05424A', fontFamily: 'monospace' }}>
                   {pairingCode}
                 </div>
-                <div style={{ fontSize: 11, color: '#16a34a', marginTop: 4 }}>
+                <div style={{ fontSize: 11, color: '#05424A', marginTop: 4 }}>
                   Enter this code on your phone: <strong>WhatsApp &gt; Linked Devices &gt; Link with phone number</strong>
                 </div>
               </div>
@@ -2781,7 +2781,7 @@ export default function WhatsAppHubPage() {
                 }}
                 style={{
                   flex: 1,
-                  background: '#25D366',
+                  background: '#05424A',
                   color: '#ffffff',
                   border: 'none',
                   padding: '10px 14px',
@@ -2826,7 +2826,7 @@ export default function WhatsAppHubPage() {
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
               <h3 style={{ margin: 0, fontSize: 16, fontWeight: 800, color: '#0f172a', display: 'flex', alignItems: 'center', gap: 8 }}>
-                <Video size={18} color="#e11d48" /> How to Connect WhatsApp Web (QR Scanner Guide)
+                <Video size={18} color="#05424A" /> How to Connect WhatsApp Web (QR Scanner Guide)
               </h3>
               <button
                 type="button"
@@ -2853,7 +2853,7 @@ export default function WhatsAppHubPage() {
               onClick={() => setTutorialModal(false)}
               style={{
                 width: '100%',
-                background: '#25D366',
+                background: '#05424A',
                 color: '#ffffff',
                 border: 'none',
                 padding: '10px 14px',
@@ -2935,12 +2935,12 @@ export default function WhatsAppHubPage() {
                     padding: '10px 12px',
                     borderRadius: 8,
                     border: activeTab === tab.id ? '1.5px solid #05424A' : '1px solid #e2e8f0',
-                    background: activeTab === tab.id ? '#f0fdf4' : '#ffffff',
+                    background: activeTab === tab.id ? '#eef5f6' : '#ffffff',
                     cursor: 'pointer',
                     textAlign: 'left',
                   }}
                 >
-                  <span style={{ fontWeight: 700, fontSize: 13, color: activeTab === tab.id ? '#166534' : '#0f172a' }}>
+                  <span style={{ fontWeight: 700, fontSize: 13, color: activeTab === tab.id ? '#032B30' : '#0f172a' }}>
                     {tab.label}
                   </span>
                   <span style={{ fontSize: 11, color: '#64748b', marginTop: 2 }}>
@@ -2960,9 +2960,9 @@ export default function WhatsAppHubPage() {
                   }}
                   style={{
                     width: '100%',
-                    background: '#fee2e2',
-                    border: '1.5px solid #fecaca',
-                    color: '#dc2626',
+                    background: '#f1f5f9',
+                    border: '1.5px solid #cbd5e1',
+                    color: '#0f172a',
                     padding: '9px 14px',
                     borderRadius: 8,
                     fontSize: 12.5,
@@ -2988,8 +2988,8 @@ export default function WhatsAppHubPage() {
                   setSettingsModalOpen(false);
                 }}
                 style={{
-                  background: '#25D366',
-                  color: '#053320',
+                  background: '#05424A',
+                  color: '#ffffff',
                   fontWeight: 800,
                   fontSize: 12,
                   padding: '7px 12px',

@@ -77,12 +77,12 @@ export default function TodayWishesBanner({ compact = false }: TodayWishesBanner
   return (
     <div
       style={{
-        background: 'linear-gradient(135deg, #fffbeb 0%, #fdf2f8 50%, #f0fdf4 100%)',
-        border: '2px solid #f59e0b',
+        background: 'linear-gradient(135deg, #eef5f6 0%, #eef5f6 50%, #eef5f6 100%)',
+        border: '2px solid #05424A',
         borderRadius: 14,
         padding: compact ? '12px 16px' : '16px 20px',
         marginBottom: 20,
-        boxShadow: '0 4px 18px rgba(245, 158, 11, 0.12)',
+        boxShadow: '0 4px 18px rgba(5, 66, 74, 0.12)',
       }}
     >
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
@@ -92,8 +92,8 @@ export default function TodayWishesBanner({ compact = false }: TodayWishesBanner
               width: 38,
               height: 38,
               borderRadius: 10,
-              background: '#fef3c7',
-              color: '#d97706',
+              background: '#eef5f6',
+              color: '#05424A',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -103,7 +103,7 @@ export default function TodayWishesBanner({ compact = false }: TodayWishesBanner
           </div>
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <h3 style={{ margin: 0, fontSize: 15, fontWeight: 800, color: '#92400e' }}>
+              <h3 style={{ margin: 0, fontSize: 15, fontWeight: 800, color: '#032B30' }}>
                 🎉 Today's Customer Celebrations &amp; Wishes
               </h3>
               <span
@@ -112,14 +112,14 @@ export default function TodayWishesBanner({ compact = false }: TodayWishesBanner
                   fontWeight: 800,
                   padding: '2px 8px',
                   borderRadius: 99,
-                  background: '#fde68a',
-                  color: '#78350f',
+                  background: '#c2d7da',
+                  color: '#032B30',
                 }}
               >
                 {celebrants.length} Milestone{celebrants.length > 1 ? 's' : ''} Today
               </span>
             </div>
-            <div style={{ fontSize: 12, color: '#b45309', marginTop: 2 }}>
+            <div style={{ fontSize: 12, color: '#05424A', marginTop: 2 }}>
               {unwishedCount > 0
                 ? `⚡ ${unwishedCount} customer${unwishedCount > 1 ? 's have' : ' has'} not been wished yet. Send wishes now!`
                 : '✅ All customers have been wished for today!'}
@@ -133,8 +133,8 @@ export default function TodayWishesBanner({ compact = false }: TodayWishesBanner
               type="button"
               className="btn btn-primary"
               style={{
-                background: 'linear-gradient(135deg, #f59e0b, #d97706)',
-                borderColor: '#b45309',
+                background: 'linear-gradient(135deg, #05424A, #05424A)',
+                borderColor: '#05424A',
                 color: '#fff',
                 fontWeight: 700,
                 fontSize: 12,
@@ -152,7 +152,7 @@ export default function TodayWishesBanner({ compact = false }: TodayWishesBanner
           <button
             type="button"
             className="btn btn-ghost btn-sm"
-            style={{ padding: '6px 10px', color: '#92400e' }}
+            style={{ padding: '6px 10px', color: '#032B30' }}
             onClick={() => setExpanded(!expanded)}
           >
             {expanded ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
@@ -175,7 +175,7 @@ export default function TodayWishesBanner({ compact = false }: TodayWishesBanner
                   key={`${cel.customer.id}_${cel.type}`}
                   style={{
                     background: '#fff',
-                    border: cel.alreadyWished ? '1.5px solid #86efac' : '1.5px solid #fde68a',
+                    border: cel.alreadyWished ? '1.5px solid #c2d7da' : '1.5px solid #c2d7da',
                     borderRadius: 10,
                     padding: 12,
                     display: 'flex',
@@ -194,16 +194,16 @@ export default function TodayWishesBanner({ compact = false }: TodayWishesBanner
                           borderRadius: 6,
                           background:
                             cel.type === 'birthday'
-                              ? '#fef3c7'
+                              ? '#eef5f6'
                               : cel.type === 'sagai'
-                              ? '#e0f2fe'
-                              : '#fce7f3',
+                              ? '#eef5f6'
+                              : '#eef5f6',
                           color:
                             cel.type === 'birthday'
-                              ? '#92400e'
+                              ? '#032B30'
                               : cel.type === 'sagai'
-                              ? '#0369a1'
-                              : '#9d174d',
+                              ? '#05424A'
+                              : '#032B30',
                           display: 'inline-block',
                           marginBottom: 4,
                         }}
@@ -225,8 +225,8 @@ export default function TodayWishesBanner({ compact = false }: TodayWishesBanner
                         style={{
                           fontSize: 10.5,
                           fontWeight: 700,
-                          color: '#166534',
-                          background: '#dcfce7',
+                          color: '#032B30',
+                          background: '#eef5f6',
                           padding: '2px 7px',
                           borderRadius: 99,
                           display: 'flex',
@@ -241,8 +241,8 @@ export default function TodayWishesBanner({ compact = false }: TodayWishesBanner
                         style={{
                           fontSize: 10.5,
                           fontWeight: 700,
-                          color: '#b45309',
-                          background: '#fef3c7',
+                          color: '#05424A',
+                          background: '#eef5f6',
                           padding: '2px 7px',
                           borderRadius: 99,
                         }}
@@ -260,8 +260,8 @@ export default function TodayWishesBanner({ compact = false }: TodayWishesBanner
                         flex: 1,
                         fontSize: 11,
                         padding: '4px 8px',
-                        background: cel.alreadyWished ? '#059669' : '#f59e0b',
-                        borderColor: cel.alreadyWished ? '#047857' : '#d97706',
+                        background: cel.alreadyWished ? '#05424A' : '#05424A',
+                        borderColor: cel.alreadyWished ? '#05424A' : '#05424A',
                       }}
                       onClick={() => handleSendSingle(cel)}
                     >

@@ -296,7 +296,7 @@ export default function AdminNotificationDaemon() {
             maxWidth: '380px',
             zIndex: 9999,
             background: '#032B30',
-            border: '1px solid rgba(234, 186, 56, 0.4)',
+            border: '1px solid rgba(255, 255, 255, 0.4)',
             borderRadius: '14px',
             padding: '14px 16px',
             boxShadow: '0 12px 32px rgba(0,0,0,0.4)',
@@ -310,13 +310,13 @@ export default function AdminNotificationDaemon() {
                 width: '36px',
                 height: '36px',
                 borderRadius: '10px',
-                background: 'rgba(234, 186, 56, 0.15)',
-                border: '1px solid rgba(234, 186, 56, 0.3)',
+                background: 'rgba(255, 255, 255, 0.15)',
+                border: '1px solid rgba(255, 255, 255, 0.3)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 flexShrink: 0,
-                color: '#EABA38',
+                color: '#ffffff',
               }}
             >
               <Bell size={18} />
@@ -353,8 +353,8 @@ export default function AdminNotificationDaemon() {
                   onClick={requestPermission}
                   style={{
                     flex: 1,
-                    background: 'linear-gradient(135deg, #EABA38 0%, #D49B1F 100%)',
-                    color: '#032B30',
+                    background: '#ffffff',
+                    color: '#05424A',
                     fontWeight: 700,
                     fontSize: '11.5px',
                     padding: '7px 12px',

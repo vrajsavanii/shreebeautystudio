@@ -12,7 +12,7 @@ import { useSalonStore } from '@/lib/store';
 import { scheduleSave, cloudSync } from '@/lib/sync';
 import { useToast } from '@/components/ui/Toast';
 import { staggerContainer, fadeSlideUp } from '@/variants';
-import { SHREE_LOGO_BASE64 } from '@/lib/logo-base64';
+import { SHREE_INVOICE_BILL_LOGO_BASE64 } from '@/lib/logo-base64';
 import {
   DEFAULT_NAV_ITEMS,
   DEFAULT_NAV_ORDER,
@@ -145,21 +145,22 @@ export default function Sidebar() {
 
   return (
     <nav className="sidebar no-print" style={{ display: 'flex', flexDirection: 'column' }}>
-      {/* Direct Brand Logo Banner - Seamless Borderless Big Size */}
+      {/* Direct Brand Logo Banner - Master Emerald Logo on White Sidebar */}
       <div
         style={{
-          padding: '12px 14px 6px',
+          padding: '12px 14px 10px',
           display: 'flex',
           justifyContent: 'center',
           alignItems: 'center',
+          borderBottom: '1px solid #f1f5f9',
         }}
       >
         <img
-          src={SHREE_LOGO_BASE64}
+          src={SHREE_INVOICE_BILL_LOGO_BASE64}
           alt={salonName}
           style={{
             width: '100%',
-            maxWidth: '230px',
+            maxWidth: '215px',
             height: 'auto',
             display: 'block',
             objectFit: 'contain',
@@ -177,8 +178,8 @@ export default function Sidebar() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             style={{
-              background: 'linear-gradient(135deg, rgba(234, 186, 56, 0.18) 0%, rgba(212, 155, 31, 0.12) 100%)',
-              border: '1px solid rgba(234, 186, 56, 0.35)',
+              background: '#eef5f6',
+              border: '1px solid #c2d7da',
               borderRadius: 8,
               margin: '6px 10px',
               padding: '8px 10px',
@@ -186,8 +187,8 @@ export default function Sidebar() {
           >
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                <ArrowUpDown size={14} color="#EABA38" />
-                <span style={{ fontSize: 11.5, fontWeight: 700, color: '#EABA38' }}>
+                <ArrowUpDown size={14} color="#05424A" />
+                <span style={{ fontSize: 11.5, fontWeight: 700, color: '#05424A' }}>
                   Manual Tab Arranger
                 </span>
               </div>
@@ -196,7 +197,7 @@ export default function Sidebar() {
                 style={{
                   background: 'transparent',
                   border: 'none',
-                  color: 'rgba(255,255,255,0.7)',
+                  color: '#64748b',
                   cursor: 'pointer',
                   padding: 2,
                   display: 'flex',
@@ -206,7 +207,7 @@ export default function Sidebar() {
                 <X size={13} />
               </button>
             </div>
-            <div style={{ fontSize: 10.5, color: 'rgba(255,255,255,0.75)', lineHeight: 1.3, marginBottom: 8 }}>
+            <div style={{ fontSize: 10.5, color: '#475569', lineHeight: 1.3, marginBottom: 8 }}>
               Click <b>▲ Up</b> / <b>▼ Down</b> buttons or drag tabs to rearrange.
             </div>
             <div style={{ display: 'flex', gap: 4 }}>
@@ -220,13 +221,13 @@ export default function Sidebar() {
                   gap: 4,
                   padding: '5px 8px',
                   borderRadius: 6,
-                  background: '#10b981',
+                  background: '#05424A',
                   color: '#ffffff',
                   border: 'none',
                   fontSize: 11,
                   fontWeight: 700,
                   cursor: 'pointer',
-                  boxShadow: '0 2px 6px rgba(16, 185, 129, 0.3)',
+                  boxShadow: '0 2px 6px rgba(5, 66, 74, 0.25)',
                 }}
               >
                 <Check size={12} /> Save Order
@@ -239,9 +240,9 @@ export default function Sidebar() {
                   justifyContent: 'center',
                   padding: '5px 7px',
                   borderRadius: 6,
-                  background: 'rgba(255,255,255,0.12)',
-                  color: 'rgba(255,255,255,0.85)',
-                  border: 'none',
+                  background: '#ffffff',
+                  color: '#05424A',
+                  border: '1px solid #c2d7da',
                   fontSize: 11,
                   cursor: 'pointer',
                 }}
@@ -286,7 +287,7 @@ export default function Sidebar() {
               style={{
                 position: 'relative',
                 opacity: isDragging ? 0.4 : 1,
-                borderTop: isOver ? '2px solid #EABA38' : 'none',
+                borderTop: isOver ? '2px solid #05424A' : 'none',
                 transition: 'all 0.15s ease',
               }}
             >
@@ -297,24 +298,22 @@ export default function Sidebar() {
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
-                    padding: '6px 8px 6px 12px',
-                    marginRight: 8,
-                    borderRadius: '0 8px 8px 0',
-                    background: isOver
-                      ? 'rgba(234, 186, 56, 0.22)'
-                      : 'rgba(255, 255, 255, 0.05)',
-                    borderLeft: '3px solid #EABA38',
+                    padding: '6px 8px 6px 10px',
+                    borderRadius: 8,
+                    background: isOver ? '#eef5f6' : '#f8fafc',
+                    border: '1px solid #e2e8f0',
+                    borderLeft: '3px solid #05424A',
                     cursor: 'grab',
                   }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0, flex: 1 }}>
-                    <GripVertical size={13} color="rgba(255,255,255,0.4)" style={{ flexShrink: 0 }} />
-                    <Icon size={14.5} color="#EABA38" style={{ flexShrink: 0 }} />
+                    <GripVertical size={13} color="#94a3b8" style={{ flexShrink: 0 }} />
+                    <Icon size={14.5} color="#05424A" style={{ flexShrink: 0 }} />
                     <span
                       style={{
                         fontSize: 12,
                         fontWeight: 600,
-                        color: '#ffffff',
+                        color: '#0f172a',
                         whiteSpace: 'nowrap',
                         overflow: 'hidden',
                         textOverflow: 'ellipsis',
@@ -331,9 +330,9 @@ export default function Sidebar() {
                       disabled={isFirst}
                       onClick={(e) => handleMove(index, 'up', e)}
                       style={{
-                        background: isFirst ? 'transparent' : 'rgba(255,255,255,0.12)',
-                        color: isFirst ? 'rgba(255,255,255,0.2)' : '#ffffff',
-                        border: 'none',
+                        background: isFirst ? 'transparent' : '#ffffff',
+                        color: isFirst ? '#cbd5e1' : '#05424A',
+                        border: isFirst ? '1px solid transparent' : '1px solid #cbd5e1',
                         borderRadius: 4,
                         width: 22,
                         height: 22,
@@ -352,9 +351,9 @@ export default function Sidebar() {
                       disabled={isLast}
                       onClick={(e) => handleMove(index, 'down', e)}
                       style={{
-                        background: isLast ? 'transparent' : 'rgba(255,255,255,0.12)',
-                        color: isLast ? 'rgba(255,255,255,0.2)' : '#ffffff',
-                        border: 'none',
+                        background: isLast ? 'transparent' : '#ffffff',
+                        color: isLast ? '#cbd5e1' : '#05424A',
+                        border: isLast ? '1px solid transparent' : '1px solid #cbd5e1',
                         borderRadius: 4,
                         width: 22,
                         height: 22,
@@ -385,14 +384,14 @@ export default function Sidebar() {
         })}
 
         {/* Public Website Preview Link */}
-        <motion.div variants={fadeSlideUp} style={{ marginTop: 6, paddingTop: 6, borderTop: '1px solid rgba(255,255,255,0.08)' }}>
+        <motion.div variants={fadeSlideUp} style={{ marginTop: 6, paddingTop: 6, borderTop: '1px solid #f1f5f9' }}>
           <Link
             href="/"
             target="_blank"
             className="sidebar-link"
-            style={{ color: '#EABA38', fontWeight: 600 }}
+            style={{ color: '#05424A', fontWeight: 700, background: '#eef5f6' }}
           >
-            <ExternalLink size={15} className="icon" color="#EABA38" />
+            <ExternalLink size={15} className="icon" color="#05424A" />
             Public Website ↗
           </Link>
         </motion.div>
@@ -402,12 +401,13 @@ export default function Sidebar() {
       {!isSalesperson && (
         <div
           style={{
-            padding: '8px 12px 10px',
-            borderTop: '1px solid rgba(255,255,255,0.08)',
+            padding: '8px 10px 10px',
+            borderTop: '1px solid #e2e8f0',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
             gap: 6,
+            background: '#ffffff',
           }}
         >
           <button
@@ -421,15 +421,11 @@ export default function Sidebar() {
               gap: 6,
               padding: '6px 10px',
               borderRadius: 8,
-              background: isReordering
-                ? 'rgba(234, 186, 56, 0.25)'
-                : 'rgba(255, 255, 255, 0.07)',
-              border: isReordering
-                ? '1px solid #EABA38'
-                : '1px solid rgba(255, 255, 255, 0.12)',
-              color: isReordering ? '#EABA38' : 'rgba(255, 255, 255, 0.75)',
+              background: isReordering ? '#05424A' : '#f8fafc',
+              border: isReordering ? '1px solid #05424A' : '1px solid #e2e8f0',
+              color: isReordering ? '#ffffff' : '#05424A',
               fontSize: 11.5,
-              fontWeight: 600,
+              fontWeight: 700,
               cursor: 'pointer',
               transition: 'all 0.2s ease',
             }}
@@ -448,9 +444,9 @@ export default function Sidebar() {
               width: 28,
               height: 28,
               borderRadius: 8,
-              background: 'rgba(255, 255, 255, 0.07)',
-              border: '1px solid rgba(255, 255, 255, 0.12)',
-              color: 'rgba(255, 255, 255, 0.7)',
+              background: '#f8fafc',
+              border: '1px solid #e2e8f0',
+              color: '#05424A',
               textDecoration: 'none',
             }}
             title="Open Full Sidebar Settings"

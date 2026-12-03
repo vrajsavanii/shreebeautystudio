@@ -43,9 +43,9 @@ export default function AdminError({
             width: 60,
             height: 60,
             borderRadius: '50%',
-            background: '#fee2e2',
-            border: '2px solid #fecaca',
-            color: '#dc2626',
+            background: '#f1f5f9',
+            border: '2px solid #0f172a',
+            color: '#0f172a',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -70,7 +70,7 @@ export default function AdminError({
               display: 'inline-flex',
               alignItems: 'center',
               gap: 8,
-              background: '#047857',
+              background: '#05424A',
               color: '#ffffff',
               fontWeight: 700,
               fontSize: 13.5,
@@ -78,7 +78,7 @@ export default function AdminError({
               borderRadius: 10,
               border: 'none',
               cursor: 'pointer',
-              boxShadow: '0 4px 12px rgba(4, 120, 87, 0.25)',
+              boxShadow: '0 4px 12px rgba(5, 66, 74, 0.25)',
             }}
           >
             <RotateCw size={15} />

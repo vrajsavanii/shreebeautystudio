@@ -68,7 +68,7 @@ export default function EnhancedModal({
               <motion.button
                 onClick={onClose}
                 className="modal-close"
-                whileHover={{ backgroundColor: '#fee2e2', color: '#dc2626' }}
+                whileHover={{ backgroundColor: '#eef5f6', color: '#05424A' }}
                 whileTap={{ scale: 0.9 }}
               >
                 <X size={20} />

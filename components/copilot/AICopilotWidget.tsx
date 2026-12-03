@@ -515,15 +515,15 @@ Total Registered Customers: ${custs}`;
             bottom: 18,
             right: 18,
             zIndex: 999,
-            background: 'linear-gradient(135deg, #032B30 0%, #05424A 100%)',
+            background: '#05424A',
             color: '#ffffff',
-            border: '1px solid rgba(234, 186, 56, 0.55)',
+            border: '1px solid rgba(255, 255, 255, 0.35)',
             borderRadius: 99,
             padding: '6px 12px',
             display: 'flex',
             alignItems: 'center',
             gap: 7,
-            boxShadow: '0 4px 16px rgba(3,43,48,0.35)',
+            boxShadow: '0 4px 16px rgba(5, 66, 74, 0.3)',
             cursor: 'pointer',
             fontWeight: 700,
             fontSize: 12,
@@ -531,7 +531,7 @@ Total Registered Customers: ${custs}`;
         >
           <div
             style={{
-              background: 'rgba(234, 186, 56, 0.22)',
+              background: 'rgba(255, 255, 255, 0.16)',
               borderRadius: '50%',
               width: 24,
               height: 24,
@@ -541,7 +541,7 @@ Total Registered Customers: ${custs}`;
               flexShrink: 0,
             }}
           >
-            <Sparkles size={13} color="#EABA38" />
+            <Sparkles size={13} color="#ffffff" />
           </div>
           <span className="copilot-btn-text" style={{ letterSpacing: 0.1 }}>
             AI Copilot
@@ -549,12 +549,12 @@ Total Registered Customers: ${custs}`;
           <span
             className="copilot-shortcut"
             style={{
-              background: 'rgba(255,255,255,0.15)',
+              background: 'rgba(255,255,255,0.18)',
               fontSize: 9.5,
               padding: '1.5px 5px',
               borderRadius: 5,
               fontWeight: 700,
-              color: '#fef08a',
+              color: '#ffffff',
             }}
           >
             Ctrl+K
@@ -580,11 +580,11 @@ Total Registered Customers: ${custs}`;
                 width: 30,
                 height: 30,
                 borderRadius: '50%',
-                background: isListening ? '#dc2626' : isSpeaking ? '#EABA38' : 'rgba(255,255,255,0.15)',
+                background: isSpeaking ? '#ffffff' : 'rgba(255,255,255,0.16)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                color: isSpeaking ? '#032B30' : '#ffffff',
+                color: isSpeaking ? '#05424A' : '#ffffff',
                 flexShrink: 0,
               }}
             >
@@ -595,14 +595,14 @@ Total Registered Customers: ${custs}`;
               <div style={{ fontSize: 11.5, fontWeight: 800, color: '#ffffff', display: 'flex', alignItems: 'center', gap: 5 }}>
                 AI Voice
                 {isListening ? (
-                  <span style={{ color: '#f87171', fontSize: 10 }}>સાંભળે છે...</span>
+                  <span style={{ color: '#ffffff', fontSize: 10, opacity: 0.9 }}>સાંભળે છે...</span>
                 ) : isSpeaking ? (
-                  <span style={{ color: '#fef08a', fontSize: 10 }}>બોલે છે...</span>
+                  <span style={{ color: '#ffffff', fontSize: 10, opacity: 0.9 }}>બોલે છે...</span>
                 ) : (
-                  <span style={{ color: '#86efac', fontSize: 10 }}>હાજર</span>
+                  <span style={{ color: '#ffffff', fontSize: 10, opacity: 0.8 }}>હાજર</span>
                 )}
               </div>
-              <div style={{ fontSize: 9.5, color: '#cbd5e1', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+              <div style={{ fontSize: 9.5, color: 'rgba(255,255,255,0.75)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                 {continuousMode ? '🎙️ કન્ટીન્યુઅસ ચાલુ' : 'ક્લિક કરીને મોટું કરો'}
               </div>
             </div>
@@ -628,13 +628,13 @@ Total Registered Customers: ${custs}`;
                 }}
                 title="Stop Continuous Listening"
                 style={{
-                  background: 'rgba(220, 38, 38, 0.4)',
-                  border: '1px solid #f87171',
-                  color: '#ffffff',
+                  background: '#ffffff',
+                  border: 'none',
+                  color: '#05424A',
                   borderRadius: 6,
                   padding: '2px 6px',
                   fontSize: 9,
-                  fontWeight: 700,
+                  fontWeight: 800,
                   cursor: 'pointer',
                 }}
               >
@@ -693,13 +693,13 @@ Total Registered Customers: ${custs}`;
             {/* Header */}
             <div
               style={{
-                background: 'linear-gradient(135deg, #032B30 0%, #05424A 100%)',
+                background: '#05424A',
                 color: '#ffffff',
                 padding: '12px 14px',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
-                borderBottom: '1px solid rgba(234, 186, 56, 0.3)',
+                borderBottom: '1px solid rgba(255, 255, 255, 0.14)',
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -708,25 +708,25 @@ Total Registered Customers: ${custs}`;
                     width: 32,
                     height: 32,
                     borderRadius: 9,
-                    background: 'rgba(234, 186, 56, 0.2)',
-                    border: '1px solid rgba(234, 186, 56, 0.4)',
+                    background: 'rgba(255, 255, 255, 0.14)',
+                    border: '1px solid rgba(255, 255, 255, 0.25)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
                   }}
                 >
-                  <Bot size={18} color="#EABA38" />
+                  <Bot size={18} color="#ffffff" />
                 </div>
                 <div>
                   <div style={{ fontWeight: 800, fontSize: 13, color: '#ffffff', display: 'flex', alignItems: 'center', gap: 5 }}>
                     AI Voice Copilot
                     {continuousMode && (
-                      <span style={{ fontSize: 9, background: '#22c55e', color: '#ffffff', padding: '1px 5px', borderRadius: 99, fontWeight: 700 }}>
+                      <span style={{ fontSize: 9, background: '#ffffff', color: '#05424A', padding: '1px 5px', borderRadius: 99, fontWeight: 800 }}>
                         AUTO
                       </span>
                     )}
                   </div>
-                  <div style={{ fontSize: 10, color: '#EABA38', fontWeight: 600 }}>
+                  <div style={{ fontSize: 10, color: 'rgba(255,255,255,0.8)', fontWeight: 600 }}>
                     {continuousMode ? 'કન્ટીન્યુઅસ મોડ ચાલુ' : 'ગુજરાતી વોઇસ આસિસ્ટન્ટ'}
                   </div>
                 </div>
@@ -744,9 +744,9 @@ Total Registered Customers: ${custs}`;
                       : 'Enable Continuous Listening (Keeps listening until you stop)'
                   }
                   style={{
-                    background: continuousMode ? '#22c55e' : 'rgba(255,255,255,0.12)',
-                    border: continuousMode ? '1px solid #86efac' : '1px solid rgba(255,255,255,0.2)',
-                    color: '#ffffff',
+                    background: continuousMode ? '#ffffff' : 'rgba(255,255,255,0.12)',
+                    border: '1px solid rgba(255,255,255,0.28)',
+                    color: continuousMode ? '#05424A' : '#ffffff',
                     borderRadius: 6,
                     padding: '3px 6px',
                     fontSize: 9.5,
@@ -770,9 +770,9 @@ Total Registered Customers: ${custs}`;
                   }}
                   title={voiceEnabled ? 'Mute AI Voice' : 'Unmute AI Voice'}
                   style={{
-                    background: 'rgba(255,255,255,0.12)',
+                    background: voiceEnabled ? '#ffffff' : 'rgba(255,255,255,0.12)',
                     border: 'none',
-                    color: voiceEnabled ? '#EABA38' : '#94a3b8',
+                    color: voiceEnabled ? '#05424A' : 'rgba(255,255,255,0.65)',
                     borderRadius: '50%',
                     width: 26,
                     height: 26,
@@ -837,19 +837,19 @@ Total Registered Customers: ${custs}`;
             {continuousMode && (
               <div
                 style={{
-                  background: '#f0fdf4',
-                  borderBottom: '1px solid #bbf7d0',
+                  background: '#eef5f6',
+                  borderBottom: '1px solid #c2d7da',
                   padding: '5px 12px',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'space-between',
                   fontSize: 10.5,
-                  color: '#166534',
+                  color: '#05424A',
                   fontWeight: 600,
                 }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                  <span style={{ display: 'inline-block', width: 7, height: 7, borderRadius: '50%', background: '#22c55e' }} />
+                  <span style={{ display: 'inline-block', width: 7, height: 7, borderRadius: '50%', background: '#05424A' }} />
                   <span>કન્ટીન્યુઅસ લિસનિંગ ચાલુ છે (Stop કહેવાથી બંધ થશે)</span>
                 </div>
                 <button
@@ -858,7 +858,7 @@ Total Registered Customers: ${custs}`;
                   style={{
                     background: 'none',
                     border: 'none',
-                    color: '#dc2626',
+                    color: '#0f172a',
                     fontSize: 10,
                     fontWeight: 700,
                     cursor: 'pointer',
@@ -933,19 +933,19 @@ Total Registered Customers: ${custs}`;
                 >
                   <div
                     style={{
-                      background: msg.sender === 'user' ? '#032B30' : msg.isQuestion ? '#fffbeb' : '#ffffff',
+                      background: msg.sender === 'user' ? '#05424A' : msg.isQuestion ? '#eef5f6' : '#ffffff',
                       color: msg.sender === 'user' ? '#ffffff' : '#0f172a',
                       padding: '8px 12px',
                       borderRadius: msg.sender === 'user' ? '14px 14px 2px 14px' : '14px 14px 14px 2px',
                       boxShadow: '0 1.5px 5px rgba(0,0,0,0.06)',
                       fontSize: 12,
                       lineHeight: 1.45,
-                      border: msg.sender === 'user' ? 'none' : msg.isQuestion ? '1.5px solid #fde68a' : '1px solid #e2e8f0',
+                      border: msg.sender === 'user' ? 'none' : msg.isQuestion ? '1.5px solid #05424A' : '1px solid #e2e8f0',
                     }}
                   >
                     {/* Counter Question Indicator */}
                     {msg.isQuestion && (
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 4, color: '#d97706', fontSize: 10.5, fontWeight: 700, marginBottom: 4 }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 4, color: '#05424A', fontSize: 10.5, fontWeight: 700, marginBottom: 4 }}>
                         <HelpCircle size={12} /> <span>વધારાની માહિતી જરૂરી છે:</span>
                       </div>
                     )}
@@ -958,18 +958,18 @@ Total Registered Customers: ${custs}`;
                         style={{
                           marginTop: 6,
                           padding: '4px 8px',
-                          background: '#f0fdf4',
-                          border: '1px solid #86efac',
+                          background: '#eef5f6',
+                          border: '1px solid #c2d7da',
                           borderRadius: 6,
                           fontSize: 10.5,
                           fontWeight: 700,
-                          color: '#166534',
+                          color: '#05424A',
                           display: 'flex',
                           alignItems: 'center',
                           gap: 4,
                         }}
                       >
-                        <Zap size={11} color="#16a34a" /> <span>{msg.actionExecuted}</span>
+                        <Zap size={11} color="#05424A" /> <span>{msg.actionExecuted}</span>
                       </div>
                     )}
 
@@ -1014,8 +1014,8 @@ Total Registered Customers: ${custs}`;
             {(isListening || isSpeaking || liveStatus) && (
               <div
                 style={{
-                  background: isListening ? '#fee2e2' : isSpeaking ? '#fef9c3' : '#f0fdf4',
-                  borderTop: isListening ? '1px solid #fca5a5' : isSpeaking ? '1px solid #fef08a' : '1px solid #bbf7d0',
+                  background: '#eef5f6',
+                  borderTop: '1px solid #c2d7da',
                   padding: '6px 12px',
                   display: 'flex',
                   alignItems: 'center',
@@ -1025,14 +1025,14 @@ Total Registered Customers: ${custs}`;
                 <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                   {(isListening || isSpeaking) && (
                     <div className="voice-bars">
-                      <span className="voice-bar" />
-                      <span className="voice-bar" />
-                      <span className="voice-bar" />
-                      <span className="voice-bar" />
-                      <span className="voice-bar" />
+                      <span className="voice-bar" style={{ background: '#05424A' }} />
+                      <span className="voice-bar" style={{ background: '#05424A' }} />
+                      <span className="voice-bar" style={{ background: '#05424A' }} />
+                      <span className="voice-bar" style={{ background: '#05424A' }} />
+                      <span className="voice-bar" style={{ background: '#05424A' }} />
                     </div>
                   )}
-                  <span style={{ fontSize: 11, fontWeight: 700, color: isListening ? '#b91c1c' : isSpeaking ? '#854d0e' : '#166534' }}>
+                  <span style={{ fontSize: 11, fontWeight: 700, color: '#05424A' }}>
                     {liveStatus || (isListening ? '🎙️ સાંભળી રહ્યો છું...' : '🔊 બોલી રહ્યો છું...')}
                   </span>
                 </div>
@@ -1045,7 +1045,7 @@ Total Registered Customers: ${custs}`;
                   style={{
                     background: 'none',
                     border: 'none',
-                    color: '#64748b',
+                    color: '#0f172a',
                     fontSize: 10,
                     fontWeight: 700,
                     cursor: 'pointer',
@@ -1082,9 +1082,9 @@ Total Registered Customers: ${custs}`;
                   width: 34,
                   height: 34,
                   borderRadius: '50%',
-                  border: isListening ? '2px solid #dc2626' : continuousMode ? '2px solid #22c55e' : '1px solid #cbd5e1',
-                  background: isListening ? '#fee2e2' : continuousMode ? '#f0fdf4' : '#f8fafc',
-                  color: isListening ? '#dc2626' : continuousMode ? '#16a34a' : '#032B30',
+                  border: isListening || continuousMode ? '2px solid #05424A' : '1px solid #cbd5e1',
+                  background: isListening ? '#05424A' : continuousMode ? '#eef5f6' : '#ffffff',
+                  color: isListening ? '#ffffff' : '#05424A',
                   cursor: 'pointer',
                   display: 'flex',
                   alignItems: 'center',
@@ -1119,7 +1119,7 @@ Total Registered Customers: ${custs}`;
                   height: 34,
                   borderRadius: '50%',
                   border: 'none',
-                  background: inputPrompt.trim() ? '#032B30' : '#cbd5e1',
+                  background: inputPrompt.trim() ? '#05424A' : '#cbd5e1',
                   color: '#ffffff',
                   cursor: inputPrompt.trim() ? 'pointer' : 'default',
                   display: 'flex',

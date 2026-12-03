@@ -56,26 +56,26 @@ export default function EmailCampaignModal({
     const salon = data?.settings?.salon || 'Shree Beauty Studio';
     return `
       <div style="font-family: 'Helvetica Neue', Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.06);">
-        <div style="background: #05424A; color: #ffffff; padding: 28px 20px; text-align: center; border-bottom: 3px solid #D4AF37;">
+        <div style="background: #05424A; color: #ffffff; padding: 28px 20px; text-align: center; border-bottom: 3px solid #032B30;">
           <h1 style="margin: 0; font-size: 22px; letter-spacing: 2px; text-transform: uppercase; font-weight: 700;">${salon}</h1>
-          <p style="margin: 6px 0 0; color: #D4AF37; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 600;">Luxury Salon &amp; Couture Bridal Lounge</p>
+          <p style="margin: 6px 0 0; color: rgba(255,255,255,0.88); font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 600;">Luxury Salon &amp; Couture Bridal Lounge</p>
         </div>
         <div style="padding: 32px 24px; text-align: center; background: #ffffff;">
-          <div style="display: inline-block; background: #FEF9C3; color: #854D0E; border: 1px solid #FEF08A; padding: 4px 14px; border-radius: 99px; font-size: 11px; font-weight: 700; letter-spacing: 0.5px; margin-bottom: 16px;">
+          <div style="display: inline-block; background: #eef5f6; color: #032B30; border: 1px solid #c2d7da; padding: 4px 14px; border-radius: 99px; font-size: 11px; font-weight: 700; letter-spacing: 0.5px; margin-bottom: 16px;">
             ✨ EXCLUSIVE STUDIO INVITATION ✨
           </div>
           <h2 style="color: #05424A; font-size: 22px; margin: 0 0 14px; font-weight: 700; line-height: 1.3;">${headline}</h2>
           <div style="color: #334155; font-size: 14px; line-height: 1.65; white-space: pre-line; margin-bottom: 24px;">${message}</div>
           ${
             discountText || promoCode
-              ? `<div style="background: #FAF9F6; border: 2px dashed #D4AF37; border-radius: 10px; padding: 18px; margin: 20px 0; text-align: center;">
+              ? `<div style="background: #f8fafc; border: 2px dashed #05424A; border-radius: 10px; padding: 18px; margin: 20px 0; text-align: center;">
                   ${discountText ? `<div style="font-size: 22px; font-weight: 800; color: #05424A; letter-spacing: 1px;">${discountText}</div>` : ''}
                   ${promoCode ? `<div style="font-family: monospace; font-size: 17px; font-weight: 700; color: #05424A; letter-spacing: 2px; margin-top: 6px; background: #ffffff; display: inline-block; padding: 4px 12px; border-radius: 6px; border: 1px solid #E2E8F0;">USE CODE: <strong>${promoCode}</strong></div>` : ''}
                 </div>`
               : ''
           }
           <div style="margin-top: 28px;">
-            <a href="https://shreebeauty.studio/book" style="display: inline-block; background: linear-gradient(135deg, #EABA38 0%, #D4AF37 100%); color: #032B30; font-weight: 700; font-size: 14px; padding: 13px 32px; border-radius: 99px; text-decoration: none; box-shadow: 0 4px 14px rgba(212,175,55,0.35);">
+            <a href="https://shreebeauty.studio/book" style="display: inline-block; background: #05424A; color: #ffffff; font-weight: 700; font-size: 14px; padding: 13px 32px; border-radius: 99px; text-decoration: none; box-shadow: 0 4px 14px rgba(5, 66, 74,0.35);">
               ${ctaText || 'Book Appointment Online'} &rarr;
             </a>
           </div>
@@ -85,7 +85,7 @@ export default function EmailCampaignModal({
             </a>
           </div>
         </div>
-        <div style="background: #FAF9F6; border-top: 1px solid #E2E8F0; padding: 16px 20px; text-align: center; font-size: 11.5px; color: #64748B;">
+        <div style="background: #f8fafc; border-top: 1px solid #E2E8F0; padding: 16px 20px; text-align: center; font-size: 11.5px; color: #64748B;">
           <p style="margin: 0 0 4px; font-weight: 600; color: #334155;">📍 22, Radhika Society, Opp. Cancer Hospital, Katargam, Surat, Gujarat 395004</p>
           <p style="margin: 0;">Sent with care by Shree Beauty Studio &bull; Reply to this email or reach us at <a href="mailto:shreebeauty.studio22@gmail.com" style="color: #05424A;">shreebeauty.studio22@gmail.com</a></p>
         </div>
@@ -193,7 +193,7 @@ export default function EmailCampaignModal({
                     padding: '12px 14px',
                     borderRadius: 10,
                     border: `2px solid ${audience === 'all' ? '#05424A' : 'var(--border)'}`,
-                    background: audience === 'all' ? '#F0F9FA' : '#FFF',
+                    background: audience === 'all' ? '#eef5f6' : '#FFF',
                     cursor: 'pointer',
                   }}
                 >
@@ -211,7 +211,7 @@ export default function EmailCampaignModal({
                     padding: '12px 14px',
                     borderRadius: 10,
                     border: `2px solid ${audience === 'single' ? '#05424A' : 'var(--border)'}`,
-                    background: audience === 'single' ? '#F0F9FA' : '#FFF',
+                    background: audience === 'single' ? '#eef5f6' : '#FFF',
                     cursor: 'pointer',
                   }}
                 >
@@ -323,13 +323,13 @@ export default function EmailCampaignModal({
                 padding: '20px 16px',
                 borderRadius: '8px 8px 0 0',
                 textAlign: 'center',
-                borderBottom: '3px solid #D4AF37',
+                borderBottom: '3px solid #032B30',
               }}
             >
               <h3 style={{ margin: 0, textTransform: 'uppercase', letterSpacing: 1.5, fontSize: 18 }}>
                 {data?.settings?.salon || 'SHREE BEAUTY STUDIO'}
               </h3>
-              <div style={{ color: '#D4AF37', fontSize: 11, fontWeight: 700, marginTop: 4 }}>
+              <div style={{ color: 'rgba(255,255,255,0.88)', fontSize: 11, fontWeight: 700, marginTop: 4 }}>
                 LUXURY SALON &amp; BRIDAL LOUNGE
               </div>
             </div>
@@ -338,9 +338,9 @@ export default function EmailCampaignModal({
               <div style={{ textAlign: 'center', marginBottom: 16 }}>
                 <span
                   style={{
-                    background: '#FEF9C3',
-                    color: '#854D0E',
-                    border: '1px solid #FEF08A',
+                    background: '#eef5f6',
+                    color: '#032B30',
+                    border: '1px solid #c2d7da',
                     borderRadius: 99,
                     padding: '4px 12px',
                     fontSize: 11,
@@ -358,8 +358,8 @@ export default function EmailCampaignModal({
               {(discountText || promoCode) && (
                 <div
                   style={{
-                    background: '#FDFBF5',
-                    border: '2px dashed #D4AF37',
+                    background: '#f8fafc',
+                    border: '2px dashed #05424A',
                     borderRadius: 10,
                     padding: 16,
                     textAlign: 'center',
@@ -390,8 +390,8 @@ export default function EmailCampaignModal({
                 <button
                   type="button"
                   style={{
-                    background: 'linear-gradient(135deg, #EABA38 0%, #D4AF37 100%)',
-                    color: '#000',
+                    background: '#05424A',
+                    color: '#ffffff',
                     border: 'none',
                     borderRadius: 99,
                     padding: '10px 24px',

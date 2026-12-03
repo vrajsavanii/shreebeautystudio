@@ -877,9 +877,9 @@ export default function ServicesPage() {
               display: 'flex',
               alignItems: 'center',
               gap: 6,
-              background: '#e0f2fe',
-              color: '#0369a1',
-              border: '1px solid #bae6fd',
+              background: '#eef5f6',
+              color: '#05424A',
+              border: '1px solid #c2d7da',
               fontWeight: 700,
               borderRadius: 8,
               cursor: 'pointer',
@@ -900,16 +900,16 @@ export default function ServicesPage() {
               display: 'flex',
               alignItems: 'center',
               gap: 6,
-              background: 'linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%)',
-              color: '#be185d',
-              border: '1px solid #fbcfe8',
+              background: 'linear-gradient(135deg, #eef5f6 0%, #eef5f6 100%)',
+              color: '#05424A',
+              border: '1px solid #c2d7da',
               fontWeight: 700,
               borderRadius: 8,
               cursor: 'pointer',
             }}
             title="1-Click add complete Luxury Bridal & Makeup services to catalog"
           >
-            <Crown size={14} color="#be185d" />
+            <Crown size={14} color="#05424A" />
             <span>+ Add Bridal Catalog</span>
           </motion.button>
 
@@ -971,8 +971,8 @@ export default function ServicesPage() {
           {/* Top Actions Bar for Rate Card */}
           <div
             style={{
-              background: '#f0fdf4',
-              border: '1.5px solid #bbf7d0',
+              background: '#eef5f6',
+              border: '1.5px solid #c2d7da',
               borderRadius: 12,
               padding: '14px 18px',
               display: 'flex',
@@ -983,10 +983,10 @@ export default function ServicesPage() {
             }}
           >
             <div>
-              <div style={{ fontWeight: 800, fontSize: 15, color: '#166534', display: 'flex', alignItems: 'center', gap: 6 }}>
+              <div style={{ fontWeight: 800, fontSize: 15, color: '#032B30', display: 'flex', alignItems: 'center', gap: 6 }}>
                 👑 The Glamour Lounge — Official Rate Card &amp; Packages
               </div>
-              <div style={{ fontSize: 12, color: '#15803d', marginTop: 2 }}>
+              <div style={{ fontSize: 12, color: '#05424A', marginTop: 2 }}>
                 Update prices anytime. Generated PDF &amp; WhatsApp rate card will reflect your updated prices live!
               </div>
             </div>
@@ -997,7 +997,7 @@ export default function ServicesPage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-ghost btn-sm"
-                style={{ background: '#ffffff', borderColor: '#86efac', color: '#15803d', fontWeight: 700, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 6 }}
+                style={{ background: '#ffffff', borderColor: '#c2d7da', color: '#05424A', fontWeight: 700, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 6 }}
                 whileTap={{ scale: 0.96 }}
                 title="View 100% original uploaded PDF rate card"
               >
@@ -1008,7 +1008,7 @@ export default function ServicesPage() {
                 href="/shree-bridal-rate-card.pdf"
                 download="Shree_Beauty_Studio_Bridal_Rate_Card.pdf"
                 className="btn btn-ghost btn-sm"
-                style={{ background: '#ffffff', borderColor: '#86efac', color: '#15803d', fontWeight: 700, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 6 }}
+                style={{ background: '#ffffff', borderColor: '#c2d7da', color: '#05424A', fontWeight: 700, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 6 }}
                 whileTap={{ scale: 0.96 }}
                 title="Direct download Bridal Rate Card PDF"
               >
@@ -1019,7 +1019,7 @@ export default function ServicesPage() {
                 type="button"
                 className="btn btn-sm"
                 onClick={() => handleSendPDFWhatsApp()}
-                style={{ background: '#25D366', color: '#ffffff', border: 'none', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 6 }}
+                style={{ background: '#05424A', color: '#ffffff', border: 'none', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 6 }}
                 whileTap={{ scale: 0.96 }}
               >
                 <MessageCircle size={14} /> Send PDF via WhatsApp
@@ -1120,7 +1120,7 @@ export default function ServicesPage() {
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                     <div>
                       <div style={{ fontWeight: 700, fontSize: 14, color: 'var(--teal)' }}>{pkg.name}</div>
-                      <span style={{ fontSize: 10, fontWeight: 600, padding: '2px 6px', borderRadius: 99, background: '#eff6ff', color: '#1e40af', display: 'inline-block', marginTop: 4 }}>
+                      <span style={{ fontSize: 10, fontWeight: 600, padding: '2px 6px', borderRadius: 99, background: '#eef5f6', color: '#032B30', display: 'inline-block', marginTop: 4 }}>
                         1 Session
                       </span>
                     </div>
@@ -1184,7 +1184,7 @@ export default function ServicesPage() {
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                       <div>
                         <div style={{ fontWeight: 700, fontSize: 14, color: 'var(--teal)' }}>{pkg.name}</div>
-                        <span style={{ fontSize: 10.5, fontWeight: 700, padding: '2px 8px', borderRadius: 99, background: '#fdf4ff', color: '#c026d3', border: '1px solid #f0abfc', display: 'inline-block', marginTop: 4 }}>
+                        <span style={{ fontSize: 10.5, fontWeight: 700, padding: '2px 8px', borderRadius: 99, background: '#eef5f6', color: '#05424A', border: '1px solid #c2d7da', display: 'inline-block', marginTop: 4 }}>
                           {pkg.sessions || 1} {(pkg.sessions || 1) === 1 ? 'Session' : 'Sessions'}
                         </span>
                       </div>
@@ -1262,7 +1262,7 @@ export default function ServicesPage() {
                   flexDirection: 'column',
                   justifyContent: 'space-between',
                   transition: 'all 0.18s ease',
-                  borderTop: basis.basis === 'hair' ? '3px solid #0d9488' : basis.basis === 'skin' ? '3px solid #db2777' : basis.isFixed ? '3px solid #0f766e' : '1px solid var(--border)',
+                  borderTop: basis.basis === 'hair' ? '3px solid #05424A' : basis.basis === 'skin' ? '3px solid #05424A' : basis.isFixed ? '3px solid #05424A' : '1px solid var(--border)',
                 }}
               >
                 <div>
@@ -1274,9 +1274,9 @@ export default function ServicesPage() {
                       className="badge"
                       style={{
                         fontSize: 10,
-                        background: basis.isFixed ? '#f0fdfa' : basis.basis === 'hair' ? '#ecfdf5' : basis.basis === 'skin' ? '#fdf2f8' : '#f8fafc',
-                        color: basis.isFixed ? '#0f766e' : basis.basis === 'hair' ? '#065f46' : basis.basis === 'skin' ? '#9d174d' : '#475569',
-                        border: `1px solid ${basis.isFixed ? '#99f6e4' : basis.basis === 'hair' ? '#a7f3d0' : basis.basis === 'skin' ? '#fbcfe8' : '#e2e8f0'}`,
+                        background: basis.isFixed ? '#eef5f6' : basis.basis === 'hair' ? '#eef5f6' : basis.basis === 'skin' ? '#eef5f6' : '#f8fafc',
+                        color: basis.isFixed ? '#05424A' : basis.basis === 'hair' ? '#032B30' : basis.basis === 'skin' ? '#032B30' : '#475569',
+                        border: `1px solid ${basis.isFixed ? '#c2d7da' : basis.basis === 'hair' ? '#c2d7da' : basis.basis === 'skin' ? '#c2d7da' : '#e2e8f0'}`,
                         fontWeight: 700,
                       }}
                     >
@@ -1396,8 +1396,8 @@ export default function ServicesPage() {
                             className="badge"
                             style={{
                               fontSize: 10,
-                              background: basis.isFixed ? '#f0fdfa' : basis.basis === 'hair' ? '#ecfdf5' : basis.basis === 'skin' ? '#fdf2f8' : '#f8fafc',
-                              color: basis.isFixed ? '#0f766e' : basis.basis === 'hair' ? '#065f46' : basis.basis === 'skin' ? '#9d174d' : '#475569',
+                              background: basis.isFixed ? '#eef5f6' : basis.basis === 'hair' ? '#eef5f6' : basis.basis === 'skin' ? '#eef5f6' : '#f8fafc',
+                              color: basis.isFixed ? '#05424A' : basis.basis === 'hair' ? '#032B30' : basis.basis === 'skin' ? '#032B30' : '#475569',
                             }}
                           >
                             {basis.badgeShort}
@@ -1560,13 +1560,13 @@ export default function ServicesPage() {
                       padding: '10px 12px',
                       borderRadius: 10,
                       border: `1.5px solid ${isSelected ? 'var(--teal)' : '#cbd5e1'}`,
-                      background: isSelected ? '#f0fdfa' : '#ffffff',
+                      background: isSelected ? '#eef5f6' : '#ffffff',
                       cursor: 'pointer',
                       display: 'flex',
                       alignItems: 'flex-start',
                       gap: 9,
                       transition: 'all 0.15s ease',
-                      boxShadow: isSelected ? '0 2px 8px rgba(13,148,136,0.18)' : 'none',
+                      boxShadow: isSelected ? '0 2px 8px rgba(5, 66, 74,0.18)' : 'none',
                     }}
                   >
                     <input
@@ -1577,7 +1577,7 @@ export default function ServicesPage() {
                       style={{ marginTop: 2, accentColor: 'var(--teal)', cursor: 'pointer' }}
                     />
                     <div style={{ flex: 1 }}>
-                      <div style={{ fontSize: 12.5, fontWeight: 700, color: isSelected ? '#0f766e' : '#1e293b', display: 'flex', alignItems: 'center', gap: 4 }}>
+                      <div style={{ fontSize: 12.5, fontWeight: 700, color: isSelected ? '#05424A' : '#1e293b', display: 'flex', alignItems: 'center', gap: 4 }}>
                         <span>{opt.icon}</span>
                         <span>{opt.label}</span>
                       </div>
@@ -1671,7 +1671,7 @@ export default function ServicesPage() {
             </button>
             <button
               className="btn btn-primary"
-              style={{ background: '#16a34a', borderColor: '#16a34a' }}
+              style={{ background: '#05424A', borderColor: '#05424A' }}
               onClick={() => openWAApp('', rateCardText)}
             >
               <MessageCircle size={14} /> Share on WhatsApp
@@ -1882,8 +1882,8 @@ export default function ServicesPage() {
                           key={s.name}
                           onClick={() => setSelectedPresetServices((prev) => ({ ...prev, [key]: !prev[key] }))}
                           style={{
-                            background: isChecked ? '#f0fdf4' : '#ffffff',
-                            border: isChecked ? '1.5px solid #22c55e' : '1px solid #cbd5e1',
+                            background: isChecked ? '#eef5f6' : '#ffffff',
+                            border: isChecked ? '1.5px solid #05424A' : '1px solid #cbd5e1',
                             borderRadius: 8,
                             padding: 10,
                             cursor: 'pointer',
@@ -1893,13 +1893,13 @@ export default function ServicesPage() {
                             transition: 'all 0.15s ease',
                           }}
                         >
-                          <div style={{ color: isChecked ? '#16a34a' : '#94a3b8' }}>
+                          <div style={{ color: isChecked ? '#05424A' : '#94a3b8' }}>
                             {isChecked ? <CheckSquare size={18} /> : <Square size={18} />}
                           </div>
                           <div style={{ flex: 1 }}>
                             <div style={{ fontSize: 13, fontWeight: 700, color: '#1e293b' }}>
                               {s.name}
-                              {alreadyExists && <span style={{ fontSize: 10, background: '#fef3c7', color: '#92400e', padding: '1px 5px', borderRadius: 4, marginLeft: 6 }}>Already Added</span>}
+                              {alreadyExists && <span style={{ fontSize: 10, background: '#eef5f6', color: '#032B30', padding: '1px 5px', borderRadius: 4, marginLeft: 6 }}>Already Added</span>}
                             </div>
                             <div style={{ fontSize: 11.5, color: '#64748b' }}>
                               ₹{s.price} • {s.duration} mins

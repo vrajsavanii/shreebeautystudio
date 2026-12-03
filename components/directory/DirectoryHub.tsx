@@ -82,18 +82,18 @@ function DirectoryHubContent({ initialTab = 'customers' }: DirectoryHubProps) {
             gap: 7,
             fontWeight: activeTab === 'customers' ? 800 : 600,
             color: activeTab === 'customers' ? '#05424A' : '#64748b',
-            background: activeTab === 'customers' ? '#f0fdfa' : 'transparent',
-            border: activeTab === 'customers' ? '1.5px solid #99f6e4' : '1px solid transparent',
+            background: activeTab === 'customers' ? '#eef5f6' : 'transparent',
+            border: activeTab === 'customers' ? '1.5px solid #c2d7da' : '1px solid transparent',
             cursor: 'pointer',
             transition: 'all 0.15s ease',
           }}
         >
-          <Users size={16} color={activeTab === 'customers' ? '#0d9488' : '#64748b'} />
+          <Users size={16} color={activeTab === 'customers' ? '#05424A' : '#64748b'} />
           <span>Customers (ગ્રાહક લિસ્ટ)</span>
           <span
             className="tab-badge"
             style={{
-              background: activeTab === 'customers' ? '#0d9488' : '#e2e8f0',
+              background: activeTab === 'customers' ? '#05424A' : '#e2e8f0',
               color: activeTab === 'customers' ? '#ffffff' : '#475569',
               fontSize: 11,
               padding: '2px 7px',
@@ -118,18 +118,18 @@ function DirectoryHubContent({ initialTab = 'customers' }: DirectoryHubProps) {
             gap: 7,
             fontWeight: activeTab === 'staff' ? 800 : 600,
             color: activeTab === 'staff' ? '#05424A' : '#64748b',
-            background: activeTab === 'staff' ? '#faf5ff' : 'transparent',
-            border: activeTab === 'staff' ? '1.5px solid #e9d5ff' : '1px solid transparent',
+            background: activeTab === 'staff' ? '#eef5f6' : 'transparent',
+            border: activeTab === 'staff' ? '1.5px solid #c2d7da' : '1px solid transparent',
             cursor: 'pointer',
             transition: 'all 0.15s ease',
           }}
         >
-          <UserCog size={16} color={activeTab === 'staff' ? '#9333ea' : '#64748b'} />
+          <UserCog size={16} color={activeTab === 'staff' ? '#05424A' : '#64748b'} />
           <span>Staff & Users (સ્ટાફ & કમિશન)</span>
           <span
             className="tab-badge"
             style={{
-              background: activeTab === 'staff' ? '#9333ea' : '#e2e8f0',
+              background: activeTab === 'staff' ? '#05424A' : '#e2e8f0',
               color: activeTab === 'staff' ? '#ffffff' : '#475569',
               fontSize: 11,
               padding: '2px 7px',
@@ -154,18 +154,18 @@ function DirectoryHubContent({ initialTab = 'customers' }: DirectoryHubProps) {
             gap: 7,
             fontWeight: activeTab === 'suppliers' ? 800 : 600,
             color: activeTab === 'suppliers' ? '#05424A' : '#64748b',
-            background: activeTab === 'suppliers' ? '#eef2ff' : 'transparent',
-            border: activeTab === 'suppliers' ? '1.5px solid #c7d2fe' : '1px solid transparent',
+            background: activeTab === 'suppliers' ? '#eef5f6' : 'transparent',
+            border: activeTab === 'suppliers' ? '1.5px solid #c2d7da' : '1px solid transparent',
             cursor: 'pointer',
             transition: 'all 0.15s ease',
           }}
         >
-          <Building2 size={16} color={activeTab === 'suppliers' ? '#4f46e5' : '#64748b'} />
+          <Building2 size={16} color={activeTab === 'suppliers' ? '#05424A' : '#64748b'} />
           <span>Suppliers (સપ્લાયર્સ & વેન્ડર્સ)</span>
           <span
             className="tab-badge"
             style={{
-              background: activeTab === 'suppliers' ? '#4f46e5' : '#e2e8f0',
+              background: activeTab === 'suppliers' ? '#05424A' : '#e2e8f0',
               color: activeTab === 'suppliers' ? '#ffffff' : '#475569',
               fontSize: 11,
               padding: '2px 7px',

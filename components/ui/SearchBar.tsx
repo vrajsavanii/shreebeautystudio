@@ -107,7 +107,7 @@ export default function SearchBar({
           onKeyDown={handleKeyDown}
           onFocus={() => setShowSuggestions(true)}
           placeholder={placeholder}
-          className="w-full pl-10 pr-10 py-3 rounded-xl border border-slate-200 bg-white shadow-sm focus:shadow-md focus:border-teal-600 focus:ring-2 focus:ring-teal-100 transition-all outline-none"
+          className="w-full pl-10 pr-10 py-3 rounded-xl border border-slate-200 bg-white shadow-sm focus:shadow-md focus:border-[#05424A] focus:ring-2 focus:ring-[#eef5f6] transition-all outline-none"
         />
         {query && (
           <button
@@ -134,7 +134,7 @@ export default function SearchBar({
                 onClick={() => handleSelect(item)}
                 className={`px-4 py-3 cursor-pointer transition-colors ${
                   index === selectedIndex
-                    ? 'bg-teal-50 text-teal-700'
+                    ? 'bg-[#eef5f6] text-[#05424A]'
                     : 'hover:bg-slate-50 text-slate-700'
                 }`}
               >

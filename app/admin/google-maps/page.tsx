@@ -1003,8 +1003,8 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
         initial="hidden"
         animate="visible"
         style={{
-          background: 'linear-gradient(135deg, rgba(66, 133, 244, 0.12) 0%, rgba(52, 168, 83, 0.08) 50%, rgba(251, 188, 5, 0.05) 100%)',
-          border: '1px solid rgba(66, 133, 244, 0.3)',
+          background: 'linear-gradient(135deg, rgba(5, 66, 74, 0.12) 0%, rgba(5, 66, 74, 0.08) 50%, rgba(5, 66, 74, 0.05) 100%)',
+          border: '1px solid rgba(5, 66, 74, 0.3)',
           borderRadius: 16,
           padding: '20px 24px',
           marginBottom: 20,
@@ -1018,21 +1018,21 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
                 height: 52,
                 borderRadius: 14,
                 background: '#ffffff',
-                border: '1.5px solid rgba(66, 133, 244, 0.3)',
+                border: '1.5px solid rgba(5, 66, 74, 0.3)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                boxShadow: '0 8px 20px rgba(66, 133, 244, 0.25)',
+                boxShadow: '0 8px 20px rgba(5, 66, 74, 0.25)',
                 flexShrink: 0,
               }}
             >
               <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
-                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#4285F4"/>
-                <path d="M12 2C9.5 2 7 3.5 6 6l6 7 6-7c-1-2.5-3.5-4-6-4z" fill="#EA4335"/>
-                <path d="M6 6c-.6 1-.9 2-.9 3 0 3.5 4.5 9 6.9 12L6 6z" fill="#FBBC05"/>
-                <path d="M18 6c.6 1 .9 2 .9 3 0 3.5-4.5 9-6.9 12L18 6z" fill="#34A853"/>
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#05424A"/>
+                <path d="M12 2C9.5 2 7 3.5 6 6l6 7 6-7c-1-2.5-3.5-4-6-4z" fill="#0f172a"/>
+                <path d="M6 6c-.6 1-.9 2-.9 3 0 3.5 4.5 9 6.9 12L6 6z" fill="#05424A"/>
+                <path d="M18 6c.6 1 .9 2 .9 3 0 3.5-4.5 9-6.9 12L18 6z" fill="#05424A"/>
                 <circle cx="12" cy="9" r="2.8" fill="#ffffff"/>
-                <circle cx="12" cy="9" r="1.6" fill="#4285F4"/>
+                <circle cx="12" cy="9" r="1.6" fill="#05424A"/>
               </svg>
             </div>
             <div>
@@ -1047,15 +1047,15 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
                     textTransform: 'uppercase',
                     padding: '3px 9px',
                     borderRadius: 999,
-                    background: autoReplyEnabled ? 'rgba(34, 197, 94, 0.15)' : 'rgba(239, 68, 68, 0.15)',
-                    color: autoReplyEnabled ? '#16a34a' : '#ef4444',
-                    border: autoReplyEnabled ? '1px solid rgba(34, 197, 94, 0.3)' : '1px solid rgba(239, 68, 68, 0.3)',
+                    background: autoReplyEnabled ? 'rgba(5, 66, 74, 0.15)' : 'rgba(15, 23, 42, 0.15)',
+                    color: autoReplyEnabled ? '#05424A' : '#0f172a',
+                    border: autoReplyEnabled ? '1px solid rgba(5, 66, 74, 0.3)' : '1px solid rgba(15, 23, 42, 0.3)',
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: 5,
                   }}
                 >
-                  <span style={{ width: 7, height: 7, borderRadius: '50%', background: autoReplyEnabled ? '#16a34a' : '#ef4444' }} />
+                  <span style={{ width: 7, height: 7, borderRadius: '50%', background: autoReplyEnabled ? '#05424A' : '#0f172a' }} />
                   {autoReplyEnabled ? 'AI Auto-Reply Active' : 'Auto-Reply Paused'}
                 </span>
               </div>
@@ -1071,7 +1071,7 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
               onClick={() => setAddReviewModalOpen(true)}
               className="btn btn-sm"
               style={{
-                background: 'linear-gradient(45deg, #16a34a, #059669)',
+                background: 'linear-gradient(45deg, #05424A, #05424A)',
                 color: '#fff',
                 fontWeight: 800,
                 border: 'none',
@@ -1079,7 +1079,7 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
                 alignItems: 'center',
                 gap: 6,
                 minHeight: 40,
-                boxShadow: '0 2px 8px rgba(22, 163, 74, 0.25)',
+                boxShadow: '0 2px 8px rgba(5, 66, 74, 0.25)',
               }}
             >
               <Plus size={15} />
@@ -1103,7 +1103,7 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
               rel="noopener noreferrer"
               className="btn btn-sm"
               style={{
-                background: 'linear-gradient(45deg, #4285F4, #34A853)',
+                background: 'linear-gradient(45deg, #05424A, #05424A)',
                 color: '#fff',
                 fontWeight: 700,
                 border: 'none',
@@ -1120,31 +1120,31 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
         </div>
 
         {/* ‚îÄ‚îÄ 4 Key Metric Badges ‚îÄ‚îÄ */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: 12, marginTop: 16, paddingTop: 16, borderTop: '1px solid rgba(66, 133, 244, 0.2)' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: 12, marginTop: 16, paddingTop: 16, borderTop: '1px solid rgba(5, 66, 74, 0.2)' }}>
           <div style={{ background: '#ffffff', padding: '10px 14px', borderRadius: 10, border: '1px solid var(--border)' }}>
             <div style={{ fontSize: 11, color: 'var(--muted-foreground)', fontWeight: 600 }}>Google Rating</div>
-            <div style={{ fontSize: 18, fontWeight: 800, color: '#eab308', display: 'flex', alignItems: 'center', gap: 4, marginTop: 2 }}>
-              <Star size={18} fill="#eab308" /> {rating.toFixed(1)} / 5.0
+            <div style={{ fontSize: 18, fontWeight: 800, color: '#05424A', display: 'flex', alignItems: 'center', gap: 4, marginTop: 2 }}>
+              <Star size={18} fill="#05424A" /> {rating.toFixed(1)} / 5.0
             </div>
           </div>
 
           <div style={{ background: '#ffffff', padding: '10px 14px', borderRadius: 10, border: '1px solid var(--border)' }}>
             <div style={{ fontSize: 11, color: 'var(--muted-foreground)', fontWeight: 600 }}>Total Verified Reviews</div>
-            <div style={{ fontSize: 18, fontWeight: 800, color: '#2563eb', marginTop: 2 }}>
+            <div style={{ fontSize: 18, fontWeight: 800, color: '#05424A', marginTop: 2 }}>
               {totalReviews}+ Reviews
             </div>
           </div>
 
           <div style={{ background: '#ffffff', padding: '10px 14px', borderRadius: 10, border: '1px solid var(--border)' }}>
             <div style={{ fontSize: 11, color: 'var(--muted-foreground)', fontWeight: 600 }}>Katargam Local Rank</div>
-            <div style={{ fontSize: 18, fontWeight: 800, color: '#16a34a', display: 'flex', alignItems: 'center', gap: 4, marginTop: 2 }}>
+            <div style={{ fontSize: 18, fontWeight: 800, color: '#05424A', display: 'flex', alignItems: 'center', gap: 4, marginTop: 2 }}>
               <Crown size={16} /> #1 Top 3 Pack
             </div>
           </div>
 
           <div style={{ background: '#ffffff', padding: '10px 14px', borderRadius: 10, border: '1px solid var(--border)' }}>
             <div style={{ fontSize: 11, color: 'var(--muted-foreground)', fontWeight: 600 }}>AI Auto-Reply Engine</div>
-            <div style={{ fontSize: 18, fontWeight: 800, color: '#9333ea', display: 'flex', alignItems: 'center', gap: 4, marginTop: 2 }}>
+            <div style={{ fontSize: 18, fontWeight: 800, color: '#05424A', display: 'flex', alignItems: 'center', gap: 4, marginTop: 2 }}>
               <Zap size={16} /> 100% SEO Keywords
             </div>
           </div>
@@ -1175,7 +1175,7 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
             whiteSpace: 'nowrap',
             flexShrink: 0,
             minHeight: 38,
-            background: activeTab === 'reviews' ? 'linear-gradient(45deg, #4285F4 0%, #34A853 100%)' : undefined,
+            background: activeTab === 'reviews' ? 'linear-gradient(45deg, #05424A 0%, #05424A 100%)' : undefined,
             color: activeTab === 'reviews' ? '#fff' : undefined,
             border: activeTab === 'reviews' ? 'none' : undefined,
           }}
@@ -1195,7 +1195,7 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
             whiteSpace: 'nowrap',
             flexShrink: 0,
             minHeight: 38,
-            background: activeTab === 'post' ? 'linear-gradient(45deg, #EA4335, #FBBC05)' : undefined,
+            background: activeTab === 'post' ? 'linear-gradient(45deg, #0f172a, #05424A)' : undefined,
             color: activeTab === 'post' ? '#fff' : undefined,
             border: activeTab === 'post' ? 'none' : undefined,
           }}
@@ -1215,7 +1215,7 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
             whiteSpace: 'nowrap',
             flexShrink: 0,
             minHeight: 38,
-            background: activeTab === 'booster' ? 'linear-gradient(45deg, #25D366, #128C7E)' : undefined,
+            background: activeTab === 'booster' ? 'linear-gradient(45deg, #05424A, #05424A)' : undefined,
             color: activeTab === 'booster' ? '#fff' : undefined,
             border: activeTab === 'booster' ? 'none' : undefined,
           }}
@@ -1229,7 +1229,7 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
           className={`btn ${activeTab === 'keywords' ? 'btn-primary' : 'btn-secondary'} btn-sm`}
           style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700, whiteSpace: 'nowrap', flexShrink: 0, minHeight: 38 }}
         >
-          <TrendingUp size={15} color="#eab308" />
+          <TrendingUp size={15} color="#05424A" />
           üîç Katargam SEO Keyword Bank ({keywordsList.length})
         </button>
 
@@ -1260,8 +1260,8 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
           {googleApiError && (
             <div
               style={{
-                background: 'linear-gradient(135deg, rgba(245, 158, 11, 0.08) 0%, rgba(234, 179, 8, 0.05) 100%)',
-                border: '1px solid rgba(245, 158, 11, 0.35)',
+                background: 'linear-gradient(135deg, rgba(5, 66, 74, 0.08) 0%, rgba(5, 66, 74, 0.05) 100%)',
+                border: '1px solid rgba(5, 66, 74, 0.35)',
                 borderRadius: 14,
                 padding: '12px 16px',
                 display: 'flex',
@@ -1272,12 +1272,12 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
               }}
             >
               <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10, flex: 1, minWidth: 260 }}>
-                <AlertCircle size={18} color="#d97706" style={{ marginTop: 2, flexShrink: 0 }} />
+                <AlertCircle size={18} color="#05424A" style={{ marginTop: 2, flexShrink: 0 }} />
                 <div>
-                  <div style={{ fontSize: 13, fontWeight: 800, color: '#92400e', marginBottom: 2 }}>
+                  <div style={{ fontSize: 13, fontWeight: 800, color: '#032B30', marginBottom: 2 }}>
                     Google Live Auto-Sync Status
                   </div>
-                  <div style={{ fontSize: 12, color: '#b45309', lineHeight: 1.4 }}>
+                  <div style={{ fontSize: 12, color: '#05424A', lineHeight: 1.4 }}>
                     {googleApiError.toLowerCase().includes('billing')
                       ? 'Google Cloud Places API requires Billing to be linked in Google Cloud Console for automatic background sync. You can add any latest review in 5 seconds using "‚ûï Add New Review".'
                       : googleApiError.toLowerCase().includes('legacy') || googleApiError.toLowerCase().includes('permission')
@@ -1292,7 +1292,7 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
                   onClick={() => setAddReviewModalOpen(true)}
                   className="btn btn-xs"
                   style={{
-                    background: '#16a34a',
+                    background: '#05424A',
                     color: '#fff',
                     fontWeight: 800,
                     border: 'none',
@@ -1339,7 +1339,7 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
                   type="button"
                   onClick={() => setStarFilter('pending')}
                   className={`btn btn-xs ${starFilter === 'pending' ? 'btn-primary' : 'btn-secondary'}`}
-                  style={{ fontWeight: starFilter === 'pending' ? 800 : 500, background: starFilter === 'pending' ? '#f59e0b' : undefined, color: starFilter === 'pending' ? '#fff' : undefined }}
+                  style={{ fontWeight: starFilter === 'pending' ? 800 : 500, background: starFilter === 'pending' ? '#05424A' : undefined, color: starFilter === 'pending' ? '#fff' : undefined }}
                 >
                   ‚ö° Needs Reply
                 </button>
@@ -1366,7 +1366,7 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
                   disabled={batchReplying}
                   className="btn btn-xs"
                   style={{
-                    background: 'linear-gradient(45deg, #9333ea, #4f46e5)',
+                    background: 'linear-gradient(45deg, #05424A, #05424A)',
                     color: '#fff',
                     fontWeight: 800,
                     border: 'none',
@@ -1374,7 +1374,7 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
                     alignItems: 'center',
                     gap: 4,
                     padding: '4px 10px',
-                    boxShadow: '0 2px 6px rgba(147, 51, 234, 0.25)',
+                    boxShadow: '0 2px 6px rgba(5, 66, 74, 0.25)',
                   }}
                   title="Auto-reply to all unreplied reviews instantly via API"
                 >
@@ -1387,7 +1387,7 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
                   onClick={() => setAddReviewModalOpen(true)}
                   className="btn btn-xs"
                   style={{
-                    background: '#16a34a',
+                    background: '#05424A',
                     color: '#fff',
                     fontWeight: 800,
                     border: 'none',
@@ -1419,9 +1419,9 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
                       style={{
                         padding: '3px 9px',
                         borderRadius: 6,
-                        border: isActive ? '1px solid #4285F4' : '1px solid var(--border)',
-                        background: isActive ? 'rgba(66, 133, 244, 0.12)' : '#ffffff',
-                        color: isActive ? '#2563eb' : 'var(--foreground)',
+                        border: isActive ? '1px solid #05424A' : '1px solid var(--border)',
+                        background: isActive ? 'rgba(5, 66, 74, 0.12)' : '#ffffff',
+                        color: isActive ? '#05424A' : 'var(--foreground)',
                         fontSize: 11,
                         fontWeight: isActive ? 700 : 500,
                         cursor: 'pointer',
@@ -1444,9 +1444,9 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
                     gap: 5,
                     padding: '4px 10px',
                     borderRadius: 6,
-                    border: hideOldReviews ? '1px solid #16a34a' : '1px solid var(--border)',
-                    background: hideOldReviews ? 'rgba(22, 163, 74, 0.1)' : '#ffffff',
-                    color: hideOldReviews ? '#16a34a' : 'var(--muted-foreground)',
+                    border: hideOldReviews ? '1px solid #05424A' : '1px solid var(--border)',
+                    background: hideOldReviews ? 'rgba(5, 66, 74, 0.1)' : '#ffffff',
+                    color: hideOldReviews ? '#05424A' : 'var(--muted-foreground)',
                     fontSize: 11,
                     fontWeight: 700,
                     cursor: 'pointer',
@@ -1467,9 +1467,9 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
                     gap: 5,
                     padding: '4px 10px',
                     borderRadius: 6,
-                    border: hideReplied ? '1px solid #16a34a' : '1px solid var(--border)',
-                    background: hideReplied ? 'rgba(22, 163, 74, 0.1)' : '#ffffff',
-                    color: hideReplied ? '#16a34a' : 'var(--muted-foreground)',
+                    border: hideReplied ? '1px solid #05424A' : '1px solid var(--border)',
+                    background: hideReplied ? 'rgba(5, 66, 74, 0.1)' : '#ffffff',
+                    color: hideReplied ? '#05424A' : 'var(--muted-foreground)',
                     fontSize: 11,
                     fontWeight: 700,
                     cursor: 'pointer',
@@ -1490,9 +1490,9 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
                     gap: 4,
                     padding: '4px 8px',
                     borderRadius: 6,
-                    border: '1px solid rgba(239, 68, 68, 0.3)',
-                    background: 'rgba(239, 68, 68, 0.06)',
-                    color: '#ef4444',
+                    border: '1px solid rgba(15, 23, 42, 0.3)',
+                    background: 'rgba(15, 23, 42, 0.06)',
+                    color: '#0f172a',
                     fontSize: 11,
                     fontWeight: 600,
                     cursor: 'pointer',
@@ -1514,9 +1514,9 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
                       gap: 4,
                       padding: '4px 8px',
                       borderRadius: 6,
-                      border: '1px solid rgba(59, 130, 246, 0.3)',
-                      background: 'rgba(59, 130, 246, 0.08)',
-                      color: '#2563eb',
+                      border: '1px solid rgba(5, 66, 74, 0.3)',
+                      background: 'rgba(5, 66, 74, 0.08)',
+                      color: '#05424A',
                       fontSize: 11,
                       fontWeight: 700,
                       cursor: 'pointer',
@@ -1550,9 +1550,9 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
                       style={{
                         padding: '3px 10px',
                         borderRadius: 6,
-                        border: isActive ? '1.5px solid #4285F4' : '1px solid var(--border)',
-                        background: isActive ? 'rgba(66, 133, 244, 0.15)' : '#ffffff',
-                        color: isActive ? '#1d4ed8' : 'var(--foreground)',
+                        border: isActive ? '1.5px solid #05424A' : '1px solid var(--border)',
+                        background: isActive ? 'rgba(5, 66, 74, 0.15)' : '#ffffff',
+                        color: isActive ? '#05424A' : 'var(--foreground)',
                         fontSize: 11,
                         fontWeight: isActive ? 800 : 500,
                         cursor: 'pointer',
@@ -1568,7 +1568,7 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
                 })}
               </div>
 
-              <div style={{ fontSize: 11, fontWeight: 700, color: '#16a34a', display: 'flex', alignItems: 'center', gap: 4 }}>
+              <div style={{ fontSize: 11, fontWeight: 700, color: '#05424A', display: 'flex', alignItems: 'center', gap: 4 }}>
                 <CheckCircle2 size={12} />
                 Showing {filteredReviews.length} reviews ({sortOrder === 'recent' ? '‚ö° Recent First' : sortOrder === 'rating' ? '‚≠ê Highest Rating' : '‚è≥ Oldest First'})
               </div>
@@ -1578,8 +1578,8 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
           {/* How Google Maps Reply Works Infobox */}
           <div
             style={{
-              background: 'linear-gradient(135deg, rgba(66, 133, 244, 0.08) 0%, rgba(52, 168, 83, 0.06) 100%)',
-              border: '1px solid rgba(66, 133, 244, 0.25)',
+              background: 'linear-gradient(135deg, rgba(5, 66, 74, 0.08) 0%, rgba(5, 66, 74, 0.06) 100%)',
+              border: '1px solid rgba(5, 66, 74, 0.25)',
               borderRadius: 12,
               padding: '12px 16px',
               display: 'flex',
@@ -1587,7 +1587,7 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
               gap: 12,
             }}
           >
-            <div style={{ width: 28, height: 28, borderRadius: 8, background: '#4285F4', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: 14, flexShrink: 0, marginTop: 2 }}>
+            <div style={{ width: 28, height: 28, borderRadius: 8, background: '#05424A', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: 14, flexShrink: 0, marginTop: 2 }}>
               üí°
             </div>
             <div>
@@ -1638,7 +1638,7 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
                     style={{
                       borderRadius: 16,
                       padding: 18,
-                      border: rev.rating === 5 ? '1px solid rgba(234, 186, 56, 0.3)' : '1px solid var(--border)',
+                      border: rev.rating === 5 ? '1px solid rgba(5, 66, 74, 0.3)' : '1px solid var(--border)',
                       background: '#ffffff',
                     }}
                   >
@@ -1648,7 +1648,7 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
                         <img
                           src={rev.avatar}
                           alt={rev.name}
-                          style={{ width: 42, height: 42, borderRadius: '50%', objectFit: 'cover', border: '2px solid rgba(66, 133, 244, 0.2)' }}
+                          style={{ width: 42, height: 42, borderRadius: '50%', objectFit: 'cover', border: '2px solid rgba(5, 66, 74, 0.2)' }}
                           onError={(e) => {
                             (e.target as any).src = `https://ui-avatars.com/api/?name=${encodeURIComponent(rev.name)}&background=05424A&color=EABA38&bold=true`;
                           }}
@@ -1656,7 +1656,7 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
                         <div>
                           <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
                             <span style={{ fontSize: 14, fontWeight: 800, color: 'var(--foreground)' }}>{rev.name}</span>
-                            <span style={{ fontSize: 10, background: 'rgba(52, 168, 83, 0.12)', color: '#16a34a', padding: '1px 6px', borderRadius: 4, fontWeight: 700 }}>
+                            <span style={{ fontSize: 10, background: 'rgba(5, 66, 74, 0.12)', color: '#05424A', padding: '1px 6px', borderRadius: 4, fontWeight: 700 }}>
                               ‚úì Verified Google Review
                             </span>
                             {rev.relativeTime && (
@@ -1665,7 +1665,7 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
                               </span>
                             )}
                             {isOldReview && (
-                              <span style={{ fontSize: 9.5, background: 'rgba(239, 68, 68, 0.1)', color: '#ef4444', padding: '1px 5px', borderRadius: 4, fontWeight: 700 }}>
+                              <span style={{ fontSize: 9.5, background: 'rgba(15, 23, 42, 0.1)', color: '#0f172a', padding: '1px 5px', borderRadius: 4, fontWeight: 700 }}>
                                 Past Archive Review
                               </span>
                             )}
@@ -1683,11 +1683,11 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
                             <Star
                               key={i}
                               size={16}
-                              color={i < rev.rating ? '#eab308' : '#cbd5e1'}
-                              fill={i < rev.rating ? '#eab308' : 'none'}
+                              color={i < rev.rating ? '#05424A' : '#cbd5e1'}
+                              fill={i < rev.rating ? '#05424A' : 'none'}
                             />
                           ))}
-                          <span style={{ fontSize: 12, fontWeight: 800, marginLeft: 4, color: '#eab308' }}>
+                          <span style={{ fontSize: 12, fontWeight: 800, marginLeft: 4, color: '#05424A' }}>
                             {rev.rating}.0
                           </span>
                         </div>
@@ -1701,8 +1701,8 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
                             style={{ fontSize: 10.5, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 3 }}
                             title="Copy 5-Star Testimonial Quote for Instagram Story / WhatsApp Status"
                           >
-                            <Sparkles size={11} color="#E1306C" />
-                            {copiedId === `story-${key}` ? <Check size={11} color="#16a34a" /> : 'Story Quote'}
+                            <Sparkles size={11} color="#05424A" />
+                            {copiedId === `story-${key}` ? <Check size={11} color="#05424A" /> : 'Story Quote'}
                           </button>
                         )}
 
@@ -1711,11 +1711,11 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
                           type="button"
                           onClick={() => handleDeleteReview(rev)}
                           style={{
-                            background: 'rgba(239, 68, 68, 0.08)',
-                            border: '1px solid rgba(239, 68, 68, 0.2)',
+                            background: 'rgba(15, 23, 42, 0.08)',
+                            border: '1px solid rgba(15, 23, 42, 0.2)',
                             borderRadius: 6,
                             padding: '4px 8px',
-                            color: '#ef4444',
+                            color: '#0f172a',
                             cursor: 'pointer',
                             display: 'flex',
                             alignItems: 'center',
@@ -1739,18 +1739,18 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
                     {/* AI Response Box */}
                     <div
                       style={{
-                        background: 'linear-gradient(135deg, rgba(66, 133, 244, 0.05) 0%, rgba(52, 168, 83, 0.03) 100%)',
-                        border: '1px solid rgba(66, 133, 244, 0.2)',
+                        background: 'linear-gradient(135deg, rgba(5, 66, 74, 0.05) 0%, rgba(5, 66, 74, 0.03) 100%)',
+                        border: '1px solid rgba(5, 66, 74, 0.2)',
                         borderRadius: 12,
                         padding: 14,
                       }}
                     >
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8, flexWrap: 'wrap', gap: 6 }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                          <div style={{ width: 22, height: 22, borderRadius: 6, background: '#4285F4', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 11, fontWeight: 800 }}>
+                          <div style={{ width: 22, height: 22, borderRadius: 6, background: '#05424A', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 11, fontWeight: 800 }}>
                             ü§ñ
                           </div>
-                          <span style={{ fontSize: 12, fontWeight: 800, color: '#2563eb' }}>
+                          <span style={{ fontSize: 12, fontWeight: 800, color: '#05424A' }}>
                             {replyState ? '‚úÖ Reply Copied & Ready for Google Maps' : '‚ö° AI Suggested Reply (Exact Service Mentioned):'}
                           </span>
                         </div>
@@ -1762,7 +1762,7 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
                             className="btn btn-secondary btn-xs"
                             style={{ fontSize: 10.5, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 3 }}
                           >
-                            {copiedId === `copy-${key}` ? <Check size={11} color="#16a34a" /> : <Copy size={11} />}
+                            {copiedId === `copy-${key}` ? <Check size={11} color="#05424A" /> : <Copy size={11} />}
                             Copy Text
                           </button>
 
@@ -1777,7 +1777,7 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
                               }
                             }}
                             className="btn btn-ghost btn-xs"
-                            style={{ fontSize: 10.5, fontWeight: 700, color: '#4285F4' }}
+                            style={{ fontSize: 10.5, fontWeight: 700, color: '#05424A' }}
                           >
                             {isEditing ? 'Cancel Edit' : '‚úçÔ∏è Edit'}
                           </button>
@@ -1812,15 +1812,15 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
                       )}
 
                       {/* Action Row */}
-                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8, paddingTop: 8, borderTop: '1px dashed rgba(66, 133, 244, 0.2)' }}>
-                        <div style={{ fontSize: 11, color: '#16a34a', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 4 }}>
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8, paddingTop: 8, borderTop: '1px dashed rgba(5, 66, 74, 0.2)' }}>
+                        <div style={{ fontSize: 11, color: '#05424A', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 4 }}>
                           <CheckCircle2 size={12} /> Exact Service-Only Reply
                         </div>
 
                         <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
                           {replyState ? (
                             <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-                              <span style={{ fontSize: 11, background: 'rgba(34, 197, 94, 0.12)', color: '#16a34a', border: '1px solid rgba(34, 197, 94, 0.3)', padding: '4px 8px', borderRadius: 6, fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                              <span style={{ fontSize: 11, background: 'rgba(5, 66, 74, 0.12)', color: '#05424A', border: '1px solid rgba(5, 66, 74, 0.3)', padding: '4px 8px', borderRadius: 6, fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 4 }}>
                                 <Check size={12} /> Replied ({replyState.source === 'api' ? 'via API' : 'Saved'})
                               </span>
                               <button
@@ -1851,7 +1851,7 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
                                 disabled={replyingKey === key}
                                 className="btn btn-xs"
                                 style={{
-                                  background: 'linear-gradient(45deg, #16a34a, #059669)',
+                                  background: 'linear-gradient(45deg, #05424A, #05424A)',
                                   color: '#fff',
                                   border: 'none',
                                   fontWeight: 800,
@@ -1861,7 +1861,7 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
                                   alignItems: 'center',
                                   gap: 5,
                                   minHeight: 32,
-                                  boxShadow: '0 2px 6px rgba(22, 163, 74, 0.25)',
+                                  boxShadow: '0 2px 6px rgba(5, 66, 74, 0.25)',
                                 }}
                               >
                                 <Zap size={12} className={replyingKey === key ? 'animate-spin' : ''} />
@@ -1902,7 +1902,7 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
                             className="btn btn-secondary btn-xs"
                             style={{ fontSize: 10.5, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 4, minHeight: 32 }}
                           >
-                            <MessageCircle size={11} color="#25D366" /> WhatsApp Thank You
+                            <MessageCircle size={11} color="#05424A" /> WhatsApp Thank You
                           </button>
                         </div>
                       </div>
@@ -1923,8 +1923,8 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
           <div className="card" style={{ borderRadius: 16, padding: 22, display: 'flex', flexDirection: 'column', gap: 16 }}>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
-                <div style={{ width: 32, height: 32, borderRadius: 8, background: 'rgba(234, 67, 53, 0.12)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <Flame size={18} color="#EA4335" />
+                <div style={{ width: 32, height: 32, borderRadius: 8, background: 'rgba(15, 23, 42, 0.12)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <Flame size={18} color="#0f172a" />
                 </div>
                 <h3 style={{ fontSize: 16, fontWeight: 800, margin: 0 }}>1. Compose Google Maps Local Update</h3>
               </div>
@@ -1969,7 +1969,7 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
                       position: 'absolute',
                       top: 8,
                       right: 8,
-                      background: '#ef4444',
+                      background: '#0f172a',
                       color: '#fff',
                       border: 'none',
                       borderRadius: '50%',
@@ -1992,7 +1992,7 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
                     className="btn btn-secondary btn-sm"
                     style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700, flex: 1, minHeight: 40 }}
                   >
-                    <ImageIcon size={14} color="#4285F4" /> üñºÔ∏è Gallery / Photos
+                    <ImageIcon size={14} color="#05424A" /> üñºÔ∏è Gallery / Photos
                   </button>
                   <button
                     type="button"
@@ -2000,7 +2000,7 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
                     className="btn btn-secondary btn-sm"
                     style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700, flex: 1, minHeight: 40 }}
                   >
-                    <Camera size={14} color="#EA4335" /> üì∏ Take Camera Photo
+                    <Camera size={14} color="#0f172a" /> üì∏ Take Camera Photo
                   </button>
                 </div>
               )}
@@ -2028,7 +2028,7 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
                     style={{
                       fontSize: 11,
                       fontWeight: postCategory === cat.id ? 800 : 600,
-                      background: postCategory === cat.id ? 'linear-gradient(45deg, #4285F4, #34A853)' : undefined,
+                      background: postCategory === cat.id ? 'linear-gradient(45deg, #05424A, #05424A)' : undefined,
                       color: postCategory === cat.id ? '#fff' : undefined,
                       border: postCategory === cat.id ? 'none' : undefined,
                     }}
@@ -2083,7 +2083,7 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
           <div className="card" style={{ borderRadius: 16, padding: 22, display: 'flex', flexDirection: 'column', gap: 14 }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                <MapPin size={16} color="#4285F4" />
+                <MapPin size={16} color="#05424A" />
                 <span style={{ fontSize: 14, fontWeight: 800 }}>2. Google Business Profile Post Preview</span>
               </div>
               <button
@@ -2092,7 +2092,7 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
                 className="btn btn-secondary btn-xs"
                 style={{ fontWeight: 700 }}
               >
-                {copiedId === 'copy-gpost-msg' ? <Check size={12} color="#16a34a" /> : <Copy size={12} />}
+                {copiedId === 'copy-gpost-msg' ? <Check size={12} color="#05424A" /> : <Copy size={12} />}
                 Copy Post Text
               </button>
             </div>
@@ -2102,8 +2102,8 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
               style={{
                 background: '#ffffff',
                 borderRadius: 14,
-                border: '1px solid rgba(66, 133, 244, 0.3)',
-                boxShadow: '0 4px 16px rgba(66, 133, 244, 0.08)',
+                border: '1px solid rgba(5, 66, 74, 0.3)',
+                boxShadow: '0 4px 16px rgba(5, 66, 74, 0.08)',
                 overflow: 'hidden',
               }}
             >
@@ -2112,8 +2112,8 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
               )}
               <div style={{ padding: 16 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 8 }}>
-                  <span style={{ width: 8, height: 8, borderRadius: '50%', background: '#34A853' }} />
-                  <span style={{ fontSize: 11, fontWeight: 700, color: '#4285F4' }}>Google Local Pack Update</span>
+                  <span style={{ width: 8, height: 8, borderRadius: '50%', background: '#05424A' }} />
+                  <span style={{ fontSize: 11, fontWeight: 700, color: '#05424A' }}>Google Local Pack Update</span>
                   <span style={{ fontSize: 10, color: 'var(--muted-foreground)' }}>‚Ä¢ Katargam, Surat</span>
                 </div>
                 <div style={{ fontSize: 12.5, lineHeight: 1.6, whiteSpace: 'pre-wrap', color: '#1f2937' }}>
@@ -2133,7 +2133,7 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
                 }}
                 className="btn btn-primary"
                 style={{
-                  background: 'linear-gradient(45deg, #4285F4, #34A853)',
+                  background: 'linear-gradient(45deg, #05424A, #05424A)',
                   border: 'none',
                   fontWeight: 800,
                   display: 'flex',
@@ -2155,7 +2155,7 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
                   style={{ fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, minHeight: 40 }}
                   title="Open Instagram Studio to auto-post this update"
                 >
-                  <Instagram size={14} color="#E1306C" />
+                  <Instagram size={14} color="#05424A" />
                   Cross-Post to Instagram
                 </Link>
 
@@ -2165,7 +2165,7 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
                   className="btn btn-secondary btn-sm"
                   style={{ fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, minHeight: 40 }}
                 >
-                  <Share2 size={14} color="#25D366" />
+                  <Share2 size={14} color="#05424A" />
                   Share via Mobile
                 </button>
               </div>
@@ -2182,8 +2182,8 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
           <div className="card" style={{ borderRadius: 16, padding: 22, display: 'flex', flexDirection: 'column', gap: 16 }}>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
-                <div style={{ width: 32, height: 32, borderRadius: 8, background: 'rgba(37, 211, 102, 0.12)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <MessageCircle size={18} color="#25D366" />
+                <div style={{ width: 32, height: 32, borderRadius: 8, background: 'rgba(5, 66, 74, 0.12)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <MessageCircle size={18} color="#05424A" />
                 </div>
                 <h3 style={{ fontSize: 16, fontWeight: 800, margin: 0 }}>1. Generate WhatsApp 5-Star Review Request</h3>
               </div>
@@ -2286,7 +2286,7 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
           <div className="card" style={{ borderRadius: 16, padding: 22, display: 'flex', flexDirection: 'column', gap: 14 }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                <Smartphone size={16} color="#25D366" />
+                <Smartphone size={16} color="#05424A" />
                 <span style={{ fontSize: 14, fontWeight: 800 }}>2. Live WhatsApp Message Preview</span>
               </div>
               <button
@@ -2295,7 +2295,7 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
                 className="btn btn-secondary btn-xs"
                 style={{ fontWeight: 700 }}
               >
-                {copiedId === 'copy-booster-msg' ? <Check size={12} color="#16a34a" /> : <Copy size={12} />}
+                {copiedId === 'copy-booster-msg' ? <Check size={12} color="#05424A" /> : <Copy size={12} />}
                 Copy Text
               </button>
             </div>
@@ -2303,7 +2303,7 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
             {/* WhatsApp Chat Bubble */}
             <div
               style={{
-                background: '#e5ddd5',
+                background: '#e2e8f0',
                 padding: 14,
                 borderRadius: 14,
                 boxShadow: 'inset 0 1px 3px rgba(0,0,0,0.1)',
@@ -2344,7 +2344,7 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
                 }}
                 className="btn btn-primary"
                 style={{
-                  background: '#25D366',
+                  background: '#05424A',
                   color: '#ffffff',
                   border: 'none',
                   fontWeight: 800,
@@ -2384,7 +2384,7 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
                   className="btn btn-secondary btn-sm"
                   style={{ fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, minHeight: 38 }}
                 >
-                  <Share2 size={14} color="#4285F4" /> Share via Mobile
+                  <Share2 size={14} color="#05424A" /> Share via Mobile
                 </button>
               </div>
             </div>
@@ -2398,7 +2398,7 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
           <div className="card" style={{ borderRadius: 16, padding: 22 }}>
             <div style={{ marginBottom: 16 }}>
               <h3 style={{ fontSize: 16, fontWeight: 800, margin: '0 0 4px', display: 'flex', alignItems: 'center', gap: 6 }}>
-                <TrendingUp size={18} color="#eab308" />
+                <TrendingUp size={18} color="#05424A" />
                 Katargam &amp; Surat High-Ranking SEO Keywords
               </h3>
               <p style={{ fontSize: 12, color: 'var(--muted-foreground)', margin: 0 }}>
@@ -2434,7 +2434,7 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
                   key={kw}
                   style={{
                     background: '#ffffff',
-                    border: '1px solid rgba(66, 133, 244, 0.3)',
+                    border: '1px solid rgba(5, 66, 74, 0.3)',
                     padding: '8px 14px',
                     borderRadius: 999,
                     display: 'flex',
@@ -2443,15 +2443,15 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
                     boxShadow: '0 2px 6px rgba(0,0,0,0.04)',
                   }}
                 >
-                  <span style={{ fontSize: 11, fontWeight: 800, color: '#4285F4' }}>#{i + 1}</span>
+                  <span style={{ fontSize: 11, fontWeight: 800, color: '#05424A' }}>#{i + 1}</span>
                   <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--foreground)' }}>{kw}</span>
-                  <span style={{ fontSize: 9.5, background: 'rgba(52, 168, 83, 0.12)', color: '#16a34a', padding: '1px 5px', borderRadius: 4, fontWeight: 800 }}>
+                  <span style={{ fontSize: 9.5, background: 'rgba(5, 66, 74, 0.12)', color: '#05424A', padding: '1px 5px', borderRadius: 4, fontWeight: 800 }}>
                     Active
                   </span>
                   <button
                     type="button"
                     onClick={() => handleRemoveKeyword(kw)}
-                    style={{ background: 'none', border: 'none', color: '#ef4444', cursor: 'pointer', padding: 0, fontSize: 12, fontWeight: 800 }}
+                    style={{ background: 'none', border: 'none', color: '#0f172a', cursor: 'pointer', padding: 0, fontSize: 12, fontWeight: 800 }}
                     title="Remove keyword"
                   >
                     √ó
@@ -2469,7 +2469,7 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
           <div className="card" style={{ borderRadius: 16, padding: 22, display: 'flex', flexDirection: 'column', gap: 18 }}>
             <div>
               <h3 style={{ fontSize: 16, fontWeight: 800, margin: '0 0 4px', display: 'flex', alignItems: 'center', gap: 6 }}>
-                <ShieldCheck size={18} color="#16a34a" />
+                <ShieldCheck size={18} color="#05424A" />
                 Google Map Auto-Reply Rules &amp; Safety Filter
               </h3>
               <p style={{ fontSize: 12, color: 'var(--muted-foreground)', margin: 0 }}>
@@ -2491,7 +2491,7 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
                 type="checkbox"
                 checked={autoReplyEnabled}
                 onChange={(e) => setAutoReplyEnabled(e.target.checked)}
-                style={{ width: 20, height: 20, accentColor: '#4285F4', cursor: 'pointer' }}
+                style={{ width: 20, height: 20, accentColor: '#05424A', cursor: 'pointer' }}
               />
             </div>
 
@@ -2535,7 +2535,7 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
                 <option value={4}>‚≠ê‚≠ê‚≠ê‚≠ê 4-Star &amp; 5-Star Reviews</option>
                 <option value={3}>‚≠ê‚≠ê‚≠ê 3-Star and above</option>
               </select>
-              <p style={{ fontSize: 11, color: '#ef4444', margin: '4px 0 0', fontWeight: 600 }}>
+              <p style={{ fontSize: 11, color: '#0f172a', margin: '4px 0 0', fontWeight: 600 }}>
                 ‚ö†Ô∏è Reviews below {minStars} stars will NOT be auto-replied. You will receive an instant WhatsApp alert to handle them personally.
               </p>
             </div>
@@ -2564,7 +2564,7 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
               style={{
                 padding: '12px 20px',
                 fontWeight: 800,
-                background: 'linear-gradient(45deg, #4285F4, #34A853)',
+                background: 'linear-gradient(45deg, #05424A, #05424A)',
                 border: 'none',
                 alignSelf: 'flex-start',
                 minHeight: 44,
@@ -2588,13 +2588,13 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
               padding: 28,
               textAlign: 'center',
               background: '#ffffff',
-              border: '2px solid rgba(66, 133, 244, 0.4)',
-              boxShadow: '0 12px 32px rgba(66, 133, 244, 0.15)',
+              border: '2px solid rgba(5, 66, 74, 0.4)',
+              boxShadow: '0 12px 32px rgba(5, 66, 74, 0.15)',
             }}
           >
             {/* Salon Name Header */}
             <div style={{ marginBottom: 16 }}>
-              <span style={{ fontSize: 11, fontWeight: 800, textTransform: 'uppercase', color: '#2563eb', background: 'rgba(66, 133, 244, 0.1)', padding: '3px 10px', borderRadius: 999 }}>
+              <span style={{ fontSize: 11, fontWeight: 800, textTransform: 'uppercase', color: '#05424A', background: 'rgba(5, 66, 74, 0.1)', padding: '3px 10px', borderRadius: 999 }}>
                 Google 5-Star Review
               </span>
               <h2 style={{ fontSize: 20, fontWeight: 800, margin: '8px 0 2px', color: '#032B30' }}>
@@ -2628,9 +2628,9 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
               />
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 4, color: '#eab308', marginBottom: 16 }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 4, color: '#05424A', marginBottom: 16 }}>
               {[...Array(5)].map((_, i) => (
-                <Star key={i} size={18} fill="#eab308" color="#eab308" />
+                <Star key={i} size={18} fill="#05424A" color="#05424A" />
               ))}
               <span style={{ fontSize: 13, fontWeight: 800, marginLeft: 4, color: '#032B30' }}>
                 Scan &amp; Review on Google Maps
@@ -2644,7 +2644,7 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
               style={{
                 width: '100%',
                 fontWeight: 800,
-                background: 'linear-gradient(45deg, #4285F4, #34A853)',
+                background: 'linear-gradient(45deg, #05424A, #05424A)',
                 border: 'none',
                 display: 'flex',
                 alignItems: 'center',
@@ -2697,7 +2697,7 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16, paddingBottom: 12, borderBottom: '1px solid var(--border)' }}>
                 <div>
                   <h3 style={{ fontSize: 18, fontWeight: 800, margin: 0, display: 'flex', alignItems: 'center', gap: 6, color: 'var(--foreground)' }}>
-                    <Star size={18} fill="#eab308" color="#eab308" />
+                    <Star size={18} fill="#05424A" color="#05424A" />
                     Add / Paste New Google Review
                   </h3>
                   <p style={{ margin: '3px 0 0', fontSize: 12, color: 'var(--muted-foreground)' }}>
@@ -2804,7 +2804,7 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
                           text: 'I had an amazing experience at Shree Beauty Studio! The bridal makeup and hairstyling was flawless, and the staff was extremely friendly and professional. Best salon in Katargam!',
                         })
                       }
-                      style={{ background: 'none', border: 'none', fontSize: 11, color: '#2563eb', fontWeight: 600, cursor: 'pointer', padding: 0 }}
+                      style={{ background: 'none', border: 'none', fontSize: 11, color: '#05424A', fontWeight: 600, cursor: 'pointer', padding: 0 }}
                     >
                       Use Sample Text
                     </button>
@@ -2834,7 +2834,7 @@ Your review helps other brides and ladies in Surat find authentic salon care! ü
                     type="submit"
                     className="btn btn-primary btn-sm"
                     style={{
-                      background: 'linear-gradient(45deg, #16a34a, #059669)',
+                      background: 'linear-gradient(45deg, #05424A, #05424A)',
                       border: 'none',
                       color: '#fff',
                       fontWeight: 800,

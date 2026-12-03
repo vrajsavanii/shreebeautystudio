@@ -143,10 +143,10 @@ export default function DashboardPage() {
 
       {/* Stats Grid */}
       <motion.div className="stats-grid" variants={staggerContainer} initial="hidden" animate="visible">
-        <StatCard label="Today's Appointments" value={stats.todayAppts} icon={<Calendar size={20} />} iconBg="rgba(5,66,74,.1)" iconColor="#05424A" sub="non-cancelled" />
-        <StatCard label="Today's Collection" value={stats.todayCollection} isMoney icon={<TrendingUp size={20} />} iconBg="rgba(35,163,109,.12)" iconColor="#23a36d" sub="paid + advance" />
-        <StatCard label="Pending Amount" value={stats.pendingAmount} isMoney icon={<Clock size={20} />} iconBg="rgba(230,154,34,.12)" iconColor="#e69a22" sub="all estimates + bridal" />
-        <StatCard label="Low Stock Items" value={stats.lowStock} icon={<Package size={20} />} iconBg="rgba(255,74,61,.1)" iconColor="#ff4a3d" alert sub="needs restocking" />
+        <StatCard label="Today's Appointments" value={stats.todayAppts} icon={<Calendar size={20} />} iconBg="rgba(5,66,74,.08)" iconColor="#05424A" sub="non-cancelled" />
+        <StatCard label="Today's Collection" value={stats.todayCollection} isMoney icon={<TrendingUp size={20} />} iconBg="rgba(5,66,74,.08)" iconColor="#05424A" sub="paid + advance" />
+        <StatCard label="Pending Amount" value={stats.pendingAmount} isMoney icon={<Clock size={20} />} iconBg="rgba(5,66,74,.08)" iconColor="#05424A" sub="all estimates + bridal" />
+        <StatCard label="Low Stock Items" value={stats.lowStock} icon={<Package size={20} />} iconBg="rgba(5,66,74,.08)" iconColor="#05424A" alert sub="needs restocking" />
       </motion.div>
 
       {/* KPI Bar */}
@@ -154,13 +154,13 @@ export default function DashboardPage() {
         display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 12, marginBottom: 0,
       }}>
         {[
-          { label: 'Month Revenue', value: money(stats.monthRevenue), icon: <BarChart2 size={16} />, color: '#05424A', bg: 'rgba(5,66,74,0.08)' },
-          { label: 'Avg Ticket Size', value: money(stats.avgTicket), icon: <Award size={16} />, color: '#c49821', bg: 'rgba(196,152,33,0.10)' },
-          { label: 'Top Service', value: stats.top3Services[0]?.name || '—', icon: <Zap size={16} />, color: '#9333ea', bg: 'rgba(147,51,234,0.08)' },
-          { label: '2nd Service', value: stats.top3Services[1]?.name || '—', icon: <Zap size={16} />, color: '#3b6ff5', bg: 'rgba(59,111,245,0.08)' },
-          { label: '3rd Service', value: stats.top3Services[2]?.name || '—', icon: <Zap size={16} />, color: '#e69a22', bg: 'rgba(230,154,34,0.08)' },
+          { label: 'Month Revenue', value: money(stats.monthRevenue), icon: <BarChart2 size={16} />, color: '#05424A', bg: '#eef5f6' },
+          { label: 'Avg Ticket Size', value: money(stats.avgTicket), icon: <Award size={16} />, color: '#05424A', bg: '#eef5f6' },
+          { label: 'Top Service', value: stats.top3Services[0]?.name || '—', icon: <Zap size={16} />, color: '#05424A', bg: '#eef5f6' },
+          { label: '2nd Service', value: stats.top3Services[1]?.name || '—', icon: <Zap size={16} />, color: '#05424A', bg: '#eef5f6' },
+          { label: '3rd Service', value: stats.top3Services[2]?.name || '—', icon: <Zap size={16} />, color: '#05424A', bg: '#eef5f6' },
         ].map((k) => (
-          <motion.div key={k.label} variants={fadeSlideUp} className="card" style={{ padding: '14px 16px', display: 'flex', alignItems: 'center', gap: 12, marginBottom: 0, borderTop: `3px solid ${k.color}20` }}>
+          <motion.div key={k.label} variants={fadeSlideUp} className="card" style={{ padding: '14px 16px', display: 'flex', alignItems: 'center', gap: 12, marginBottom: 0, borderTop: '3px solid #05424A' }}>
             <div style={{ width: 36, height: 36, borderRadius: 10, background: k.bg, color: k.color, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>{k.icon}</div>
             <div style={{ minWidth: 0 }}>
               <div style={{ fontSize: 10, color: 'var(--muted)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: 3 }}>{k.label}</div>
@@ -192,7 +192,7 @@ export default function DashboardPage() {
                     <div style={{
                       width: '100%', borderRadius: '6px 6px 0 0',
                       background: isToday
-                        ? 'linear-gradient(180deg, #05424A 0%, #032b30 100%)'
+                        ? 'linear-gradient(180deg, #05424A 0%, #032B30 100%)'
                         : 'linear-gradient(180deg, rgba(5,66,74,0.3) 0%, rgba(5,66,74,0.12) 100%)',
                       boxShadow: isToday ? '0 -2px 8px rgba(5,66,74,0.25)' : 'none',
                       height: `${Math.max(pct * 60, d.total > 0 ? 8 : 2)}px`,
@@ -235,10 +235,11 @@ export default function DashboardPage() {
                   </div>
                   <div style={{
                     fontSize: 11.5, fontWeight: 700, padding: '3px 9px', borderRadius: 6,
-                    background: s.busy ? '#dcfce7' : '#f3f4f6',
-                    color: s.busy ? '#15803d' : 'var(--muted)',
+                    background: s.busy ? '#eef5f6' : '#f8fafc',
+                    border: s.busy ? '1px solid #c2d7da' : '1px solid #e2e8f0',
+                    color: s.busy ? '#05424A' : 'var(--muted)',
                   }}>
-                    {s.busy ? `🟢 ${s.todayAppts} appt${s.todayAppts > 1 ? 's' : ''}` : '⚪ Free'}
+                    {s.busy ? `● ${s.todayAppts} appt${s.todayAppts > 1 ? 's' : ''}` : '○ Free'}
                   </div>
                 </div>
               ))
@@ -382,8 +383,8 @@ export default function DashboardPage() {
           <div style={{ padding: '0 20px 16px' }}>
             {lowStockItems.length > 0 && (
               <div style={{ marginBottom: 10 }}>
-                <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--red)', marginBottom: 6, display: 'flex', alignItems: 'center', gap: 5 }}>
-                  <AlertTriangle size={12} /> LOW STOCK
+                <div style={{ fontSize: 11, fontWeight: 700, color: '#0f172a', marginBottom: 6, display: 'flex', alignItems: 'center', gap: 5 }}>
+                  <AlertTriangle size={12} color="#05424A" /> LOW STOCK
                 </div>
                 {lowStockItems.map((item) => (
                   <div key={item.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '7px 0', borderBottom: '1px solid var(--border)' }}>
@@ -391,7 +392,7 @@ export default function DashboardPage() {
                       <div style={{ fontWeight: 600, fontSize: 13 }}>{item.name}</div>
                       <div style={{ fontSize: 11, color: 'var(--muted)' }}>Threshold: {item.low} units</div>
                     </div>
-                    <div style={{ fontWeight: 800, fontSize: 16, color: item.stock === 0 ? 'var(--red)' : '#e69a22' }}>
+                    <div style={{ fontWeight: 800, fontSize: 16, color: item.stock === 0 ? '#0f172a' : '#05424A' }}>
                       {item.stock}<span style={{ fontSize: 10, fontWeight: 500, marginLeft: 3 }}>left</span>
                     </div>
                   </div>
@@ -400,7 +401,7 @@ export default function DashboardPage() {
             )}
             {stats.expiringSoon.length > 0 && (
               <div>
-                <div style={{ fontSize: 11, fontWeight: 700, color: '#e69a22', marginBottom: 6, display: 'flex', alignItems: 'center', gap: 5 }}>
+                <div style={{ fontSize: 11, fontWeight: 700, color: '#05424A', marginBottom: 6, display: 'flex', alignItems: 'center', gap: 5 }}>
                   <ShieldAlert size={12} /> EXPIRING SOON (&lt;30 days)
                 </div>
                 {stats.expiringSoon.map((item) => {
@@ -411,7 +412,7 @@ export default function DashboardPage() {
                         <div style={{ fontWeight: 600, fontSize: 13 }}>{item.name}</div>
                         <div style={{ fontSize: 11, color: 'var(--muted)' }}>Exp: {fmtExpiry(item.expiry!)}</div>
                       </div>
-                      <div style={{ fontWeight: 700, fontSize: 12, color: diffDays <= 7 ? 'var(--red)' : '#e69a22', background: diffDays <= 7 ? '#fee2e2' : '#fef9c3', padding: '3px 8px', borderRadius: 6 }}>
+                      <div style={{ fontWeight: 700, fontSize: 12, color: diffDays <= 7 ? '#ffffff' : '#05424A', background: diffDays <= 7 ? '#0f172a' : '#eef5f6', border: '1px solid #05424A', padding: '3px 8px', borderRadius: 6 }}>
                         {diffDays}d left
                       </div>
                     </div>

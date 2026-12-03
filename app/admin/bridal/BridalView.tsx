@@ -1603,12 +1603,12 @@ export function BridalPanel({
                 alignItems: 'center',
                 justifyContent: 'space-between',
                 padding: '7px 12px',
-                background: '#fef2f2',
-                border: '1px solid #fecaca',
+                background: '#f1f5f9',
+                border: '1px solid #cbd5e1',
                 borderRadius: 8,
                 marginBottom: 8,
                 fontSize: 12,
-                color: '#991b1b',
+                color: '#0f172a',
               }}
             >
               <span>
@@ -1619,7 +1619,7 @@ export function BridalPanel({
                 className="btn btn-xs"
                 onClick={handleAutoCleanupDuplicates}
                 style={{
-                  background: '#dc2626',
+                  background: '#0f172a',
                   color: '#ffffff',
                   border: 'none',
                   borderRadius: 5,
@@ -1647,12 +1647,12 @@ export function BridalPanel({
                 alignItems: 'center',
                 marginBottom: 8,
                 padding: '6px 10px',
-                background: '#eff6ff',
+                background: '#eef5f6',
                 borderRadius: 8,
-                border: '1px solid #bfdbfe',
+                border: '1px solid #c2d7da',
               }}
             >
-              <span style={{ fontSize: 12, fontWeight: 700, color: '#1d4ed8' }}>
+              <span style={{ fontSize: 12, fontWeight: 700, color: '#05424A' }}>
                 ✎ Editing Bridal Booking: {form.name || ''}
               </span>
               <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
@@ -1665,9 +1665,9 @@ export function BridalPanel({
                     padding: '2px 8px',
                     height: 24,
                     borderRadius: 6,
-                    background: '#fee2e2',
-                    color: '#dc2626',
-                    border: '1px solid #fca5a5',
+                    background: '#f1f5f9',
+                    color: '#0f172a',
+                    border: '1px solid #cbd5e1',
                     fontWeight: 700,
                     display: 'inline-flex',
                     alignItems: 'center',
@@ -1737,8 +1737,8 @@ export function BridalPanel({
                     fontSize: 13.5,
                     fontWeight: 600,
                     color: '#05424A',
-                    background: '#E2F7F4',
-                    border: '1px solid #7EDAD0',
+                    background: '#eef5f6',
+                    border: '1px solid #c2d7da',
                     borderRadius: 4,
                     padding: '2px 8px',
                     cursor: 'pointer',
@@ -1838,19 +1838,19 @@ export function BridalPanel({
                 <div style={{ marginTop: 2, display: 'flex', alignItems: 'center', fontSize: 9.5 }}>
                   <span
                     style={{
-                      color: '#16a34a',
+                      color: '#05424A',
                       fontWeight: 700,
                       display: 'inline-flex',
                       alignItems: 'center',
                       gap: 3,
-                      background: '#f0fdf4',
+                      background: '#eef5f6',
                       padding: '1px 5px',
                       borderRadius: 4,
-                      border: '1px solid #bbf7d0',
+                      border: '1px solid #c2d7da',
                     }}
                     title={`Incoming message received. Meta Cloud API dispatch is ₹0 until ${cust24hStatus.expiresAt}`}
                   >
-                    <span style={{ width: 4, height: 4, borderRadius: '50%', background: '#16a34a', display: 'inline-block' }} />
+                    <span style={{ width: 4, height: 4, borderRadius: '50%', background: '#05424A', display: 'inline-block' }} />
                     🟢 24h Free ({cust24hStatus.formattedRemaining})
                   </span>
                 </div>
@@ -2041,9 +2041,9 @@ export function BridalPanel({
                       fontSize: 10.5,
                       fontWeight: 700,
                       borderRadius: 6,
-                      border: '1px solid #fecdd3',
-                      background: '#fff1f2',
-                      color: '#e11d48',
+                      border: '1px solid #cbd5e1',
+                      background: '#f1f5f9',
+                      color: '#05424A',
                       display: 'inline-flex',
                       alignItems: 'center',
                       gap: 3,
@@ -2179,9 +2179,9 @@ export function BridalPanel({
                                       height: 36,
                                       padding: '0 7px',
                                       borderRadius: 6,
-                                      border: '1px solid #fecaca',
-                                      background: '#fff1f2',
-                                      color: '#dc2626',
+                                      border: '1px solid #cbd5e1',
+                                      background: '#f1f5f9',
+                                      color: '#0f172a',
                                       fontSize: 11,
                                       fontWeight: 700,
                                       cursor: 'pointer',
@@ -2201,7 +2201,7 @@ export function BridalPanel({
                                         padding: '1px 6px',
                                         borderRadius: 4,
                                         border: '1px solid #05424A',
-                                        background: pkg.customerName === form.name ? '#05424A' : '#f0fdfa',
+                                        background: pkg.customerName === form.name ? '#05424A' : '#eef5f6',
                                         color: pkg.customerName === form.name ? '#ffffff' : '#05424A',
                                         cursor: 'pointer',
                                       }}
@@ -2515,7 +2515,7 @@ export function BridalPanel({
                           borderRadius: 7,
                           cursor: 'pointer',
                           border: isSelected ? '1.5px solid #05424A' : '1px solid #e2e8f0',
-                          background: isSelected ? '#f0fdfa' : '#ffffff',
+                          background: isSelected ? '#eef5f6' : '#ffffff',
                           transition: 'all 0.15s ease',
                           display: 'flex',
                           flexDirection: 'column',
@@ -2805,9 +2805,9 @@ export function BridalPanel({
                       style={{
                         fontSize: 14,
                         fontWeight: 700,
-                        color: Number(form.balance || 0) > 0 ? '#dc2626' : '#16a34a',
-                        background: Number(form.balance || 0) > 0 ? '#fee2e2' : '#f0fdf4',
-                        border: Number(form.balance || 0) > 0 ? '1px solid #fca5a5' : '1px solid #bbf7d0',
+                        color: Number(form.balance || 0) > 0 ? '#0f172a' : '#05424A',
+                        background: Number(form.balance || 0) > 0 ? '#f1f5f9' : '#eef5f6',
+                        border: Number(form.balance || 0) > 0 ? '1px solid #cbd5e1' : '1px solid #c2d7da',
                         padding: '2px 8px',
                         borderRadius: 5,
                       }}
@@ -2825,7 +2825,7 @@ export function BridalPanel({
                       userSelect: 'none',
                       fontSize: 14.5,
                       fontWeight: 700,
-                      color: Number(form.package || 0) > 0 && Number(form.balance || 0) === 0 ? '#16a34a' : '#05424A',
+                      color: Number(form.package || 0) > 0 && Number(form.balance || 0) === 0 ? '#05424A' : '#05424A',
                     }}
                   >
                     <input
@@ -2838,7 +2838,7 @@ export function BridalPanel({
                           set('advance', 0);
                         }
                       }}
-                      style={{ accentColor: '#16a34a', cursor: 'pointer', width: 17, height: 17 }}
+                      style={{ accentColor: '#05424A', cursor: 'pointer', width: 17, height: 17 }}
                     />
                     <span>Fully Paid</span>
                   </label>
@@ -2948,9 +2948,9 @@ export function BridalPanel({
                   fontSize: 16,
                   fontWeight: 700,
                   borderRadius: 8,
-                  color: '#e11d48',
-                  borderColor: '#fecdd3',
-                  background: '#fff1f2',
+                  color: '#05424A',
+                  borderColor: '#cbd5e1',
+                  background: '#f1f5f9',
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: 6,
@@ -2975,7 +2975,7 @@ export function BridalPanel({
                     fontWeight: 700,
                     borderRadius: 8,
                     color: '#ffffff',
-                    background: '#dc2626',
+                    background: '#0f172a',
                     border: 'none',
                     display: 'inline-flex',
                     alignItems: 'center',
@@ -2999,16 +2999,16 @@ export function BridalPanel({
                   height: 46,
                   padding: '0 14px',
                   borderRadius: 8,
-                  background: 'linear-gradient(135deg, #25D366 0%, #128C7E 100%)',
+                  background: 'linear-gradient(135deg, #05424A 0%, #05424A 100%)',
                   color: '#ffffff',
-                  borderColor: '#128C7E',
+                  borderColor: '#05424A',
                   fontWeight: 800,
                   fontSize: 15,
                   display: 'inline-flex',
                   alignItems: 'center',
                   justifyContent: 'center',
                   gap: 6,
-                  boxShadow: '0 2px 6px rgba(37, 211, 102, 0.25)',
+                  boxShadow: '0 2px 6px rgba(5, 66, 74, 0.25)',
                   cursor: 'pointer',
                   whiteSpace: 'nowrap',
                 }}
@@ -3031,7 +3031,7 @@ export function BridalPanel({
                   fontWeight: 800,
                   borderRadius: 8,
                   cursor: 'pointer',
-                  background: 'linear-gradient(135deg, #05424A 0%, #0a6572 100%)',
+                  background: 'linear-gradient(135deg, #05424A 0%, #0a5a65 100%)',
                   boxShadow: '0 2px 8px rgba(5, 66, 74, 0.25)',
                   display: 'inline-flex',
                   alignItems: 'center',
@@ -3052,7 +3052,7 @@ export function BridalPanel({
                   target="_blank"
                   rel="noreferrer"
                   style={{
-                    color: '#2563eb',
+                    color: '#05424A',
                     fontWeight: 700,
                     textDecoration: 'none',
                     display: 'inline-flex',
@@ -3134,7 +3134,7 @@ export function BridalPanel({
               fontWeight: 800,
               borderRadius: 7,
               border: 'none',
-              background: 'linear-gradient(135deg, #05424A 0%, #0a6572 100%)',
+              background: 'linear-gradient(135deg, #05424A 0%, #0a5a65 100%)',
               color: '#ffffff',
               cursor: 'pointer',
               display: 'inline-flex',
@@ -3160,7 +3160,7 @@ export function BridalPanel({
           style={{
             marginTop: showForm ? 14 : 0,
             padding: '14px 16px',
-            border: '1px solid #fbcfe8',
+            border: '1px solid #c2d7da',
             borderRadius: 12,
             background: '#ffffff',
             boxShadow: '0 2px 10px rgba(0, 0, 0, 0.04)',
@@ -3169,16 +3169,16 @@ export function BridalPanel({
           {/* Header & Controls */}
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12, gap: 10, flexWrap: 'wrap' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <h2 style={{ fontWeight: 800, fontSize: 15.5, margin: 0, color: '#831843', display: 'flex', alignItems: 'center', gap: 6 }}>
+              <h2 style={{ fontWeight: 800, fontSize: 15.5, margin: 0, color: '#032B30', display: 'flex', alignItems: 'center', gap: 6 }}>
                 👑 Bridal Booking History
               </h2>
               <span
                 style={{
                   fontSize: 11,
                   fontWeight: 800,
-                  background: '#fdf2f8',
-                  color: '#be185d',
-                  border: '1px solid #fbcfe8',
+                  background: '#eef5f6',
+                  color: '#05424A',
+                  border: '1px solid #c2d7da',
                   padding: '2px 8px',
                   borderRadius: 99,
                   lineHeight: 1.2,
@@ -3210,9 +3210,9 @@ export function BridalPanel({
                   style={{
                     height: 32,
                     padding: '0 10px',
-                    background: '#eff6ff',
-                    borderColor: '#bfdbfe',
-                    color: '#1d4ed8',
+                    background: '#eef5f6',
+                    borderColor: '#c2d7da',
+                    color: '#05424A',
                     fontWeight: 700,
                     fontSize: 11.5,
                     display: 'inline-flex',
@@ -3296,49 +3296,49 @@ export function BridalPanel({
           >
             <div
               style={{
-                background: '#fdf2f8',
+                background: '#eef5f6',
                 padding: '8px 10px',
                 borderRadius: 8,
-                border: '1px solid #fbcfe8',
+                border: '1px solid #c2d7da',
                 textAlign: 'center',
               }}
             >
-              <div style={{ fontSize: 10, color: '#9d174d', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+              <div style={{ fontSize: 10, color: '#032B30', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                 Bookings ({bridalHistoryStats.count})
               </div>
-              <div style={{ fontSize: 15, fontWeight: 800, color: '#831843', marginTop: 2, lineHeight: 1.2 }}>
+              <div style={{ fontSize: 15, fontWeight: 800, color: '#032B30', marginTop: 2, lineHeight: 1.2 }}>
                 {money(bridalHistoryStats.totalPackage)}
               </div>
             </div>
             <div
               style={{
-                background: '#f0fdf4',
+                background: '#eef5f6',
                 padding: '8px 10px',
                 borderRadius: 8,
-                border: '1px solid #bbf7d0',
+                border: '1px solid #c2d7da',
                 textAlign: 'center',
               }}
             >
-              <div style={{ fontSize: 10, color: '#15803d', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+              <div style={{ fontSize: 10, color: '#05424A', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                 Advance Collected
               </div>
-              <div style={{ fontSize: 15, fontWeight: 800, color: '#16a34a', marginTop: 2, lineHeight: 1.2 }}>
+              <div style={{ fontSize: 15, fontWeight: 800, color: '#05424A', marginTop: 2, lineHeight: 1.2 }}>
                 {money(bridalHistoryStats.totalAdvance)}
               </div>
             </div>
             <div
               style={{
-                background: bridalHistoryStats.totalDue > 0 ? '#fef2f2' : '#f8fafc',
+                background: bridalHistoryStats.totalDue > 0 ? '#f1f5f9' : '#f8fafc',
                 padding: '8px 10px',
                 borderRadius: 8,
-                border: bridalHistoryStats.totalDue > 0 ? '1px solid #fecaca' : '1px solid #e2e8f0',
+                border: bridalHistoryStats.totalDue > 0 ? '1px solid #cbd5e1' : '1px solid #e2e8f0',
                 textAlign: 'center',
               }}
             >
-              <div style={{ fontSize: 10, color: bridalHistoryStats.totalDue > 0 ? '#dc2626' : '#64748b', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+              <div style={{ fontSize: 10, color: bridalHistoryStats.totalDue > 0 ? '#0f172a' : '#64748b', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                 Balance Due
               </div>
-              <div style={{ fontSize: 15, fontWeight: 800, color: bridalHistoryStats.totalDue > 0 ? '#dc2626' : '#0f172a', marginTop: 2, lineHeight: 1.2 }}>
+              <div style={{ fontSize: 15, fontWeight: 800, color: bridalHistoryStats.totalDue > 0 ? '#0f172a' : '#0f172a', marginTop: 2, lineHeight: 1.2 }}>
                 {money(bridalHistoryStats.totalDue)}
               </div>
             </div>
@@ -3371,15 +3371,15 @@ export function BridalPanel({
             <>
               {/* Desktop & Tablet Table (>= 681px) */}
               <div className="billing-invoices-desktop">
-                <div className="table-wrap" style={{ maxHeight: 'calc(100vh - 340px)', minHeight: 200, overflowY: 'auto', overflowX: 'auto', border: '1px solid #fbcfe8', borderRadius: 8 }}>
+                <div className="table-wrap" style={{ maxHeight: 'calc(100vh - 340px)', minHeight: 200, overflowY: 'auto', overflowX: 'auto', border: '1px solid #c2d7da', borderRadius: 8 }}>
                   <table style={{ width: '100%', borderCollapse: 'collapse', tableLayout: 'auto' }}>
-                    <thead style={{ background: '#fdf2f8', borderBottom: '1px solid #fbcfe8' }}>
+                    <thead style={{ background: '#eef5f6', borderBottom: '1px solid #c2d7da' }}>
                       <tr>
-                        <th style={{ padding: '9px 10px', fontSize: 10, textAlign: 'left', fontWeight: 700, color: '#9d174d', textTransform: 'uppercase', letterSpacing: '0.04em', whiteSpace: 'nowrap' }}>Bride &amp; Mobile</th>
-                        <th style={{ padding: '9px 10px', fontSize: 10, textAlign: 'left', fontWeight: 700, color: '#9d174d', textTransform: 'uppercase', letterSpacing: '0.04em' }}>Events &amp; Schedule</th>
-                        <th style={{ padding: '9px 10px', fontSize: 10, textAlign: 'left', fontWeight: 700, color: '#9d174d', textTransform: 'uppercase', letterSpacing: '0.04em', whiteSpace: 'nowrap' }}>Package Tier</th>
-                        <th style={{ padding: '9px 10px', fontSize: 10, textAlign: 'left', fontWeight: 700, color: '#9d174d', textTransform: 'uppercase', letterSpacing: '0.04em', whiteSpace: 'nowrap' }}>Advance &amp; Due</th>
-                        <th style={{ padding: '9px 10px', fontSize: 10, textAlign: 'right', fontWeight: 700, color: '#9d174d', textTransform: 'uppercase', letterSpacing: '0.04em', whiteSpace: 'nowrap' }}>Actions</th>
+                        <th style={{ padding: '9px 10px', fontSize: 10, textAlign: 'left', fontWeight: 700, color: '#032B30', textTransform: 'uppercase', letterSpacing: '0.04em', whiteSpace: 'nowrap' }}>Bride &amp; Mobile</th>
+                        <th style={{ padding: '9px 10px', fontSize: 10, textAlign: 'left', fontWeight: 700, color: '#032B30', textTransform: 'uppercase', letterSpacing: '0.04em' }}>Events &amp; Schedule</th>
+                        <th style={{ padding: '9px 10px', fontSize: 10, textAlign: 'left', fontWeight: 700, color: '#032B30', textTransform: 'uppercase', letterSpacing: '0.04em', whiteSpace: 'nowrap' }}>Package Tier</th>
+                        <th style={{ padding: '9px 10px', fontSize: 10, textAlign: 'left', fontWeight: 700, color: '#032B30', textTransform: 'uppercase', letterSpacing: '0.04em', whiteSpace: 'nowrap' }}>Advance &amp; Due</th>
+                        <th style={{ padding: '9px 10px', fontSize: 10, textAlign: 'right', fontWeight: 700, color: '#032B30', textTransform: 'uppercase', letterSpacing: '0.04em', whiteSpace: 'nowrap' }}>Actions</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -3388,12 +3388,12 @@ export function BridalPanel({
                         const advAmt = Number(b.advance || 0);
                         const dueAmt = b.balance !== undefined ? Number(b.balance) : Math.max(0, pkgPrice - advAmt);
                         const status = b.status || 'Confirmed';
-                        const statusBg = status === 'Cancelled' ? '#fef2f2' : status === 'Completed' ? '#f0fdf4' : '#eff6ff';
-                        const statusColor = status === 'Cancelled' ? '#dc2626' : status === 'Completed' ? '#16a34a' : '#2563eb';
-                        const statusBorder = status === 'Cancelled' ? '#fecaca' : status === 'Completed' ? '#bbf7d0' : '#bfdbfe';
+                        const statusBg = status === 'Cancelled' ? '#f1f5f9' : status === 'Completed' ? '#eef5f6' : '#eef5f6';
+                        const statusColor = status === 'Cancelled' ? '#0f172a' : status === 'Completed' ? '#05424A' : '#05424A';
+                        const statusBorder = status === 'Cancelled' ? '#cbd5e1' : status === 'Completed' ? '#c2d7da' : '#c2d7da';
 
                         return (
-                          <tr key={b.id} style={{ borderBottom: '1px solid #fce7f3', background: '#fffbfd' }}>
+                          <tr key={b.id} style={{ borderBottom: '1px solid #eef5f6', background: '#ffffff' }}>
                             {/* 1. Bride & Mobile */}
                             <td style={{ padding: '10px 10px', verticalAlign: 'top', whiteSpace: 'nowrap' }}>
                               <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
@@ -3443,15 +3443,15 @@ export function BridalPanel({
 
                             {/* 4. Advance & Due */}
                             <td style={{ padding: '10px 10px', verticalAlign: 'top', whiteSpace: 'nowrap' }}>
-                              <div style={{ fontSize: 11.5, color: '#16a34a', fontWeight: 700 }}>
+                              <div style={{ fontSize: 11.5, color: '#05424A', fontWeight: 700 }}>
                                 Adv: {money(advAmt)} {b.advanceAccount ? `(${b.advanceAccount})` : ''}
                               </div>
                               {dueAmt > 0 ? (
-                                <div style={{ color: '#dc2626', fontWeight: 800, fontSize: 11.5, marginTop: 2 }}>
+                                <div style={{ color: '#0f172a', fontWeight: 800, fontSize: 11.5, marginTop: 2 }}>
                                   Due: {money(dueAmt)}
                                 </div>
                               ) : (
-                                <span style={{ display: 'inline-block', marginTop: 2, fontSize: 10, fontWeight: 800, color: '#15803d', background: '#dcfce7', padding: '1px 6px', borderRadius: 4 }}>
+                                <span style={{ display: 'inline-block', marginTop: 2, fontSize: 10, fontWeight: 800, color: '#05424A', background: '#eef5f6', padding: '1px 6px', borderRadius: 4 }}>
                                   ✅ Fully Paid
                                 </span>
                               )}
@@ -3467,9 +3467,9 @@ export function BridalPanel({
                                     fontSize: 10.5,
                                     padding: '0 8px',
                                     height: 26,
-                                    color: '#047857',
-                                    borderColor: '#a7f3d0',
-                                    background: '#ecfdf5',
+                                    color: '#05424A',
+                                    borderColor: '#c2d7da',
+                                    background: '#eef5f6',
                                     fontWeight: 700,
                                   }}
                                   title="View, Download or Print Official PDF Bill Receipt"
@@ -3486,9 +3486,9 @@ export function BridalPanel({
                                       fontSize: 10.5,
                                       padding: '0 8px',
                                       height: 26,
-                                      color: '#4338ca',
-                                      borderColor: '#c7d2fe',
-                                      background: '#eef2ff',
+                                      color: '#05424A',
+                                      borderColor: '#c2d7da',
+                                      background: '#eef5f6',
                                       fontWeight: 700,
                                     }}
                                     title="Load into Billing (POS) to collect balance or add services"
@@ -3504,9 +3504,9 @@ export function BridalPanel({
                                       fontSize: 10.5,
                                       padding: '0 8px',
                                       height: 26,
-                                      color: '#4338ca',
-                                      borderColor: '#c7d2fe',
-                                      background: '#eef2ff',
+                                      color: '#05424A',
+                                      borderColor: '#c2d7da',
+                                      background: '#eef5f6',
                                       fontWeight: 700,
                                       textDecoration: 'none',
                                     }}
@@ -3523,9 +3523,9 @@ export function BridalPanel({
                                     fontSize: 10.5,
                                     padding: '0 8px',
                                     height: 26,
-                                    color: '#7c3aed',
-                                    borderColor: '#ddd6fe',
-                                    background: '#f5f3ff',
+                                    color: '#05424A',
+                                    borderColor: '#c2d7da',
+                                    background: '#eef5f6',
                                     fontWeight: 700,
                                   }}
                                   title="Edit Bridal Booking"
@@ -3548,9 +3548,9 @@ export function BridalPanel({
                                     width: 26,
                                     height: 26,
                                     padding: 0,
-                                    background: '#eff6ff',
-                                    color: '#2563eb',
-                                    borderColor: '#bfdbfe',
+                                    background: '#eef5f6',
+                                    color: '#05424A',
+                                    borderColor: '#c2d7da',
                                   }}
                                   title="Google Calendar Events"
                                   onClick={() => setCalendarModalBridal(b)}
@@ -3565,9 +3565,9 @@ export function BridalPanel({
                                     width: 26,
                                     height: 26,
                                     padding: 0,
-                                    background: '#f0fdf4',
-                                    color: '#16a34a',
-                                    borderColor: '#bbf7d0',
+                                    background: '#eef5f6',
+                                    color: '#05424A',
+                                    borderColor: '#c2d7da',
                                   }}
                                   title="Send WhatsApp via Cloud API"
                                   onClick={() => handleSendWhatsAppAPIBridal(b)}
@@ -3582,9 +3582,9 @@ export function BridalPanel({
                                     width: 26,
                                     height: 26,
                                     padding: 0,
-                                    background: '#ecfdf5',
-                                    color: '#059669',
-                                    borderColor: '#86efac',
+                                    background: '#eef5f6',
+                                    color: '#05424A',
+                                    borderColor: '#c2d7da',
                                   }}
                                   title="Open Direct WhatsApp Chat"
                                   onClick={() => handleSendDirectWABridal(b)}
@@ -3600,9 +3600,9 @@ export function BridalPanel({
                                       width: 26,
                                       height: 26,
                                       padding: 0,
-                                      background: '#fdf2f8',
-                                      color: '#db2777',
-                                      borderColor: '#fbcfe8',
+                                      background: '#eef5f6',
+                                      color: '#05424A',
+                                      borderColor: '#c2d7da',
                                     }}
                                     title="Send Confirmation Email"
                                     onClick={() => handleSendEmailBridal(b)}
@@ -3618,9 +3618,9 @@ export function BridalPanel({
                                     width: 26,
                                     height: 26,
                                     padding: 0,
-                                    background: '#fef2f2',
-                                    color: '#dc2626',
-                                    borderColor: '#fecaca',
+                                    background: '#f1f5f9',
+                                    color: '#0f172a',
+                                    borderColor: '#cbd5e1',
                                   }}
                                   title="Delete Bridal Booking"
                                   onClick={() => setDeleteId(b.id)}
@@ -3644,16 +3644,16 @@ export function BridalPanel({
                   const advAmt = Number(b.advance || 0);
                   const dueAmt = b.balance !== undefined ? Number(b.balance) : Math.max(0, pkgPrice - advAmt);
                   const status = b.status || 'Confirmed';
-                  const statusBg = status === 'Cancelled' ? '#fef2f2' : status === 'Completed' ? '#f0fdf4' : '#eff6ff';
-                  const statusColor = status === 'Cancelled' ? '#dc2626' : status === 'Completed' ? '#16a34a' : '#2563eb';
-                  const statusBorder = status === 'Cancelled' ? '#fecaca' : status === 'Completed' ? '#bbf7d0' : '#bfdbfe';
+                  const statusBg = status === 'Cancelled' ? '#f1f5f9' : status === 'Completed' ? '#eef5f6' : '#eef5f6';
+                  const statusColor = status === 'Cancelled' ? '#0f172a' : status === 'Completed' ? '#05424A' : '#05424A';
+                  const statusBorder = status === 'Cancelled' ? '#cbd5e1' : status === 'Completed' ? '#c2d7da' : '#c2d7da';
 
                   return (
                     <div
                       key={b.id}
                       style={{
                         background: '#ffffff',
-                        border: '1px solid #fbcfe8',
+                        border: '1px solid #c2d7da',
                         borderRadius: 9,
                         padding: '10px 12px',
                         boxShadow: '0 1px 3px rgba(0, 0, 0, 0.04)',
@@ -3683,7 +3683,7 @@ export function BridalPanel({
                             {status}
                           </span>
                         </div>
-                        <span style={{ fontSize: 10.5, fontWeight: 700, color: '#9d174d', whiteSpace: 'nowrap' }}>
+                        <span style={{ fontSize: 10.5, fontWeight: 700, color: '#032B30', whiteSpace: 'nowrap' }}>
                           💍 {fmtDate(b.weddingDate || b.date)}
                         </span>
                       </div>
@@ -3695,22 +3695,22 @@ export function BridalPanel({
                           {b.birthday ? ` • 🎂 ${fmtDate(b.birthday)}` : ''}
                         </div>
                         <div style={{ textAlign: 'right' }}>
-                          <div style={{ fontWeight: 700, fontSize: 11.5, color: '#16a34a' }}>
+                          <div style={{ fontWeight: 700, fontSize: 11.5, color: '#05424A' }}>
                             Adv: {money(advAmt)} {b.advanceAccount ? `(${b.advanceAccount})` : ''}
                           </div>
-                          <div style={{ fontWeight: 800, fontSize: 12.5, color: dueAmt > 0 ? '#dc2626' : '#16a34a', marginTop: 1 }}>
+                          <div style={{ fontWeight: 800, fontSize: 12.5, color: dueAmt > 0 ? '#0f172a' : '#05424A', marginTop: 1 }}>
                             {dueAmt > 0 ? `Due: ${money(dueAmt)}` : '✅ Fully Paid'}
                           </div>
                         </div>
                       </div>
 
                       {/* Package & Events Strip */}
-                      <div style={{ background: '#fdf4f8', border: '1px solid #fce7f3', borderRadius: 7, padding: '7px 10px', fontSize: 11, display: 'flex', flexDirection: 'column', gap: 3 }}>
+                      <div style={{ background: '#eef5f6', border: '1px solid #eef5f6', borderRadius: 7, padding: '7px 10px', fontSize: 11, display: 'flex', flexDirection: 'column', gap: 3 }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6 }}>
                           <span style={{ fontWeight: 700, color: '#05424A' }}>
                             👑 {b.packageName || 'Bridal Package'}
                           </span>
-                          <span style={{ fontWeight: 800, color: '#831843', whiteSpace: 'nowrap' }}>
+                          <span style={{ fontWeight: 800, color: '#032B30', whiteSpace: 'nowrap' }}>
                             {money(pkgPrice)}
                           </span>
                         </div>
@@ -3735,7 +3735,7 @@ export function BridalPanel({
                           type="button"
                           className="btn btn-xs"
                           onClick={() => handleViewPDF(b)}
-                          style={{ height: 26, fontSize: 10.5, borderRadius: 5, background: '#ecfdf5', color: '#047857', border: '1px solid #a7f3d0', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 3, padding: '0 8px' }}
+                          style={{ height: 26, fontSize: 10.5, borderRadius: 5, background: '#eef5f6', color: '#05424A', border: '1px solid #c2d7da', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 3, padding: '0 8px' }}
                         >
                           <FileText size={11} /> View PDF
                         </button>
@@ -3745,7 +3745,7 @@ export function BridalPanel({
                             type="button"
                             className="btn btn-xs"
                             onClick={() => onImportToPOS(b)}
-                            style={{ height: 26, fontSize: 10.5, borderRadius: 5, background: '#eef2ff', color: '#4338ca', border: '1px solid #c7d2fe', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 3, padding: '0 8px' }}
+                            style={{ height: 26, fontSize: 10.5, borderRadius: 5, background: '#eef5f6', color: '#05424A', border: '1px solid #c2d7da', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 3, padding: '0 8px' }}
                           >
                             <Receipt size={11} /> POS
                           </button>
@@ -3753,7 +3753,7 @@ export function BridalPanel({
                           <a
                             href={`/admin/billing?bridalId=${b.id}`}
                             className="btn btn-xs"
-                            style={{ height: 26, fontSize: 10.5, borderRadius: 5, background: '#eef2ff', color: '#4338ca', border: '1px solid #c7d2fe', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 3, padding: '0 8px', textDecoration: 'none' }}
+                            style={{ height: 26, fontSize: 10.5, borderRadius: 5, background: '#eef5f6', color: '#05424A', border: '1px solid #c2d7da', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 3, padding: '0 8px', textDecoration: 'none' }}
                           >
                             <Receipt size={11} /> POS
                           </a>
@@ -3770,7 +3770,7 @@ export function BridalPanel({
                               window.scrollTo({ top: 0, behavior: 'smooth' });
                             }
                           }}
-                          style={{ height: 26, fontSize: 10.5, borderRadius: 5, background: '#f5f3ff', color: '#7c3aed', border: '1px solid #ddd6fe', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 3, padding: '0 8px' }}
+                          style={{ height: 26, fontSize: 10.5, borderRadius: 5, background: '#eef5f6', color: '#05424A', border: '1px solid #c2d7da', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 3, padding: '0 8px' }}
                         >
                           <Pencil size={11} /> Edit
                         </button>
@@ -3779,7 +3779,7 @@ export function BridalPanel({
                           type="button"
                           className="btn btn-xs"
                           onClick={() => setCalendarModalBridal(b)}
-                          style={{ height: 26, fontSize: 10.5, borderRadius: 5, background: '#eff6ff', color: '#2563eb', border: '1px solid #bfdbfe', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 3, padding: '0 7px' }}
+                          style={{ height: 26, fontSize: 10.5, borderRadius: 5, background: '#eef5f6', color: '#05424A', border: '1px solid #c2d7da', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 3, padding: '0 7px' }}
                           title="Google Calendar"
                         >
                           <CalendarDays size={11} />
@@ -3789,7 +3789,7 @@ export function BridalPanel({
                           type="button"
                           className="btn btn-xs"
                           onClick={() => handleSendDirectWABridal(b)}
-                          style={{ height: 26, fontSize: 10.5, borderRadius: 5, background: '#ecfdf5', color: '#059669', border: '1px solid #86efac', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 3, padding: '0 8px' }}
+                          style={{ height: 26, fontSize: 10.5, borderRadius: 5, background: '#eef5f6', color: '#05424A', border: '1px solid #c2d7da', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 3, padding: '0 8px' }}
                         >
                           <MessageCircle size={11} /> WA
                         </button>
@@ -3799,7 +3799,7 @@ export function BridalPanel({
                           className="pos-action-btn"
                           title="Delete Bridal Booking"
                           onClick={() => setDeleteId(b.id)}
-                          style={{ width: 26, height: 26, borderRadius: 5, background: '#fef2f2', color: '#dc2626', border: '1px solid #fecaca', marginLeft: 'auto' }}
+                          style={{ width: 26, height: 26, borderRadius: 5, background: '#f1f5f9', color: '#0f172a', border: '1px solid #cbd5e1', marginLeft: 'auto' }}
                         >
                           <Trash2 size={11} />
                         </button>
@@ -3840,7 +3840,7 @@ export function BridalPanel({
             {money(Number((data?.bridal || []).find((b) => b.id === deleteId)?.package || 0))}
             )?
           </p>
-          <p style={{ margin: '8px 0 0', fontSize: 12, color: '#dc2626' }}>
+          <p style={{ margin: '8px 0 0', fontSize: 12, color: '#0f172a' }}>
             ⚠️ This will permanently remove this bridal booking from records and Google Calendar.
           </p>
         </Modal>
@@ -3903,8 +3903,8 @@ export function BridalPanel({
             {/* Top Info Banner */}
             <div
               style={{
-                background: '#eff6ff',
-                border: '1.5px solid #bfdbfe',
+                background: '#eef5f6',
+                border: '1.5px solid #c2d7da',
                 borderRadius: 12,
                 padding: '14px 18px',
                 display: 'flex',
@@ -3915,10 +3915,10 @@ export function BridalPanel({
               }}
             >
               <div>
-                <div style={{ fontWeight: 800, fontSize: 15, color: '#1e40af' }}>
+                <div style={{ fontWeight: 800, fontSize: 15, color: '#032B30' }}>
                   👑 {calendarModalBridal.name} — {calendarModalBridal.packageName || 'Bridal Package'}
                 </div>
-                <div style={{ fontSize: 12, color: '#3b82f6', marginTop: 2 }}>
+                <div style={{ fontSize: 12, color: '#05424A', marginTop: 2 }}>
                   📞 +91 {calendarModalBridal.mobile} {calendarModalBridal.venue ? `• 📍 ${calendarModalBridal.venue}` : ''}
                 </div>
               </div>
@@ -3931,13 +3931,13 @@ export function BridalPanel({
                   await handleSyncSingleBridal(calendarModalBridal);
                 }}
                 style={{
-                  background: '#1d4ed8',
+                  background: '#05424A',
                   color: '#ffffff',
                   fontWeight: 800,
                   display: 'flex',
                   alignItems: 'center',
                   gap: 6,
-                  boxShadow: '0 2px 8px rgba(29, 78, 216, 0.3)',
+                  boxShadow: '0 2px 8px rgba(5, 66, 74, 0.3)',
                 }}
                 whileTap={{ scale: 0.96 }}
               >
@@ -3964,8 +3964,8 @@ export function BridalPanel({
                 {(calendarModalBridal.includeWedding !== false && calendarModalBridal.weddingDate) && (
                   <div
                     style={{
-                      background: '#faf5ff',
-                      border: '1.5px solid #e9d5ff',
+                      background: '#eef5f6',
+                      border: '1.5px solid #c2d7da',
                       borderRadius: 10,
                       padding: '12px 14px',
                       display: 'flex',
@@ -3976,10 +3976,10 @@ export function BridalPanel({
                     }}
                   >
                     <div>
-                      <div style={{ fontWeight: 800, fontSize: 13.5, color: '#6b21a8' }}>
+                      <div style={{ fontWeight: 800, fontSize: 13.5, color: '#032B30' }}>
                         💍 Wedding Makeup (લગ્ન)
                       </div>
-                      <div style={{ fontSize: 12, color: '#7e22ce', marginTop: 2 }}>
+                      <div style={{ fontSize: 12, color: '#05424A', marginTop: 2 }}>
                         📅 {fmtDate(calendarModalBridal.weddingDate)} @ {calendarModalBridal.weddingTime || '16:00'} (3 Hours)
                       </div>
                     </div>
@@ -3990,8 +3990,8 @@ export function BridalPanel({
                       className="btn btn-sm btn-ghost"
                       style={{
                         background: '#ffffff',
-                        borderColor: '#c084fc',
-                        color: '#6b21a8',
+                        borderColor: '#0a5a65',
+                        color: '#032B30',
                         fontWeight: 700,
                         textDecoration: 'none',
                         display: 'inline-flex',
@@ -4009,8 +4009,8 @@ export function BridalPanel({
                 {(calendarModalBridal.includeMandap !== false && calendarModalBridal.mandapDate) && (
                   <div
                     style={{
-                      background: '#f0fdf4',
-                      border: '1.5px solid #bbf7d0',
+                      background: '#eef5f6',
+                      border: '1.5px solid #c2d7da',
                       borderRadius: 10,
                       padding: '12px 14px',
                       display: 'flex',
@@ -4021,10 +4021,10 @@ export function BridalPanel({
                     }}
                   >
                     <div>
-                      <div style={{ fontWeight: 800, fontSize: 13.5, color: '#166534' }}>
+                      <div style={{ fontWeight: 800, fontSize: 13.5, color: '#032B30' }}>
                         🌿 Mandap Muhurat (મંડપ મુહૂર્ત)
                       </div>
-                      <div style={{ fontSize: 12, color: '#15803d', marginTop: 2 }}>
+                      <div style={{ fontSize: 12, color: '#05424A', marginTop: 2 }}>
                         📅 {fmtDate(calendarModalBridal.mandapDate)} @ {calendarModalBridal.mandapTime || '10:00'} (2 Hours)
                       </div>
                     </div>
@@ -4035,8 +4035,8 @@ export function BridalPanel({
                       className="btn btn-sm btn-ghost"
                       style={{
                         background: '#ffffff',
-                        borderColor: '#86efac',
-                        color: '#166534',
+                        borderColor: '#c2d7da',
+                        color: '#032B30',
                         fontWeight: 700,
                         textDecoration: 'none',
                         display: 'inline-flex',
@@ -4054,8 +4054,8 @@ export function BridalPanel({
                 {(calendarModalBridal.includeMusic !== false && calendarModalBridal.musicDate) && (
                   <div
                     style={{
-                      background: '#fffbeb',
-                      border: '1.5px solid #fde68a',
+                      background: '#eef5f6',
+                      border: '1.5px solid #c2d7da',
                       borderRadius: 10,
                       padding: '12px 14px',
                       display: 'flex',
@@ -4066,10 +4066,10 @@ export function BridalPanel({
                     }}
                   >
                     <div>
-                      <div style={{ fontWeight: 800, fontSize: 13.5, color: '#92400e' }}>
+                      <div style={{ fontWeight: 800, fontSize: 13.5, color: '#032B30' }}>
                         🎶 Sangeet / Music Night (સંગીત સંધ્યા)
                       </div>
-                      <div style={{ fontSize: 12, color: '#b45309', marginTop: 2 }}>
+                      <div style={{ fontSize: 12, color: '#05424A', marginTop: 2 }}>
                         📅 {fmtDate(calendarModalBridal.musicDate)} @ {calendarModalBridal.musicTime || '19:00'} (2 Hours)
                       </div>
                     </div>
@@ -4080,8 +4080,8 @@ export function BridalPanel({
                       className="btn btn-sm btn-ghost"
                       style={{
                         background: '#ffffff',
-                        borderColor: '#fcd34d',
-                        color: '#92400e',
+                        borderColor: '#c2d7da',
+                        color: '#032B30',
                         fontWeight: 700,
                         textDecoration: 'none',
                         display: 'inline-flex',
@@ -4099,8 +4099,8 @@ export function BridalPanel({
                 {(calendarModalBridal.includeSagai && calendarModalBridal.sagaiDate) && (
                   <div
                     style={{
-                      background: '#fff7ed',
-                      border: '1.5px solid #fed7aa',
+                      background: '#eef5f6',
+                      border: '1.5px solid #c2d7da',
                       borderRadius: 10,
                       padding: '12px 14px',
                       display: 'flex',
@@ -4111,10 +4111,10 @@ export function BridalPanel({
                     }}
                   >
                     <div>
-                      <div style={{ fontWeight: 800, fontSize: 13.5, color: '#9a3412' }}>
+                      <div style={{ fontWeight: 800, fontSize: 13.5, color: '#032B30' }}>
                         ✨ Sagai Ceremony (સગાઈ)
                       </div>
-                      <div style={{ fontSize: 12, color: '#c2410c', marginTop: 2 }}>
+                      <div style={{ fontSize: 12, color: '#05424A', marginTop: 2 }}>
                         📅 {fmtDate(calendarModalBridal.sagaiDate)} @ {calendarModalBridal.sagaiTime || '11:00'} (2 Hours)
                       </div>
                     </div>
@@ -4125,8 +4125,8 @@ export function BridalPanel({
                       className="btn btn-sm btn-ghost"
                       style={{
                         background: '#ffffff',
-                        borderColor: '#fdba74',
-                        color: '#9a3412',
+                        borderColor: '#c2d7da',
+                        color: '#032B30',
                         fontWeight: 700,
                         textDecoration: 'none',
                         display: 'inline-flex',
@@ -4144,8 +4144,8 @@ export function BridalPanel({
                 {(calendarModalBridal.includeOther && calendarModalBridal.otherDate) && (
                   <div
                     style={{
-                      background: '#fdf2f8',
-                      border: '1.5px solid #fbcfe8',
+                      background: '#eef5f6',
+                      border: '1.5px solid #c2d7da',
                       borderRadius: 10,
                       padding: '12px 14px',
                       display: 'flex',
@@ -4156,10 +4156,10 @@ export function BridalPanel({
                     }}
                   >
                     <div>
-                      <div style={{ fontWeight: 800, fontSize: 13.5, color: '#9d174d' }}>
+                      <div style={{ fontWeight: 800, fontSize: 13.5, color: '#032B30' }}>
                         🌸 {calendarModalBridal.otherEventName || 'Pre-Wedding Event'}
                       </div>
-                      <div style={{ fontSize: 12, color: '#be185d', marginTop: 2 }}>
+                      <div style={{ fontSize: 12, color: '#05424A', marginTop: 2 }}>
                         📅 {fmtDate(calendarModalBridal.otherDate)} @ {calendarModalBridal.otherTime || '11:00'} (2 Hours)
                       </div>
                     </div>
@@ -4170,8 +4170,8 @@ export function BridalPanel({
                       className="btn btn-sm btn-ghost"
                       style={{
                         background: '#ffffff',
-                        borderColor: '#f9a8d4',
-                        color: '#9d174d',
+                        borderColor: '#c2d7da',
+                        color: '#032B30',
                         fontWeight: 700,
                         textDecoration: 'none',
                         display: 'inline-flex',
@@ -4188,8 +4188,8 @@ export function BridalPanel({
                 {/* 🗑️ Purge/Delete from Google Calendar */}
                 <div
                   style={{
-                    background: '#fef2f2',
-                    border: '1.5px solid #fecaca',
+                    background: '#f1f5f9',
+                    border: '1.5px solid #cbd5e1',
                     borderRadius: 10,
                     padding: '12px 14px',
                     display: 'flex',
@@ -4201,10 +4201,10 @@ export function BridalPanel({
                   }}
                 >
                   <div>
-                    <div style={{ fontWeight: 800, fontSize: 13.5, color: '#991b1b' }}>
+                    <div style={{ fontWeight: 800, fontSize: 13.5, color: '#0f172a' }}>
                       🗑️ Google Calendar માંથી Events કાઢી નાખો
                     </div>
-                    <div style={{ fontSize: 12, color: '#b91c1c', marginTop: 2 }}>
+                    <div style={{ fontSize: 12, color: '#0f172a', marginTop: 2 }}>
                       {calendarModalBridal.name} ની બધી જ તારીખો (Wedding, Mandap, Sangeet) ની Events ડિલીટ કરો.
                     </div>
                   </div>
@@ -4214,8 +4214,8 @@ export function BridalPanel({
                     disabled={syncingId === calendarModalBridal.id}
                     onClick={() => handleDeleteBridalFromCalendar(calendarModalBridal)}
                     style={{
-                      background: '#ef4444',
-                      borderColor: '#dc2626',
+                      background: '#0f172a',
+                      borderColor: '#0f172a',
                       color: '#ffffff',
                       fontWeight: 800,
                       display: 'inline-flex',

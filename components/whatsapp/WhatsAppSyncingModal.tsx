@@ -122,9 +122,9 @@ export default function WhatsAppSyncingModal({ isOpen, onFinish, onClose }: What
               animate={{
                 scale: [1, 1.12, 1],
                 boxShadow: [
-                  '0 0 0 0 rgba(37, 211, 102, 0.4)',
-                  '0 0 0 18px rgba(37, 211, 102, 0)',
-                  '0 0 0 0 rgba(37, 211, 102, 0)',
+                  '0 0 0 0 rgba(5, 66, 74, 0.4)',
+                  '0 0 0 18px rgba(5, 66, 74, 0)',
+                  '0 0 0 0 rgba(5, 66, 74, 0)',
                 ],
               }}
               transition={{
@@ -136,7 +136,7 @@ export default function WhatsAppSyncingModal({ isOpen, onFinish, onClose }: What
                 width: 76,
                 height: 76,
                 borderRadius: '50%',
-                background: '#25D366',
+                background: '#05424A',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -144,7 +144,7 @@ export default function WhatsAppSyncingModal({ isOpen, onFinish, onClose }: What
                 color: '#ffffff',
               }}
             >
-              <MessageCircle size={44} fill="#ffffff" color="#25D366" />
+              <MessageCircle size={44} fill="#ffffff" color="#05424A" />
             </motion.div>
 
             {/* Heading */}
@@ -169,7 +169,7 @@ export default function WhatsAppSyncingModal({ isOpen, onFinish, onClose }: What
                 lineHeight: 1.5,
               }}
             >
-              91% of businesses who use WhatsApp report <strong style={{ color: '#dc2626', fontWeight: 900 }}>5X</strong> more profits
+              91% of businesses who use WhatsApp report <strong style={{ color: '#0f172a', fontWeight: 900 }}>5X</strong> more profits
             </p>
 
             {/* Progress Animation Bar */}
@@ -189,7 +189,7 @@ export default function WhatsAppSyncingModal({ isOpen, onFinish, onClose }: What
                 style={{
                   width: '50%',
                   height: '100%',
-                  background: 'linear-gradient(90deg, #25D366, #128C7E)',
+                  background: 'linear-gradient(90deg, #05424A, #05424A)',
                   borderRadius: 99,
                 }}
               />
@@ -199,8 +199,8 @@ export default function WhatsAppSyncingModal({ isOpen, onFinish, onClose }: What
           {/* Light-blue footer strip */}
           <div
             style={{
-              background: '#e0f2fe',
-              color: '#0369a1',
+              background: '#eef5f6',
+              color: '#05424A',
               padding: '12px 20px',
               fontSize: 13,
               fontWeight: 700,
@@ -208,7 +208,7 @@ export default function WhatsAppSyncingModal({ isOpen, onFinish, onClose }: What
               alignItems: 'center',
               justifyContent: 'center',
               gap: 8,
-              borderTop: '1px solid #bae6fd',
+              borderTop: '1px solid #c2d7da',
             }}
           >
             <span>🚀</span>
