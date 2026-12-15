@@ -3,16 +3,17 @@
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X, Calendar, User, ChevronDown, LogOut, MapPin, Lock, Sparkles, CheckCircle2, Phone, Search } from 'lucide-react';
+import { Menu, X, Calendar, User, ChevronDown, LogOut, MapPin, Lock, Sparkles, CheckCircle2, Phone, Search, Compass } from 'lucide-react';
 import HeaderServiceSearchModal from '@/components/customer/HeaderServiceSearchModal';
 
 import { useSalonStore } from '@/lib/store';
 import { SHREE_LOGO_BASE64 } from '@/lib/logo-base64';
 import { useCustomerAuth } from '@/lib/customer-context';
 
-const NAV_LINKS = [
+const NAV_LINKS: Array<{ href: string; label: string; isFeatured3D?: boolean }> = [
   { href: '/', label: 'Home' },
   { href: '/services', label: 'Services' },
+  { href: '/virtual-tour', label: '3D Tour', isFeatured3D: true },
   { href: '/bridal', label: 'Bridal' },
   { href: '/blog', label: 'Blog' },
   { href: '/download', label: 'App' },
@@ -85,18 +86,18 @@ export default function CustomerNavbar() {
         zIndex: 1000,
       }}
     >
-        <div
-          className="cust-navbar-inner"
-          style={{
-            maxWidth: 1280,
-            margin: '0 auto',
-            padding: '8px 20px',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: 16,
-          }}
-        >
+          <div
+            className="cust-navbar-inner"
+            style={{
+              maxWidth: 1340,
+              margin: '0 auto',
+              padding: '8px 20px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: 14,
+            }}
+          >
           <Link
             href="/"
             className="cust-navbar-logo"
@@ -111,9 +112,9 @@ export default function CustomerNavbar() {
               src={settings?.logoUrl || SHREE_LOGO_BASE64}
               alt={salonName}
               style={{
-                height: '46px',
+                height: '42px',
                 width: 'auto',
-                maxWidth: '220px',
+                maxWidth: '170px',
                 objectFit: 'contain',
                 display: 'block',
                 filter: 'drop-shadow(0 2px 8px rgba(0,0,0,0.25))',
@@ -127,13 +128,54 @@ export default function CustomerNavbar() {
             style={{
               display: 'flex',
               alignItems: 'center',
-              gap: 26,
+              gap: 'clamp(8px, 1vw, 15px)',
+              minWidth: 0,
             }}
           >
             {NAV_LINKS.map((link) => {
               const isActive = link.href === '/about'
                 ? pathname === '/about' || pathname === '/contact' || pathname === '/ContactUs'
                 : pathname === link.href;
+
+              if (link.isFeatured3D) {
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: 5,
+                      padding: '4px 11px',
+                      borderRadius: 99,
+                      background: isActive
+                        ? 'linear-gradient(135deg, #EABA38 0%, #D4AF37 100%)'
+                        : 'rgba(234, 186, 56, 0.14)',
+                      border: '1px solid rgba(234, 186, 56, 0.5)',
+                      color: isActive ? '#032B30' : '#EABA38',
+                      textDecoration: 'none',
+                      fontSize: 12.5,
+                      fontWeight: 700,
+                      whiteSpace: 'nowrap',
+                      boxShadow: isActive ? '0 4px 12px rgba(234,186,56,0.35)' : 'none',
+                      transition: 'all 0.15s ease',
+                    }}
+                  >
+                    <Compass size={13} />
+                    <span>{link.label}</span>
+                    <span
+                      style={{
+                        width: 6,
+                        height: 6,
+                        borderRadius: '50%',
+                        background: isActive ? '#032B30' : '#22c55e',
+                        boxShadow: isActive ? 'none' : '0 0 6px #22c55e',
+                      }}
+                    />
+                  </Link>
+                );
+              }
+
               return (
                 <Link
                   key={link.href}
@@ -141,12 +183,13 @@ export default function CustomerNavbar() {
                   style={{
                     color: isActive ? '#EABA38' : 'rgba(255, 255, 255, 0.85)',
                     textDecoration: 'none',
-                    fontSize: 13.5,
+                    fontSize: 13,
                     fontWeight: isActive ? 700 : 500,
                     transition: 'color 0.15s ease',
                     position: 'relative',
                     paddingBottom: 2,
                     letterSpacing: '0.01em',
+                    whiteSpace: 'nowrap',
                   }}
                 >
                   {link.label}
@@ -197,7 +240,7 @@ export default function CustomerNavbar() {
             >
               <Search size={13} />
               <span>Search</span>
-              <kbd style={{ fontSize: 9, background: 'rgba(0,0,0,0.25)', padding: '1px 4px', borderRadius: 3, opacity: 0.8 }}>⌘K</kbd>
+              <kbd className="hidden xl:inline" style={{ fontSize: 9, background: 'rgba(0,0,0,0.25)', padding: '1px 4px', borderRadius: 3, opacity: 0.8 }}>⌘K</kbd>
             </button>
           </div>
 
@@ -464,10 +507,11 @@ export default function CustomerNavbar() {
                   border: '1px solid rgba(234, 186, 56, 0.35)',
                   color: '#ffffff',
                   fontWeight: 600,
-                  fontSize: 13,
-                  padding: '7px 14px',
+                  fontSize: 12.5,
+                  padding: '6px 12px',
                   borderRadius: 99,
                   textDecoration: 'none',
+                  whiteSpace: 'nowrap',
                   transition: 'all 0.2s ease',
                 }}
               >
@@ -486,10 +530,11 @@ export default function CustomerNavbar() {
                 background: 'linear-gradient(135deg, #EABA38 0%, #D4AF37 100%)',
                 color: '#032B30',
                 fontWeight: 700,
-                fontSize: 13,
-                padding: '8px 18px',
+                fontSize: 12.5,
+                padding: '7px 15px',
                 borderRadius: 99,
                 textDecoration: 'none',
+                whiteSpace: 'nowrap',
                 boxShadow: '0 4px 12px rgba(234, 186, 56, 0.3)',
                 transition: 'transform 0.15s ease',
               }}
@@ -622,15 +667,36 @@ export default function CustomerNavbar() {
                   href={link.href}
                   onClick={() => setMenuOpen(false)}
                   style={{
-                    color: isActive ? '#EABA38' : 'rgba(255, 255, 255, 0.9)',
+                    color: isActive || link.isFeatured3D ? '#EABA38' : 'rgba(255, 255, 255, 0.9)',
                     textDecoration: 'none',
                     fontSize: 15,
-                    fontWeight: isActive ? 700 : 500,
+                    fontWeight: isActive || link.isFeatured3D ? 700 : 500,
                     padding: '8px 0',
                     borderBottom: '1px solid rgba(255, 255, 255, 0.06)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
                   }}
                 >
-                  {link.label}
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+                    {link.isFeatured3D && <Compass size={15} color="#EABA38" />}
+                    <span>{link.label}</span>
+                  </span>
+                  {link.isFeatured3D && (
+                    <span
+                      style={{
+                        fontSize: 10.5,
+                        fontWeight: 800,
+                        padding: '2px 8px',
+                        borderRadius: 99,
+                        background: 'rgba(234, 186, 56, 0.16)',
+                        border: '1px solid rgba(234, 186, 56, 0.45)',
+                        color: '#EABA38',
+                      }}
+                    >
+                      Interactive 3D
+                    </span>
+                  )}
                 </Link>
               );
             })}

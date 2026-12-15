@@ -1,12 +1,13 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Calendar, Clock, MapPin, Phone, Star, ChevronRight, ChevronLeft, Award,
-  ShieldCheck, Sparkles, MessageCircle, Gem, ArrowRight,
-  CheckCircle2, Camera, Eye, Crown, Users
+  ShieldCheck, Sparkles, MessageCircle, Gem, ArrowRight, ArrowUpRight,
+  CheckCircle2, Camera, Compass, Eye, Crown, Users
 } from 'lucide-react';
 import {
   studioPhotos, STUDIO_GALLERY, StudioGalleryItem, customerImages,
@@ -16,6 +17,43 @@ import { useSalonStore, DEFAULT_DATA } from '@/lib/store';
 import { getServicePricingBasis } from '@/lib/utils';
 import StudioMap3D from '@/components/customer/StudioMap3D';
 import InstagramFeed from '@/components/customer/InstagramFeed';
+
+const SalonWalkthrough3D = dynamic(
+  () => import('@/components/customer/SalonWalkthrough3D'),
+  {
+    ssr: false,
+    loading: () => (
+      <div
+        style={{
+          height: 'clamp(500px, 66vh, 640px)',
+          borderRadius: 22,
+          background: 'radial-gradient(circle at 30% 20%, #063c44 0%, #032227 55%, #021518 100%)',
+          border: '1px solid rgba(234, 186, 56, 0.34)',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: 12,
+          color: '#ffffff',
+        }}
+      >
+        <div
+          className="animate-spin"
+          style={{
+            width: 44,
+            height: 44,
+            borderRadius: '50%',
+            border: '2px solid rgba(234, 186, 56, 0.22)',
+            borderTopColor: '#EABA38',
+          }}
+        />
+        <div className="display-font" style={{ fontSize: 22, fontWeight: 700, color: '#EABA38' }}>
+          Loading Interactive 3D Salon Walkthrough…
+        </div>
+      </div>
+    ),
+  }
+);
 
 const fadeUp = {
   hidden: { opacity: 0, y: 28 },
@@ -699,6 +737,122 @@ export default function PublicHomePage() {
                 <span>Reserve An Appointment</span>
               </Link>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ─── 3B. FLAGSHIP INTERACTIVE 3D SALON WALKTHROUGH ───────────── */}
+      <section
+        id="virtual-tour-3d"
+        style={{
+          position: 'relative',
+          background:
+            'radial-gradient(circle at 18% 12%, rgba(5, 66, 74, 0.96) 0%, rgba(3, 43, 48, 0.98) 55%, rgba(2, 24, 28, 1) 100%)',
+          padding: 'clamp(36px, 5vw, 60px) 20px',
+          borderTop: '1px solid rgba(234, 186, 56, 0.25)',
+          borderBottom: '1px solid rgba(234, 186, 56, 0.25)',
+          overflow: 'hidden',
+        }}
+      >
+        <div style={{ maxWidth: 1280, margin: '0 auto', position: 'relative', zIndex: 2 }}>
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'flex-end',
+              justifyContent: 'space-between',
+              gap: 18,
+              flexWrap: 'wrap',
+              marginBottom: 22,
+            }}
+          >
+            <div style={{ maxWidth: 720 }}>
+              <span
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 6,
+                  background: 'rgba(234, 186, 56, 0.14)',
+                  border: '1px solid rgba(234, 186, 56, 0.42)',
+                  color: '#EABA38',
+                  borderRadius: 99,
+                  padding: '5px 15px',
+                  fontSize: 12,
+                  fontWeight: 700,
+                  letterSpacing: '0.05em',
+                  textTransform: 'uppercase',
+                  marginBottom: 12,
+                }}
+              >
+                <Compass size={13} /> Interactive 3D Salon Walkthrough · 60 FPS WebGL
+              </span>
+              <h2
+                className="display-font"
+                style={{
+                  fontSize: 'clamp(28px, 4vw, 44px)',
+                  fontWeight: 700,
+                  color: '#FFFFFF',
+                  margin: '0 0 10px',
+                  lineHeight: 1.15,
+                }}
+              >
+                Walk Through Shree Beauty Studio{' '}
+                <span style={{ color: '#EABA38', fontStyle: 'italic' }}>Before You Visit</span>
+              </h2>
+              <p style={{ margin: 0, fontSize: 15, color: 'rgba(255,255,255,0.82)', lineHeight: 1.6 }}>
+                Orbit, walk with WASD keys, or tap glowing service stations across all 6 studio zones—inspect
+                real studio interiors, meet our black-polo Shree specialists, check live prices, and book in one click.
+              </p>
+            </div>
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+              <Link
+                href="/virtual-tour"
+                className="cust-btn-primary btn-glow"
+                style={{
+                  background: 'linear-gradient(135deg, #EABA38 0%, #D4AF37 100%)',
+                  color: '#032B30',
+                }}
+              >
+                <Compass size={15} />
+                <span>Open Full 3D Tour</span>
+                <ArrowUpRight size={15} />
+              </Link>
+              <Link href="/book" className="cust-btn-secondary">
+                <Calendar size={15} />
+                <span>Book Slot</span>
+              </Link>
+            </div>
+          </div>
+
+          <SalonWalkthrough3D
+            embedded={true}
+            height="clamp(500px, 66vh, 640px)"
+          />
+
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: 'clamp(14px, 3vw, 32px)',
+              flexWrap: 'wrap',
+              marginTop: 18,
+              fontSize: 12.5,
+              color: 'rgba(255,255,255,0.78)',
+            }}
+          >
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+              <CheckCircle2 size={14} color="#EABA38" />
+              6 Real Katargam Studio Zones
+            </span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+              <ShieldCheck size={14} color="#EABA38" />
+              Shree Black-Polo Specialists Inside
+            </span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+              <Sparkles size={14} color="#EABA38" />
+              Live Service Rates &amp; 1-Click Booking
+            </span>
           </div>
         </div>
       </section>
