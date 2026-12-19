@@ -80,6 +80,10 @@ export async function GET(req: NextRequest) {
           bridalBookingId: inv.bridalBookingId || linkedBridal.id,
           eventDate: inv.eventDate || linkedBridal.weddingDate || linkedBridal.date || '',
           venue: inv.venue || linkedBridal.venue || '',
+          includeUserNamesInBill:
+            inv.includeUserNamesInBill !== undefined
+              ? inv.includeUserNamesInBill
+              : linkedBridal.includeClientNamesInBill !== false,
         }
       : inv;
 

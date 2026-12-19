@@ -5,8 +5,8 @@ import { Invoice, SalonData } from '@/types/salon';
 import { SHREE_INVOICE_BILL_LOGO_BASE64 } from './logo-base64';
 import { format, parseISO } from 'date-fns';
 import { sendWhatsAppTemplateMessage } from './whatsapp';
-import { fmtExpiry, formatSalonPhones, formatEstimateNo, stripEstimatePrefix, cleanServiceNameForBill } from './utils';
-export { cleanServiceNameForBill };
+import { fmtExpiry, formatSalonPhones, formatEstimateNo, stripEstimatePrefix, cleanServiceNameForBill, formatBillServiceName, formatBillPdfFilename } from './utils';
+export { cleanServiceNameForBill, formatBillServiceName };
 
 export function formatIndianDate(dateStr: string): string {
   try {
@@ -27,20 +27,19 @@ function buildInvoiceReceiptHtml(inv: Invoice, salonData?: SalonData): HTMLEleme
   container.style.position = 'fixed';
   container.style.top = '-9999px';
   container.style.left = '-9999px';
-  container.style.width = '380px';
+  container.style.width = '440px';
   container.style.background = '#ffffff';
   container.style.fontFamily =
-    "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
-  container.style.color = '#111827';
-  container.style.padding = '20px 18px';
+    "'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif";
+  container.style.color = '#111111';
+  container.style.padding = '16px 18px';
   container.style.boxSizing = 'border-box';
-  container.style.borderRadius = '0';
+  container.style.borderRadius = '8px';
   container.style.border = 'none';
-  container.style.letterSpacing = '-0.005em';
 
   const salonAddress =
     salonData?.settings?.address ||
-    '22, Radhika Society, Opp. Cancer Hospital, Katargam, Surat, Gujarat 395004';
+    '22, Radhika Society, Near Cancer Hospital, Katargam, Surat - 395004';
   const salonEmail = salonData?.settings?.email || 'shreebeauty.studio22@gmail.com';
   const salonPhone = formatSalonPhones(salonData?.settings);
 
@@ -73,23 +72,23 @@ function buildInvoiceReceiptHtml(inv: Invoice, salonData?: SalonData): HTMLEleme
       const disc = Number(l.discount || 0);
       const discAmt = disc > 0 ? (l.discountType === '%' ? (gross * disc) / 100 : disc) : 0;
       const lineTotal = Math.max(0, gross - discAmt);
-      const displayName = cleanServiceNameForBill(l.name);
+      const displayName = formatBillServiceName(l, inv.includeUserNamesInBill !== false);
 
       return `
         <tr>
-          <td style="border: none; padding: 5px 4px; font-size: 12.5px; font-weight: 500; text-align: left; vertical-align: middle; color: #111827; line-height: 1.35;">
+          <td style="border: none; padding: 4.5px 4px; font-size: 12.5px; font-weight: 500; text-align: left; vertical-align: middle; color: #111827; line-height: 1.35;">
             <div>${displayName}</div>
             ${l.expiry && l.type === 'P' ? `<div style="font-size: 10.5px; color: #64748b; font-weight: 400; margin-top: 1px;">${l.batch ? `Lot: ${l.batch} · ` : ''}Exp: ${fmtExpiry(l.expiry)}</div>` : ''}
             ${l.staff ? `<div style="font-size: 10.5px; color: #64748b; font-weight: 400; margin-top: 2px;">Beautician: ${l.staff}</div>` : ''}
             ${discAmt > 0 ? `<div style="font-size: 10.5px; color: #475569; font-weight: 500; margin-top: 2px;">Disc: -₹${discAmt.toLocaleString('en-IN')}</div>` : ''}
           </td>
-          <td style="border: none; padding: 5px 4px; font-size: 12.5px; font-weight: 400; text-align: center; vertical-align: middle; color: #334155;">
+          <td style="border: none; padding: 4.5px 4px; font-size: 12.5px; font-weight: 400; text-align: center; vertical-align: middle; color: #334155;">
             ${qty}
           </td>
-          <td style="border: none; padding: 5px 4px; font-size: 12.5px; font-weight: 400; text-align: center; vertical-align: middle; color: #334155;">
+          <td style="border: none; padding: 4.5px 4px; font-size: 12.5px; font-weight: 400; text-align: center; vertical-align: middle; color: #334155;">
             ${price.toLocaleString('en-IN')}
           </td>
-          <td style="border: none; padding: 5px 4px; font-size: 12.5px; font-weight: 600; text-align: right; vertical-align: middle; color: #111827;">
+          <td style="border: none; padding: 4.5px 4px; font-size: 12.5px; font-weight: 600; text-align: right; vertical-align: middle; color: #111827;">
             ${lineTotal.toLocaleString('en-IN')}
           </td>
         </tr>
@@ -121,53 +120,49 @@ function buildInvoiceReceiptHtml(inv: Invoice, salonData?: SalonData): HTMLEleme
     .map(
       (r) => `
         <tr style="border: none;">
-          <td style="width: 78px; white-space: nowrap; padding: 2.5px 0; font-weight: 600; color: #475569; border: none; border-bottom: none;">${r.label}</td>
-          <td style="width: 14px; text-align: center; padding: 2.5px 0; font-weight: 600; color: #475569; border: none; border-bottom: none;">:</td>
-          <td style="padding: 2.5px 0 2.5px 16px; font-weight: ${r.boldValue ? 600 : 500}; color: #111827; border: none; border-bottom: none;">${r.value}</td>
+          <td style="width: 78px; white-space: nowrap; padding: 2px 0; font-weight: 600; color: #475569; border: none; border-bottom: none;">${r.label}</td>
+          <td style="width: 14px; text-align: center; padding: 2px 0; font-weight: 600; color: #475569; border: none; border-bottom: none;">:</td>
+          <td style="padding: 2px 0 2px 16px; font-weight: ${r.boldValue ? 600 : 500}; color: #111827; border: none; border-bottom: none;">${r.value}</td>
         </tr>`
     )
     .join('');
 
   const itemHeadersHtml = [
-    { label: 'SERVICE', width: '', align: 'left', justify: 'flex-start' },
-    { label: 'QTY', width: 'width: 44px;', align: 'center', justify: 'center' },
-    { label: 'PRICE', width: 'width: 70px;', align: 'center', justify: 'center' },
-    { label: 'TOTAL', width: 'width: 76px;', align: 'right', justify: 'flex-end' },
+    { label: 'SERVICE', width: '', align: 'left' },
+    { label: 'QTY', width: 'width: 42px;', align: 'center' },
+    { label: 'PRICE', width: 'width: 66px;', align: 'center' },
+    { label: 'TOTAL', width: 'width: 72px;', align: 'right' },
   ]
     .map(
       (h) =>
-        `<th style="border: none; border-top: 1px solid #334155; border-bottom: 1px solid #334155; background: #ffffff; padding: 3px 4px; text-align: ${h.align}; vertical-align: middle; ${h.width}"><div style="display: flex; align-items: center; justify-content: ${h.justify}; height: 22px; line-height: 1; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: #334155;">${h.label}</div></th>`
+        `<th style="border: none; border-top: 1px solid #334155; border-bottom: 1px solid #334155; background: #ffffff; padding: 7px 4px; text-align: ${h.align}; vertical-align: middle; line-height: 1; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: #334155; ${h.width}">${h.label}</th>`
     )
     .join('');
 
   container.innerHTML = `
     <!-- Official High-Res Studio Logo -->
-    <div style="width: 100%; text-align: center; margin-bottom: 10px;">
-      <img src="${SHREE_INVOICE_BILL_LOGO_BASE64}" alt="Shree Beauty Studio" style="max-width: 205px; width: 60%; height: auto; object-fit: contain; margin: 0 auto 8px; display: block;" />
+    <div style="width: 100%; text-align: center; margin-bottom: 0;">
+      <img src="${SHREE_INVOICE_BILL_LOGO_BASE64}" alt="Shree Beauty Studio" style="width: 62%; max-width: 215px; height: auto; object-fit: contain; margin: 0 auto 6px auto; display: block;" />
 
-      <!-- Studio Header Details (Sadu & Simple neutral typography) -->
-      <div style="font-size: 11.5px; color: #52525b; line-height: 1.45; margin-bottom: 2px; max-width: 330px; margin-left: auto; margin-right: auto; font-weight: 400;">
-        ${salonAddress}
-      </div>
-      <div style="font-size: 11.5px; color: #52525b; line-height: 1.45; font-weight: 400;">
-        Email: <span style="color: #3f3f46; font-weight: 500;">${salonEmail}</span>
-      </div>
-      <div style="font-size: 11.5px; color: #3f3f46; line-height: 1.45; font-weight: 500; margin-top: 1px;">
-        Phone / WhatsApp: ${salonPhone}
+      <!-- Studio Header Details (Exact Modal Preview Layout) -->
+      <div style="text-align: center; font-size: 11px; line-height: 1.4; color: #52525b;">
+        <p style="margin: 1px 0;">${salonAddress}</p>
+        <p style="margin: 1px 0;">Email: <span style="color: #3f3f46; font-weight: 500;">${salonEmail}</span></p>
+        <p style="margin: 1px 0 0 0; color: #3f3f46; font-weight: 500;">Phone / WhatsApp: ${salonPhone}</p>
       </div>
     </div>
 
-    <div style="border-top: 1px solid #334155; margin: 12px 0;"></div>
+    <div style="border-top: 1px solid #334155; margin: 11px 0 8px 0; width: 100%;"></div>
 
     <!-- Key-Value Info Grid (Borderless, straight colon column) -->
-    <table class="receipt-info-table" style="width: 100%; border-collapse: collapse; border: none; margin-bottom: 12px; font-size: 12.5px; line-height: 1.45;">
+    <table class="receipt-info-table" style="width: 100%; border-collapse: collapse; border: none; margin-bottom: 10px; font-size: 12.5px; line-height: 1.4;">
       <tbody>
         ${infoRowsHtml}
       </tbody>
     </table>
 
     <!-- Minimal Services Table (Top/bottom horizontal rules only, column-wise centered headers) -->
-    <table class="receipt-items-table" style="width: 100%; border-collapse: collapse; margin-bottom: 6px; border: none; font-size: 12.5px;">
+    <table class="receipt-items-table" style="width: 100%; border-collapse: separate; border-spacing: 0; margin-bottom: 4px; border: none; font-size: 12.5px;">
       <thead>
         <tr style="background: #ffffff;">
           ${itemHeadersHtml}
@@ -178,47 +173,39 @@ function buildInvoiceReceiptHtml(inv: Invoice, salonData?: SalonData): HTMLEleme
       </tbody>
     </table>
 
-    <!-- Clean Minimal Summary Block (No cell walls, no loud pink/red boxes) -->
-    <table style="width: 100%; border-collapse: collapse; margin-top: 2px; margin-bottom: 14px; border: none; border-top: 1px solid #334155; font-size: 12.5px;">
+    <!-- Clean Minimal Summary Block (Matching exact Modal Preview layout) -->
+    <table style="width: 100%; border-collapse: collapse; margin-top: 2px; margin-bottom: 10px; border: none; border-top: 1px solid #334155; font-size: 12.5px;">
       <tbody>
+        <tr>
+          <td style="border: none; padding: 5px 4px 3px 4px; font-size: 12.5px; font-weight: 700; width: 55%; text-align: left; color: #111827;">
+            Grand Total
+          </td>
+          <td style="border: none; padding: 5px 4px 3px 4px; font-size: 12.5px; font-weight: 700; width: 45%; text-align: right; color: #111827;">
+            ₹${totalAmt.toLocaleString('en-IN')}
+          </td>
+        </tr>
         ${
           hasDiscount
             ? `
         <tr>
-          <td style="border: none; padding: 6px 4px 3px 4px; font-weight: 400; text-align: left; color: #475569;">
-            Subtotal
-          </td>
-          <td style="border: none; padding: 6px 4px 3px 4px; font-weight: 500; text-align: right; color: #111827;">
-            ₹${Number(inv.subtotal || totalAmt + Number(inv.discount)).toLocaleString('en-IN')}
-          </td>
-        </tr>
-        <tr>
-          <td style="border: none; padding: 3px 4px 5px 4px; font-weight: 400; text-align: left; color: #475569;">
+          <td style="border: none; padding: 3.5px 4px; width: 55%; font-weight: 400; text-align: left; color: #475569;">
             Discount
           </td>
-          <td style="border: none; padding: 3px 4px 5px 4px; font-weight: 500; text-align: right; color: #15803d;">
+          <td style="border: none; padding: 3.5px 4px; width: 45%; font-weight: 500; text-align: right; color: #15803d;">
             -₹${Number(inv.discount).toLocaleString('en-IN')}
           </td>
         </tr>
         `
             : ''
         }
-        <tr>
-          <td style="border: none; padding: 6px 4px 4px 4px; font-size: 13.5px; font-weight: 700; text-align: left; color: #111827;">
-            Grand Total
-          </td>
-          <td style="border: none; padding: 6px 4px 4px 4px; font-size: 13.5px; font-weight: 700; text-align: right; color: #111827;">
-            ₹${totalAmt.toLocaleString('en-IN')}
-          </td>
-        </tr>
         ${
           advanceAmt > 0
             ? `
         <tr>
-          <td style="border: none; padding: 4px 4px; font-weight: 400; text-align: left; color: #475569;">
+          <td style="border: none; padding: 3.5px 4px; width: 55%; font-weight: 400; text-align: left; color: #475569;">
             Advance Received (${inv.advanceMode || linkedBridal?.advanceAccount || linkedBridal?.advanceMode || inv.mode || 'Cash'})
           </td>
-          <td style="border: none; padding: 4px 4px; font-weight: 500; text-align: right; color: #111827;">
+          <td style="border: none; padding: 3.5px 4px; width: 45%; font-weight: 500; text-align: right; color: #111827;">
             ₹${advanceAmt.toLocaleString('en-IN')}
           </td>
         </tr>
@@ -253,30 +240,24 @@ function buildInvoiceReceiptHtml(inv: Invoice, salonData?: SalonData): HTMLEleme
         `
             : ''
         }
-        ${
-          balanceDue > 0
-            ? `
         <tr>
-          <td style="border: none; padding: 5px 4px 2px 4px; font-size: 13.5px; font-weight: 700; text-align: left; color: #111827;">
+          <td style="border: none; padding: 4.5px 4px 2px 4px; font-size: 13px; font-weight: 700; width: 55%; text-align: left; color: #111827;">
             Balance Due
           </td>
-          <td style="border: none; padding: 5px 4px 2px 4px; font-size: 13.5px; font-weight: 700; text-align: right; color: #111827;">
+          <td style="border: none; padding: 4.5px 4px 2px 4px; font-size: 13px; font-weight: 700; width: 45%; text-align: right; color: #111827;">
             ₹${balanceDue.toLocaleString('en-IN')}
           </td>
         </tr>
-        `
-            : ''
-        }
       </tbody>
     </table>
 
     <!-- Clean Minimal Footer -->
     <div style="text-align: center; padding-top: 2px;">
-      <div style="font-size: 13px; font-weight: 600; color: #111827; margin-bottom: 4px; text-align: center;">
+      <div style="font-size: 13.5px; font-weight: 600; color: #111827; margin-bottom: 3px; text-align: center;">
         Thank you for choosing us! 🙏
       </div>
-      <div style="font-size: 11px; color: #64748b; line-height: 1.45; max-width: 310px; margin: 0 auto; font-weight: 400;">
-        We truly value your trust and hope your experience was wonderful !!
+      <div style="font-size: 10.5px; color: #64748b; line-height: 1.4; max-width: 310px; margin: 0 auto; font-weight: 400;">
+        We truly value your trust and hope your experience was everything you imagined !!
       </div>
     </div>
   `;
@@ -297,6 +278,14 @@ export async function generateInvoicePDFBlob(
   document.body.appendChild(container);
 
   try {
+    // Ensure embedded logo images are fully decoded before html2canvas rasterizes
+    const imgs = Array.from(container.querySelectorAll('img'));
+    await Promise.all(
+      imgs.map((img) =>
+        img.complete ? Promise.resolve() : new Promise((res) => { img.onload = res; img.onerror = res; })
+      )
+    );
+
     const scaleFactor = 3.5;
     const canvas = await html2canvas(container, {
       scale: scaleFactor,
@@ -345,9 +334,7 @@ export async function generateInvoicePDFBlob(
       pdf.addImage(imgData, 'PNG', margin, margin, contentWidthMm, contentHeightMm, undefined, 'FAST');
     }
 
-    const safeCustomer = (inv.customer || 'Client').replace(/[^a-zA-Z0-9]/g, '_');
-    const safeNo = formatEstimateNo(inv.no || inv.id || 'EST').replace(/[^a-zA-Z0-9_-]/g, '');
-    const filename = `Estimate_${safeNo}_${safeCustomer}.pdf`;
+    const filename = formatBillPdfFilename(inv.customer, inv.no || inv.id);
 
     return { pdf, filename };
   } finally {
@@ -587,7 +574,7 @@ export function buildPublicInvoiceMessage(inv: Invoice, salonData?: SalonData): 
   const linesList = (inv.lines || [])
     .map(
       (l: any) =>
-        `• *${cleanServiceNameForBill(l.name)}* (${l.qty || 1}x)${l.expiry && l.type === 'P' ? ` [Exp: ${fmtExpiry(l.expiry)}]` : ''} — ₹${Number(
+        `• *${formatBillServiceName(l, inv.includeUserNamesInBill !== false)}* (${l.qty || 1}x)${l.expiry && l.type === 'P' ? ` [Exp: ${fmtExpiry(l.expiry)}]` : ''} — ₹${Number(
           l.price * (l.qty || 1)
         ).toLocaleString('en-IN')}`
     )

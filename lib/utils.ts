@@ -124,6 +124,18 @@ export const stripEstimatePrefix = (no?: string | null, fallback = '1001'): stri
   return s ? s.replace(/^(INV|EST)-/i, '') : fallback;
 };
 
+/** Format PDF bill filename cleanly as `NAME_BILLNUMBER.pdf` (e.g. `Jasmin_1013.pdf`). */
+export const formatBillPdfFilename = (customerName?: string | null, billNo?: string | null): string => {
+  const cleanName = (customerName || 'Estimate')
+    .trim()
+    .replace(/[^a-zA-Z0-9_\-\s]/g, '')
+    .replace(/\s+/g, '_')
+    .replace(/_+/g, '_')
+    .replace(/^_+|_+$/g, '');
+  const cleanNo = stripEstimatePrefix(billNo, '1001').replace(/[^a-zA-Z0-9_-]/g, '');
+  return `${cleanName || 'Estimate'}_${cleanNo || 'Bill'}.pdf`;
+};
+
 /** Strip internal tags, schedule timestamps, and inline person emojis from printed bill items. */
 export const cleanServiceNameForBill = (name: string): string => {
   if (!name) return '';
@@ -136,6 +148,28 @@ export const cleanServiceNameForBill = (name: string): string => {
     .replace(/\s*👤\s*/g, ' ')
     .replace(/\s{2,}/g, ' ')
     .trim();
+};
+
+/** Format bill service/product title, appending the per-service user name only when enabled for bill/PDF. */
+export const formatBillServiceName = (
+  line?: { name?: string | null; userName?: string | null } | null,
+  includeUserName = true
+): string => {
+  const rawName = (line?.name || '').trim();
+  const rawUser = (line?.userName || '').trim();
+  let baseName = cleanServiceNameForBill(rawName);
+  if (!includeUserName && rawUser && baseName) {
+    const suffix = ` — ${rawUser}`;
+    if (baseName.toLowerCase().endsWith(suffix.toLowerCase())) {
+      baseName = baseName.slice(0, -suffix.length).trim();
+    }
+  }
+  if (!baseName) return 'Service';
+  if (!includeUserName || !rawUser) return baseName;
+  if (baseName.toLowerCase().endsWith(`— ${rawUser.toLowerCase()}`)) {
+    return baseName;
+  }
+  return `${baseName} — ${rawUser}`;
 };
 
 /**

@@ -39,6 +39,8 @@ export interface PetpoojaPosViewProps {
   setMobile: (val: string) => void;
   lines: InvoiceLine[];
   setLines: React.Dispatch<React.SetStateAction<InvoiceLine[]>>;
+  includeUserNamesInBill?: boolean;
+  setIncludeUserNamesInBill?: React.Dispatch<React.SetStateAction<boolean>>;
   discount: number;
   setDiscount: (val: number) => void;
   discountMode: 'percent' | 'amount';
@@ -96,6 +98,8 @@ export default function PetpoojaPosView({
   setMobile,
   lines,
   setLines,
+  includeUserNamesInBill = true,
+  setIncludeUserNamesInBill,
   discount,
   setDiscount,
   discountMode,
@@ -911,6 +915,37 @@ export default function PetpoojaPosView({
         </div>
 
         {/* Active Ticket Line Items Table */}
+        {setIncludeUserNamesInBill && (
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
+            <span style={{ fontSize: 10.5, fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.03em' }}>
+              Items ({lines.filter((l) => l.name && l.name.trim() !== '').length})
+            </span>
+            <label
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 5,
+                fontSize: 11,
+                fontWeight: 700,
+                color: includeUserNamesInBill ? '#05424A' : '#64748b',
+                cursor: 'pointer',
+                background: includeUserNamesInBill ? '#f0fdf4' : '#f8fafc',
+                padding: '2px 7px',
+                borderRadius: 6,
+                border: includeUserNamesInBill ? '1px solid #86efac' : '1px solid #cbd5e1',
+              }}
+              title="Tick to show Service User Name in Bill & PDF; untick to hide it"
+            >
+              <input
+                type="checkbox"
+                checked={includeUserNamesInBill}
+                onChange={(e) => setIncludeUserNamesInBill(e.target.checked)}
+                style={{ accentColor: '#05424A', cursor: 'pointer' }}
+              />
+              <span>Show User Name in Bill PDF</span>
+            </label>
+          </div>
+        )}
         <div style={{ maxHeight: 240, minHeight: 120, overflowY: 'auto', border: '1px solid #e2e8f0', borderRadius: 8 }}>
           {lines.filter((l) => l.name && l.name.trim() !== '').length === 0 ? (
             <div style={{ padding: '28px 12px', textAlign: 'center', color: '#94a3b8' }}>
@@ -920,14 +955,15 @@ export default function PetpoojaPosView({
             </div>
           ) : (
             lines
-              .filter((l) => l.name && l.name.trim() !== '')
-              .map((line, idx) => {
+              .map((line, origIdx) => ({ line, origIdx }))
+              .filter(({ line }) => line.name && line.name.trim() !== '')
+              .map(({ line, origIdx }) => {
                 const qty = Number(line.qty) || 1;
                 const price = Number(line.price) || 0;
                 const lineTotal = qty * price;
 
                 return (
-                  <div key={line.name + idx} className="petpooja-ticket-item">
+                  <div key={line.name + origIdx} className="petpooja-ticket-item">
                     <div style={{ flex: 1, minWidth: 0, paddingRight: 6 }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
                         <span
@@ -947,8 +983,32 @@ export default function PetpoojaPosView({
                           {line.name}
                         </span>
                       </div>
-                      <div style={{ fontSize: 10.5, color: '#64748b', marginTop: 2 }}>
-                        {money(price)} each
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 3 }}>
+                        <span style={{ fontSize: 10.5, color: '#64748b', flexShrink: 0 }}>
+                          {money(price)} each
+                        </span>
+                        <input
+                          type="text"
+                          list="billing-service-users-list"
+                          placeholder="User name…"
+                          value={line.userName || ''}
+                          onChange={(e) => {
+                            const nextName = autoCapitalizeName(e.target.value);
+                            setLines((prev) => prev.map((l, i) => (i === origIdx ? { ...l, userName: nextName } : l)));
+                          }}
+                          style={{
+                            height: 22,
+                            fontSize: 10.5,
+                            padding: '0 6px',
+                            borderRadius: 4,
+                            border: line.userName?.trim() ? '1px solid #05424A' : '1px solid #cbd5e1',
+                            background: '#ffffff',
+                            color: '#0f172a',
+                            width: 110,
+                            minWidth: 0,
+                            flex: 1,
+                          }}
+                        />
                       </div>
                     </div>
 
@@ -1009,7 +1069,7 @@ export default function PetpoojaPosView({
                       </span>
                       <button
                         type="button"
-                        onClick={() => handleRemoveLine(idx)}
+                        onClick={() => handleRemoveLine(origIdx)}
                         style={{ background: 'none', border: 'none', color: '#0f172a', cursor: 'pointer', padding: 2 }}
                         title="Remove item"
                       >

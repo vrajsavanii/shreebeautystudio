@@ -4,6 +4,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import fs from 'fs';
 import path from 'path';
 import { generateInvoiceReceiptPdf } from '@/lib/generate-pdf';
+import { formatBillPdfFilename } from '@/lib/utils';
 import { Invoice, SalonData } from '@/types/salon';
 
 export const dynamic = 'force-dynamic';
@@ -124,14 +125,9 @@ export async function POST(req: NextRequest, { params }: { params: { id: string 
       console.warn('[WhatsApp Route] Puppeteer unavailable (Vercel serverless), falling back to Direct WA link:', pdfErr);
     }
 
-    const rawCustomerName = (invoice.customer || 'customer').trim();
-    const invNo = (invoice.no || '').replace(/^(INV|EST)-/i, '');
+    const rawCustomerName = (invoice.customer || 'Customer').trim();
     const estDisplayNo = (invoice.no || '').replace(/^INV-/i, 'EST-');
-    const cleanCustomerName = rawCustomerName
-      .replace(/[^a-zA-Z0-9_\-]/g, '_')
-      .replace(/_+/g, '_')
-      .toLowerCase();
-    const filename = `${cleanCustomerName || 'estimate'}_${invNo || 'receipt'}.pdf`;
+    const filename = formatBillPdfFilename(invoice.customer, invoice.no || invoice.id);
     const targetPhone = `+91${cleanDigits}`;
     const directWaUrl = `https://wa.me/91${cleanDigits}?text=${encodeURIComponent(
       `✨ *SHREE BEAUTY STUDIO — OFFICIAL ESTIMATE #${estDisplayNo}* ✨\n` +
@@ -173,7 +169,7 @@ export async function POST(req: NextRequest, { params }: { params: { id: string 
           phone: targetPhone,
           mediaUrl: `/uploads/whatsapp/${filename}`,
           mediaType: 'document',
-          fileName: `${cleanCustomerName || 'invoice'}.pdf`,
+          fileName: filename,
           caption,
         }),
       });

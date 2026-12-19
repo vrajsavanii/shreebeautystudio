@@ -1,7 +1,7 @@
 // components/billing/InvoiceReceiptModal.tsx
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import {
   X,
@@ -28,11 +28,14 @@ import {
   sendInvoicePDFViaWhatsApp,
   sendInvoiceTextViaWhatsApp,
   cleanServiceNameForBill,
+  formatBillServiceName,
   shareInvoicePDFViaDirectWhatsApp,
   buildPublicInvoiceMessage,
 } from '@/lib/invoice-pdf';
 import { getQuickBillGoogleCalendarUrl } from '@/lib/calendar';
-import { money, fmtExpiry, formatSalonPhones, formatEstimateNo, stripEstimatePrefix } from '@/lib/utils';
+import { money, fmtExpiry, formatSalonPhones, formatEstimateNo, stripEstimatePrefix, formatBillPdfFilename } from '@/lib/utils';
+import { useSalonStore } from '@/lib/store';
+import { scheduleSave } from '@/lib/sync';
 import { useToast } from '@/components/ui/Toast';
 
 
@@ -61,6 +64,13 @@ export default function InvoiceReceiptModal({
   onEdit,
 }: InvoiceReceiptModalProps) {
   const { toast } = useToast();
+  const { updateData } = useSalonStore();
+  const [showUserNames, setShowUserNames] = useState<boolean>(invoice?.includeUserNamesInBill !== false);
+
+  useEffect(() => {
+    setShowUserNames(invoice?.includeUserNamesInBill !== false);
+  }, [invoice?.id, invoice?.includeUserNamesInBill]);
+
   const [downloading, setDownloading] = useState(false);
   const [downloadingFormat, setDownloadingFormat] = useState<'thermal' | 'a4' | null>(null);
   const [waResult, setWaResult] = useState<WAResult>({ status: 'idle', message: '' });
@@ -77,6 +87,31 @@ export default function InvoiceReceiptModal({
   } | null>(null);
 
   if (!isOpen || !invoice) return null;
+
+  const effectiveInvoice: Invoice = {
+    ...invoice,
+    includeUserNamesInBill: showUserNames,
+  };
+
+  const handleToggleUserNames = (checked: boolean) => {
+    setShowUserNames(checked);
+    updateData((d) => {
+      const hasInv = (d.invoices || []).some((i) => i.id === invoice.id);
+      const bridalId =
+        invoice.bridalBookingId ||
+        (invoice.id?.startsWith('booking-') ? invoice.id.replace(/^booking-/, '') : undefined);
+      return {
+        ...d,
+        invoices: hasInv
+          ? (d.invoices || []).map((i) => (i.id === invoice.id ? { ...i, includeUserNamesInBill: checked } : i))
+          : d.invoices,
+        bridal: bridalId
+          ? (d.bridal || []).map((b) => (b.id === bridalId ? { ...b, includeClientNamesInBill: checked } : b))
+          : d.bridal,
+      };
+    });
+    scheduleSave();
+  };
 
   const salon = salonData?.settings?.salon || 'Shree Beauty Studio';
   const salonAddress =
@@ -118,30 +153,28 @@ export default function InvoiceReceiptModal({
   );
 
   const handleDownloadPDF = async () => {
+    const filename = formatBillPdfFilename(invoice.customer, invoice.no || invoice.id);
     try {
       setDownloading(true);
-      const rawCustomerName = (invoice.customer || 'estimate').trim();
-      const cleanCustomerName = rawCustomerName.replace(/[^a-zA-Z0-9_\-]/g, '_').toLowerCase();
-      const filename = `${cleanCustomerName || 'estimate'}_${displayEstNo || 'bill'}.pdf`;
 
       // Generate razor-sharp Mobile-Fit PDF directly in browser via jsPDF (100% reliable, zero server dependency)
-      await downloadInvoicePDF(invoice, salonData, filename, downloadingFormat || 'thermal');
-      toast(`✅ Estimate PDF (${filename}) downloaded successfully!`);
+      await downloadInvoicePDF(effectiveInvoice, salonData, filename, downloadingFormat || 'thermal');
+      toast(`✅ PDF (${filename}) downloaded successfully!`);
     } catch (e: any) {
       // Fallback to server route if client-side rendering fails
       try {
-        const res = await fetch(`/api/billing/${invoice.id || '105'}/pdf`);
+        const res = await fetch(`/api/billing/${invoice.id || '105'}/pdf?showUserNames=${showUserNames ? '1' : '0'}`);
         if (res.ok) {
           const blob = await res.blob();
           const blobUrl = URL.createObjectURL(blob);
           const a = document.createElement('a');
           a.href = blobUrl;
-          a.download = `${invoice.customer || 'estimate'}.pdf`;
+          a.download = filename;
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);
           URL.revokeObjectURL(blobUrl);
-          toast(`✅ Bill PDF downloaded successfully!`);
+          toast(`✅ PDF (${filename}) downloaded successfully!`);
           return;
         }
       } catch {}
@@ -155,7 +188,7 @@ export default function InvoiceReceiptModal({
   const buildRichInvoiceMessage = () => {
     if (!invoice) return '';
     const linesList = (invoice.lines || [])
-      .map((l: any) => `• ${cleanServiceNameForBill(l.name)} (${l.qty || 1}x) : ${money(l.price * (l.qty || 1))}`)
+      .map((l: any) => `• ${formatBillServiceName(l, showUserNames)} (${l.qty || 1}x) : ${money(l.price * (l.qty || 1))}`)
       .join('\n');
     return `✨ *${salon.toUpperCase()} — ESTIMATE #${displayEstNo}* ✨
 ────────────────────────────
@@ -186,7 +219,7 @@ Have a wonderful day! 🙏✨`;
       return;
     }
     const cleanDigits = (invoice.mobile || '').replace(/\D/g, '').slice(-10);
-    const invoiceText = buildPublicInvoiceMessage(invoice, salonData);
+    const invoiceText = buildPublicInvoiceMessage(effectiveInvoice, salonData);
     if (cleanDigits.length === 10) {
       window.open(`https://wa.me/91${cleanDigits}?text=${encodeURIComponent(invoiceText)}`, '_blank');
       setWaResult({ status: 'sent', message: '📱 Opening WhatsApp with bill & PDF link...' });
@@ -216,7 +249,7 @@ Have a wonderful day! 🙏✨`;
       const res = await fetch(`/api/billing/${invoice.id || invoice.no || '105'}/whatsapp`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ invoice, salonData }),
+        body: JSON.stringify({ invoice: effectiveInvoice, salonData }),
       });
       const data = await res.json();
       if (res.ok && data.success) {
@@ -267,7 +300,7 @@ Have a wonderful day! 🙏✨`;
     setWaResult({ status: 'sending', message: 'Sending official text receipt via Meta API…' });
 
     try {
-      const res = await sendInvoiceTextViaWhatsApp(invoice, salonData);
+      const res = await sendInvoiceTextViaWhatsApp(effectiveInvoice, salonData);
       if (res.success) {
         setWaTextResult({ status: 'sent', message: res.message });
         setWaResult({ status: 'sent', message: res.message });
@@ -336,7 +369,7 @@ Have a wonderful day! 🙏✨`;
             date: invoice.date,
             total: invoice.total,
             mode: invoice.mode,
-            lines: invoice.lines,
+            lines: (invoice.lines || []).map((l) => ({ ...l, name: formatBillServiceName(l, showUserNames) })),
             salonName: salon,
           },
           apiKey: salonData?.settings?.resendApiKey,
@@ -393,7 +426,7 @@ Have a wonderful day! 🙏✨`;
     document.body.appendChild(iframe);
 
     try {
-      const res = await fetch(`/api/billing/${invoice.id || invoice.no || '105'}/preview?thermal=1`);
+      const res = await fetch(`/api/billing/${invoice.id || invoice.no || '105'}/preview?thermal=1&showUserNames=${showUserNames ? '1' : '0'}`);
       if (res.ok) {
         const html = await res.text();
         const doc = iframe.contentWindow?.document;
@@ -528,7 +561,7 @@ Have a wonderful day! 🙏✨`;
                 type="button"
                 onClick={() => {
                   onClose();
-                  onEdit(invoice);
+                  onEdit(effectiveInvoice);
                 }}
                 style={{
                   background: 'rgba(255,255,255,0.2)',
@@ -568,6 +601,44 @@ Have a wonderful day! 🙏✨`;
               <X size={15} />
             </button>
           </div>
+        </div>
+
+        {/* Bill & PDF Display Toggle Bar */}
+        <div
+          style={{
+            padding: '6px 14px',
+            background: '#f1f5f9',
+            borderBottom: '1px solid #e2e8f0',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: 8,
+            flexShrink: 0,
+          }}
+        >
+          <label
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 6,
+              fontSize: 12,
+              fontWeight: 700,
+              color: showUserNames ? '#05424A' : '#64748b',
+              cursor: 'pointer',
+            }}
+            title="Tick to show Service User Name in Bill & PDF; untick to hide it"
+          >
+            <input
+              type="checkbox"
+              checked={showUserNames}
+              onChange={(e) => handleToggleUserNames(e.target.checked)}
+              style={{ accentColor: '#05424A', cursor: 'pointer', width: 15, height: 15 }}
+            />
+            <span>Show Service User Name in Bill &amp; PDF</span>
+          </label>
+          <span style={{ fontSize: 10.5, fontWeight: 600, color: showUserNames ? '#059669' : '#94a3b8' }}>
+            {showUserNames ? 'Shown' : 'Hidden'}
+          </span>
         </div>
 
         {/* Scrollable Receipt Body */}
@@ -631,20 +702,20 @@ Have a wonderful day! 🙏✨`;
                 fontSize: 11,
                 lineHeight: 1.4,
                 color: '#52525b',
-                marginBottom: 8,
+                marginBottom: 0,
               }}
             >
               <p style={{ margin: '1px 0' }}>{salonAddress}</p>
               <p style={{ margin: '1px 0' }}>
                 Email: <span style={{ color: '#3f3f46', fontWeight: 500 }}>{salonEmail}</span>
               </p>
-              <p style={{ margin: '1px 0', color: '#3f3f46', fontWeight: 500 }}>
+              <p style={{ margin: '1px 0 0 0', color: '#3f3f46', fontWeight: 500 }}>
                 Phone / WhatsApp: {salonPhone}
               </p>
             </div>
 
             {/* 4. Horizontal line */}
-            <div style={{ borderTop: '1px solid #334155', margin: '8px 0 10px 0', width: '100%' }} />
+            <div style={{ borderTop: '1px solid #334155', margin: '11px 0 8px 0', width: '100%' }} />
 
             {/* 5. Info rows */}
             <table
@@ -686,7 +757,8 @@ Have a wonderful day! 🙏✨`;
               className="receipt-items-table"
               style={{
                 width: '100%',
-                borderCollapse: 'collapse',
+                borderCollapse: 'separate',
+                borderSpacing: 0,
                 border: 'none',
                 marginBottom: 4,
                 fontSize: 12.5,
@@ -695,10 +767,10 @@ Have a wonderful day! 🙏✨`;
               <thead>
                 <tr style={{ background: '#ffffff' }}>
                   {[
-                    { label: 'SERVICE', align: 'left' as const, justify: 'flex-start' },
-                    { label: 'QTY', width: 42, align: 'center' as const, justify: 'center' },
-                    { label: 'PRICE', width: 66, align: 'center' as const, justify: 'center' },
-                    { label: 'TOTAL', width: 72, align: 'right' as const, justify: 'flex-end' },
+                    { label: 'SERVICE', align: 'left' as const },
+                    { label: 'QTY', width: 42, align: 'center' as const },
+                    { label: 'PRICE', width: 66, align: 'center' as const },
+                    { label: 'TOTAL', width: 72, align: 'right' as const },
                   ].map((h) => (
                     <th
                       key={h.label}
@@ -707,7 +779,7 @@ Have a wonderful day! 🙏✨`;
                         borderTop: '1px solid #334155',
                         borderBottom: '1px solid #334155',
                         background: '#ffffff',
-                        padding: '3px 4px',
+                        padding: '7px 4px',
                         fontSize: 11,
                         fontWeight: 600,
                         textAlign: h.align,
@@ -718,9 +790,7 @@ Have a wonderful day! 🙏✨`;
                         letterSpacing: '0.04em',
                       }}
                     >
-                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: h.justify, height: 20 }}>
-                        {h.label}
-                      </div>
+                      {h.label}
                     </th>
                   ))}
                 </tr>
@@ -750,7 +820,7 @@ Have a wonderful day! 🙏✨`;
                           color: '#111827',
                         }}
                       >
-                        {cleanServiceNameForBill(l.name)}
+                        {formatBillServiceName(l, showUserNames)}
                       </td>
                       <td
                         style={{
@@ -1277,7 +1347,7 @@ Have a wonderful day! 🙏✨`;
                   className="btn btn-sm"
                   onClick={() => {
                     onClose();
-                    onEdit(invoice);
+                    onEdit(effectiveInvoice);
                   }}
                   style={{
                     display: 'inline-flex',

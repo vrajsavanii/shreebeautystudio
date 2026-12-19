@@ -6,8 +6,8 @@ import fs from 'fs';
 import path from 'path';
 import { Invoice, SalonData } from '@/types/salon';
 import { format, parseISO } from 'date-fns';
-import { formatSalonPhones, stripEstimatePrefix, cleanServiceNameForBill } from './utils';
-export { cleanServiceNameForBill };
+import { formatSalonPhones, stripEstimatePrefix, cleanServiceNameForBill, formatBillServiceName } from './utils';
+export { cleanServiceNameForBill, formatBillServiceName };
 import { SHREE_INVOICE_THERMAL_LOGO_BASE64 } from './logo-base64';
 
 export function formatIndianDate(dateStr?: string): string {
@@ -95,7 +95,7 @@ export function buildReceiptHtml(
     const disc = Number(l.discount) || 0;
     const discAmt = disc > 0 ? (l.discountType === '%' ? (gross * disc) / 100 : disc) : 0;
     const lineTotal = Math.max(0, gross - discAmt);
-    const serviceName = cleanServiceNameForBill(l.name) || 'Service';
+    const serviceName = formatBillServiceName(l, inv.includeUserNamesInBill !== false);
 
     return `
       <tr>
@@ -162,17 +162,21 @@ export function buildReceiptHtml(
     font-size: 11.5px;
     line-height: 1.45;
     color: #52525b;
-    margin-bottom: 12px;
+    margin-bottom: 0;
   }
 
   .address-block p {
     margin: 1.5px 0;
   }
 
+  .address-block p:last-child {
+    margin-bottom: 0;
+  }
+
   /* Solid horizontal line */
   .divider-dashed {
     border-top: 1px solid #334155;
-    margin: 12px 0;
+    margin: 11px 0 8px 0;
     width: 100%;
   }
 

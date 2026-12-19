@@ -5,7 +5,7 @@ import { useEffect, useState, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { Download, Printer, MessageCircle, CheckCircle2, ShieldCheck, Sparkles, AlertCircle } from 'lucide-react';
 import { Invoice, SalonData } from '@/types/salon';
-import { downloadInvoicePDF, formatIndianDate, cleanServiceNameForBill } from '@/lib/invoice-pdf';
+import { downloadInvoicePDF, formatIndianDate, cleanServiceNameForBill, formatBillServiceName } from '@/lib/invoice-pdf';
 import { money, formatSalonPhones, formatEstimateNo, stripEstimatePrefix } from '@/lib/utils';
 import { SHREE_INVOICE_BILL_LOGO_BASE64, SHREE_INVOICE_THERMAL_LOGO_BASE64 } from '@/lib/logo-base64';
 
@@ -208,7 +208,7 @@ function InvoiceViewerContent() {
           }}
         >
           {/* Header & Logo */}
-          <div style={{ textAlign: 'center', marginBottom: 10 }}>
+          <div style={{ textAlign: 'center', marginBottom: 0 }}>
             {SHREE_INVOICE_BILL_LOGO_BASE64 ? (
               <>
                 <img
@@ -236,7 +236,7 @@ function InvoiceViewerContent() {
             </div>
           </div>
 
-          <div style={{ borderTop: '1px solid #334155', margin: '12px 0' }} />
+          <div style={{ borderTop: '1px solid #334155', margin: '11px 0 8px 0' }} />
 
           {/* Customer & Estimate Meta Details */}
           <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 12, fontSize: 12.5, lineHeight: 1.45 }}>
@@ -275,14 +275,14 @@ function InvoiceViewerContent() {
           </table>
 
           {/* Clean Borderless Table of Line Items */}
-          <table className="receipt-items-table" style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12.5, marginBottom: 6 }}>
+          <table className="receipt-items-table" style={{ width: '100%', borderCollapse: 'separate', borderSpacing: 0, fontSize: 12.5, marginBottom: 6 }}>
             <thead>
               <tr style={{ background: '#ffffff' }}>
                 {[
-                  { label: 'SERVICE', align: 'left' as const, justify: 'flex-start' },
-                  { label: 'QTY', width: 44, align: 'center' as const, justify: 'center' },
-                  { label: 'PRICE', width: 70, align: 'center' as const, justify: 'center' },
-                  { label: 'TOTAL', width: 76, align: 'right' as const, justify: 'flex-end' },
+                  { label: 'SERVICE', align: 'left' as const },
+                  { label: 'QTY', width: 44, align: 'center' as const },
+                  { label: 'PRICE', width: 70, align: 'center' as const },
+                  { label: 'TOTAL', width: 76, align: 'right' as const },
                 ].map((h) => (
                   <th
                     key={h.label}
@@ -290,7 +290,7 @@ function InvoiceViewerContent() {
                       borderTop: '1px solid #334155',
                       borderBottom: '1px solid #334155',
                       background: '#ffffff',
-                      padding: '3px 4px',
+                      padding: '7px 4px',
                       textAlign: h.align,
                       verticalAlign: 'middle',
                       width: h.width,
@@ -301,9 +301,7 @@ function InvoiceViewerContent() {
                       letterSpacing: '0.04em',
                     }}
                   >
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: h.justify, height: 22 }}>
-                      {h.label}
-                    </div>
+                    {h.label}
                   </th>
                 ))}
               </tr>
@@ -316,7 +314,7 @@ function InvoiceViewerContent() {
                 return (
                   <tr key={idx}>
                     <td style={{ padding: '5px 4px', textAlign: 'left', fontWeight: 500, color: '#111827' }}>
-                      {cleanServiceNameForBill(line.name)}
+                      {formatBillServiceName(line, invoice.includeUserNamesInBill !== false)}
                     </td>
                     <td style={{ padding: '5px 4px', textAlign: 'center', color: '#334155' }}>
                       {q}

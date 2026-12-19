@@ -251,6 +251,7 @@ export interface InvoiceLine {
   taxRate?: number;
   hsnCode?: string;
   staff?: string; // which staff performed this service
+  userName?: string; // which guest / person received this service
 }
 
 export interface Invoice {
@@ -265,6 +266,7 @@ export interface Invoice {
   eventDate?: string;
   venue?: string;
   lines: InvoiceLine[];
+  includeUserNamesInBill?: boolean; // show per-service userName on printed bill / PDF (defaults to true)
   subtotal: number;
   discount: number;
   itemDiscountTotal?: number;

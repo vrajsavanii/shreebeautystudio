@@ -2,6 +2,7 @@
 // Returns high-definition receipt PDF for invoice :id matching reference invoice
 import { NextRequest, NextResponse } from 'next/server';
 import { generateInvoiceReceiptPdf } from '@/lib/generate-pdf';
+import { formatBillPdfFilename } from '@/lib/utils';
 import { Invoice, SalonData } from '@/types/salon';
 
 export const dynamic = 'force-dynamic';
@@ -86,7 +87,8 @@ async function fetchInvoiceAndSalonData(id: string): Promise<{ invoice: Invoice 
           const lines = (bMatch.selectedPackages && bMatch.selectedPackages.length > 0)
             ? bMatch.selectedPackages.map((p: any) => ({
                 type: 'S' as const,
-                name: p.customerName?.trim() ? `${p.name} — ${p.customerName.trim()}` : p.name,
+                name: p.name,
+                userName: p.customerName?.trim() || undefined,
                 qty: 1,
                 price: Number(p.price || 0),
                 discount: 0,
@@ -104,6 +106,7 @@ async function fetchInvoiceAndSalonData(id: string): Promise<{ invoice: Invoice 
               eventDate: bMatch.weddingDate || bMatch.date,
               venue: bMatch.venue || '',
               lines,
+              includeUserNamesInBill: bMatch.includeClientNamesInBill !== false,
               subtotal: totalPkg,
               discount: 0,
               total: totalPkg,
@@ -135,26 +138,27 @@ export async function GET(req: NextRequest, { params }: { params: { id: string }
     const id = params.id;
     const { searchParams } = new URL(req.url);
     const isPreview = searchParams.get('preview') === '1' || searchParams.get('inline') === '1';
+    const showUserNamesParam = searchParams.get('showUserNames');
 
-    const { invoice, salonData } = await fetchInvoiceAndSalonData(id);
+    const { invoice: fetchedInvoice, salonData } = await fetchInvoiceAndSalonData(id);
 
-    if (!invoice) {
+    if (!fetchedInvoice) {
       return NextResponse.json(
         { success: false, error: `Invoice with ID or Number "${id}" not found.` },
         { status: 404 }
       );
     }
 
+    const invoice: Invoice =
+      showUserNamesParam === '1' || showUserNamesParam === '0'
+        ? { ...fetchedInvoice, includeUserNamesInBill: showUserNamesParam === '1' }
+        : fetchedInvoice;
+
     try {
       const pdfBuffer = await generateInvoiceReceiptPdf(invoice, salonData);
 
-      // Format filename: "{customerName}.pdf", e.g. "niti.pdf"
-      const rawCustomerName = (invoice.customer || 'estimate').trim();
-      const cleanCustomerName = rawCustomerName
-        .replace(/[^a-zA-Z0-9_\-]/g, '_')
-        .replace(/_+/g, '_')
-        .toLowerCase();
-      const filename = `${cleanCustomerName || 'estimate'}.pdf`;
+      // Format filename: "{NAME}_{BILL_NUMBER}.pdf", e.g. "Jasmin_1013.pdf"
+      const filename = formatBillPdfFilename(invoice.customer, invoice.no || invoice.id);
 
       const disposition = isPreview
         ? `inline; filename="${filename}"`

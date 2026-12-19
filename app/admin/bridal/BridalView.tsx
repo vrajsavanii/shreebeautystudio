@@ -943,7 +943,8 @@ export function BridalPanel({
           const invLines: InvoiceLine[] = (booking.selectedPackages && booking.selectedPackages.length > 0)
             ? booking.selectedPackages.map((p) => ({
                 type: 'S',
-                name: (booking.includeClientNamesInBill !== false && p.customerName?.trim()) ? `${p.name} — ${p.customerName.trim()}` : p.name,
+                name: p.name,
+                userName: p.customerName?.trim() || undefined,
                 qty: 1,
                 price: Number(p.price || 0),
                 discount: 0,
@@ -968,6 +969,7 @@ export function BridalPanel({
             eventDate: booking.weddingDate || booking.date,
             venue: booking.venue || '',
             lines: invLines,
+            includeUserNamesInBill: booking.includeClientNamesInBill !== false,
             subtotal: booking.package,
             total: booking.package,
             advance: booking.advance,
@@ -1302,7 +1304,8 @@ export function BridalPanel({
     if (b.selectedPackages && b.selectedPackages.length > 0) {
       return b.selectedPackages.map((p) => ({
         type: 'S',
-        name: (b.includeClientNamesInBill !== false && p.customerName?.trim()) ? `${p.name} — ${p.customerName.trim()}` : p.name,
+        name: p.name,
+        userName: p.customerName?.trim() || undefined,
         qty: 1,
         price: Number(p.price || 0) || resolveBridalBookingPrice({ packageName: p.name }, bridalPackages, data?.services),
         discount: 0,
@@ -1407,6 +1410,7 @@ export function BridalPanel({
       eventDate: b.weddingDate || b.date,
       venue: b.venue || '',
       lines,
+      includeUserNamesInBill: b.includeClientNamesInBill !== false,
       subtotal: totalPkg,
       discount: 0,
       total: totalPkg,
@@ -1479,6 +1483,7 @@ export function BridalPanel({
       eventDate: b.weddingDate || b.date,
       venue: b.venue || '',
       lines: buildBridalLineItems(b, totalPkg),
+      includeUserNamesInBill: b.includeClientNamesInBill !== false,
       subtotal: totalPkg,
       discount: 0,
       total: totalPkg,

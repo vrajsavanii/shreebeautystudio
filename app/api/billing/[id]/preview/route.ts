@@ -42,6 +42,7 @@ export async function GET(req: NextRequest, { params }: { params: { id: string }
   const id = params.id;
   const { searchParams } = new URL(req.url);
   const isThermal = searchParams.get('thermal') === '1' || searchParams.get('print') === '1';
+  const showUserNamesParam = searchParams.get('showUserNames');
   let invoice: Invoice = SAMPLE_INVOICE_105;
   let salonData: SalonData | undefined;
 
@@ -91,13 +92,15 @@ export async function GET(req: NextRequest, { params }: { params: { id: string }
                 lines: (bMatch.selectedPackages && bMatch.selectedPackages.length > 0)
                   ? bMatch.selectedPackages.map((p: any) => ({
                       type: 'S' as const,
-                      name: p.customerName?.trim() ? `${p.name} — ${p.customerName.trim()}` : p.name,
+                      name: p.name,
+                      userName: p.customerName?.trim() || undefined,
                       qty: 1,
                       price: Number(p.price || 0),
                       discount: 0,
                       discountType: '%' as const,
                     }))
                   : [{ type: 'S' as const, name: bMatch.packageName || 'Bridal Package', qty: 1, price: totalPkg, discount: 0, discountType: '%' as const }],
+                includeUserNamesInBill: bMatch.includeClientNamesInBill !== false,
                 subtotal: totalPkg,
                 discount: 0,
                 total: totalPkg,
@@ -114,7 +117,12 @@ export async function GET(req: NextRequest, { params }: { params: { id: string }
     } catch {}
   }
 
-  const html = buildReceiptHtml(invoice, salonData, { thermalPrint: isThermal });
+  const finalInvoice: Invoice =
+    showUserNamesParam === '1' || showUserNamesParam === '0'
+      ? { ...invoice, includeUserNamesInBill: showUserNamesParam === '1' }
+      : invoice;
+
+  const html = buildReceiptHtml(finalInvoice, salonData, { thermalPrint: isThermal });
   return new NextResponse(html, {
     status: 200,
     headers: {

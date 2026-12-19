@@ -48,12 +48,12 @@ import { AppointmentsPanel } from '@/app/admin/appointments/AppointmentsView';
 import { BridalPanel } from '@/app/admin/bridal/BridalView';
 import { useSalonStore, resolveBridalBookingPrice, DEFAULT_BRIDAL_PACKAGES } from '@/lib/store';
 import { scheduleSave, cloudSave } from '@/lib/sync';
-import { uid, todayISO, money, fmtDate, formatCustomerContactName, autoCapitalizeName, getServicePricingBasis, fmtExpiry, formatSalonPhones, formatEstimateNo, stripEstimatePrefix } from '@/lib/utils';
+import { uid, todayISO, money, fmtDate, formatCustomerContactName, autoCapitalizeName, getServicePricingBasis, fmtExpiry, formatSalonPhones, formatEstimateNo, stripEstimatePrefix, formatBillPdfFilename } from '@/lib/utils';
 import { Invoice, InvoiceLine, PaymentVoucher, LoyaltyTransaction, WalletTransaction, BridalBooking, SharedCustomerBridge } from '@/types/salon';
 import Badge from '@/components/ui/Badge';
 import Modal from '@/components/ui/Modal';
 import { useToast } from '@/components/ui/Toast';
-import { downloadInvoicePDF, formatIndianDate, sendInvoicePDFViaWhatsApp, sendInvoiceTextViaWhatsApp, cleanServiceNameForBill, shareInvoicePDFViaDirectWhatsApp } from '@/lib/invoice-pdf';
+import { downloadInvoicePDF, formatIndianDate, sendInvoicePDFViaWhatsApp, sendInvoiceTextViaWhatsApp, cleanServiceNameForBill, formatBillServiceName, shareInvoicePDFViaDirectWhatsApp } from '@/lib/invoice-pdf';
 import { isCustomerIn24HourWindow } from '@/lib/whatsapp';
 import ReceptionDeskQRModal from '@/components/whatsapp/ReceptionDeskQRModal';
 import { SHREE_INVOICE_THERMAL_LOGO_BASE64 } from '@/lib/logo-base64';
@@ -73,6 +73,7 @@ import {
 const EMPTY_LINE = (): InvoiceLine => ({
   type: 'S',
   name: '',
+  userName: '',
   qty: 1,
   price: 0,
   discount: 0,
@@ -105,6 +106,7 @@ export interface ParkedBill {
   customer: string;
   mobile: string;
   lines: InvoiceLine[];
+  includeUserNamesInBill?: boolean;
   discount: number;
   discountMode: 'percent' | 'amount';
   billDiscountPercent: number | '';
@@ -554,6 +556,7 @@ function BillingContent() {
   const [mode, setMode] = useState(getDefaultPaymentOption(data?.settings?.payments));
   const [barcodeInput, setBarcodeInput] = useState('');
   const [appointmentRef, setAppointmentRef] = useState<string | null>(null);
+  const [includeUserNamesInBill, setIncludeUserNamesInBill] = useState<boolean>(true);
 
   // Petpooja Enterprise POS View Mode & Parked Bills System
   const [posViewMode, setPosViewMode] = useState<'split' | 'classic'>('split');
@@ -644,10 +647,8 @@ function BillingContent() {
   const [activeCustSuggest, setActiveCustSuggest] = useState<'name' | 'mobile' | null>(null);
 
   const handleDownloadInvoicePDF = async (inv: Invoice) => {
+    const filename = formatBillPdfFilename(inv.customer, inv.no || inv.id);
     try {
-      const rawName = (inv.customer || 'estimate').trim();
-      const cleanName = rawName.replace(/[^a-zA-Z0-9_\-]/g, '_').toLowerCase();
-      const filename = `${cleanName || 'estimate'}_${formatEstimateNo(inv.no)}.pdf`;
       toast(`Generating ${filename}…`);
       await downloadInvoicePDF(inv, data, filename, 'thermal');
       toast(`✅ Downloaded ${filename}!`);
@@ -660,12 +661,12 @@ function BillingContent() {
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
           a.href = url;
-          a.download = `${inv.customer || 'estimate'}.pdf`;
+          a.download = filename;
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);
           URL.revokeObjectURL(url);
-          toast(`✅ Downloaded PDF!`);
+          toast(`✅ Downloaded ${filename}!`);
           return;
         }
       } catch {}
@@ -766,9 +767,10 @@ function BillingContent() {
     setMobile(inv.mobile);
     setLines(
       inv.lines && inv.lines.length > 0
-        ? [...inv.lines, EMPTY_LINE()]
+        ? [...inv.lines.map((l) => ({ ...l, userName: l.userName || '' })), EMPTY_LINE()]
         : [EMPTY_LINE()]
     );
+    setIncludeUserNamesInBill(inv.includeUserNamesInBill !== false);
     setDiscount(inv.discount || 0);
     if (inv.discount && (inv.subtotal || 0) > 0) {
       const pct = Number(((inv.discount / inv.subtotal) * 100).toFixed(1));
@@ -827,6 +829,7 @@ function BillingContent() {
     setCustomer('');
     setMobile('');
     setLines([EMPTY_LINE()]);
+    setIncludeUserNamesInBill(true);
     setDiscount(0);
     setBillDiscountPercent('');
     setDiscountMode('amount');
@@ -844,6 +847,7 @@ function BillingContent() {
     setSplitCard('');
     setBarcodeInput('');
     setAppointmentRef(null);
+    setIncludeUserNamesInBill(true);
     setRedeemPoints(0);
     setUseWallet(0);
     setSelectedCustomerObj(null);
@@ -1024,8 +1028,13 @@ function BillingContent() {
       setCustomer(existingInv.customer || b.name);
       setMobile(existingInv.mobile || b.mobile || '');
       if (existingInv.lines && existingInv.lines.length > 0) {
-        setLines([...existingInv.lines, EMPTY_LINE()]);
+        setLines([...existingInv.lines.map((l) => ({ ...l, userName: l.userName || '' })), EMPTY_LINE()]);
       }
+      setIncludeUserNamesInBill(
+        existingInv.includeUserNamesInBill !== undefined
+          ? existingInv.includeUserNamesInBill
+          : b.includeClientNamesInBill !== false
+      );
       setDiscount(existingInv.discount || 0);
       setAdvance(Number(existingInv.advance || b.advance || 0));
       setAdvanceMode(existingInv.advanceMode || b.advanceMode || 'Cash');
@@ -1037,6 +1046,7 @@ function BillingContent() {
 
     setCustomer(b.name);
     setMobile(b.mobile || '');
+    setIncludeUserNamesInBill(b.includeClientNamesInBill !== false);
     if (Number(b.advance) > 0) {
       setAdvance(Number(b.advance));
       setAdvanceMode(b.advanceMode || 'Cash');
@@ -1047,10 +1057,10 @@ function BillingContent() {
     if (b.selectedPackages && b.selectedPackages.length > 0) {
       const newLines: InvoiceLine[] = b.selectedPackages.map((p) => {
         const itemPrice = Number(p.price || 0) || resolveBridalBookingPrice({ packageName: p.name }, data?.bridalPackages, data?.services);
-        const displayName = p.customerName?.trim() ? `${p.name} — ${p.customerName.trim()}` : p.name;
         return {
           type: 'S',
-          name: displayName,
+          name: p.name,
+          userName: p.customerName?.trim() || '',
           qty: 1,
           price: itemPrice,
           discount: 0,
@@ -1525,6 +1535,7 @@ function BillingContent() {
       customer: customer.trim(),
       mobile: mobile.trim(),
       lines: validLines.length > 0 ? validLines : [EMPTY_LINE()],
+      includeUserNamesInBill,
       discount,
       discountMode,
       billDiscountPercent,
@@ -1545,6 +1556,7 @@ function BillingContent() {
     setCustomer('');
     setMobile('');
     setLines([EMPTY_LINE()]);
+    setIncludeUserNamesInBill(true);
     setDiscount(0);
     setBillDiscountPercent('');
     setPaid('');
@@ -1553,12 +1565,13 @@ function BillingContent() {
     setPosStaffAssigned('');
     playAdminPendingBillSound();
     toast(`⏸️ Bill for "${newParked.customer || 'Guest'}" held! Ready for next customer.`);
-  }, [lines, customer, mobile, discount, discountMode, billDiscountPercent, posStaffAssigned, advance, advanceMode, appointmentRef, totalAfterLoyalty, parkedBills, toast]);
+  }, [lines, customer, mobile, includeUserNamesInBill, discount, discountMode, billDiscountPercent, posStaffAssigned, advance, advanceMode, appointmentRef, totalAfterLoyalty, parkedBills, toast]);
 
   const handleRecallParkedBill = (bill: ParkedBill) => {
     setCustomer(bill.customer || '');
     setMobile(bill.mobile || '');
     setLines(bill.lines && bill.lines.length > 0 ? bill.lines : [EMPTY_LINE()]);
+    setIncludeUserNamesInBill(bill.includeUserNamesInBill !== false);
     setDiscount(bill.discount || 0);
     setDiscountMode(bill.discountMode || 'amount');
     setBillDiscountPercent(bill.billDiscountPercent ?? '');
@@ -2011,7 +2024,12 @@ function BillingContent() {
   };
 
   const handleSave = () => {
-    const validLines = lines.filter((l) => l.name && l.name.trim() !== '' && Number(l.qty) > 0);
+    const validLines = lines
+      .filter((l) => l.name && l.name.trim() !== '' && Number(l.qty) > 0)
+      .map((l) => ({
+        ...l,
+        userName: l.userName?.trim() || undefined,
+      }));
     if (validLines.length === 0) {
       toast('Add at least one item to the invoice.', 'error');
       return;
@@ -2074,6 +2092,7 @@ function BillingContent() {
         customer,
         mobile,
         lines: validLines,
+        includeUserNamesInBill,
         subtotal: rawSubtotal,
         discount: Number(discount || 0),
         itemDiscountTotal,
@@ -2200,6 +2219,7 @@ function BillingContent() {
         customer,
         mobile,
         lines: validLines,
+        includeUserNamesInBill,
         subtotal: rawSubtotal,
         discount: Number(discount || 0),
         itemDiscountTotal,
@@ -2252,6 +2272,7 @@ function BillingContent() {
       eventDate: matchedBridal?.weddingDate || matchedBridal?.date || undefined,
       venue: matchedBridal?.venue || undefined,
       lines: validLines,
+      includeUserNamesInBill,
       subtotal: rawSubtotal,
       discount: Number(discount || 0),
       itemDiscountTotal,
@@ -2506,6 +2527,7 @@ function BillingContent() {
     setCustomer('');
     setMobile('');
     setLines([EMPTY_LINE()]);
+    setIncludeUserNamesInBill(true);
     setDiscount(0);
     setBillDiscountPercent('');
     setDiscountMode('amount');
@@ -2918,7 +2940,7 @@ function BillingContent() {
       {printInv && (
         <div id="printable-receipt" style={{ display: 'none', maxWidth: 420, margin: '0 auto', fontFamily: "'Segoe UI', Arial, sans-serif", color: '#111' }}>
           {/* Official Logo */}
-          <div style={{ textAlign: 'center', marginBottom: 12 }}>
+          <div style={{ textAlign: 'center', marginBottom: 0 }}>
             <img
               src={SHREE_INVOICE_THERMAL_LOGO_BASE64}
               alt="Shree Beauty Studio"
@@ -2935,7 +2957,7 @@ function BillingContent() {
             </div>
           </div>
 
-          <div style={{ borderTop: '1px solid #334155', margin: '10px 0 12px 0' }} />
+          <div style={{ borderTop: '1px solid #334155', margin: '11px 0 8px 0' }} />
 
           {/* Key-Value Info */}
           <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 12, fontSize: 12.5 }}>
@@ -2957,14 +2979,14 @@ function BillingContent() {
           </table>
 
           {/* Service Table (Clean Sadu & Simple horizontal rules, column-wise centered headers) */}
-          <table className="receipt-items-table" style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 6 }}>
+          <table className="receipt-items-table" style={{ width: '100%', borderCollapse: 'separate', borderSpacing: 0, marginBottom: 6 }}>
             <thead>
               <tr style={{ background: '#ffffff' }}>
                 {[
-                  { label: 'SERVICE', align: 'left' as const, justify: 'flex-start' },
-                  { label: 'QTY', width: 42, align: 'center' as const, justify: 'center' },
-                  { label: 'PRICE', width: 65, align: 'center' as const, justify: 'center' },
-                  { label: 'TOTAL', width: 75, align: 'right' as const, justify: 'flex-end' },
+                  { label: 'SERVICE', align: 'left' as const },
+                  { label: 'QTY', width: 42, align: 'center' as const },
+                  { label: 'PRICE', width: 65, align: 'center' as const },
+                  { label: 'TOTAL', width: 75, align: 'right' as const },
                 ].map((h) => (
                   <th
                     key={h.label}
@@ -2972,7 +2994,7 @@ function BillingContent() {
                       borderTop: '1px solid #334155',
                       borderBottom: '1px solid #334155',
                       background: '#ffffff',
-                      padding: '3px 4px',
+                      padding: '7px 4px',
                       fontSize: 11,
                       fontWeight: 600,
                       textAlign: h.align,
@@ -2983,9 +3005,7 @@ function BillingContent() {
                       letterSpacing: '0.04em',
                     }}
                   >
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: h.justify, height: 22 }}>
-                      {h.label}
-                    </div>
+                    {h.label}
                   </th>
                 ))}
               </tr>
@@ -2997,7 +3017,7 @@ function BillingContent() {
                 return (
                   <tr key={i}>
                     <td style={{ padding: '5px 4px', fontSize: 12, fontWeight: 500, verticalAlign: 'middle', color: '#111827' }}>
-                      <div>{cleanServiceNameForBill(l.name)}</div>
+                      <div>{formatBillServiceName(l, printInv.includeUserNamesInBill !== false)}</div>
                       {l.expiry && l.type === 'P' && (
                         <div style={{ fontSize: 9.5, color: '#64748b', fontWeight: 400 }}>
                           Exp: {fmtExpiry(l.expiry)}{l.batch ? ` · Batch: ${l.batch}` : ''}
@@ -3491,6 +3511,8 @@ function BillingContent() {
                 setMobile={setMobile}
                 lines={lines}
                 setLines={setLines}
+                includeUserNamesInBill={includeUserNamesInBill}
+                setIncludeUserNamesInBill={setIncludeUserNamesInBill}
                 discount={discount}
                 setDiscount={setDiscount}
                 discountMode={discountMode}
@@ -3729,7 +3751,7 @@ function BillingContent() {
                     marginBottom: 6,
                   }}
                 >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
                     <label className="label" style={{ margin: 0, fontWeight: 800, fontSize: 12.5 }}>
                       Estimate Line Items
                     </label>
@@ -3745,6 +3767,30 @@ function BillingContent() {
                     >
                       {lines.filter((l) => l.name && l.name.trim() !== '').length}
                     </span>
+                    <label
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: 5,
+                        fontSize: 11,
+                        fontWeight: 700,
+                        color: includeUserNamesInBill ? '#05424A' : '#64748b',
+                        cursor: 'pointer',
+                        background: includeUserNamesInBill ? '#f0fdf4' : '#f8fafc',
+                        padding: '2px 8px',
+                        borderRadius: 6,
+                        border: includeUserNamesInBill ? '1px solid #86efac' : '1px solid #cbd5e1',
+                      }}
+                      title="Tick to show Service User Name in Bill & PDF; untick to hide it in Bill & PDF"
+                    >
+                      <input
+                        type="checkbox"
+                        checked={includeUserNamesInBill}
+                        onChange={(e) => setIncludeUserNamesInBill(e.target.checked)}
+                        style={{ accentColor: '#05424A', cursor: 'pointer' }}
+                      />
+                      <span>Show User Name in Bill PDF</span>
+                    </label>
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                     {lines.some((l) => (l.name && l.name.trim() !== '') || Number(l.price || 0) > 0) && (
@@ -3796,11 +3842,11 @@ function BillingContent() {
                 </div>
 
                 {/* 1. Desktop & Tablet Grid Table */}
-                <div className="billing-lines-desktop">
+                <div className="billing-lines-desktop" style={{ overflowX: 'auto' }}>
                   <div
                     style={{
                       display: 'grid',
-                      gridTemplateColumns: layoutOrientation === 'up-down' ? 'minmax(180px, 1fr) 58px 90px 105px 95px 32px' : 'minmax(140px, 2fr) 52px 80px 92px 84px 30px',
+                      gridTemplateColumns: layoutOrientation === 'up-down' ? 'minmax(160px, 1.35fr) minmax(135px, 0.9fr) 54px 82px 98px 88px 32px' : 'minmax(130px, 1.45fr) minmax(115px, 0.9fr) 50px 74px 90px 80px 28px',
                       gap: 6,
                       padding: '7px 10px',
                       background: '#f1f5f9',
@@ -3817,6 +3863,7 @@ function BillingContent() {
                     }}
                   >
                     <span>Service / Product Description</span>
+                    <span>Service User Name</span>
                     <span style={{ textAlign: 'center' }}>Qty</span>
                     <span style={{ textAlign: 'right' }}>Price (₹)</span>
                     <span style={{ textAlign: 'center' }}>Disc (₹ / %)</span>
@@ -3843,7 +3890,7 @@ function BillingContent() {
                           key={idx}
                           style={{
                             display: 'grid',
-                            gridTemplateColumns: layoutOrientation === 'up-down' ? 'minmax(180px, 1fr) 58px 90px 105px 95px 32px' : 'minmax(140px, 2fr) 52px 80px 92px 84px 30px',
+                            gridTemplateColumns: layoutOrientation === 'up-down' ? 'minmax(160px, 1.35fr) minmax(135px, 0.9fr) 54px 82px 98px 88px 32px' : 'minmax(130px, 1.45fr) minmax(115px, 0.9fr) 50px 74px 90px 80px 28px',
                             gap: 6,
                             alignItems: 'center',
                             background: isBelowBuy ? 'rgba(241, 245, 249, 0.75)' : 'transparent',
@@ -4017,6 +4064,27 @@ function BillingContent() {
                             );
                           })()}
                         </div>
+
+                        {/* Service User Name */}
+                        <input
+                          type="text"
+                          id={`billing-line-user-${idx}`}
+                          className="input"
+                          list="billing-service-users-list"
+                          placeholder="User name…"
+                          title="Service User Name (shown on Bill PDF when ticked)"
+                          value={line.userName || ''}
+                          onChange={(e) => setLine(idx, { userName: autoCapitalizeName(e.target.value) })}
+                          onKeyDown={(e) => handleLineKeyDown(e, idx)}
+                          style={{
+                            height: 36,
+                            fontSize: 14,
+                            padding: '0 8px',
+                            border: line.userName?.trim() ? '1px solid #05424A' : '1px solid #cbd5e1',
+                            borderRadius: 6,
+                            background: '#ffffff',
+                          }}
+                        />
 
                         {/* Qty Up-Down Box */}
                         <div
@@ -4330,6 +4398,26 @@ function BillingContent() {
                           <Trash2 size={16} />
                         </button>
                       </div>
+
+                      {/* Service User Name (Mobile) */}
+                      <input
+                        type="text"
+                        className="input"
+                        list="billing-service-users-list"
+                        placeholder="Service User Name (optional)…"
+                        title="Service User Name (shown on Bill PDF when ticked)"
+                        value={line.userName || ''}
+                        onChange={(e) => setLine(idx, { userName: autoCapitalizeName(e.target.value) })}
+                        onKeyDown={(e) => handleLineKeyDown(e, idx)}
+                        style={{
+                          height: 36,
+                          fontSize: 14.5,
+                          padding: '0 10px',
+                          borderRadius: 7,
+                          border: line.userName?.trim() ? '1px solid #05424A' : '1px solid #cbd5e1',
+                          background: '#f8fafc',
+                        }}
+                      />
 
                       {/* Live Inventory Stock & Expiry Pill for Products (Mobile) */}
                       {line.type === 'P' && line.name.trim() !== '' && (() => {
@@ -4655,6 +4743,19 @@ function BillingContent() {
                     <option key={i} value={item.name}>
                       {item.label}
                     </option>
+                  ))}
+                </datalist>
+
+                <datalist id="billing-service-users-list">
+                  {customer.trim() && <option value={customer.trim()} />}
+                  {Array.from(
+                    new Set(
+                      (data?.customers || [])
+                        .map((c) => formatCustomerContactName(c.name))
+                        .filter((n) => n && n.toLowerCase() !== customer.trim().toLowerCase())
+                    )
+                  ).map((name, i) => (
+                    <option key={i} value={name} />
                   ))}
                 </datalist>
               </div>
@@ -5405,7 +5506,7 @@ function BillingContent() {
                                       📦 {(inv.lines || []).length} {(inv.lines || []).length === 1 ? 'item' : 'items'}
                                     </div>
                                     <div style={{ height: 18, display: 'flex', alignItems: 'center', marginTop: 2, fontSize: 11.5, color: '#64748b', maxWidth: 160, overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                                      {(inv.lines || []).map((l) => cleanServiceNameForBill(l.name)).slice(0, 2).join(', ') || money(inv.total)}
+                                      {(inv.lines || []).map((l) => formatBillServiceName(l, inv.includeUserNamesInBill !== false)).slice(0, 2).join(', ') || money(inv.total)}
                                     </div>
                                   </>
                                 )}
