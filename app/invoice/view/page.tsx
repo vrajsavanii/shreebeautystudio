@@ -126,7 +126,7 @@ function InvoiceViewerContent() {
   );
 
   return (
-    <div style={{ minHeight: '100vh', background: '#f1f5f9', padding: '24px 16px', fontFamily: 'Inter, system-ui, sans-serif' }}>
+    <div style={{ minHeight: '100vh', background: '#f1f5f9', padding: '24px 16px', fontFamily: "'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" }}>
       <div style={{ maxWidth: 520, margin: '0 auto' }}>
         {/* Action Header Card */}
         <div
@@ -196,14 +196,14 @@ function InvoiceViewerContent() {
           </div>
         </div>
 
-        {/* The Clean Minimal Estimate Sheet */}
+        {/* Clean Minimal Round-Cut White Estimate Sheet */}
         <div
           style={{
             background: '#ffffff',
-            borderRadius: 12,
+            borderRadius: 20,
             padding: '24px 22px',
-            border: 'none',
-            boxShadow: '0 6px 24px rgba(0,0,0,0.06)',
+            border: '1px solid #cbd5e1',
+            boxShadow: '0 4px 18px rgba(15, 23, 42, 0.06)',
             color: '#111827',
           }}
         >
@@ -239,40 +239,40 @@ function InvoiceViewerContent() {
           <div style={{ borderTop: '1px solid #334155', margin: '11px 0 8px 0' }} />
 
           {/* Customer & Estimate Meta Details */}
-          <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 12, fontSize: 12.5, lineHeight: 1.45 }}>
-            <tbody>
-              {[
-                { label: 'Est. No', value: estCompactNo },
-                { label: 'Date', value: formatIndianDate(invoice.date) },
-                { label: 'Name', value: invoice.customer || 'Customer', bold: true },
-                { label: 'Phone', value: invoice.mobile || '—' },
-                ...(invoice.eventDate || invoice.appointmentDate || invoice.bridalBookingId
-                  ? [
-                      {
-                        label: 'Event Date',
-                        value: invoice.eventDate
-                          ? formatIndianDate(invoice.eventDate)
-                          : invoice.appointmentDate
-                          ? formatIndianDate(invoice.appointmentDate)
-                          : '—',
-                      },
-                    ]
-                  : []),
-              ].map((row) => (
-                <tr key={row.label}>
-                  <td style={{ width: '78px', whiteSpace: 'nowrap', padding: '2.5px 0', fontWeight: 600, color: '#475569' }}>
-                    {row.label}
-                  </td>
-                  <td style={{ width: '14px', textAlign: 'center', padding: '2.5px 0', fontWeight: 600, color: '#475569' }}>
-                    :
-                  </td>
-                  <td style={{ padding: '2.5px 0 2.5px 16px', fontWeight: row.bold ? 600 : 500, color: '#111827' }}>
-                    {row.value}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <table className="receipt-info-table" style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 12, fontSize: 12.5, lineHeight: 1.45 }}>
+              <tbody>
+                {[
+                  { label: 'Est. No', value: estCompactNo },
+                  { label: 'Date', value: formatIndianDate(invoice.date) },
+                  { label: 'Name', value: invoice.customer || 'Customer', bold: true },
+                  { label: 'Phone', value: invoice.mobile || '—' },
+                  ...(invoice.eventDate || invoice.appointmentDate || invoice.bridalBookingId
+                    ? [
+                        {
+                          label: 'Event Date',
+                          value: invoice.eventDate
+                            ? formatIndianDate(invoice.eventDate)
+                            : invoice.appointmentDate
+                            ? formatIndianDate(invoice.appointmentDate)
+                            : '—',
+                        },
+                      ]
+                    : []),
+                ].map((row) => (
+                  <tr key={row.label}>
+                    <td style={{ width: '78px', whiteSpace: 'nowrap', padding: '2.5px 0', fontWeight: 600, color: '#475569' }}>
+                      {row.label}
+                    </td>
+                    <td style={{ width: '14px', textAlign: 'center', padding: '2.5px 0', fontWeight: 600, color: '#475569' }}>
+                      :
+                    </td>
+                    <td style={{ padding: '2.5px 0 2.5px 16px', fontWeight: row.bold ? 600 : 500, color: '#0f172a' }}>
+                      {row.value}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
 
           {/* Clean Borderless Table of Line Items */}
           <table className="receipt-items-table" style={{ width: '100%', borderCollapse: 'separate', borderSpacing: 0, fontSize: 12.5, marginBottom: 6 }}>
@@ -332,7 +332,7 @@ function InvoiceViewerContent() {
           </table>
 
           {/* Clean Borderless Summary */}
-          <table style={{ width: '100%', borderCollapse: 'collapse', borderTop: '1px solid #334155', fontSize: 12.5, marginTop: 2, marginBottom: 14 }}>
+          <table className="receipt-summary-table" style={{ width: '100%', borderCollapse: 'collapse', borderTop: '1px solid #334155', fontSize: 12.5, marginTop: 2, marginBottom: 14 }}>
             <tbody>
               <tr>
                 <td style={{ padding: '6px 4px 3px 4px', fontWeight: 700, color: '#111827' }}>Grand Total</td>

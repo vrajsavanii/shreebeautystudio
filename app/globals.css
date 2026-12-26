@@ -842,13 +842,23 @@ tbody tr.today-row {
 .receipt-info-table,
 .receipt-info-table tr,
 .receipt-info-table td,
-.receipt-info-table tbody td {
+.receipt-info-table tbody td,
+.receipt-divider-table,
+.receipt-divider-table tr,
+.receipt-divider-table td,
+.receipt-divider-table tbody td,
+.receipt-summary-table,
+.receipt-summary-table tr,
+.receipt-summary-table td,
+.receipt-summary-table tbody td {
   border: none !important;
   border-bottom: none !important;
   background: transparent !important;
 }
 
-.receipt-info-table tbody tr:hover {
+.receipt-info-table tbody tr:hover,
+.receipt-divider-table tbody tr:hover,
+.receipt-summary-table tbody tr:hover {
   background: transparent !important;
 }
 
@@ -859,19 +869,31 @@ tbody tr.today-row {
 
 .receipt-items-table thead th {
   background: #ffffff !important;
-  color: #334155;
+  color: #334155 !important;
   vertical-align: middle !important;
   text-align: center;
   line-height: 1 !important;
   padding: 7px 4px !important;
+  border: none !important;
+  border-top: 1px solid #334155 !important;
+  border-bottom: 1px solid #334155 !important;
+  border-radius: 0 !important;
 }
 
 .receipt-items-table thead th:first-child {
   text-align: left !important;
+  padding-left: 4px !important;
 }
 
 .receipt-items-table thead th:last-child {
   text-align: right !important;
+  padding-right: 4px !important;
+}
+
+.receipt-items-table tbody td {
+  border: none !important;
+  border-bottom: none !important;
+  background: transparent !important;
 }
 
 .receipt-items-table tbody tr:hover {
@@ -1807,6 +1829,12 @@ a, button, input, select, textarea {
   .invoice-print * {
     color: #000000 !important;
     border-color: #000000 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .receipt-print-ribbon {
+    display: none !important;
   }
 
   .main-area,

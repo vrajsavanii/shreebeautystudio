@@ -647,18 +647,18 @@ Have a wonderful day! 🙏✨`;
           style={{
             flex: 1,
             overflowY: 'auto',
-            padding: '10px 12px',
-            background: '#f8fafc',
+            padding: '12px',
+            background: '#f1f5f9',
           }}
         >
           <div
             id="shree-invoice-sample-template"
             style={{
               background: '#ffffff',
-              borderRadius: 8,
-              padding: '14px 16px 14px 16px',
-              boxShadow: '0 4px 20px rgba(0,0,0,0.06)',
-              border: 'none',
+              borderRadius: 20,
+              padding: '16px 18px 16px 18px',
+              boxShadow: '0 4px 18px rgba(15, 23, 42, 0.06)',
+              border: '1px solid #cbd5e1',
               fontFamily:
                 "'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif",
               color: '#111111',
@@ -861,6 +861,7 @@ Have a wonderful day! 🙏✨`;
 
             {/* 7. Summary Table (Borderless Sadu & Simple ledger) */}
             <table
+              className="receipt-summary-table"
               style={{
                 width: '100%',
                 borderCollapse: 'collapse',

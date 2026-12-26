@@ -21,21 +21,26 @@ export function formatIndianDate(dateStr: string): string {
  * Builds Ultra-High-Definition Receipt Card HTML container matching the exact studio layout.
  * Uses high-contrast typography, deep black text (#000000), crisp borders, and high DPI layout.
  */
-function buildInvoiceReceiptHtml(inv: Invoice, salonData?: SalonData): HTMLElement {
+function buildInvoiceReceiptHtml(
+  inv: Invoice,
+  salonData?: SalonData,
+  formatType: 'thermal' | 'a4' = 'thermal'
+): HTMLElement {
   const container = document.createElement('div');
   container.id = 'temp-pdf-render-container';
   container.style.position = 'fixed';
   container.style.top = '-9999px';
   container.style.left = '-9999px';
   container.style.width = '440px';
-  container.style.background = '#ffffff';
+  container.style.background = '#f1f5f9';
   container.style.fontFamily =
     "'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif";
   container.style.color = '#111111';
-  container.style.padding = '16px 18px';
+  container.style.padding = '14px';
   container.style.boxSizing = 'border-box';
-  container.style.borderRadius = '8px';
+  container.style.borderRadius = formatType === 'a4' ? '24px' : '0px';
   container.style.border = 'none';
+  container.style.overflow = 'hidden';
 
   const salonAddress =
     salonData?.settings?.address ||
@@ -140,124 +145,127 @@ function buildInvoiceReceiptHtml(inv: Invoice, salonData?: SalonData): HTMLEleme
     .join('');
 
   container.innerHTML = `
-    <!-- Official High-Res Studio Logo -->
-    <div style="width: 100%; text-align: center; margin-bottom: 0;">
-      <img src="${SHREE_INVOICE_BILL_LOGO_BASE64}" alt="Shree Beauty Studio" style="width: 62%; max-width: 215px; height: auto; object-fit: contain; margin: 0 auto 6px auto; display: block;" />
+    <!-- Clean Minimal Round-Cut White Card inside soft outer frame -->
+    <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 20px; padding: 18px 18px 16px 18px; box-sizing: border-box;">
+      <!-- Official High-Res Studio Logo -->
+      <div style="width: 100%; text-align: center; margin-bottom: 0;">
+        <img src="${SHREE_INVOICE_BILL_LOGO_BASE64}" alt="Shree Beauty Studio" style="width: 62%; max-width: 215px; height: auto; object-fit: contain; margin: 0 auto 6px auto; display: block;" />
 
-      <!-- Studio Header Details (Exact Modal Preview Layout) -->
-      <div style="text-align: center; font-size: 11px; line-height: 1.4; color: #52525b;">
-        <p style="margin: 1px 0;">${salonAddress}</p>
-        <p style="margin: 1px 0;">Email: <span style="color: #3f3f46; font-weight: 500;">${salonEmail}</span></p>
-        <p style="margin: 1px 0 0 0; color: #3f3f46; font-weight: 500;">Phone / WhatsApp: ${salonPhone}</p>
+        <!-- Studio Header Details (Exact Modal Preview Layout) -->
+        <div style="text-align: center; font-size: 11px; line-height: 1.4; color: #52525b;">
+          <p style="margin: 1px 0;">${salonAddress}</p>
+          <p style="margin: 1px 0;">Email: <span style="color: #3f3f46; font-weight: 500;">${salonEmail}</span></p>
+          <p style="margin: 1px 0 0 0; color: #3f3f46; font-weight: 500;">Phone / WhatsApp: ${salonPhone}</p>
+        </div>
       </div>
-    </div>
 
-    <div style="border-top: 1px solid #334155; margin: 11px 0 8px 0; width: 100%;"></div>
+      <div style="border-top: 1px solid #334155; margin: 11px 0 8px 0; width: 100%;"></div>
 
-    <!-- Key-Value Info Grid (Borderless, straight colon column) -->
-    <table class="receipt-info-table" style="width: 100%; border-collapse: collapse; border: none; margin-bottom: 10px; font-size: 12.5px; line-height: 1.4;">
-      <tbody>
-        ${infoRowsHtml}
-      </tbody>
-    </table>
+      <!-- Key-Value Info Grid (Borderless, straight colon column) -->
+      <table class="receipt-info-table" style="width: 100%; border-collapse: collapse; border: none; margin-bottom: 10px; font-size: 12.5px; line-height: 1.4;">
+        <tbody>
+          ${infoRowsHtml}
+        </tbody>
+      </table>
 
-    <!-- Minimal Services Table (Top/bottom horizontal rules only, column-wise centered headers) -->
-    <table class="receipt-items-table" style="width: 100%; border-collapse: separate; border-spacing: 0; margin-bottom: 4px; border: none; font-size: 12.5px;">
-      <thead>
-        <tr style="background: #ffffff;">
-          ${itemHeadersHtml}
-        </tr>
-      </thead>
-      <tbody>
-        ${linesHtml}
-      </tbody>
-    </table>
+      <!-- Minimal Services Table (Top/bottom horizontal rules only, column-wise centered headers) -->
+      <table class="receipt-items-table" style="width: 100%; border-collapse: separate; border-spacing: 0; margin-bottom: 4px; border: none; font-size: 12.5px;">
+        <thead>
+          <tr style="background: #ffffff;">
+            ${itemHeadersHtml}
+          </tr>
+        </thead>
+        <tbody>
+          ${linesHtml}
+        </tbody>
+      </table>
 
-    <!-- Clean Minimal Summary Block (Matching exact Modal Preview layout) -->
-    <table style="width: 100%; border-collapse: collapse; margin-top: 2px; margin-bottom: 10px; border: none; border-top: 1px solid #334155; font-size: 12.5px;">
-      <tbody>
-        <tr>
-          <td style="border: none; padding: 5px 4px 3px 4px; font-size: 12.5px; font-weight: 700; width: 55%; text-align: left; color: #111827;">
-            Grand Total
-          </td>
-          <td style="border: none; padding: 5px 4px 3px 4px; font-size: 12.5px; font-weight: 700; width: 45%; text-align: right; color: #111827;">
-            ₹${totalAmt.toLocaleString('en-IN')}
-          </td>
-        </tr>
-        ${
-          hasDiscount
-            ? `
-        <tr>
-          <td style="border: none; padding: 3.5px 4px; width: 55%; font-weight: 400; text-align: left; color: #475569;">
-            Discount
-          </td>
-          <td style="border: none; padding: 3.5px 4px; width: 45%; font-weight: 500; text-align: right; color: #15803d;">
-            -₹${Number(inv.discount).toLocaleString('en-IN')}
-          </td>
-        </tr>
-        `
-            : ''
-        }
-        ${
-          advanceAmt > 0
-            ? `
-        <tr>
-          <td style="border: none; padding: 3.5px 4px; width: 55%; font-weight: 400; text-align: left; color: #475569;">
-            Advance Received (${inv.advanceMode || linkedBridal?.advanceAccount || linkedBridal?.advanceMode || inv.mode || 'Cash'})
-          </td>
-          <td style="border: none; padding: 3.5px 4px; width: 45%; font-weight: 500; text-align: right; color: #111827;">
-            ₹${advanceAmt.toLocaleString('en-IN')}
-          </td>
-        </tr>
-        `
-            : ''
-        }
-        ${
-          paymentPaid > 0 && paymentPaid !== totalAmt
-            ? `
-        <tr>
-          <td style="border: none; padding: 4px 4px; font-weight: 400; text-align: left; color: #475569;">
-            Paid Amount
-          </td>
-          <td style="border: none; padding: 4px 4px; font-weight: 500; text-align: right; color: #111827;">
-            ₹${paymentPaid.toLocaleString('en-IN')}
-          </td>
-        </tr>
-        `
-            : ''
-        }
-        ${
-          advanceAmt === 0 && paymentPaid >= totalAmt
-            ? `
-        <tr>
-          <td style="border: none; padding: 4px 4px; font-weight: 400; text-align: left; color: #475569;">
-            Paid (${inv.mode || 'Cash'})
-          </td>
-          <td style="border: none; padding: 4px 4px; font-weight: 500; text-align: right; color: #111827;">
-            ₹${paymentPaid.toLocaleString('en-IN')}
-          </td>
-        </tr>
-        `
-            : ''
-        }
-        <tr>
-          <td style="border: none; padding: 4.5px 4px 2px 4px; font-size: 13px; font-weight: 700; width: 55%; text-align: left; color: #111827;">
-            Balance Due
-          </td>
-          <td style="border: none; padding: 4.5px 4px 2px 4px; font-size: 13px; font-weight: 700; width: 45%; text-align: right; color: #111827;">
-            ₹${balanceDue.toLocaleString('en-IN')}
-          </td>
-        </tr>
-      </tbody>
-    </table>
+      <!-- Clean Minimal Summary Block (Matching exact Modal Preview layout) -->
+      <table class="receipt-summary-table" style="width: 100%; border-collapse: collapse; margin-top: 2px; margin-bottom: 10px; border: none; border-top: 1px solid #334155; font-size: 12.5px;">
+        <tbody>
+          <tr>
+            <td style="border: none; padding: 5px 4px 3px 4px; font-size: 12.5px; font-weight: 700; width: 55%; text-align: left; color: #111827;">
+              Grand Total
+            </td>
+            <td style="border: none; padding: 5px 4px 3px 4px; font-size: 12.5px; font-weight: 700; width: 45%; text-align: right; color: #111827;">
+              ₹${totalAmt.toLocaleString('en-IN')}
+            </td>
+          </tr>
+          ${
+            hasDiscount
+              ? `
+          <tr>
+            <td style="border: none; padding: 3.5px 4px; width: 55%; font-weight: 400; text-align: left; color: #475569;">
+              Discount
+            </td>
+            <td style="border: none; padding: 3.5px 4px; width: 45%; font-weight: 500; text-align: right; color: #15803d;">
+              -₹${Number(inv.discount).toLocaleString('en-IN')}
+            </td>
+          </tr>
+          `
+              : ''
+          }
+          ${
+            advanceAmt > 0
+              ? `
+          <tr>
+            <td style="border: none; padding: 3.5px 4px; width: 55%; font-weight: 400; text-align: left; color: #475569;">
+              Advance Received (${inv.advanceMode || linkedBridal?.advanceAccount || linkedBridal?.advanceMode || inv.mode || 'Cash'})
+            </td>
+            <td style="border: none; padding: 3.5px 4px; width: 45%; font-weight: 500; text-align: right; color: #111827;">
+              ₹${advanceAmt.toLocaleString('en-IN')}
+            </td>
+          </tr>
+          `
+              : ''
+          }
+          ${
+            paymentPaid > 0 && paymentPaid !== totalAmt
+              ? `
+          <tr>
+            <td style="border: none; padding: 4px 4px; font-weight: 400; text-align: left; color: #475569;">
+              Paid Amount
+            </td>
+            <td style="border: none; padding: 4px 4px; font-weight: 500; text-align: right; color: #111827;">
+              ₹${paymentPaid.toLocaleString('en-IN')}
+            </td>
+          </tr>
+          `
+              : ''
+          }
+          ${
+            advanceAmt === 0 && paymentPaid >= totalAmt
+              ? `
+          <tr>
+            <td style="border: none; padding: 4px 4px; font-weight: 400; text-align: left; color: #475569;">
+              Paid (${inv.mode || 'Cash'})
+            </td>
+            <td style="border: none; padding: 4px 4px; font-weight: 500; text-align: right; color: #111827;">
+              ₹${paymentPaid.toLocaleString('en-IN')}
+            </td>
+          </tr>
+          `
+              : ''
+          }
+          <tr>
+            <td style="border: none; padding: 4.5px 4px 2px 4px; font-size: 13px; font-weight: 700; width: 55%; text-align: left; color: #111827;">
+              Balance Due
+            </td>
+            <td style="border: none; padding: 4.5px 4px 2px 4px; font-size: 13px; font-weight: 700; width: 45%; text-align: right; color: #111827;">
+              ₹${balanceDue.toLocaleString('en-IN')}
+            </td>
+          </tr>
+        </tbody>
+      </table>
 
-    <!-- Clean Minimal Footer -->
-    <div style="text-align: center; padding-top: 2px;">
-      <div style="font-size: 13.5px; font-weight: 600; color: #111827; margin-bottom: 3px; text-align: center;">
-        Thank you for choosing us! 🙏
-      </div>
-      <div style="font-size: 10.5px; color: #64748b; line-height: 1.4; max-width: 310px; margin: 0 auto; font-weight: 400;">
-        We truly value your trust and hope your experience was everything you imagined !!
+      <!-- Clean Minimal Footer -->
+      <div style="text-align: center; padding-top: 2px;">
+        <div style="font-size: 13.5px; font-weight: 600; color: #111827; margin-bottom: 3px; text-align: center;">
+          Thank you for choosing us! 🙏
+        </div>
+        <div style="font-size: 10.5px; color: #64748b; line-height: 1.4; max-width: 310px; margin: 0 auto; font-weight: 400;">
+          We truly value your trust and hope your experience was everything you imagined !!
+        </div>
       </div>
     </div>
   `;
@@ -274,7 +282,7 @@ export async function generateInvoicePDFBlob(
   salonData?: SalonData,
   formatType: 'thermal' | 'a4' = 'thermal'
 ): Promise<{ pdf: jsPDF; filename: string }> {
-  const container = buildInvoiceReceiptHtml(inv, salonData);
+  const container = buildInvoiceReceiptHtml(inv, salonData, formatType);
   document.body.appendChild(container);
 
   try {
@@ -291,7 +299,7 @@ export async function generateInvoicePDFBlob(
       scale: scaleFactor,
       useCORS: true,
       logging: false,
-      backgroundColor: '#ffffff',
+      backgroundColor: formatType === 'a4' ? '#ffffff' : '#f1f5f9',
       imageTimeout: 15000,
     });
 
@@ -300,7 +308,7 @@ export async function generateInvoicePDFBlob(
 
     let pdf: jsPDF;
     if (formatType === 'a4') {
-      // Standard A4 page with the beautiful card centered with elegant margins
+      // Standard A4 page with the clean round-cut white card centered inside soft frame
       pdf = new jsPDF({
         orientation: 'portrait',
         unit: 'mm',
@@ -308,8 +316,8 @@ export async function generateInvoicePDFBlob(
       });
       const pdfWidth = pdf.internal.pageSize.getWidth(); // 210mm
       const pdfHeight = pdf.internal.pageSize.getHeight(); // 297mm
-      
-      const cardWidthOnA4 = 132;
+
+      const cardWidthOnA4 = 136;
       const cardHeightOnA4 = (canvas.height * cardWidthOnA4) / canvas.width;
       const posX = (pdfWidth - cardWidthOnA4) / 2;
       const posY = Math.max(14, (pdfHeight - cardHeightOnA4) / 2.6);
@@ -317,13 +325,12 @@ export async function generateInvoicePDFBlob(
       pdf.addImage(imgData, 'PNG', posX, posY, cardWidthOnA4, cardHeightOnA4, undefined, 'FAST');
     } else {
       // 📱 Mobile Screen Fit Format:
-      // Exact 82mm width matches smartphone viewport proportions edge-to-edge!
-      // No horizontal scroll, no tiny fonts, no wide empty margins on WhatsApp / mobile viewers.
+      // Exact 82mm width with full-bleed soft #f1f5f9 outer frame highlighting the 20px round-cut white card!
       const receiptWidthMm = 82;
-      const margin = 0.5; // Minimal 0.5mm edge margin for 100% full screen utilization
-      const contentWidthMm = receiptWidthMm - margin * 2;
+      const margin = 0;
+      const contentWidthMm = receiptWidthMm;
       const contentHeightMm = (canvas.height * contentWidthMm) / canvas.width;
-      const receiptHeightMm = contentHeightMm + margin * 2;
+      const receiptHeightMm = contentHeightMm;
 
       pdf = new jsPDF({
         orientation: 'portrait',
@@ -331,6 +338,8 @@ export async function generateInvoicePDFBlob(
         format: [receiptWidthMm, receiptHeightMm],
       });
 
+      pdf.setFillColor(241, 245, 249);
+      pdf.rect(0, 0, receiptWidthMm, receiptHeightMm, 'F');
       pdf.addImage(imgData, 'PNG', margin, margin, contentWidthMm, contentHeightMm, undefined, 'FAST');
     }
 

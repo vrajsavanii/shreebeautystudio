@@ -48,21 +48,25 @@ export async function generateInvoiceReceiptPdf(inv: Invoice, salonData?: SalonD
 
   try {
     const page = await browser.newPage();
-    await page.setViewport({ width: 400, height: 800, deviceScaleFactor: 2 });
+    await page.setViewport({ width: 440, height: 800, deviceScaleFactor: 2 });
     await page.emulateMediaType('screen');
 
     const html = buildReceiptHtml(inv, salonData);
     await page.setContent(html, { waitUntil: 'load' });
     await page.evaluateHandle('document.fonts.ready');
 
-    const contentHeight = await page.evaluate(() => {
-      const el = document.getElementById('receipt-container') || document.body;
-      return Math.ceil(el.getBoundingClientRect().height);
+    const dims = await page.evaluate(() => {
+      const el = document.getElementById('receipt-page-wrapper') || document.body;
+      const rect = el.getBoundingClientRect();
+      return {
+        width: Math.ceil(rect.width) || 440,
+        height: Math.ceil(rect.height),
+      };
     });
 
     const pdfBuffer = await page.pdf({
-      width: '400px',
-      height: `${contentHeight}px`,
+      width: `${dims.width}px`,
+      height: `${dims.height}px`,
       printBackground: true,
       margin: { top: '0px', right: '0px', bottom: '0px', left: '0px' },
       pageRanges: '1',

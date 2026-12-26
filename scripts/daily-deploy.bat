@@ -1,2 +1,2 @@
 @echo off
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\Users\vrajs\Desktop\Personal\Tech\Shree\scripts\daily-deploy.ps1"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "%~dp0daily-deploy.ps1"
