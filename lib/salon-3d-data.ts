@@ -660,8 +660,8 @@ export const SALON_ZONES: SalonZone[] = [
   },
   {
     id: 'nail_waiting',
-    label: 'Lounge, Nails & Awards',
-    shortLabel: 'Lounge & Nails',
+    label: 'Lounge & Awards',
+    shortLabel: 'Lounge',
     subtitle: '3-Seater Teal Sofa, Velvet Poufs, 25+ Yr Diplomas & Jeannot Tower',
     description:
       'Relax on our plush three-seater petrol-teal sofa and terracotta, mustard, and teal velvet poufs over an emerald-veined marble rug beneath framed beauty diplomas, trophy, and Lord Ganesha shelf beside the illuminated Jeannot Ceuticals Barcelona tower.',
