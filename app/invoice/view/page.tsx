@@ -335,30 +335,34 @@ function InvoiceViewerContent() {
           <table className="receipt-summary-table" style={{ width: '100%', borderCollapse: 'collapse', borderTop: '1px solid #334155', fontSize: 12.5, marginTop: 2, marginBottom: 14 }}>
             <tbody>
               <tr>
-                <td style={{ padding: '6px 4px 3px 4px', fontWeight: 700, color: '#111827' }}>Grand Total</td>
-                <td style={{ padding: '6px 4px 3px 4px', fontWeight: 700, textAlign: 'right', fontSize: 13.5, color: '#111827' }}>
+                <td style={{ padding: '6px 6px 3px 4px', fontWeight: 700, textAlign: 'right', color: '#111827' }}>Total</td>
+                <td style={{ padding: '6px 0 3px 0', width: 12, textAlign: 'center', fontWeight: 700, color: '#111827' }}>:</td>
+                <td style={{ padding: '6px 4px 3px 4px', fontWeight: 700, width: 84, whiteSpace: 'nowrap', textAlign: 'right', fontSize: 13.5, color: '#111827' }}>
                   ₹{totalAmt.toLocaleString('en-IN')}
                 </td>
               </tr>
               {advanceAmt > 0 && (
                 <tr>
-                  <td style={{ padding: '3.5px 4px', color: '#475569' }}>Advance Received ({invoice.advanceMode || invoice.mode || 'Cash'})</td>
-                  <td style={{ padding: '3.5px 4px', fontWeight: 500, textAlign: 'right', color: '#111827' }}>
+                  <td style={{ padding: '3.5px 6px 3.5px 4px', textAlign: 'right', color: '#475569' }}>Advance Received ({invoice.advanceMode || invoice.mode || 'Cash'})</td>
+                  <td style={{ padding: '3.5px 0', width: 12, textAlign: 'center', fontWeight: 500, color: '#475569' }}>:</td>
+                  <td style={{ padding: '3.5px 4px', fontWeight: 500, width: 84, whiteSpace: 'nowrap', textAlign: 'right', color: '#111827' }}>
                     ₹{advanceAmt.toLocaleString('en-IN')}
                   </td>
                 </tr>
               )}
               {paymentPaid > 0 && (
                 <tr>
-                  <td style={{ padding: '3.5px 4px', color: '#475569' }}>Amount Paid</td>
-                  <td style={{ padding: '3.5px 4px', fontWeight: 500, textAlign: 'right', color: '#111827' }}>
+                  <td style={{ padding: '3.5px 6px 3.5px 4px', textAlign: 'right', color: '#475569' }}>Amount Paid</td>
+                  <td style={{ padding: '3.5px 0', width: 12, textAlign: 'center', fontWeight: 500, color: '#475569' }}>:</td>
+                  <td style={{ padding: '3.5px 4px', fontWeight: 500, width: 84, whiteSpace: 'nowrap', textAlign: 'right', color: '#111827' }}>
                     ₹{paymentPaid.toLocaleString('en-IN')}
                   </td>
                 </tr>
               )}
               <tr>
-                <td style={{ padding: '5px 4px 2px 4px', fontWeight: 700, fontSize: 13.5, color: '#111827' }}>Balance Due</td>
-                <td style={{ padding: '5px 4px 2px 4px', fontWeight: 700, textAlign: 'right', fontSize: 13.5, color: '#111827' }}>
+                <td style={{ padding: '5px 6px 2px 4px', fontWeight: 700, textAlign: 'right', fontSize: 13.5, color: '#111827' }}>Balance Due</td>
+                <td style={{ padding: '5px 0 2px 0', width: 12, textAlign: 'center', fontWeight: 700, fontSize: 13.5, color: '#111827' }}>:</td>
+                <td style={{ padding: '5px 4px 2px 4px', fontWeight: 700, width: 84, whiteSpace: 'nowrap', textAlign: 'right', fontSize: 13.5, color: '#111827' }}>
                   ₹{balanceDue.toLocaleString('en-IN')}
                 </td>
               </tr>

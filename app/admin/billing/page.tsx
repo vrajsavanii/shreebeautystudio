@@ -3035,26 +3035,30 @@ function BillingContent() {
           </table>
 
           {/* Totals Summary */}
-          <table style={{ width: '100%', borderCollapse: 'collapse', borderTop: '1px solid #334155', marginBottom: 16 }}>
+          <table className="receipt-summary-table" style={{ width: '100%', borderCollapse: 'collapse', borderTop: '1px solid #334155', marginBottom: 16 }}>
             <tbody>
               <tr>
-                <td style={{ padding: '6px 4px 3px 4px', fontSize: 13, fontWeight: 700, verticalAlign: 'middle', color: '#111827' }}>Grand Total</td>
-                <td style={{ padding: '6px 4px 3px 4px', fontSize: 13.5, fontWeight: 700, textAlign: 'right', verticalAlign: 'middle', color: '#111827' }}>₹{Number(printInv.total || 0).toLocaleString('en-IN')}</td>
+                <td style={{ padding: '6px 5px 3px 4px', fontSize: 13, fontWeight: 700, textAlign: 'right', verticalAlign: 'middle', color: '#111827' }}>Total</td>
+                <td style={{ padding: '6px 0 3px 0', width: 10, fontSize: 13, fontWeight: 700, textAlign: 'center', verticalAlign: 'middle', color: '#111827' }}>:</td>
+                <td style={{ padding: '6px 4px 3px 4px', fontSize: 13.5, fontWeight: 700, width: 74, whiteSpace: 'nowrap', textAlign: 'right', verticalAlign: 'middle', color: '#111827' }}>₹{Number(printInv.total || 0).toLocaleString('en-IN')}</td>
               </tr>
               {Number(printInv.advance || 0) > 0 && (
                 <tr>
-                  <td style={{ padding: '3.5px 4px', fontSize: 12.5, color: '#475569', verticalAlign: 'middle' }}>Advance Received ({printInv.advanceMode || printInv.mode || 'Cash'})</td>
-                  <td style={{ padding: '3.5px 4px', fontSize: 12.5, fontWeight: 500, textAlign: 'right', verticalAlign: 'middle', color: '#111827' }}>₹{Number(printInv.advance).toLocaleString('en-IN')}</td>
+                  <td style={{ padding: '3.5px 5px 3.5px 4px', fontSize: 12.5, textAlign: 'right', color: '#475569', verticalAlign: 'middle' }}>Advance Received ({printInv.advanceMode || printInv.mode || 'Cash'})</td>
+                  <td style={{ padding: '3.5px 0', width: 10, fontSize: 12.5, fontWeight: 500, textAlign: 'center', color: '#475569', verticalAlign: 'middle' }}>:</td>
+                  <td style={{ padding: '3.5px 4px', fontSize: 12.5, fontWeight: 500, width: 74, whiteSpace: 'nowrap', textAlign: 'right', verticalAlign: 'middle', color: '#111827' }}>₹{Number(printInv.advance).toLocaleString('en-IN')}</td>
                 </tr>
               )}
               <tr>
-                <td style={{ padding: '3.5px 4px', fontSize: 12.5, color: '#475569', verticalAlign: 'middle' }}>{Number(printInv.balance || 0) > 0 ? 'Received / Paid' : 'Payment'}</td>
-                <td style={{ padding: '3.5px 4px', fontSize: 12.5, fontWeight: 500, textAlign: 'right', verticalAlign: 'middle', color: '#111827' }}>₹{(Number(printInv.paid || 0) > 0 ? Number(printInv.paid) : Number(printInv.total || 0) - Number(printInv.advance || 0)).toLocaleString('en-IN')}</td>
+                <td style={{ padding: '3.5px 5px 3.5px 4px', fontSize: 12.5, textAlign: 'right', color: '#475569', verticalAlign: 'middle' }}>{Number(printInv.balance || 0) > 0 ? 'Received / Paid' : 'Payment'}</td>
+                <td style={{ padding: '3.5px 0', width: 10, fontSize: 12.5, fontWeight: 500, textAlign: 'center', color: '#475569', verticalAlign: 'middle' }}>:</td>
+                <td style={{ padding: '3.5px 4px', fontSize: 12.5, fontWeight: 500, width: 74, whiteSpace: 'nowrap', textAlign: 'right', verticalAlign: 'middle', color: '#111827' }}>₹{(Number(printInv.paid || 0) > 0 ? Number(printInv.paid) : Number(printInv.total || 0) - Number(printInv.advance || 0)).toLocaleString('en-IN')}</td>
               </tr>
               {Number(printInv.balance || 0) > 0 && (
                 <tr>
-                  <td style={{ padding: '5px 4px 2px 4px', fontSize: 13, fontWeight: 700, color: '#111827', verticalAlign: 'middle' }}>Balance Due</td>
-                  <td style={{ padding: '5px 4px 2px 4px', fontSize: 13, fontWeight: 700, textAlign: 'right', color: '#111827', verticalAlign: 'middle' }}>₹{Number(printInv.balance).toLocaleString('en-IN')}</td>
+                  <td style={{ padding: '5px 5px 2px 4px', fontSize: 13, fontWeight: 700, textAlign: 'right', color: '#111827', verticalAlign: 'middle' }}>Balance Due</td>
+                  <td style={{ padding: '5px 0 2px 0', width: 10, fontSize: 13, fontWeight: 700, textAlign: 'center', color: '#111827', verticalAlign: 'middle' }}>:</td>
+                  <td style={{ padding: '5px 4px 2px 4px', fontSize: 13, fontWeight: 700, width: 74, whiteSpace: 'nowrap', textAlign: 'right', color: '#111827', verticalAlign: 'middle' }}>₹{Number(printInv.balance).toLocaleString('en-IN')}</td>
                 </tr>
               )}
             </tbody>

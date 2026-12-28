@@ -877,13 +877,25 @@ Have a wonderful day! 🙏✨`;
                   <td
                     style={{
                       border: 'none',
-                      padding: '5px 4px 3px 4px',
+                      padding: '5px 6px 3px 4px',
                       fontWeight: 700,
-                      width: '55%',
+                      textAlign: 'right',
                       color: '#111827',
                     }}
                   >
-                    Grand Total
+                    Total
+                  </td>
+                  <td
+                    style={{
+                      border: 'none',
+                      padding: '5px 0 3px 0',
+                      width: 12,
+                      textAlign: 'center',
+                      fontWeight: 700,
+                      color: '#111827',
+                    }}
+                  >
+                    :
                   </td>
                   <td
                     style={{
@@ -891,7 +903,8 @@ Have a wonderful day! 🙏✨`;
                       padding: '5px 4px 3px 4px',
                       textAlign: 'right',
                       fontWeight: 700,
-                      width: '45%',
+                      width: 84,
+                      whiteSpace: 'nowrap',
                       color: '#111827',
                     }}
                   >
@@ -903,8 +916,8 @@ Have a wonderful day! 🙏✨`;
                     <td
                       style={{
                         border: 'none',
-                        padding: '3.5px 4px',
-                        width: '55%',
+                        padding: '3.5px 6px 3.5px 4px',
+                        textAlign: 'right',
                         color: '#475569',
                       }}
                     >
@@ -913,10 +926,23 @@ Have a wonderful day! 🙏✨`;
                     <td
                       style={{
                         border: 'none',
+                        padding: '3.5px 0',
+                        width: 12,
+                        textAlign: 'center',
+                        fontWeight: 500,
+                        color: '#475569',
+                      }}
+                    >
+                      :
+                    </td>
+                    <td
+                      style={{
+                        border: 'none',
                         padding: '3.5px 4px',
                         textAlign: 'right',
                         fontWeight: 500,
-                        width: '45%',
+                        width: 84,
+                        whiteSpace: 'nowrap',
                         color: '#05424A',
                       }}
                     >
@@ -929,8 +955,8 @@ Have a wonderful day! 🙏✨`;
                     <td
                       style={{
                         border: 'none',
-                        padding: '3.5px 4px',
-                        width: '55%',
+                        padding: '3.5px 6px 3.5px 4px',
+                        textAlign: 'right',
                         color: '#475569',
                       }}
                     >
@@ -939,10 +965,23 @@ Have a wonderful day! 🙏✨`;
                     <td
                       style={{
                         border: 'none',
+                        padding: '3.5px 0',
+                        width: 12,
+                        textAlign: 'center',
+                        fontWeight: 500,
+                        color: '#475569',
+                      }}
+                    >
+                      :
+                    </td>
+                    <td
+                      style={{
+                        border: 'none',
                         padding: '3.5px 4px',
                         textAlign: 'right',
                         fontWeight: 500,
-                        width: '45%',
+                        width: 84,
+                        whiteSpace: 'nowrap',
                         color: '#111827',
                       }}
                     >
@@ -954,10 +993,10 @@ Have a wonderful day! 🙏✨`;
                   <td
                     style={{
                       border: 'none',
-                      padding: '4.5px 4px 2px 4px',
+                      padding: '4.5px 6px 2px 4px',
                       fontWeight: 700,
                       fontSize: 13,
-                      width: '55%',
+                      textAlign: 'right',
                       color: '#111827',
                     }}
                   >
@@ -966,11 +1005,25 @@ Have a wonderful day! 🙏✨`;
                   <td
                     style={{
                       border: 'none',
+                      padding: '4.5px 0 2px 0',
+                      width: 12,
+                      textAlign: 'center',
+                      fontWeight: 700,
+                      fontSize: 13,
+                      color: '#111827',
+                    }}
+                  >
+                    :
+                  </td>
+                  <td
+                    style={{
+                      border: 'none',
                       padding: '4.5px 4px 2px 4px',
                       textAlign: 'right',
                       fontWeight: 700,
                       fontSize: 13,
-                      width: '45%',
+                      width: 84,
+                      whiteSpace: 'nowrap',
                       color: '#111827',
                     }}
                   >

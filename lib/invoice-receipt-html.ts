@@ -283,15 +283,25 @@ export function buildReceiptHtml(
 
   .summary-table .sum-label {
     background: transparent;
-    text-align: left;
+    text-align: right;
+    padding-right: 6px;
     color: #475569;
-    width: 55%;
+  }
+
+  .summary-table .sum-colon {
+    width: 12px;
+    text-align: center;
+    padding-left: 0;
+    padding-right: 0;
+    color: #475569;
+    font-weight: 500;
   }
 
   .summary-table .sum-value {
     text-align: right;
     font-weight: 500;
-    width: 45%;
+    width: 84px;
+    white-space: nowrap;
   }
 
   .summary-table tr.sum-due td {
@@ -431,23 +441,27 @@ export function buildReceiptHtml(
       <!-- 7. Summary table (Clean Sadu & Simple rows) -->
       <table class="summary-table">
         <tr>
-          <td class="sum-label" style="font-weight: 700; color: #111827;">Grand Total</td>
+          <td class="sum-label" style="font-weight: 700; color: #111827;">Total</td>
+          <td class="sum-colon" style="font-weight: 700; color: #111827;">:</td>
           <td class="sum-value" style="font-weight: 700; color: #111827;">₹${totalAmt.toLocaleString('en-IN')}</td>
         </tr>
         ${discountAmt > 0 ? `
         <tr>
           <td class="sum-label">Discount</td>
+          <td class="sum-colon">:</td>
           <td class="sum-value" style="color: #15803d;">-₹${discountAmt.toLocaleString('en-IN')}</td>
         </tr>
         ` : ''}
         ${advanceAmt > 0 ? `
         <tr>
           <td class="sum-label">Advance Received (${inv.advanceMode || linkedBridal?.advanceAccount || linkedBridal?.advanceMode || inv.mode || 'Cash'})</td>
+          <td class="sum-colon">:</td>
           <td class="sum-value">₹${advanceAmt.toLocaleString('en-IN')}</td>
         </tr>
         ` : ''}
         <tr class="sum-due">
           <td class="sum-label" style="font-weight: 700; color: #111827;">Balance Due</td>
+          <td class="sum-colon" style="font-weight: 700; color: #111827;">:</td>
           <td class="sum-value">₹${balanceDue.toLocaleString('en-IN')}</td>
         </tr>
       </table>

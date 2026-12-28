@@ -180,14 +180,17 @@ function buildInvoiceReceiptHtml(
         </tbody>
       </table>
 
-      <!-- Clean Minimal Summary Block (Matching exact Modal Preview layout) -->
+      <!-- Clean Minimal Summary Block (Matching exact Modal Preview layout, aligned colon column beside amounts) -->
       <table class="receipt-summary-table" style="width: 100%; border-collapse: collapse; margin-top: 2px; margin-bottom: 10px; border: none; border-top: 1px solid #334155; font-size: 12.5px;">
         <tbody>
           <tr>
-            <td style="border: none; padding: 5px 4px 3px 4px; font-size: 12.5px; font-weight: 700; width: 55%; text-align: left; color: #111827;">
-              Grand Total
+            <td style="border: none; padding: 5px 6px 3px 4px; font-size: 12.5px; font-weight: 700; text-align: right; color: #111827;">
+              Total
             </td>
-            <td style="border: none; padding: 5px 4px 3px 4px; font-size: 12.5px; font-weight: 700; width: 45%; text-align: right; color: #111827;">
+            <td style="border: none; padding: 5px 0 3px 0; width: 12px; font-size: 12.5px; font-weight: 700; text-align: center; color: #111827;">
+              :
+            </td>
+            <td style="border: none; padding: 5px 4px 3px 4px; font-size: 12.5px; font-weight: 700; width: 84px; white-space: nowrap; text-align: right; color: #111827;">
               ₹${totalAmt.toLocaleString('en-IN')}
             </td>
           </tr>
@@ -195,10 +198,13 @@ function buildInvoiceReceiptHtml(
             hasDiscount
               ? `
           <tr>
-            <td style="border: none; padding: 3.5px 4px; width: 55%; font-weight: 400; text-align: left; color: #475569;">
+            <td style="border: none; padding: 3.5px 6px 3.5px 4px; font-weight: 400; text-align: right; color: #475569;">
               Discount
             </td>
-            <td style="border: none; padding: 3.5px 4px; width: 45%; font-weight: 500; text-align: right; color: #15803d;">
+            <td style="border: none; padding: 3.5px 0; width: 12px; font-weight: 500; text-align: center; color: #475569;">
+              :
+            </td>
+            <td style="border: none; padding: 3.5px 4px; width: 84px; white-space: nowrap; font-weight: 500; text-align: right; color: #15803d;">
               -₹${Number(inv.discount).toLocaleString('en-IN')}
             </td>
           </tr>
@@ -209,10 +215,13 @@ function buildInvoiceReceiptHtml(
             advanceAmt > 0
               ? `
           <tr>
-            <td style="border: none; padding: 3.5px 4px; width: 55%; font-weight: 400; text-align: left; color: #475569;">
+            <td style="border: none; padding: 3.5px 6px 3.5px 4px; font-weight: 400; text-align: right; color: #475569;">
               Advance Received (${inv.advanceMode || linkedBridal?.advanceAccount || linkedBridal?.advanceMode || inv.mode || 'Cash'})
             </td>
-            <td style="border: none; padding: 3.5px 4px; width: 45%; font-weight: 500; text-align: right; color: #111827;">
+            <td style="border: none; padding: 3.5px 0; width: 12px; font-weight: 500; text-align: center; color: #475569;">
+              :
+            </td>
+            <td style="border: none; padding: 3.5px 4px; width: 84px; white-space: nowrap; font-weight: 500; text-align: right; color: #111827;">
               ₹${advanceAmt.toLocaleString('en-IN')}
             </td>
           </tr>
@@ -223,10 +232,13 @@ function buildInvoiceReceiptHtml(
             paymentPaid > 0 && paymentPaid !== totalAmt
               ? `
           <tr>
-            <td style="border: none; padding: 4px 4px; font-weight: 400; text-align: left; color: #475569;">
+            <td style="border: none; padding: 4px 6px 4px 4px; font-weight: 400; text-align: right; color: #475569;">
               Paid Amount
             </td>
-            <td style="border: none; padding: 4px 4px; font-weight: 500; text-align: right; color: #111827;">
+            <td style="border: none; padding: 4px 0; width: 12px; font-weight: 500; text-align: center; color: #475569;">
+              :
+            </td>
+            <td style="border: none; padding: 4px 4px; width: 84px; white-space: nowrap; font-weight: 500; text-align: right; color: #111827;">
               ₹${paymentPaid.toLocaleString('en-IN')}
             </td>
           </tr>
@@ -237,10 +249,13 @@ function buildInvoiceReceiptHtml(
             advanceAmt === 0 && paymentPaid >= totalAmt
               ? `
           <tr>
-            <td style="border: none; padding: 4px 4px; font-weight: 400; text-align: left; color: #475569;">
+            <td style="border: none; padding: 4px 6px 4px 4px; font-weight: 400; text-align: right; color: #475569;">
               Paid (${inv.mode || 'Cash'})
             </td>
-            <td style="border: none; padding: 4px 4px; font-weight: 500; text-align: right; color: #111827;">
+            <td style="border: none; padding: 4px 0; width: 12px; font-weight: 500; text-align: center; color: #475569;">
+              :
+            </td>
+            <td style="border: none; padding: 4px 4px; width: 84px; white-space: nowrap; font-weight: 500; text-align: right; color: #111827;">
               ₹${paymentPaid.toLocaleString('en-IN')}
             </td>
           </tr>
@@ -248,10 +263,13 @@ function buildInvoiceReceiptHtml(
               : ''
           }
           <tr>
-            <td style="border: none; padding: 4.5px 4px 2px 4px; font-size: 13px; font-weight: 700; width: 55%; text-align: left; color: #111827;">
+            <td style="border: none; padding: 4.5px 6px 2px 4px; font-size: 13px; font-weight: 700; text-align: right; color: #111827;">
               Balance Due
             </td>
-            <td style="border: none; padding: 4.5px 4px 2px 4px; font-size: 13px; font-weight: 700; width: 45%; text-align: right; color: #111827;">
+            <td style="border: none; padding: 4.5px 0 2px 0; width: 12px; font-size: 13px; font-weight: 700; text-align: center; color: #111827;">
+              :
+            </td>
+            <td style="border: none; padding: 4.5px 4px 2px 4px; font-size: 13px; font-weight: 700; width: 84px; white-space: nowrap; text-align: right; color: #111827;">
               ₹${balanceDue.toLocaleString('en-IN')}
             </td>
           </tr>
