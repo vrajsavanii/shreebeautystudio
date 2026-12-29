@@ -16,10 +16,12 @@ import Modal from '@/components/ui/Modal';
 import StatCard from '@/components/ui/StatCard';
 import { useToast } from '@/components/ui/Toast';
 import { staggerContainer, fadeSlideUp } from '@/variants';
-import Link from 'next/link';
+import SuppliersView from '@/app/admin/suppliers/SuppliersView';
 import CameraBarcodeScanner from '@/components/barcode/CameraBarcodeScanner';
 import { matchBillItemToInventory, addAliasToInventoryItem } from '@/lib/bill-product-matcher';
 import { getPaymentOptions, getDefaultPaymentOption } from '@/lib/payments';
+import { computePurchaseAccounting } from '@/lib/purchase-accounting';
+import { matchSupplierFromBill, normalizeSupplierName, isOwnSalonSupplierName } from '@/lib/supplier-matcher';
 
 // Client-side image compression for fast bill upload
 const compressImage = (file: File): Promise<string> => {
@@ -143,6 +145,7 @@ export default function PurchasesPage() {
   }, []);
 
   const [activeTab, setActiveTab] = useState<PurchaseTab>('all');
+  const [showSuppliersDirectory, setShowSuppliersDirectory] = useState(false);
   const [search, setSearch] = useState('');
   const [modalOpen, setModalOpen] = useState(false);
   const [quickSupplierModal, setQuickSupplierModal] = useState(false);
@@ -251,7 +254,23 @@ export default function PurchasesPage() {
 
   // Form State
   const [supplierId, setSupplierId] = useState('');
+  const [supplierInput, setSupplierInput] = useState('');
+  const [supplierDropdownOpen, setSupplierDropdownOpen] = useState(false);
+  const [supplierSearchMode, setSupplierSearchMode] = useState(false);
+  const [billSupplierName, setBillSupplierName] = useState('');
+  const supplierComboRef = useRef<HTMLDivElement | null>(null);
   const [date, setDate] = useState(todayISO());
+
+  useEffect(() => {
+    const handleOutside = (e: MouseEvent) => {
+      if (supplierComboRef.current && !supplierComboRef.current.contains(e.target as Node)) {
+        setSupplierDropdownOpen(false);
+        setSupplierSearchMode(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutside);
+    return () => document.removeEventListener('mousedown', handleOutside);
+  }, []);
   const [supplierInvoice, setSupplierInvoice] = useState('');
   const [dueDate, setDueDate] = useState('');
   const [lines, setLines] = useState<PurchaseLine[]>([EMPTY_LINE(defaultGst)]);
@@ -332,6 +351,10 @@ export default function PurchasesPage() {
 
       const bill = result.data;
       bill.image = base64; // Retain photo on parsed bill
+      if (isOwnSalonSupplierName(bill.supplier, data?.settings?.salon)) {
+        bill.supplier = '';
+      }
+      setBillSupplierName(bill.supplier || '');
       setPendingBillData(bill);
 
       const existingInv = data?.inventory || [];
@@ -382,7 +405,7 @@ export default function PurchasesPage() {
         setBillMatchingModalOpen(true);
       } else {
         // All items matched exactly or via remembered aliases!
-        applyMappedBillToOrder(bill, reviewList, existingInv);
+        applyMappedBillToOrder(bill, reviewList, existingInv, bill.supplier || '');
         toast(`✓ Bill scanned! All ${bill.lines?.length || 0} products matched instantly from aliases/inventory.`, 'success');
       }
     } catch (err: any) {
@@ -441,13 +464,14 @@ export default function PurchasesPage() {
 
     toast('✓ Product mappings & aliases saved! Future bills will auto-match.', 'success');
     setBillMatchingModalOpen(false);
-    applyMappedBillToOrder(pendingBillData, billReviewItems, currentInv);
+    applyMappedBillToOrder(pendingBillData, billReviewItems, currentInv, billSupplierName);
   };
 
   const applyMappedBillToOrder = (
     bill: any,
     mappings: typeof billReviewItems,
-    latestInventory: InventoryItem[]
+    latestInventory: InventoryItem[],
+    overrideSupplierName?: string
   ) => {
     if (!bill) return;
 
@@ -456,35 +480,57 @@ export default function PurchasesPage() {
       setBillImage(bill.image);
     }
 
-    // 1. Match or create Supplier
-    const existingSuppliers = data?.suppliers || [];
+    // 1. Match or auto-create Supplier (read latest store list to avoid stale closures)
+    const rawSuppName = (overrideSupplierName !== undefined ? overrideSupplierName : bill.supplier || '').trim();
+    const latestSuppliers = useSalonStore.getState().data?.suppliers || [];
+    const salonName = useSalonStore.getState().data?.settings?.salon;
     let sId = '';
-    if (bill.supplier) {
-      const cleanSupp = bill.supplier.trim().toLowerCase();
-      const matched = existingSuppliers.find(
-        (s) => s.name.toLowerCase().includes(cleanSupp) || cleanSupp.includes(s.name.toLowerCase())
+    let resolvedSuppName = '';
+
+    if (rawSuppName && !isOwnSalonSupplierName(rawSuppName, salonName)) {
+      const matched = matchSupplierFromBill(
+        { name: rawSuppName, gstin: bill.supplierGstin },
+        latestSuppliers,
+        salonName
       );
       if (matched) {
         sId = matched.id;
+        resolvedSuppName = matched.name;
       } else {
         const newS: Supplier = {
           id: uid(),
-          name: bill.supplier.trim(),
-          gstin: bill.supplierGstin || '',
-          city: bill.supplierCity || 'Surat',
-          mobile: bill.supplierPhone || '',
+          name: rawSuppName,
+          gstin: (bill.supplierGstin || '').trim().toUpperCase(),
+          city: (bill.supplierCity || '').trim() || 'Surat',
+          mobile: (bill.supplierPhone || '').trim(),
           contact: '',
           opening: 0,
         };
-        updateData((prev) => ({
-          ...prev,
-          suppliers: [...(prev.suppliers || []), newS],
-        }));
+        updateData((prev) => {
+          const already = matchSupplierFromBill(
+            { name: rawSuppName, gstin: bill.supplierGstin },
+            prev.suppliers || [],
+            prev.settings?.salon
+          );
+          if (already) return prev;
+          return {
+            ...prev,
+            suppliers: [newS, ...(prev.suppliers || [])],
+          };
+        });
+        scheduleSave();
         sId = newS.id;
+        resolvedSuppName = newS.name;
+        toast(`✨ New supplier "${newS.name}" auto-added & selected!`, 'success');
       }
+    } else {
+      toast('Supplier name not detected on bill — enter or select Supplier (new names auto-add!).', 'info');
     }
 
     setSupplierId(sId);
+    setSupplierInput(resolvedSuppName);
+    setSupplierSearchMode(false);
+    setSupplierDropdownOpen(false);
     setSupplierInvoice(bill.supplierInvoice || '');
 
     if (bill.date) {
@@ -543,33 +589,46 @@ export default function PurchasesPage() {
   const suppliers = data?.suppliers || [];
   const purchases = data?.purchases || [];
   const inventory = data?.inventory || [];
+  const vouchers = data?.vouchers || [];
 
-  // KPIs & Counts
-  const kpis = useMemo(() => {
-    const total = purchases.reduce((acc, p) => acc + Number(p.total || 0), 0);
-    const paid = purchases.reduce((acc, p) => acc + Number(p.paid || 0), 0);
-    const due = purchases.reduce((acc, p) => acc + Number(p.balance || 0), 0);
-    const duesCount = purchases.filter((p) => Number(p.balance || 0) > 0).length;
-    const settledCount = purchases.filter((p) => Number(p.balance || 0) <= 0).length;
-    return { total, paid, due, count: purchases.length, duesCount, settledCount };
-  }, [purchases]);
+  const accounting = useMemo(
+    () => computePurchaseAccounting(purchases, suppliers, vouchers),
+    [purchases, suppliers, vouchers]
+  );
+
+  // KPIs & Counts (including Opening Balance & FIFO Payment-Out Vouchers)
+  const kpis = useMemo(() => ({
+    total: accounting.totalPurchases,
+    paid: accounting.totalPaid,
+    due: accounting.totalDue,
+    count: purchases.length,
+    duesCount: accounting.duesCount,
+    settledCount: accounting.settledCount,
+  }), [accounting, purchases.length]);
 
   const filtered = useMemo(() => {
     const q = search.toLowerCase();
-    return purchases.filter((p) => {
-      const matchesSearch =
-        !q ||
-        p.no.toLowerCase().includes(q) ||
-        p.supplier.toLowerCase().includes(q) ||
-        (p.supplierInvoice && p.supplierInvoice.toLowerCase().includes(q));
+    return purchases
+      .filter((p) => {
+        const matchesSearch =
+          !q ||
+          p.no.toLowerCase().includes(q) ||
+          p.supplier.toLowerCase().includes(q) ||
+          (p.supplierInvoice && p.supplierInvoice.toLowerCase().includes(q));
 
-      if (!matchesSearch) return false;
+        if (!matchesSearch) return false;
 
-      if (activeTab === 'dues') return Number(p.balance || 0) > 0;
-      if (activeTab === 'settled') return Number(p.balance || 0) <= 0;
-      return true;
-    });
-  }, [purchases, search, activeTab]);
+        const effDue = accounting.byPurchaseId[p.id]?.effectiveDue ?? Number(p.balance || 0);
+        if (activeTab === 'dues') return effDue > 0;
+        if (activeTab === 'settled') return effDue <= 0;
+        return true;
+      })
+      .sort((a, b) => {
+        const dateCmp = (b.date || '').localeCompare(a.date || '');
+        if (dateCmp !== 0) return dateCmp;
+        return (b.no || '').localeCompare(a.no || '');
+      });
+  }, [purchases, search, activeTab, accounting]);
 
   // Totals calculations
   const calc = useMemo(() => {
@@ -721,7 +780,11 @@ export default function PurchasesPage() {
       return;
     }
     setEditPurchaseId(null);
-    setSupplierId(suppliers[0]?.id || '');
+    const firstSupp = suppliers[0];
+    setSupplierId(firstSupp?.id || '');
+    setSupplierInput(firstSupp?.name || '');
+    setSupplierSearchMode(false);
+    setSupplierDropdownOpen(false);
     setDate(todayISO());
     setSupplierInvoice('');
     setDueDate('');
@@ -736,7 +799,13 @@ export default function PurchasesPage() {
 
   const openEditPurchase = (p: Purchase) => {
     setEditPurchaseId(p.id);
-    setSupplierId(p.supplierId || suppliers.find((s) => s.name === p.supplier)?.id || suppliers[0]?.id || '');
+    const matchedSupp =
+      suppliers.find((s) => s.id === p.supplierId) ||
+      suppliers.find((s) => normalizeSupplierName(s.name) === normalizeSupplierName(p.supplier));
+    setSupplierId(matchedSupp?.id || '');
+    setSupplierInput(matchedSupp?.name || p.supplier || '');
+    setSupplierSearchMode(false);
+    setSupplierDropdownOpen(false);
     setDate(p.date || todayISO());
     setSupplierInvoice(p.supplierInvoice || '');
     setDueDate(p.dueDate || '');
@@ -787,30 +856,85 @@ export default function PurchasesPage() {
     setDeletePurchaseId(null);
   };
 
+  const upsertSupplierRecord = (
+    rawName: string,
+    extras?: Partial<Supplier>
+  ): { supplier: Supplier; created: boolean } => {
+    const trimmed = rawName.trim();
+    const latestSuppliers = useSalonStore.getState().data?.suppliers || [];
+    const existing = latestSuppliers.find(
+      (s) => normalizeSupplierName(s.name) === normalizeSupplierName(trimmed)
+    );
+    if (existing) {
+      return { supplier: existing, created: false };
+    }
+    const newSupplier: Supplier = {
+      id: uid(),
+      name: trimmed,
+      contact: (extras?.contact || '').trim(),
+      mobile: (extras?.mobile || '').trim(),
+      gstin: (extras?.gstin || '').trim().toUpperCase(),
+      city: (extras?.city || '').trim(),
+      opening: Number(extras?.opening || 0),
+    };
+    updateData((d) => {
+      const dup = (d.suppliers || []).find(
+        (s) => normalizeSupplierName(s.name) === normalizeSupplierName(trimmed)
+      );
+      if (dup) return d;
+      return {
+        ...d,
+        suppliers: [newSupplier, ...(d.suppliers || [])],
+      };
+    });
+    scheduleSave();
+    return { supplier: newSupplier, created: true };
+  };
+
+  const handleAutoAddSupplierFromInput = () => {
+    const typed = supplierInput.trim();
+    if (!typed) {
+      toast('Enter a supplier name first.', 'error');
+      return;
+    }
+    if (isOwnSalonSupplierName(typed, data?.settings?.salon)) {
+      toast('Please enter the vendor/distributor name, not your own salon name.', 'error');
+      return;
+    }
+    const { supplier, created } = upsertSupplierRecord(typed);
+    setSupplierId(supplier.id);
+    setSupplierInput(supplier.name);
+    setSupplierSearchMode(false);
+    setSupplierDropdownOpen(false);
+    toast(
+      created
+        ? `✨ Supplier "${supplier.name}" auto-added & selected!`
+        : `Selected existing supplier "${supplier.name}".`
+    );
+  };
+
   const handleSaveQuickSupplier = () => {
     if (!quickSupplierName.trim()) {
       toast('Supplier company name is required.', 'error');
       return;
     }
 
-    const newSupplier: Supplier = {
-      id: uid(),
-      name: quickSupplierName.trim(),
-      contact: quickSupplierContact.trim(),
-      mobile: quickSupplierMobile.trim(),
-      gstin: quickSupplierGstin.trim().toUpperCase(),
-      city: quickSupplierCity.trim(),
-      opening: 0,
-    };
+    const { supplier: savedSupplier, created } = upsertSupplierRecord(quickSupplierName, {
+      contact: quickSupplierContact,
+      mobile: quickSupplierMobile,
+      gstin: quickSupplierGstin,
+      city: quickSupplierCity,
+    });
 
-    updateData((d) => ({
-      ...d,
-      suppliers: [newSupplier, ...(d.suppliers || [])],
-    }));
-    scheduleSave();
-
-    setSupplierId(newSupplier.id);
-    toast(`Supplier "${newSupplier.name}" added and selected!`);
+    setSupplierId(savedSupplier.id);
+    setSupplierInput(savedSupplier.name);
+    setSupplierSearchMode(false);
+    setSupplierDropdownOpen(false);
+    toast(
+      created
+        ? `Supplier "${savedSupplier.name}" added and selected!`
+        : `Selected existing supplier "${savedSupplier.name}".`
+    );
     setQuickSupplierModal(false);
     setQuickSupplierName('');
     setQuickSupplierContact('');
@@ -825,11 +949,40 @@ export default function PurchasesPage() {
   };
 
   const handleSave = () => {
-    const supplier = suppliers.find((s) => s.id === supplierId);
-    if (!supplier) {
-      toast('Please add/select a supplier before saving the purchase.', 'error');
-      return;
+    const typedSupp = supplierInput.trim();
+    let supplier = suppliers.find(
+      (s) =>
+        s.id === supplierId &&
+        (!typedSupp || normalizeSupplierName(s.name) === normalizeSupplierName(typedSupp))
+    );
+    if (!supplier && typedSupp) {
+      supplier = suppliers.find(
+        (s) => normalizeSupplierName(s.name) === normalizeSupplierName(typedSupp)
+      );
     }
+
+    let newlyAutoCreatedSupplier: Supplier | null = null;
+    if (!supplier) {
+      if (!typedSupp) {
+        toast('Please enter or select a supplier before saving the purchase.', 'error');
+        return;
+      }
+      if (isOwnSalonSupplierName(typedSupp, data?.settings?.salon)) {
+        toast('Please enter the vendor/distributor name, not your own salon name.', 'error');
+        return;
+      }
+      newlyAutoCreatedSupplier = {
+        id: uid(),
+        name: typedSupp,
+        contact: '',
+        mobile: '',
+        gstin: '',
+        city: '',
+        opening: 0,
+      };
+      supplier = newlyAutoCreatedSupplier;
+    }
+    const activeSupplierId = supplier.id;
     const validLines = lines.filter((l) => l.name.trim() && Number(l.qty) > 0);
     if (validLines.length === 0) {
       toast('Add at least one product line with quantity.', 'error');
@@ -843,7 +996,7 @@ export default function PurchasesPage() {
       const updatedPur: Purchase = {
         ...existingPur,
         date,
-        supplierId,
+        supplierId: activeSupplierId,
         supplier: supplier.name,
         supplierInvoice,
         dueDate,
@@ -996,6 +1149,15 @@ export default function PurchasesPage() {
 
         return {
           ...d,
+          suppliers:
+            newlyAutoCreatedSupplier &&
+            !(d.suppliers || []).some(
+              (s) =>
+                s.id === newlyAutoCreatedSupplier!.id ||
+                normalizeSupplierName(s.name) === normalizeSupplierName(newlyAutoCreatedSupplier!.name)
+            )
+              ? [newlyAutoCreatedSupplier, ...(d.suppliers || [])]
+              : d.suppliers,
           inventory: updatedInventory,
           purchases,
           inventoryTx: [...remainingTx, ...newTxs],
@@ -1004,7 +1166,11 @@ export default function PurchasesPage() {
 
       scheduleSave();
       cloudSave().catch(() => {});
-      toast(`Purchase order ${existingPur.no} updated successfully!`);
+      toast(
+        newlyAutoCreatedSupplier
+          ? `Purchase ${existingPur.no} updated & supplier "${newlyAutoCreatedSupplier.name}" auto-added!`
+          : `Purchase order ${existingPur.no} updated successfully!`
+      );
       setEditPurchaseId(null);
       setModalOpen(false);
       return;
@@ -1015,7 +1181,7 @@ export default function PurchasesPage() {
       id: uid(),
       no: purNo,
       date,
-      supplierId,
+      supplierId: activeSupplierId,
       supplier: supplier.name,
       supplierInvoice,
       dueDate,
@@ -1154,6 +1320,15 @@ export default function PurchasesPage() {
 
       return {
         ...d,
+        suppliers:
+          newlyAutoCreatedSupplier &&
+          !(d.suppliers || []).some(
+            (s) =>
+              s.id === newlyAutoCreatedSupplier!.id ||
+              normalizeSupplierName(s.name) === normalizeSupplierName(newlyAutoCreatedSupplier!.name)
+          )
+            ? [newlyAutoCreatedSupplier, ...(d.suppliers || [])]
+            : d.suppliers,
         inventory: updatedInventory,
         inventoryTx: newTxs,
         purchases: [newPurchase, ...(d.purchases || [])],
@@ -1162,12 +1337,20 @@ export default function PurchasesPage() {
     });
 
     scheduleSave();
-    toast(`Purchase ${purNo} saved successfully!`);
+    toast(
+      newlyAutoCreatedSupplier
+        ? `Purchase ${purNo} saved & supplier "${newlyAutoCreatedSupplier.name}" auto-added!`
+        : `Purchase ${purNo} saved successfully!`
+    );
     setModalOpen(false);
   };
 
   return (
     <div>
+      {showSuppliersDirectory ? (
+        <SuppliersView onSwitchToPurchases={() => setShowSuppliersDirectory(false)} />
+      ) : (
+        <>
       {/* Top KPIs */}
       <motion.div className="stats-grid" variants={staggerContainer} initial="hidden" animate="visible">
         <StatCard label="Total Purchases" value={money(kpis.total)} icon={<ShoppingBag size={18} />} />
@@ -1241,9 +1424,13 @@ export default function PurchasesPage() {
           >
             <Upload size={14} /> 🧾 Upload / Scan Bill (AI Auto-Fill)
           </motion.button>
-          <Link href="/admin/suppliers" className="btn btn-ghost">
+          <button
+            type="button"
+            className="btn btn-ghost"
+            onClick={() => setShowSuppliersDirectory(true)}
+          >
             <Building2 size={14} /> Suppliers Directory ({suppliers.length})
-          </Link>
+          </button>
           <motion.button className="btn btn-primary" onClick={openNew} whileTap={{ scale: 0.97 }}>
             <Plus size={15} /> New Purchase Order
           </motion.button>
@@ -1380,20 +1567,65 @@ export default function PurchasesPage() {
                           )}
                         </td>
                         <td>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                            <span style={{ fontWeight: 700, color: 'var(--green)', fontSize: 12 }}>
-                              Paid: {money(p.paid)}
-                            </span>
-                          </div>
-                          {p.balance > 0 ? (
-                            <div style={{ color: 'var(--red)', fontWeight: 800, fontSize: 12 }}>
-                              Due: {money(p.balance)}
-                            </div>
-                          ) : (
-                            <span className="badge badge-green" style={{ fontSize: 10, padding: '1px 6px' }}>
-                              Fully Settled
-                            </span>
-                          )}
+                          {(() => {
+                            const acc = accounting.byPurchaseId[p.id];
+                            const effPaid = acc ? acc.effectivePaid : Number(p.paid || 0);
+                            const effDue = acc ? acc.effectiveDue : Number(p.balance || 0);
+                            const runningDue = acc ? acc.runningDue : effDue;
+                            const hasPrevCarry = runningDue > effDue;
+                            return (
+                              <>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                                  <span style={{ fontWeight: 700, color: 'var(--green)', fontSize: 12 }}>
+                                    Paid: {money(effPaid)}
+                                  </span>
+                                  {acc && acc.voucherPaid > 0 && (
+                                    <span
+                                      style={{
+                                        fontSize: 10,
+                                        color: '#05424A',
+                                        background: '#eef5f6',
+                                        padding: '1px 5px',
+                                        borderRadius: 4,
+                                        fontWeight: 600,
+                                      }}
+                                    >
+                                      Pay-Out
+                                    </span>
+                                  )}
+                                </div>
+                                {effDue > 0 ? (
+                                  <>
+                                    <div style={{ color: 'var(--red)', fontWeight: 800, fontSize: 12 }}>
+                                      Due: {money(effDue)}
+                                    </div>
+                                    {hasPrevCarry && (
+                                      <div
+                                        style={{
+                                          fontSize: 10.5,
+                                          fontWeight: 700,
+                                          color: '#05424A',
+                                          background: '#eef5f6',
+                                          border: '1px solid #c2d7da',
+                                          borderRadius: 5,
+                                          padding: '2px 6px',
+                                          display: 'inline-block',
+                                          marginTop: 3,
+                                        }}
+                                        title="Previous unpaid balance (Aagal ni Baki) + this bill running balance"
+                                      >
+                                        Net Due: {money(runningDue)}
+                                      </div>
+                                    )}
+                                  </>
+                                ) : (
+                                  <span className="badge badge-green" style={{ fontSize: 10, padding: '1px 6px', marginTop: 2 }}>
+                                    ✓ Fully Settled
+                                  </span>
+                                )}
+                              </>
+                            );
+                          })()}
                         </td>
                         <td>
                           <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
@@ -1553,78 +1785,6 @@ export default function PurchasesPage() {
         ))}
       </datalist>
 
-      {/* Quick Add Supplier Modal */}
-      <Modal
-        isOpen={quickSupplierModal}
-        onClose={() => setQuickSupplierModal(false)}
-        title="🏢 Add Supplier First"
-        footer={
-          <>
-            <button className="btn btn-ghost" onClick={() => setQuickSupplierModal(false)}>Cancel</button>
-            <motion.button className="btn btn-primary" onClick={handleSaveQuickSupplier} whileTap={{ scale: 0.97 }}>
-              Save & Select Supplier
-            </motion.button>
-          </>
-        }
-      >
-        <p style={{ fontSize: 13, color: 'var(--muted)', marginBottom: 14 }}>
-          Please add your product distributor or vendor so this purchase order can be properly linked and tracked in your supplier ledger.
-        </p>
-        <div className="form-grid">
-          <div className="form-group" style={{ gridColumn: '1 / -1' }}>
-            <label className="label">Supplier Company / Store Name *</label>
-            <input
-              type="text"
-              className="input"
-              placeholder="e.g. L'Oreal India Distributor / Beauty Mart"
-              value={quickSupplierName}
-              onChange={(e) => setQuickSupplierName(e.target.value)}
-              autoFocus
-            />
-          </div>
-          <div className="form-group">
-            <label className="label">Contact Person</label>
-            <input
-              type="text"
-              className="input"
-              placeholder="e.g. Rajesh Shah"
-              value={quickSupplierContact}
-              onChange={(e) => setQuickSupplierContact(e.target.value)}
-            />
-          </div>
-          <div className="form-group">
-            <label className="label">Mobile Number</label>
-            <input
-              type="tel"
-              className="input"
-              placeholder="10-digit mobile"
-              value={quickSupplierMobile}
-              onChange={(e) => setQuickSupplierMobile(e.target.value)}
-            />
-          </div>
-          <div className="form-group">
-            <label className="label">GSTIN (Optional)</label>
-            <input
-              type="text"
-              className="input"
-              placeholder="24AAAAA0000A1Z5"
-              value={quickSupplierGstin}
-              onChange={(e) => setQuickSupplierGstin(e.target.value.toUpperCase())}
-            />
-          </div>
-          <div className="form-group">
-            <label className="label">City</label>
-            <input
-              type="text"
-              className="input"
-              placeholder="e.g. Surat"
-              value={quickSupplierCity}
-              onChange={(e) => setQuickSupplierCity(e.target.value)}
-            />
-          </div>
-        </div>
-      </Modal>
-
       {/* New / Edit Purchase Order Modal */}
       <Modal
         isOpen={modalOpen}
@@ -1656,24 +1816,225 @@ export default function PurchasesPage() {
         }
       >
         <div className="form-grid">
-          <div className="form-group">
+          <div className="form-group" ref={supplierComboRef} style={{ position: 'relative' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
               <label className="label" style={{ margin: 0 }}>Supplier *</label>
               <button
                 type="button"
-                onClick={() => setQuickSupplierModal(true)}
+                onClick={() => {
+                  const typed = supplierInput.trim();
+                  const existing = suppliers.find(
+                    (s) => normalizeSupplierName(s.name) === normalizeSupplierName(typed)
+                  );
+                  if (typed && !existing) {
+                    setQuickSupplierName(typed);
+                  }
+                  setSupplierDropdownOpen(false);
+                  setQuickSupplierModal(true);
+                }}
                 style={{ fontSize: 11.5, color: 'var(--teal)', background: 'none', border: 'none', cursor: 'pointer', fontWeight: 700, textDecoration: 'underline' }}
               >
                 + Add New Supplier
               </button>
             </div>
-            <select className="input" value={supplierId} onChange={(e) => setSupplierId(e.target.value)}>
-              {suppliers.map((s) => (
-                <option key={s.id} value={s.id}>
-                  {s.name} {s.city ? `(${s.city})` : ''} {s.gstin ? `[${s.gstin}]` : ''}
-                </option>
-              ))}
-            </select>
+            {(() => {
+              const trimmedQuery = supplierInput.trim();
+              const normQuery = normalizeSupplierName(trimmedQuery);
+              const exactSupplier = suppliers.find((s) => normalizeSupplierName(s.name) === normQuery);
+              const visibleSuppliers =
+                supplierSearchMode && normQuery
+                  ? suppliers.filter(
+                      (s) =>
+                        s.name.toLowerCase().includes(trimmedQuery.toLowerCase()) ||
+                        (s.city && s.city.toLowerCase().includes(trimmedQuery.toLowerCase())) ||
+                        (s.gstin && s.gstin.toLowerCase().includes(trimmedQuery.toLowerCase()))
+                    )
+                  : suppliers;
+              const isNewTyped = Boolean(trimmedQuery && !exactSupplier);
+
+              return (
+                <>
+                  <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
+                    <input
+                      type="text"
+                      className="input"
+                      placeholder="Select or type new supplier (auto-adds)..."
+                      value={supplierInput}
+                      onFocus={() => {
+                        setSupplierDropdownOpen(true);
+                        setSupplierSearchMode(false);
+                      }}
+                      onClick={() => {
+                        setSupplierDropdownOpen(true);
+                        setSupplierSearchMode(false);
+                      }}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        setSupplierInput(val);
+                        setSupplierSearchMode(true);
+                        setSupplierDropdownOpen(true);
+                        const match = suppliers.find(
+                          (s) => normalizeSupplierName(s.name) === normalizeSupplierName(val)
+                        );
+                        setSupplierId(match ? match.id : '');
+                      }}
+                      style={{ paddingRight: 54 }}
+                    />
+                    <div
+                      style={{
+                        position: 'absolute',
+                        right: 8,
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: 4,
+                      }}
+                    >
+                      {supplierInput && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSupplierInput('');
+                            setSupplierId('');
+                            setSupplierSearchMode(true);
+                            setSupplierDropdownOpen(true);
+                          }}
+                          title="Clear to type or search supplier"
+                          style={{
+                            border: 'none',
+                            background: '#f1f5f9',
+                            color: '#64748b',
+                            borderRadius: 6,
+                            width: 22,
+                            height: 22,
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            cursor: 'pointer',
+                            fontSize: 11,
+                            fontWeight: 700,
+                          }}
+                        >
+                          ✕
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSupplierSearchMode(false);
+                          setSupplierDropdownOpen((prev) => !prev);
+                        }}
+                        title="Show all suppliers"
+                        style={{
+                          border: 'none',
+                          background: 'transparent',
+                          color: '#475569',
+                          width: 22,
+                          height: 22,
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          cursor: 'pointer',
+                        }}
+                      >
+                        <ChevronDown size={15} />
+                      </button>
+                    </div>
+                  </div>
+
+                  {isNewTyped && (
+                    <div style={{ fontSize: 11, color: '#05424A', marginTop: 4, fontWeight: 600 }}>
+                      ✨ New supplier "{trimmedQuery}" — will auto-add to Suppliers Directory on save.
+                    </div>
+                  )}
+
+                  {supplierDropdownOpen && (
+                    <div
+                      style={{
+                        position: 'absolute',
+                        top: '100%',
+                        left: 0,
+                        right: 0,
+                        marginTop: 4,
+                        background: '#ffffff',
+                        border: '1px solid #cbd5e1',
+                        borderRadius: 10,
+                        boxShadow: '0 12px 28px rgba(15, 23, 42, 0.14)',
+                        zIndex: 60,
+                        maxHeight: 220,
+                        overflowY: 'auto',
+                        padding: 4,
+                      }}
+                    >
+                      {visibleSuppliers.map((s) => {
+                        const isSelected = s.id === supplierId;
+                        return (
+                          <button
+                            key={s.id}
+                            type="button"
+                            onClick={() => {
+                              setSupplierId(s.id);
+                              setSupplierInput(s.name);
+                              setSupplierSearchMode(false);
+                              setSupplierDropdownOpen(false);
+                            }}
+                            style={{
+                              width: '100%',
+                              textAlign: 'left',
+                              padding: '8px 10px',
+                              borderRadius: 7,
+                              border: 'none',
+                              background: isSelected ? '#eef5f6' : 'transparent',
+                              color: isSelected ? '#05424A' : '#0f172a',
+                              fontWeight: isSelected ? 700 : 500,
+                              fontSize: 13,
+                              cursor: 'pointer',
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'space-between',
+                              gap: 8,
+                            }}
+                          >
+                            <span>
+                              {s.name} {s.city ? `(${s.city})` : ''} {s.gstin ? `[${s.gstin}]` : ''}
+                            </span>
+                            {isSelected && <Check size={14} color="#05424A" />}
+                          </button>
+                        );
+                      })}
+                      {visibleSuppliers.length === 0 && !isNewTyped && (
+                        <div style={{ padding: '8px 10px', fontSize: 12, color: '#64748b' }}>
+                          No suppliers found. Type a name to auto-add.
+                        </div>
+                      )}
+                      {isNewTyped && (
+                        <button
+                          type="button"
+                          onClick={handleAutoAddSupplierFromInput}
+                          style={{
+                            width: '100%',
+                            textAlign: 'left',
+                            padding: '9px 10px',
+                            marginTop: visibleSuppliers.length > 0 ? 4 : 0,
+                            borderRadius: 7,
+                            border: '1px dashed #05424A',
+                            background: '#eef5f6',
+                            color: '#05424A',
+                            fontWeight: 700,
+                            fontSize: 12.5,
+                            cursor: 'pointer',
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: 6,
+                          }}
+                        >
+                          <Plus size={14} /> Auto-add new supplier "{trimmedQuery}"
+                        </button>
+                      )}
+                    </div>
+                  )}
+                </>
+              );
+            })()}
           </div>
           <div className="form-group">
             <label className="label">Purchase Date</label>
@@ -2317,6 +2678,79 @@ export default function PurchasesPage() {
         </div>
       </Modal>
 
+      {/* Quick Add Supplier Modal (rendered above Purchase Order Modal) */}
+      <Modal
+        isOpen={quickSupplierModal}
+        onClose={() => setQuickSupplierModal(false)}
+        title={suppliers.length === 0 ? '🏢 Add Supplier First' : '🏢 Add New Supplier'}
+        zIndex={260}
+        footer={
+          <>
+            <button className="btn btn-ghost" onClick={() => setQuickSupplierModal(false)}>Cancel</button>
+            <motion.button className="btn btn-primary" onClick={handleSaveQuickSupplier} whileTap={{ scale: 0.97 }}>
+              Save & Select Supplier
+            </motion.button>
+          </>
+        }
+      >
+        <p style={{ fontSize: 13, color: 'var(--muted)', marginBottom: 14 }}>
+          Please add your product distributor or vendor so this purchase order can be properly linked and tracked in your supplier ledger.
+        </p>
+        <div className="form-grid">
+          <div className="form-group" style={{ gridColumn: '1 / -1' }}>
+            <label className="label">Supplier Company / Store Name *</label>
+            <input
+              type="text"
+              className="input"
+              placeholder="e.g. L'Oreal India Distributor / Beauty Mart"
+              value={quickSupplierName}
+              onChange={(e) => setQuickSupplierName(e.target.value)}
+              autoFocus
+            />
+          </div>
+          <div className="form-group">
+            <label className="label">Contact Person</label>
+            <input
+              type="text"
+              className="input"
+              placeholder="e.g. Rajesh Shah"
+              value={quickSupplierContact}
+              onChange={(e) => setQuickSupplierContact(e.target.value)}
+            />
+          </div>
+          <div className="form-group">
+            <label className="label">Mobile Number</label>
+            <input
+              type="tel"
+              className="input"
+              placeholder="10-digit mobile"
+              value={quickSupplierMobile}
+              onChange={(e) => setQuickSupplierMobile(e.target.value)}
+            />
+          </div>
+          <div className="form-group">
+            <label className="label">GSTIN (Optional)</label>
+            <input
+              type="text"
+              className="input"
+              placeholder="24AAAAA0000A1Z5"
+              value={quickSupplierGstin}
+              onChange={(e) => setQuickSupplierGstin(e.target.value.toUpperCase())}
+            />
+          </div>
+          <div className="form-group">
+            <label className="label">City</label>
+            <input
+              type="text"
+              className="input"
+              placeholder="e.g. Surat"
+              value={quickSupplierCity}
+              onChange={(e) => setQuickSupplierCity(e.target.value)}
+            />
+          </div>
+        </div>
+      </Modal>
+
       {/* View Purchase Bill Receipt Modal */}
       {viewPurchase && (
         <Modal
@@ -2461,10 +2895,30 @@ export default function PurchasesPage() {
             <div className="total-row"><span>GST:</span> <span>{money(viewPurchase.gst)}</span></div>
             <div className="total-row"><span>Discount:</span> <span>−{money(viewPurchase.discount)}</span></div>
             <div className="total-row grand"><span>Total:</span> <span>{money(viewPurchase.total)}</span></div>
-            <div className="total-row"><span>Paid:</span> <span style={{ color: 'var(--green)' }}>{money(viewPurchase.paid)}</span></div>
-            <div className="total-row" style={{ fontWeight: 700, color: viewPurchase.balance > 0 ? 'var(--red)' : 'var(--green)' }}>
-              <span>Balance Due:</span> <span>{money(viewPurchase.balance)}</span>
-            </div>
+            {(() => {
+              const acc = accounting.byPurchaseId[viewPurchase.id];
+              const effPaid = acc ? acc.effectivePaid : Number(viewPurchase.paid || 0);
+              const effDue = acc ? acc.effectiveDue : Number(viewPurchase.balance || 0);
+              const runningDue = acc ? acc.runningDue : effDue;
+              return (
+                <>
+                  <div className="total-row">
+                    <span>Paid (Incl. Pay-Out):</span>
+                    <span style={{ color: 'var(--green)' }}>{money(effPaid)}</span>
+                  </div>
+                  <div className="total-row" style={{ fontWeight: 700, color: effDue > 0 ? 'var(--red)' : 'var(--green)' }}>
+                    <span>Bill Balance Due:</span>
+                    <span>{money(effDue)}</span>
+                  </div>
+                  {runningDue > effDue && (
+                    <div className="total-row" style={{ fontWeight: 800, color: '#05424A' }}>
+                      <span>Net Party Due:</span>
+                      <span>{money(runningDue)}</span>
+                    </div>
+                  )}
+                </>
+              );
+            })()}
           </div>
         </Modal>
       )}
@@ -2551,7 +3005,7 @@ export default function PurchasesPage() {
           onClose={() => {
             setBillMatchingModalOpen(false);
             if (pendingBillData) {
-              applyMappedBillToOrder(pendingBillData, billReviewItems, data?.inventory || []);
+              applyMappedBillToOrder(pendingBillData, billReviewItems, data?.inventory || [], billSupplierName);
             }
           }}
           title={`🧾 Smart Product Matching & Review (${billReviewItems.length} Items)`}
@@ -2564,7 +3018,7 @@ export default function PurchasesPage() {
                 onClick={() => {
                   setBillMatchingModalOpen(false);
                   if (pendingBillData) {
-                    applyMappedBillToOrder(pendingBillData, billReviewItems, data?.inventory || []);
+                    applyMappedBillToOrder(pendingBillData, billReviewItems, data?.inventory || [], billSupplierName);
                   }
                 }}
               >
@@ -2581,6 +3035,59 @@ export default function PurchasesPage() {
             </div>
           }
         >
+          {/* Scanned Supplier / Auto-Add Preview */}
+          {(() => {
+            const matchedSupp = matchSupplierFromBill(
+              { name: billSupplierName, gstin: pendingBillData?.supplierGstin },
+              suppliers,
+              data?.settings?.salon
+            );
+            const hasBillSupp = billSupplierName.trim().length > 0 && !isOwnSalonSupplierName(billSupplierName, data?.settings?.salon);
+            return (
+              <div style={{
+                background: '#ffffff',
+                border: '1px solid #cbd5e1',
+                borderRadius: 10,
+                padding: '10px 14px',
+                marginBottom: 12,
+                display: 'flex',
+                flexWrap: 'wrap',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: 10,
+              }}>
+                <div style={{ flex: '1 1 240px' }}>
+                  <div style={{ fontSize: 11, fontWeight: 700, color: '#475569', marginBottom: 4, textTransform: 'uppercase' }}>
+                    🏢 Detected Supplier / Vendor (Auto-Matched or Auto-Added)
+                  </div>
+                  <input
+                    type="text"
+                    className="input"
+                    placeholder="Enter supplier / distributor name from bill..."
+                    value={billSupplierName}
+                    onChange={(e) => setBillSupplierName(e.target.value)}
+                    style={{ padding: '7px 10px', fontSize: 13, fontWeight: 600 }}
+                  />
+                </div>
+                <div style={{
+                  fontSize: 11.5,
+                  fontWeight: 700,
+                  padding: '6px 10px',
+                  borderRadius: 8,
+                  background: matchedSupp ? '#ecfdf5' : hasBillSupp ? '#eef5f6' : '#fff7ed',
+                  color: matchedSupp ? '#047857' : hasBillSupp ? '#05424A' : '#c2410c',
+                  border: `1px solid ${matchedSupp ? '#a7f3d0' : hasBillSupp ? '#c2d7da' : '#fed7aa'}`,
+                }}>
+                  {matchedSupp
+                    ? `✓ Matched Existing: ${matchedSupp.name}`
+                    : hasBillSupp
+                      ? `✨ New Supplier: "${billSupplierName.trim()}" (Will Auto-Add)`
+                      : '⚠️ Not detected — type supplier to auto-add'}
+                </div>
+              </div>
+            );
+          })()}
+
           {/* Header Explanation */}
           <div style={{
             background: '#eef5f6',
@@ -2843,6 +3350,8 @@ export default function PurchasesPage() {
           }
         }}
       />
+        </>
+      )}
     </div>
   );
 }

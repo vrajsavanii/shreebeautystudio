@@ -48,6 +48,7 @@ import {
 import { useSalonStore } from '@/lib/store';
 import { scheduleSave } from '@/lib/sync';
 import { uid, todayISO, money, fmtDate, fmtExpiry, formatEstimateNo } from '@/lib/utils';
+import { computePurchaseAccounting } from '@/lib/purchase-accounting';
 import {
   Invoice,
   InvoiceLine,
@@ -458,6 +459,12 @@ export default function FinanceAccountingPage() {
     return list.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
   }, [data.invoices, data.purchases, data.vouchers, data.expenses, data.bridal, data.appointments]);
 
+  // ── Unified Supplier Payables (Opening + Bills - Direct Paid - Payment-Out Vouchers) ──
+  const purchaseAccounting = useMemo(
+    () => computePurchaseAccounting(data.purchases || [], data.suppliers || [], data.vouchers || []),
+    [data.purchases, data.suppliers, data.vouchers]
+  );
+
   // ── KPI Metrics Calculations ───────────────────────────────────────────────
   const metrics = useMemo(() => {
     let receivables = 0;
@@ -478,23 +485,7 @@ export default function FinanceAccountingPage() {
       }
     });
 
-    let payables = 0;
-    const dueSuppliers = new Set<string>();
-
-    (data.purchases || []).forEach((pur) => {
-      const bal = Number(pur.balance || 0);
-      if (bal > 0) {
-        payables += bal;
-        if (pur.supplier) dueSuppliers.add(pur.supplier);
-      }
-    });
-
-    (data.suppliers || []).forEach((s) => {
-      if (s.opening && (s.openingBalanceType === 'To Pay' || !s.openingBalanceType)) {
-        payables += Number(s.opening);
-        dueSuppliers.add(s.name);
-      }
-    });
+    const payables = purchaseAccounting.totalDue;
 
     // Cash & Bank In/Out Calculation
     let cashIn = 0;
@@ -714,7 +705,7 @@ export default function FinanceAccountingPage() {
       receivables,
       dueCustomerCount: dueCustomers.size,
       payables,
-      dueSupplierCount: dueSuppliers.size,
+      dueSupplierCount: purchaseAccounting.dueSupplierCount,
       activeAdvances,
       activeAdvanceCount,
       activeBalanceDue,
@@ -747,6 +738,7 @@ export default function FinanceAccountingPage() {
     data.inventory,
     data.appointments,
     data.bridal,
+    purchaseAccounting,
   ]);
 
   // ── Filtered Advances Memo ──────────────────────────────────────────────────
@@ -792,15 +784,7 @@ export default function FinanceAccountingPage() {
 
   const supplierListWithBalance = useMemo(() => {
     const list = (data.suppliers || []).map((s) => {
-      let balance = 0;
-      (data.purchases || []).forEach((p) => {
-        if (p.supplier === s.name || p.supplierId === s.id) {
-          balance += Number(p.balance || 0);
-        }
-      });
-      if (s.opening && (s.openingBalanceType === 'To Pay' || !s.openingBalanceType)) {
-        balance += Number(s.opening);
-      }
+      const balance = purchaseAccounting.dueBySupplierKey[s.id] ?? 0;
       return { ...s, balance };
     });
 
@@ -811,7 +795,7 @@ export default function FinanceAccountingPage() {
       return list.filter((s) => s.balance > 0);
     }
     return list;
-  }, [data.suppliers, data.purchases, supplierKhataFilter]);
+  }, [data.suppliers, purchaseAccounting, supplierKhataFilter]);
 
   // ── Filtered Transactions ──────────────────────────────────────────────────
   const filteredTransactions = useMemo(() => {
@@ -1102,6 +1086,7 @@ export default function FinanceAccountingPage() {
     data.expenses,
     data.appointments,
     data.bridal,
+    purchaseAccounting,
   ]);
 
   // ── Action Handlers ─────────────────────────────────────────────────────────
@@ -3522,21 +3507,28 @@ export default function FinanceAccountingPage() {
                 </tr>
               </thead>
               <tbody>
-                {(data.purchases || []).map((p) => (
-                  <tr key={p.id} style={{ borderBottom: '1px solid #f1f5f9' }}>
-                    <td style={{ padding: '10px 14px', fontWeight: 700, color: '#0f172a' }}>{p.no}</td>
-                    <td style={{ padding: '10px 14px', color: '#64748b' }}>{fmtDate(p.date)}</td>
-                    <td style={{ padding: '10px 14px', fontWeight: 600 }}>{p.supplier}</td>
-                    <td style={{ padding: '10px 14px', color: '#64748b' }}>{p.supplierInvoice || '—'}</td>
-                    <td style={{ padding: '10px 14px', textAlign: 'right', fontWeight: 800 }}>{money(p.total)}</td>
-                    <td style={{ padding: '10px 14px', textAlign: 'right', color: '#05424A', fontWeight: 700 }}>
-                      {money(p.paid)}
-                    </td>
-                    <td style={{ padding: '10px 14px', textAlign: 'right', color: (p.balance || 0) > 0 ? '#0f172a' : '#94a3b8', fontWeight: 700 }}>
-                      {money(p.balance || 0)}
-                    </td>
-                  </tr>
-                ))}
+                {[...(data.purchases || [])]
+                  .sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.no || '').localeCompare(a.no || ''))
+                  .map((p) => {
+                    const acc = purchaseAccounting.byPurchaseId[p.id];
+                    const effPaid = acc ? acc.effectivePaid : Number(p.paid || 0);
+                    const effDue = acc ? acc.effectiveDue : Number(p.balance || 0);
+                    return (
+                      <tr key={p.id} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                        <td style={{ padding: '10px 14px', fontWeight: 700, color: '#0f172a' }}>{p.no}</td>
+                        <td style={{ padding: '10px 14px', color: '#64748b' }}>{fmtDate(p.date)}</td>
+                        <td style={{ padding: '10px 14px', fontWeight: 600 }}>{p.supplier}</td>
+                        <td style={{ padding: '10px 14px', color: '#64748b' }}>{p.supplierInvoice || '—'}</td>
+                        <td style={{ padding: '10px 14px', textAlign: 'right', fontWeight: 800 }}>{money(p.total)}</td>
+                        <td style={{ padding: '10px 14px', textAlign: 'right', color: '#05424A', fontWeight: 700 }}>
+                          {money(effPaid)}
+                        </td>
+                        <td style={{ padding: '10px 14px', textAlign: 'right', color: effDue > 0 ? '#0f172a' : '#94a3b8', fontWeight: 700 }}>
+                          {effDue > 0 ? money(effDue) : 'Settled'}
+                        </td>
+                      </tr>
+                    );
+                  })}
               </tbody>
             </table>
           </div>

@@ -12,9 +12,10 @@ interface ModalProps {
   children: React.ReactNode;
   footer?: React.ReactNode;
   wide?: boolean;
+  zIndex?: number;
 }
 
-export default function Modal({ isOpen, onClose, title, children, footer, wide }: ModalProps) {
+export default function Modal({ isOpen, onClose, title, children, footer, wide, zIndex }: ModalProps) {
   const firstInputRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -43,6 +44,7 @@ export default function Modal({ isOpen, onClose, title, children, footer, wide }
       {isOpen && (
         <motion.div
           className="modal-backdrop no-print"
+          style={zIndex ? { zIndex } : undefined}
           data-lenis-prevent
           variants={fadeIn}
           initial="hidden"

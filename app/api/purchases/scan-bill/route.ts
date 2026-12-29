@@ -20,8 +20,11 @@ RULES FOR EACH LINE ITEM:
 5. "gst": Combined GST percentage (e.g. 18 if 9% SGST + 9% CGST).
 6. "total": Line total amount after discounts + tax.
 
-GENERAL INVOICE DETAILS:
-- "supplier": The vendor / distributor issuing the bill (e.g. "MARKWELL SERVICES").
+GENERAL INVOICE DETAILS (CRITICAL — READ SELLER HEADER CAREFULLY):
+- "supplier": The SELLER / VENDOR / DISTRIBUTOR company issuing this bill (printed in the top header / letterhead, e.g. "MARKWELL SERVICES", "L'Oreal Distributor", "Vega India"). NEVER return the buyer/recipient salon name ("Shree Beauty Studio") or generic words like "Tax Invoice" as "supplier"!
+- "supplierGstin": The seller's 15-character GSTIN near the top header (optional, "" if not shown).
+- "supplierPhone": Seller phone/mobile number near the top header (optional, "" if not shown).
+- "supplierCity": Seller city/location near the top header (optional, "" if not shown).
 - "supplierInvoice": Invoice reference number (e.g. "JC 88").
 - "date": Invoice date in YYYY-MM-DD or DD/MM/YYYY.
 - "grandTotal": Final invoice total.

@@ -22,6 +22,8 @@ import {
   FileSpreadsheet,
   CheckCircle2,
   X,
+  ArrowUpDown,
+  Calendar,
 } from 'lucide-react';
 import { useSalonStore } from '@/lib/store';
 import { scheduleSave } from '@/lib/sync';
@@ -35,7 +37,11 @@ import { getPaymentOptions, getDefaultPaymentOption } from '@/lib/payments';
 
 type SupplierTab = 'all' | 'dues';
 
-export default function SuppliersView() {
+interface SuppliersViewProps {
+  onSwitchToPurchases?: () => void;
+}
+
+export default function SuppliersView({ onSwitchToPurchases }: SuppliersViewProps = {}) {
   const { data, updateData } = useSalonStore();
   const { toast } = useToast();
 
@@ -44,6 +50,9 @@ export default function SuppliersView() {
   const [modalOpen, setModalOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [viewLedgerSupplier, setViewLedgerSupplier] = useState<Supplier | null>(null);
+  const [ledgerSortOrder, setLedgerSortOrder] = useState<'desc' | 'asc'>('desc');
+  const [ledgerFromDate, setLedgerFromDate] = useState('');
+  const [ledgerToDate, setLedgerToDate] = useState('');
 
   // Payment Out Modal State
   const [paymentModalOpen, setPaymentModalOpen] = useState(false);
@@ -158,8 +167,17 @@ export default function SuppliersView() {
         });
       });
 
-      // Sort by date
-      ledgerEvents.sort((a, b) => (a.date === 'Opening' ? -1 : b.date === 'Opening' ? 1 : a.date.localeCompare(b.date)));
+      // Sort chronologically (Oldest -> Newest) so running balance accumulates accurately
+      ledgerEvents.sort((a, b) => {
+        if (a.date === 'Opening') return -1;
+        if (b.date === 'Opening') return 1;
+        const dateCmp = (a.date || '').localeCompare(b.date || '');
+        if (dateCmp !== 0) return dateCmp;
+        if (a.type !== b.type) {
+          return a.type === 'Purchase Bill' ? -1 : 1;
+        }
+        return (a.refNo || '').localeCompare(b.refNo || '');
+      });
 
       let runningBal = 0;
       const ledgerRows = ledgerEvents.map((e) => {
@@ -208,6 +226,27 @@ export default function SuppliersView() {
     () => suppliers.filter((s) => (supplierStats.map[s.id]?.due || 0) > 0).length,
     [suppliers, supplierStats]
   );
+
+  const displayedLedgerRows = useMemo(() => {
+    if (!viewLedgerSupplier) return [];
+    const rows = supplierStats.map[viewLedgerSupplier.id]?.ledgerRows || [];
+    const dateFiltered = rows.filter((r) => {
+      if (r.date === 'Opening') {
+        return !ledgerFromDate;
+      }
+      if (ledgerFromDate && r.date < ledgerFromDate) return false;
+      if (ledgerToDate && r.date > ledgerToDate) return false;
+      return true;
+    });
+    return ledgerSortOrder === 'desc' ? [...dateFiltered].reverse() : dateFiltered;
+  }, [viewLedgerSupplier, supplierStats, ledgerFromDate, ledgerToDate, ledgerSortOrder]);
+
+  const openLedger = (s: Supplier) => {
+    setViewLedgerSupplier(s);
+    setLedgerFromDate('');
+    setLedgerToDate('');
+    setLedgerSortOrder('desc');
+  };
 
   const openAdd = () => {
     setEditingId(null);
@@ -452,10 +491,32 @@ export default function SuppliersView() {
             onChange={(e) => setSearch(e.target.value)}
           />
         </div>
-        <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-          <Link href="/admin/purchases" className="btn btn-ghost">
-            <Receipt size={14} /> Product Purchases ({purchases.length})
-          </Link>
+        <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+          {onSwitchToPurchases ? (
+            <>
+              <button type="button" className="btn btn-ghost" onClick={onSwitchToPurchases}>
+                <Receipt size={14} /> Product Purchases ({purchases.length})
+              </button>
+              <button
+                type="button"
+                className="btn btn-secondary"
+                onClick={onSwitchToPurchases}
+                style={{
+                  background: '#05424A',
+                  borderColor: '#05424A',
+                  color: '#ffffff',
+                  fontWeight: 700,
+                }}
+                title="Click to return to Purchases"
+              >
+                <Building2 size={14} /> Suppliers Directory ({suppliers.length})
+              </button>
+            </>
+          ) : (
+            <Link href="/admin/purchases" className="btn btn-ghost">
+              <Receipt size={14} /> Product Purchases ({purchases.length})
+            </Link>
+          )}
           <motion.button className="btn btn-primary" onClick={openAdd} whileTap={{ scale: 0.97 }}>
             <Plus size={15} /> Add Supplier
           </motion.button>
@@ -595,7 +656,7 @@ export default function SuppliersView() {
                                   className="btn btn-sm btn-ghost"
                                   style={{ fontSize: 10.5, padding: '3px 7px', color: 'var(--teal)' }}
                                   title="View Ledger Statement"
-                                  onClick={() => setViewLedgerSupplier(s)}
+                                  onClick={() => openLedger(s)}
                                 >
                                   <Receipt size={11} /> Ledger
                                 </button>
@@ -711,12 +772,106 @@ export default function SuppliersView() {
             </div>
           </div>
 
-          {/* Chronological Running Ledger Table */}
+          {/* Date Sort & Date Range Filter Toolbar */}
+          <div
+            className="no-print"
+            style={{
+              background: '#f8fafc',
+              border: '1px solid var(--border)',
+              borderRadius: 10,
+              padding: '10px 12px',
+              marginBottom: 12,
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              flexWrap: 'wrap',
+              gap: 10,
+              fontSize: 12,
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+              <span style={{ fontWeight: 700, color: '#475569', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                <ArrowUpDown size={13} color="#05424A" /> Date Order:
+              </span>
+              <button
+                type="button"
+                className={`btn btn-sm ${ledgerSortOrder === 'desc' ? 'btn-primary' : 'btn-ghost'}`}
+                onClick={() => setLedgerSortOrder('desc')}
+                style={{ fontSize: 11.5, padding: '4px 10px' }}
+              >
+                ↓ Newest First
+              </button>
+              <button
+                type="button"
+                className={`btn btn-sm ${ledgerSortOrder === 'asc' ? 'btn-primary' : 'btn-ghost'}`}
+                onClick={() => setLedgerSortOrder('asc')}
+                style={{ fontSize: 11.5, padding: '4px 10px' }}
+              >
+                ↑ Oldest First
+              </button>
+            </div>
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+              <label style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontWeight: 600, color: '#475569' }}>
+                <Calendar size={13} color="#05424A" /> From:
+                <input
+                  type="date"
+                  className="input"
+                  value={ledgerFromDate}
+                  onChange={(e) => setLedgerFromDate(e.target.value)}
+                  style={{ padding: '4px 8px', fontSize: 12, width: 135 }}
+                />
+              </label>
+              <label style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontWeight: 600, color: '#475569' }}>
+                To:
+                <input
+                  type="date"
+                  className="input"
+                  value={ledgerToDate}
+                  onChange={(e) => setLedgerToDate(e.target.value)}
+                  style={{ padding: '4px 8px', fontSize: 12, width: 135 }}
+                />
+              </label>
+              {(ledgerFromDate || ledgerToDate) && (
+                <button
+                  type="button"
+                  className="btn btn-sm btn-ghost"
+                  onClick={() => {
+                    setLedgerFromDate('');
+                    setLedgerToDate('');
+                  }}
+                  style={{ fontSize: 11.5, padding: '4px 8px', color: 'var(--red)' }}
+                >
+                  Clear
+                </button>
+              )}
+              <span
+                style={{
+                  background: '#eef5f6',
+                  color: '#05424A',
+                  fontWeight: 700,
+                  padding: '3px 9px',
+                  borderRadius: 99,
+                  fontSize: 11.5,
+                }}
+              >
+                {displayedLedgerRows.length} entries
+              </span>
+            </div>
+          </div>
+
+          {/* Running Ledger Table (Date sorted & filterable) */}
           <div className="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th>Date</th>
+                  <th
+                    style={{ cursor: 'pointer', userSelect: 'none' }}
+                    onClick={() => setLedgerSortOrder((prev) => (prev === 'desc' ? 'asc' : 'desc'))}
+                    title="Click to toggle Date sorting order"
+                  >
+                    Date {ledgerSortOrder === 'desc' ? '↓' : '↑'}
+                  </th>
                   <th>Transaction Type</th>
                   <th>Reference / Doc No</th>
                   <th>Payment Mode</th>
@@ -726,14 +881,16 @@ export default function SuppliersView() {
                 </tr>
               </thead>
               <tbody>
-                {(supplierStats.map[viewLedgerSupplier.id]?.ledgerRows || []).length === 0 ? (
+                {displayedLedgerRows.length === 0 ? (
                   <tr>
                     <td colSpan={7} style={{ textAlign: 'center', padding: 24, color: 'var(--muted)' }}>
-                      No ledger transactions recorded yet for this supplier.
+                      {ledgerFromDate || ledgerToDate
+                        ? 'No ledger transactions found in this date range.'
+                        : 'No ledger transactions recorded yet for this supplier.'}
                     </td>
                   </tr>
                 ) : (
-                  (supplierStats.map[viewLedgerSupplier.id]?.ledgerRows || []).map((row, idx) => (
+                  displayedLedgerRows.map((row, idx) => (
                     <tr key={idx}>
                       <td style={{ whiteSpace: 'nowrap' }}>{row.date === 'Opening' ? 'Opening' : fmtDate(row.date)}</td>
                       <td>
